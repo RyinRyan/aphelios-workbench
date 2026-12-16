@@ -261,6 +261,60 @@ h2 .ico{color:#3463dc;width:21px;height:21px;vertical-align:-4px}
 #trace .row strong i{margin-right:5px}
 header select{margin-left:6px}
 @media(max-width:740px){header select{margin:5px 0 0}header .line{width:100%;justify-content:space-between}}
+#views{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 14px}
+#views button{padding:10px 17px;color:#495e7e;font-weight:600}
+#views button:hover{background:#ffffffad}
+#views button[aria-pressed=true]{background:#224fc9;color:white;box-shadow:0 4px 12px #224fc929}
+#manage{--line:#e5ebf5}
+#manage .title{margin-bottom:6px}
+#manage .caption{color:#617397;font-size:13px;margin:0 0 16px}
+.overview{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 16px}
+.overview article{display:block;padding:16px 20px}
+.overview strong{display:block;margin-top:6px;font-size:25px}
+.hot{color:#bb3249;--tone:#de425d;--fill:#fff0f2}.cool{color:#2455be;--tone:#3878ec;--fill:#eaf2ff}
+.ok{color:#08795e;--tone:#10aa83;--fill:#def8ef}.warn{color:#955200;--tone:#e89d22;--fill:#fff3d7}
+.pill{border-radius:7px;padding:4px 9px;background:var(--fill);font-weight:600;font-size:12px;white-space:nowrap}
+.report{display:grid;grid-template-columns:minmax(0,1fr) 305px;align-items:start;gap:16px}
+#manage section,#manage aside{min-width:0}
+#manage aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+#manage table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:13px}
+#manage th{background:#f3f7fc;font-weight:600;color:#536785;padding:12px 9px}
+#manage td{padding:15px 9px;border-bottom:1px solid var(--line)}
+#manage tbody tr:hover,#manage tr.current{background:#f2f7ff}
+#manage tbody tr{cursor:pointer}
+#manage tr.current td:first-child{box-shadow:inset 3px 0 #3567ed}
+#manage td small{display:block;font-size:12px;margin-top:4px}
+#manage .identity{display:flex;text-align:left;align-items:center;gap:10px;font-weight:bold}
+.identity small{font-weight:400}
+.avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;color:#2453b5;background:#dfebff}
+.gauge{min-width:110px;background:#e4eaf5;height:6px;border-radius:5px;margin-top:8px;overflow:hidden}
+.gauge span{display:block;height:100%;background:var(--tone);border-radius:6px;transform-origin:left}
+#manage .note{background:#f4f7fd;padding:12px;border-radius:10px;margin:12px 0;color:#425579;font-size:13px}
+#manage .job{display:block;text-align:left;width:100%;border-bottom:1px solid var(--line);padding:12px 5px;line-height:1.8}
+.job:hover{background:#eef6ff}
+.job small{display:block;font-size:12px}
+#manage .matrix td,#manage .matrix th{text-align:center;padding:11px 6px}
+#manage .matrix td:first-child{text-align:left}
+.matrix button.cell{min-width:78px;padding:7px;border-radius:8px;background:var(--fill);font-weight:600}
+.matrix button.cell:hover,.matrix button.cell[aria-pressed=true]{box-shadow:0 0 0 2px #4075e5}
+#manage .matrix .cell small{color:inherit;margin:0}
+#manage .matrix .blank{color:#aab6c9}
+#manage summary{cursor:pointer;color:#3155a8;font-size:13px}
+#manage details{margin-top:16px;color:#586d89;line-height:1.8}
+#manage .scroll{padding-bottom:6px}
+#manage aside .sub{font-size:12px;font-weight:bold;color:#547098;letter-spacing:1px}
+@media(prefers-reduced-motion:no-preference){.gauge span{animation:drawLine .35s ease-out}#manage aside>div{animation:enter .2s ease-out}}
+@media(max-width:1260px){.report{grid-template-columns:minmax(0,1fr)}#manage aside{position:static;max-height:none}.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:8px}}
+@media(max-width:760px){.overview,#views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.overview article{padding:12px}.overview strong{font-size:21px}#views button{padding:8px 3px}#manage .caption:after{content:" · 表格可横向滑动"}}
+@media(min-width:1261px){
+ #manage aside{align-self:stretch;display:flex;flex-direction:column;min-height:0}
+ #manage aside>div{flex:1 1 0;height:0;min-height:0;overflow:auto;padding-right:4px;scrollbar-width:thin}
+}
+#manage .matrix th small{margin-left:4px}
+#manage .matrix .cell.idle{color:#5c6683;--fill:#eff2f8}
+#manage .scroll{scrollbar-width:thin}
+#manage .job .source{color:#b52643}
+@media(max-width:1260px){#manage .jobs{max-height:350px;overflow:auto}}
 </style></head>
 <body><main>
 <header><svg class="orbit" aria-hidden="true" viewBox="0 0 700 90" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#8bcfff" stroke-opacity=".24" transform="rotate(-13 350 45)"><ellipse cx="370" cy="45" rx="300" ry="49"/><ellipse cx="370" cy="45" rx="285" ry="62"/><ellipse cx="370" cy="45" rx="265" ry="77"/><circle cx="370" cy="94" r="3" fill="#8affff"/></g></svg><strong><svg class="brand" viewBox="0 0 40 40" aria-hidden="true"><path fill="#fff" d="M2 34L17 5Q20 0 23 5L38 34H29L20 15L11 34Z"/><path fill="#64e1e5" d="M20 22L25 32H15Z"/><path d="M4 31Q8 16 35 13" stroke="#64e1e5" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle cx="35" cy="13" r="3" fill="#64e1e5"/></svg>Aphelios</strong><nav><button data-icon="team" id="teamTab">团队空间</button><button data-icon="mine" id="mineTab">我的待办</button></nav><div class="line"><small>MAE-CN 产品部　·　V100R027C10　·　模拟数据</small><select id="team" aria-label="按参与团队过滤需求"><option value="">全部团队</option></select></div></header>
@@ -271,11 +325,11 @@ header select{margin-left:6px}
 <div id="tabs"></div><div role="status" id="notice"></div><div id="tasks"></div>
 </section>
 <aside><h2><span data-icon="track">我的任务追踪</span> <small id="traceCount"></small></h2><div id="trace"></div><footer>演示数据仅在本页生效，刷新后恢复。</footer></aside>
-</div><div id="shared"><div id="stats"></div>
+</div><div id="shared"><div id="views" aria-label="团队视图"></div><div id="manage" hidden></div><div id="delivery"><div id="stats"></div>
 <div class="grid"><section>
 <div class="title"><h2 data-icon="graph">需求交付 · IPD 价值流</h2><div id="legend" class="legend"></div><button class="border" id="toggle">全部展开</button></div>
 <div id="list"></div></section><aside><h2 data-icon="team">团队协调</h2><div id="coord"></div></aside></div>
-<footer>按参与团队筛选整条 RR，保留跨团队依赖。悬停查看内部工作流，点击固定详情，按 Esc 关闭。所有状态均为原型演示。</footer></div>
+<footer>按参与团队筛选整条 RR，保留跨团队依赖。悬停查看内部工作流，点击固定详情，按 Esc 关闭。所有状态均为原型演示。</footer></div></div>
 </main><div id="tip" hidden></div>
 <script>
 const $=id=>document.getElementById(id)
@@ -471,9 +525,142 @@ function map(flow,box){
   track.append(b)
  }
 }
+// 人工投入使用独立的示例工时台账，既不累计 Agent 运行时长，也不根据节点数折算。
+const capacity=[20,24,24,24,20]
+const roles=['SE','SE','DME','SWE','TE','QA']
+// key = 阶段序号 + 工作项编号，数值为本周已投入、剩余计划人时、剩余工作日。
+const ledger={
+ '2SR-021':[3,5,1],'3US-101':[0,6,2],'3US-102':[0,4,1],
+ '3US-103':[4,5,2],'3US-104':[6,0,0],'4SR-022':[0,3,1],
+ '3US-105':[5,0,0],'5SR-023':[1,2,1],'3US-106':[7,0,0],'4SR-024':[3,4,2],
+ '3US-107':[2,4,1],'4SR-025':[0,2,1],'3US-108':[3,0,0],'5SR-026':[1,2,1],
+ '3US-109':[2,6,2],'2SR-028':[3,4,1],'3US-110':[0,6,2],
+ '3US-111':[5,0,0],'4SR-029':[2,5,2],'3US-112':[5,0,0],'4SR-030':[3,4,2],
+ '1IR-0129':[4,0,0],'2SR-024':[3,0,0],'2SR-030':[2,0,0]
+}
+const due=[0,0,1,2,4,5]
+const views={route:['graph','交付全景'],load:['track','人员负载'],matrix:['team','团队矩阵'],risk:['review','版本风险']}
+let mode='route',selected='',scope=[]
+function changeView(next){
+ mode=next;selected='';render()
+}
+function management(){
+ $('views').innerHTML=Object.entries(views).map(([id,[ico,label]])=>`<button aria-pressed="${mode===id}" data-view="${id}">${icon(ico)}${label}</button>`).join('')
+ $('views').querySelectorAll('button').forEach(b=>b.onclick=()=>changeView(b.dataset.view))
+ $('delivery').hidden=mode!=='route'
+ $('manage').hidden=mode==='route'
+ if(mode==='route')return false
+ const forecast=new Map()
+ scope=visible.flatMap(f=>f.nodes.map(n=>{
+  const [spent,left,days]=ledger[n.col+n.key]||[0,0,1]
+  const predecessors=n.needs.map(p=>forecast.get(p))
+  const blocked=n.status==='stop'||predecessors.some(p=>p.blocked)
+  const eta=n.status==='done'?0:Math.max(0,...predecessors.map(p=>p.eta))+days
+  const sources=n.status==='stop'?[n.key]:unique(predecessors.flatMap(p=>p.sources))
+  const item={f,n,sources,spent,left:n.status==='done'?0:left,blocked,eta,role:roles[n.col]}
+  forecast.set(n,item);return item
+ }))
+ const members=people.map((p,id)=>{
+  const jobs=scope.filter(j=>j.n.owner===id)
+  const spent=jobs.reduce((a,j)=>a+j.spent,0),left=jobs.reduce((a,j)=>a+j.left,0)
+  const ratio=Math.round(left/capacity[id]*100)
+  const [team,name]=p.split(' · ')
+  return {id,name,team,jobs,spent,left,ratio,active:jobs.filter(j=>!['done','wait'].includes(j.n.status)),tone:ratio>100?'hot':ratio<60?'cool':'ok',level:ratio>100?'超负荷':ratio<60?'有余量':'适中'}
+ }).filter(m=>!$('team').value||people[m.id]===$('team').value)
+ if(mode==='risk')riskReport()
+ else if(mode==='load')loadReport(members)
+ else matrixReport(members)
+ return true
+}
+const gauge=(v,t)=>`<div class="gauge ${t}"><span style="width:${Math.min(100,v)}%"></span></div>`
+const identity=m=>`<button class="identity"><span class="avatar">${m.name[0]}</span><span>${m.name}<small>${m.team}</small></span></button>`
+const pill=(text,t)=>`<span class="pill ${t}">${text}</span>`
+const unique=a=>[...new Set(a)]
+function report(metrics,title,subtitle,heads,rows,help,matrix=false){
+ $('manage').innerHTML=`<div class="overview">${metrics.map(([k,v,t])=>`<article><small>${k}</small><strong class="${t||''}">${v}</strong></article>`).join('')}</div>
+ <div class="report"><section><div class="title"><h2>${title}</h2><small>V100R027C10 · 模拟数据</small></div><p class="caption">${subtitle}</p>
+ <div class="scroll"><table class="${matrix?'matrix':''}"><thead><tr>${heads.map(x=>'<th>'+x+'</th>').join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+ <details><summary>查看计算口径与数据来源</summary>${help}</details></section>
+ <aside id="detail"></aside></div>`
+}
+function drill(title,desc,jobs,sub){
+ $('detail').innerHTML=`<div><div class="sub">${sub}</div><h2>${title}</h2><p class="note">${desc}</p><small>选择任务定位到交付线路</small><div class="jobs">${jobs.map(({f,n,spent,left,role,blocked})=>`<button class="job">${dot(n.status)}　<strong>${n.key} · ${phases[n.col]}</strong><small>${f.title} · ${f.id}</small><small>${people[n.owner]} · ${role} · ${blocked&&n.status==='wait'?'受上游阻塞':state[n.status]}</small>${mode==='risk'?'':'<small>本周已投入 '+spent+'h　余下计划 '+left+'h</small>'}</button>`).join('')}</div></div>`
+ $('detail').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>jump(jobs[i].f,jobs[i].n))
+}
+function bindRows(items,show){
+ const rows=$('manage').querySelectorAll('tbody tr')
+ function pick(i){
+  selected=String(i)
+  rows.forEach((r,k)=>r.classList.toggle('current',i===k))
+  show(items[i])
+ }
+ rows.forEach((r,i)=>r.onclick=()=>pick(i))
+ pick(Number(selected)||0)
+}
+const orderJobs=jobs=>[...jobs].sort((a,b)=>priority.indexOf(a.n.status)-priority.indexOf(b.n.status))
+function loadReport(ms){
+ ms.sort((a,b)=>b.ratio-a.ratio)
+ const sum=k=>ms.reduce((a,m)=>a+m[k],0)
+ report([['参与成员',ms.length+' 人'],['本周已投入',sum('spent')+' h'],['超负荷',ms.filter(m=>m.tone==='hot').length+' 人','hot'],['有余量',ms.filter(m=>m.tone==='cool').length+' 人','cool']],
+ '人员负载','本周剩余计划人时 ÷ 可用人时 · 不含 Agent 运行时间 · 点击成员查看任务',
+ ['成员','当前工作','本周已投入','版本已完成','剩余计划 / 可用','负载'],
+ ms.map(m=>`<tr><td>${identity(m)}</td><td>${m.active.length?orderJobs(m.active)[0].n.key+' · '+phases[orderJobs(m.active)[0].n.col]:'暂无执行中节点'}<small>${m.active.length?'共 '+m.active.length+' 项 · '+state[orderJobs(m.active)[0].n.status]:m.left?'已排期，待启动':'暂无排期'}</small></td><td>${m.spent} h</td><td>${m.jobs.filter(j=>j.n.status==='done').length} 个节点</td><td>${m.left} / ${capacity[m.id]} h${gauge(m.ratio,m.tone)}</td><td>${pill(m.ratio+'% '+m.level,m.tone)}</td></tr>`).join(''),
+ '本周已投入来自示例工时记录。剩余计划包含尚未启动的本周安排，超过可用工时为超负荷，低于 60% 为有余量。完成量按本版本已完成节点统计。工时未覆盖其他版本或临时工作，不能用于绩效判断。')
+ bindRows(ms,m=>drill(m.name+' · '+m.team,(m.left>capacity[m.id]?'本周超出可用时间 '+(m.left-capacity[m.id])+' 小时，建议协调排期。':'本周还可安排 '+(capacity[m.id]-m.left)+' 小时。')+' 负责 '+unique(m.jobs.map(j=>j.role)).join('、')+' 角色。',orderJobs(m.jobs.filter(j=>j.spent||j.left||m.active.includes(j))),'工作明细'))
+}
+function matrixReport(ms){
+ const jobs=ms.flatMap(m=>m.jobs),rr=unique(jobs.map(j=>j.f))
+ const entries=[]
+ report([['参与需求',rr.length+' RR'],['参与团队',unique(ms.map(m=>m.team)).length+' 组'],['承担角色',unique(jobs.map(j=>j.role)).length+' 类'],['多角色成员',ms.filter(m=>unique(m.jobs.map(j=>j.role)).length>1).length+' 人']],
+ '团队投入矩阵','单元格显示角色与本周投入工时（已投入 + 剩余计划）。点击查看具体分工。',
+ ['需求 / 参与人数',...ms.map(m=>m.name+'<small>'+m.team+'</small>')],
+ rr.map(f=>`<tr><td><strong>${f.id}</strong> · ${unique(jobs.filter(j=>j.f===f).map(j=>j.n.owner)).length} 人<small>${f.title}</small></td>${ms.map(m=>{
+  const list=m.jobs.filter(j=>j.f===f)
+  if(!list.length)return '<td class="blank">—</td>'
+  const hours=list.reduce((a,j)=>a+j.left+j.spent,0)
+  const active=list.some(j=>m.active.includes(j))
+  entries.push({m,f,list,hours})
+  return `<td><button class="cell ${active?'cool':list.every(j=>j.n.status==='done')?'ok':'idle'}" title="${m.name} · ${f.id}">${unique(list.map(j=>j.role)).join(' / ')}<small>${hours} h · ${active?'在办':list.every(j=>j.n.status==='done')?'完成':'待启动'}</small></button></td>`
+ }).join('')}</tr>`).join(''),
+ '示例岗位按节点配置。SE 需求分析，DME 设计，SWE 开发，TE 测试，QA 签收。0 h 表示本周无工时记录或排期，横线表示未参与。生产环境需读取实际角色分配。',true)
+ const cells=$('manage').querySelectorAll('.cell')
+ function pick(i){
+  const {m,f,list,hours}=entries[i]
+  cells.forEach((c,k)=>c.setAttribute('aria-pressed',i===k))
+  drill(m.name+' · '+f.id,f.title+' · '+m.team+'。本周合计 '+hours+' 小时，承担 '+unique(list.map(j=>j.role)).join('、')+'。',orderJobs(list),'角色分工')
+ }
+ cells.forEach((c,i)=>c.onclick=()=>pick(i));pick(0)
+}
+function riskReport(){
+ const stages=phases.map((name,i)=>{
+  const jobs=scope.filter(j=>j.n.col===i),open=jobs.filter(j=>j.n.status!=='done')
+  const gap=open.filter(j=>j.blocked||j.eta>due[i])
+  const tight=open.filter(j=>!j.blocked&&j.eta===due[i])
+  const done=jobs.length-open.length
+  const [level,tone]=!open.length?['已达成','ok']:gap.length?['高风险','hot']:tight.length?['需关注','warn']:['按计划','cool']
+  return {name,i,jobs,open,gap,tight,done,level,tone}
+ })
+ const high=stages.filter(x=>x.gap.length)
+ report([['已达成阶段',stages.filter(x=>!x.open.length).length+' / 6','ok'],['高风险阶段',high.length,'hot'],['需关注阶段',stages.filter(x=>x.tone==='warn').length,'warn'],['风险涉及需求',unique(high.flatMap(x=>x.gap.map(j=>j.f))).length+' RR']],
+ '版本交付风险','目标为各阶段截止时全部完成 · D 为当前工作日 · 预测考虑上游依赖及并行分支',
+ ['阶段','目标日','完成 / 目标','预测可达','风险缺口','判定'],
+ stages.map(x=>`<tr><td><button class="blue">${x.name}</button></td><td>${due[x.i]?'D + '+due[x.i]:'今日'}</td><td>${x.done} / ${x.jobs.length}${gauge(x.done/x.jobs.length*100,'ok')}</td><td>${x.jobs.length-x.gap.length} / ${x.jobs.length}</td><td>${x.gap.length} 项<small>含阻塞影响 ${x.gap.filter(j=>j.blocked).length} 项</small></td><td>${pill(x.level,x.tone)}</td></tr>`).join(''),
+ '阶段目标日和节点剩余工作日为模拟计划。预计完成日取所有前置节点最晚完成日加本节点剩余工期。阻塞未解除或预计超期计入缺口，刚好踩线为需关注。未建模资源竞争，预测不代表交付承诺。团队筛选保留相关 RR 全部依赖。')
+ if(selected==='')selected=String(high.length?high[0].i:0)
+ bindRows(stages,x=>{
+  const ordered=[...new Set([...x.gap,...x.tight,...x.open])]
+  drill(x.name,x.open.length?'目标 D + '+due[x.i]+'。'+x.gap.length+' 项存在缺口，'+x.tight.length+' 项无时间余量。':'本阶段已全部完成。',ordered.length?ordered:x.jobs,'阶段风险明细')
+  $('detail').querySelectorAll('.job').forEach((b,i)=>{
+   const j=(ordered.length?ordered:x.jobs)[i]
+   b.insertAdjacentHTML('beforeend','<small class="blue">'+(j.blocked?(j.n.status==='stop'?j.n.note:'阻塞源 · '+j.sources.join('、')):j.eta?'预计 D + '+j.eta+(j.eta>due[x.i]?' · 超期 '+(j.eta-due[x.i])+' 天':''):'已完成')+'</small>')
+  })
+ })
+}
+
 function render(){
  closeTip()
  visible=data.filter(f=>!$('team').value||f.nodes.some(n=>people[n.owner]===$('team').value))
+ if(management())return
  const nodes=visible.flatMap(f=>f.nodes)
  const count=s=>nodes.filter(n=>n.status===s).length
  const blockers=nodes.filter(n=>n.status==='stop')
@@ -517,7 +704,7 @@ function render(){
   }
  }
 }
-$('team').onchange=render
+$('team').onchange=()=>{selected='';render()}
 $('toggle').onclick=()=>{const open=visible.some(f=>!f.open);visible.forEach(f=>f.open=open);render()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTip()})
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#tip,.station'))closeTip()})
@@ -556,6 +743,7 @@ function inbox(){
  return rows.sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind))
 }
 function jump(f,n){
+ mode='route';selected=''
  $('team').value=''
  f.open=true
  switchView(false)
