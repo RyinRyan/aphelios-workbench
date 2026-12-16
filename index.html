@@ -315,6 +315,16 @@ header select{margin-left:6px}
 #manage .scroll{scrollbar-width:thin}
 #manage .job .source{color:#b52643}
 @media(max-width:1260px){#manage .jobs{max-height:350px;overflow:auto}}
+#tasks .testSection>summary{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;background:#f3f9fa;color:#135c55;padding:11px 14px}
+.testSection label{font-size:12px;color:#506578}
+.testSection select{padding:4px 8px}
+.testBody{padding:0 10px 10px}
+.rates{display:grid;grid-template-columns:.7fr repeat(3,1fr);align-items:center;gap:14px;margin:12px 0 0 22px;font-size:12px;color:#46617b}
+.rates b{font-weight:500;color:#536887}
+#tasks summary .rates small{margin:0;display:inline;font-size:12px}
+#tasks summary .rates strong:before{display:none}
+.rates .gauge{min-width:0;height:4px;margin-top:4px}
+@media(max-width:850px){.rates{grid-template-columns:repeat(2,minmax(0,1fr));margin-left:0}.testBody{padding:0 4px 6px}}
 </style></head>
 <body><main>
 <header><svg class="orbit" aria-hidden="true" viewBox="0 0 700 90" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#8bcfff" stroke-opacity=".24" transform="rotate(-13 350 45)"><ellipse cx="370" cy="45" rx="300" ry="49"/><ellipse cx="370" cy="45" rx="285" ry="62"/><ellipse cx="370" cy="45" rx="265" ry="77"/><circle cx="370" cy="94" r="3" fill="#8affff"/></g></svg><strong><svg class="brand" viewBox="0 0 40 40" aria-hidden="true"><path fill="#fff" d="M2 34L17 5Q20 0 23 5L38 34H29L20 15L11 34Z"/><path fill="#64e1e5" d="M20 22L25 32H15Z"/><path d="M4 31Q8 16 35 13" stroke="#64e1e5" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle cx="35" cy="13" r="3" fill="#64e1e5"/></svg>Aphelios</strong><nav><button data-icon="team" id="teamTab">团队空间</button><button data-icon="mine" id="mineTab">我的待办</button></nav><div class="line"><small>MAE-CN 产品部　·　V100R027C10　·　模拟数据</small><select id="team" aria-label="按参与团队过滤需求"><option value="">全部团队</option></select></div></header>
@@ -347,9 +357,11 @@ const definitions={
   steps:['实现计划','任务细化','用例确认','调测项对齐','开发实现','代码检视','UT 校验','环境调测','提交 MR','MR 审核','确认归档'],
   gates:{1:'人工确认',2:'人工确认',3:'人工确认',4:'人工确认',6:'LLM 门禁',7:'LLM 门禁',10:'LLM 门禁',11:'归档双门'},
   groups:[[0,4,'人机协作备料'],[4,10,'自主循环'],[10,11,'确认归档']]},
- regression:{type:'test',name:'测试策略与回归',agent:'TestAgent',
-  steps:['测试策略','测新用例设计','影响分析圈旧','回归执行','缺陷归因','回归评估'],
-  gates:{1:'人工审核',5:'人工确认',6:'人工审核'},groups:[[0,3,'策略与用例'],[3,6,'执行与评估']]}
+ strategy:{type:'test',name:'测试策略',agent:'TSE / TE',steps:['设计策略'],gates:{1:'策略确认'},groups:[[0,1,'测试策略']]},
+ caseDesign:{type:'test',name:'测试设计',agent:'TestAgent',steps:['设计策略','测试设计','测试规格评审','文本用例归档'],gates:{1:'策略输入',2:'AI 生成',3:'人工评审',4:'归档'},groups:[[0,2,'用例生成'],[2,4,'评审与归档']]},
+ regression:{type:'test',name:'测试执行',agent:'TestAgent',
+  steps:['执行策略','测试环境','测试执行','失败用例分析','回归测试'],
+  gates:{1:'查看',2:'搭建',3:'交给 AI',4:'分析 / 提单',5:'交给 AI'},groups:[[0,2,'执行准备'],[2,5,'执行与回归']]}
 }
 // 每个 SR 单独汇合。父子分解只决定位置，needs 表示本示例明确声明的前置条件。
 function build(id,title,branches){
@@ -374,7 +386,7 @@ function build(id,title,branches){
     const task=add('code',3,key,y,status,owner,[design],status==='run'?'TSDD Agent 正在执行'+definitions.code.steps[index]:'',index)
     y+=66;return task
    })
-   const test=add('regression',4,sr,mid,stage==='test'?'run':stage==='review'?'done':stage==='scope'?'review':'wait',tester,jobs,stage==='test'?'TestAgent 正在执行回归测试':stage==='scope'?'断点续传回归失败。TestAgent 建议检查分片偏移量，请确认归因后再复测。':'',stage==='scope'?4:3)
+   const test=add('regression',4,sr,mid,stage==='test'?'run':stage==='review'?'done':stage==='scope'?'review':'wait',tester,jobs,stage==='test'?'TestAgent 正在执行回归测试':stage==='scope'?'断点续传回归失败。TestAgent 建议检查分片偏移量，请确认归因后再复测。':'',stage==='scope'?3:4)
    add('acceptance',5,sr,mid,stage==='review'?'review':'wait',4,[test],stage==='review'?'等待签收确认':'',0)
    y+=10
   }
@@ -389,7 +401,7 @@ const data=[
  ['SR-021',1,[['US-101','wait'],['US-102','wait']],'stop','5W2H 澄清 · 接口基线未确认，已等待 2 小时'],
  ['SR-022',2,[['US-103','run'],['US-104','done']],'dev']]],
  ['IR-0110',[['SR-023',3,[['US-105','done']],'review']]]]),
- build('RR-0087','北向接口限流',[['IR-0113',[['SR-024',1,[['US-106','done']],'test']]]]),
+ build('RR-0087','北向接口限流',[['IR-0113',[['SR-024',1,[['US-106','done']],'review','',2]]]]),
  build('RR-0088','批量导入性能优化',[['IR-0121',[['SR-025',2,[['US-107','run']],'dev']]]]),
  build('RR-0089','告警规则同步',[['IR-0126',[['SR-026',2,[['US-108','done']],'review']]]]),
  build('RR-0090','导入模板兼容改造',[['IR-0128',[['SR-027',2,[['US-109','review']],'dev']]]])
@@ -402,6 +414,59 @@ data.push(
  build('RR-0092','文件上传可靠性验证',[['IR-0130',[['SR-029',1,[['US-111','done']],'scope','',2]]]]),
  build('RR-0093','批量导出回归验证',[['IR-0131',[['SR-030',3,[['US-112','done']],'test','',2]]]])
 )
+// IR 级测试准备与 SR 级执行独立记录。前者仅关联需求，不改变 IPD 主线的完成状态。
+const prep=[]
+for(const [id,step] of [['RR-0090',1],['RR-0091',2]]){
+ const f=data.find(r=>r.id===id),anchor=f.nodes.find(n=>n.col===1)
+ for(const template of ['strategy','caseDesign']){
+  const def=definitions[template],strategy=template==='strategy'
+  const task={template,type:'test',name:def.name,uid:anchor.uid+'-'+template,key:anchor.key,anchor,owner:2,needs:[],plan:def.steps,
+    step:strategy?0:step,status:strategy?'done':step===1?'run':'review',
+    note:strategy?'策略已发布，可作为文本用例设计的输入。':step===1?'TestAgent 正在生成正常、边界及异常场景的文本用例。':'请评审测试规格，确认接口兼容性及异常场景覆盖。'}
+  prep.push({f,task})
+ }
+}
+const testMetrics={
+ 'SR-024':['继承功能/场景',250,250,10,10,5,5],
+ 'SR-029':['新需求',55,100,3,5,0,2],
+ 'SR-030':['专项测试',200,200,25,25,12,20]
+}
+function metrics(n){
+ const [type,...values]=testMetrics[n.key]||[n.status==='wait'?'待排期':'新需求']
+ return '<div class="rates"><b>'+type+'</b>'+['用例执行率','失败用例分析率','回归测试完成率'].map((label,i)=>{
+  const num=values[2*i],total=values[2*i+1],pct=total?Math.round(100*num/total):0
+  return '<div><small>'+label+'</small><br><strong>'+(total?pct+'%':'—')+'</strong> '+(total?'('+num+'/'+total+')':'暂无数据')+'<div class="gauge cool"><span style="width:'+pct+'%"></span></div></div>'
+ }).join('')+'</div>'
+}
+const testOpen=new Set(['caseDesign','regression'])
+const triggers={caseDesign:'事件',regression:'人工'}
+function testSections(container,rows){
+ for(const key of ['strategy','caseDesign','regression']){
+  const group=document.createElement('details'),list=rows.filter(r=>r.task.template===key)
+  group.className='testSection'
+  group.open=testOpen.has(key)
+  group.ontoggle=()=>group.open?testOpen.add(key):testOpen.delete(key)
+  group.innerHTML='<summary><strong>'+definitions[key].name+'（'+list.length+'）</strong></summary>'
+  if(triggers[key]){
+   const label=document.createElement('label')
+   label.textContent='触发模式　'
+   const sel=document.createElement('select')
+   sel.setAttribute('aria-label',definitions[key].name+'触发模式')
+   for(const mode of ['事件','人工'])sel.add(new Option(mode,mode))
+   sel.value=triggers[key]
+   sel.onchange=()=>{triggers[key]=sel.value;$('notice').textContent=definitions[key].name+' · 后续任务模拟触发方式已设为'+sel.value+'，不改变当前运行实例。'}
+   label.append(sel)
+   label.onclick=e=>e.stopPropagation()
+   group.querySelector('summary').append(label)
+  }
+  const content=document.createElement('div')
+  content.className='testBody'
+  if(!list.length)content.innerHTML='<p class="meta">当前筛选下暂无记录</p>'
+  for(const row of list)content.append(runPanel(row))
+  group.append(content);container.append(group)
+ }
+}
+
 function impacts(nodes,source){
  const seen=new Set([source])
  for(const n of nodes)if(n.status==='wait'&&n.needs.some(p=>seen.has(p)))seen.add(n)
@@ -713,7 +778,7 @@ window.addEventListener('scroll',()=>{if(!focusNode)closeTip();else{const b=focu
 // 个人和团队共用节点实例。已交接节点仍保留原责任人。
 const categories={all:'我参与的',mine:'待我处理',other:'他人处理',auto:'Agent 执行中',pending:'等待前置',done:'本人已完成'}
 let me=2,filter='all'
-const expandedGroups=new Set(['dev']),expandedRuns=new Set([pendingReview.uid])
+const expandedGroups=new Set(['test']),expandedRuns=new Set([prep[1].task.uid,data.find(x=>x.id==='RR-0092').nodes.find(x=>x.col===4).uid])
 people.forEach((p,i)=>$('person').add(new Option(p,i)))
 $('person').value=me
 function classify(n){
@@ -739,10 +804,12 @@ function inbox(){
    rows.push({f,task,current,kind})
   }
  }
+ for(const {f,task} of prep)if(task.owner===me)rows.push({f,task,current:[],kind:classify(task)})
  const order=['mine','auto','pending','other','done']
  return rows.sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind))
 }
 function jump(f,n){
+ n=n.anchor||n
  mode='route';selected=''
  $('team').value=''
  f.open=true
@@ -776,8 +843,9 @@ function drawInbox(){
   group.innerHTML=`<summary>${icon(type)}${label}<em>${matches.length}</em><small>待我处理 ${matches.filter(r=>r.kind==='mine').length}　执行中 ${matches.filter(r=>r.kind==='auto').length}</small></summary><div class="entries"></div>`
   group.ontoggle=()=>group.open?expandedGroups.add(type):expandedGroups.delete(type)
   const entries=group.querySelector('.entries')
-  if(!matches.length)entries.innerHTML='<p class="meta">当前筛选下暂无任务</p>'
-  for(const row of matches)entries.append(runPanel(row))
+  if(type==='test')testSections(entries,matches)
+  else if(!matches.length)entries.innerHTML='<p class="meta">当前筛选下暂无任务</p>'
+  else for(const row of matches)entries.append(runPanel(row))
   $('tasks').append(group)
  }
  for(const {f,task:n} of subset.filter(r=>['mine','auto','other'].includes(r.kind))){
@@ -796,18 +864,18 @@ function runPanel({f,task:n,current,kind}){
  panel.open=expandedRuns.has(n.uid)
  panel.ontoggle=()=>panel.open?expandedRuns.add(n.uid):expandedRuns.delete(n.uid)
  const step=n.status==='done'?'已完成':n.status==='wait'?'等待前置':n.plan[n.step]
- panel.innerHTML=`<summary><div class="row"><strong>${n.key}　${f.title} · ${n.name}</strong><span class="badge ${kind}">${categories[kind]}</span></div><small>${f.id}　·　${step}　·　${people[n.owner]}</small></summary>
+ panel.innerHTML=`<summary><div class="row"><strong>${n.key}　${f.title}${n.type==="test"?"":" · "+n.name}</strong><span class="badge ${kind}">${categories[kind]}</span></div><small>${f.id}　·　${step}　·　${people[n.owner]}</small>${n.template==="regression"?metrics(n):""}</summary>
  <div class="content"><div class="taskbox ${kind}">${timeline(n)}<div class="line"></div></div></div>`
  bindSteps(panel,n)
  const line=panel.querySelector('.line')
  if(kind==='mine'){
   const btn=document.createElement('button')
   btn.className='primary'
-  btn.textContent=(n.status==='stop'?'确认基线':({regression:'确认归因并进入复测',architecture:'通过 TR2 评审',code:'确认调测项'}[n.template]))+ ' →'
+  btn.textContent=(n.status==='stop'?'确认基线':({caseDesign:'通过规格评审并归档',regression:'确认分析并继续执行',architecture:'通过 TR2 评审',code:'确认调测项'}[n.template]))+ ' →'
   btn.onclick=()=>{
    advance(f,n)
    expandedGroups.add(n.type);expandedRuns.add(n.uid);filter='all'
-   $('notice').textContent=n.key+' 已模拟处理，团队空间已同步。'
+   $('notice').textContent=n.key+(n.anchor?' 测试设计已模拟归档。':' 已模拟处理，团队空间已同步。')
    drawInbox()
   }
   line.append(btn)
@@ -824,8 +892,11 @@ function runPanel({f,task:n,current,kind}){
 }
 function advance(f,n){
  if(classify(n)!=='mine')return
- if(n.template==='regression'&&n.step===4){
-  n.status='run';n.step=3;n.note='归因已确认 · 模拟修复后 TestAgent 正在复测'
+ if(n.template==='caseDesign'){
+  n.status='done';n.step=3;n.note='测试规格已通过评审，文本用例已模拟归档。'
+ }else if(n.template==='regression'&&n.step===3){
+  n.status='run';n.step=2;n.note='失败用例已分析，TestAgent 继续执行剩余用例。'
+  testMetrics[n.key][3]=testMetrics[n.key][4]
  }else if(n.step+1<n.plan.length){
   n.status='run';n.step++
   n.note=definitions[n.template].agent+' 正在执行'+n.plan[n.step]
