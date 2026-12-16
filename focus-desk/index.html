@@ -715,19 +715,332 @@
         width: 86%;
       }
     }
+    body {
+      background: linear-gradient(136deg, #edf5ff 0, #f6f8fc 43%, #f1f2fc 100%)
+        fixed;
+      font-size: 14px;
+    }
+    header {
+      height: 60px;
+      padding: 0 3.5%;
+      gap: 20px;
+      background: #ffffffed;
+    }
+    header button {
+      height: 100%;
+      border-radius: 0;
+      padding: 0 10px;
+      color: #51617c;
+    }
+    header .active {
+      border-bottom: 3px solid #3766ec;
+      background: none;
+    }
+    .logo {
+      letter-spacing: 0;
+    }
+    .logo i {
+      border-radius: 10px;
+      vertical-align: middle;
+    }
+    .logo em {
+      font-size: 15px;
+    }
+    #role {
+      padding: 6px 10px;
+      color: #264477;
+      border: 1px solid #dae3f5;
+      border-radius: 7px;
+    }
+    #rail {
+      top: 78px;
+    }
+    #app.focus {
+      max-width: 1390px;
+      width: 93%;
+      background: none;
+      margin: 0 auto;
+      padding: 28px 0;
+      min-height: 0;
+    }
+    .intro {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 23px;
+      gap: 15px;
+    }
+    .intro h1 {
+      font-size: 26px;
+      letter-spacing: -0.6px;
+      margin-bottom: 5px;
+    }
+    .intro p {
+      color: #586985;
+      font-size: 14px;
+    }
+    .workspace {
+      background: white;
+      display: grid;
+      grid-template-columns: 32% minmax(0, 1fr);
+      border: 1px solid #dfe6f2;
+      box-shadow: 0 10px 36px #334d8909;
+      border-radius: 17px;
+      overflow: hidden;
+    }
+    .queue {
+      background: #fbfcff;
+      border-right: 1px solid #e6ebf4;
+      padding: 18px 15px;
+    }
+    .queue h3 {
+      margin: 5px 10px 14px;
+      font-size: 14px;
+      color: #51627c;
+    }
+    .queue button {
+      width: 100%;
+      text-align: left;
+      padding: 15px 16px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      margin-bottom: 4px;
+    }
+    .queue .picked {
+      background: #edf3ff;
+      border-color: #c9dbff;
+      box-shadow: inset 3px 0 #3970ed;
+    }
+    .queue strong {
+      display: block;
+      font-size: 16px;
+      margin: 7px 0 4px;
+    }
+    .queue p {
+      font-size: 13px;
+      color: #5b6b85;
+    }
+    .queue .later {
+      border-top: 1px solid #e5eaf3;
+      padding-top: 16px;
+      margin: 12px 10px 5px;
+      width: calc(100% - 20px);
+      border-radius: 0;
+      padding-left: 0;
+    }
+    .focus .row {
+      flex-wrap: wrap;
+    }
+    .stage {
+      padding: 28px 4.5%;
+      min-width: 0;
+    }
+    .stage h1 {
+      font-size: 26px;
+      margin: 15px 0 7px;
+      line-height: 1.42;
+    }
+    .stage p {
+      color: #52617a;
+      line-height: 1.8;
+    }
+    .stage h3 {
+      font-size: 15px;
+    }
+    .proof {
+      margin: 22px 0 16px;
+      border: 1px solid #e5eaf4;
+      padding: 15px 20px;
+      border-radius: 12px;
+    }
+    .proof .row {
+      margin-bottom: 12px;
+    }
+    .evidence {
+      display: grid;
+      grid-template-columns: 100px 1fr 108px;
+      align-items: center;
+      border-top: 1px solid #edf0f7;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .evidence:last-child {
+      padding-bottom: 2px;
+    }
+    .evidence b {
+      font-weight: 500;
+      color: #526284;
+    }
+    .evidence small {
+      text-align: right;
+    }
+    .scale {
+      position: relative;
+      height: 12px;
+      background: #eef2fa;
+      border-radius: 3px;
+    }
+    .scale i {
+      display: block;
+      background: #668eef;
+      height: 100%;
+      border-radius: 3px;
+    }
+    .scale:after {
+      content: "";
+      position: absolute;
+      left: 75%;
+      top: -5px;
+      height: 22px;
+      border-left: 2px dashed #7683a4;
+    }
+    .evidence strong {
+      overflow-wrap: anywhere;
+    }
+    .sense {
+      padding: 16px 20px;
+      background: linear-gradient(112deg, #eef5ff, #f4f2ff);
+      border-radius: 11px;
+      margin: 16px 0 19px;
+    }
+    .sense b {
+      color: #3659bc;
+    }
+    .sense p {
+      margin-top: 6px;
+      color: #344868;
+    }
+    .stage .primary {
+      border-radius: 8px;
+      background: #305feb;
+      font-weight: 500;
+    }
+    .stage .primary:hover {
+      background: #173daa;
+    }
+    .footline {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 17px 0;
+      color: #63718b;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+    .footline button {
+      color: #48618a;
+    }
+    .focus .tag {
+      font-weight: 500;
+    }
+    #mailAlert {
+      color: #244cd4;
+    }
+    @media (max-width: 990px) {
+      header {
+        height: auto;
+        gap: 6px;
+        flex-wrap: wrap;
+        padding: 10px;
+      }
+      header button {
+        padding: 7px;
+      }
+      .workspace {
+        grid-template-columns: 36% 64%;
+      }
+      .stage h1 {
+        font-size: 21px;
+      }
+      .evidence {
+        grid-template-columns: 74px 1fr 78px;
+        gap: 6px;
+      }
+      .queue {
+        padding: 12px 5px;
+      }
+      .stage {
+        padding: 19px;
+      }
+      .proof {
+        padding: 11px;
+      }
+      .intro {
+        flex-wrap: wrap;
+      }
+      .intro h1 {
+        font-size: 22px;
+      }
+    }
+    @media (max-width: 740px) {
+      .workspace {
+        display: flex;
+        flex-direction: column;
+      }
+      .queue {
+        border: 0;
+        border-bottom: 1px solid #e5ebf6;
+      }
+      .queue button {
+        padding: 10px;
+      }
+      .queue strong {
+        font-size: 14px;
+      }
+      .queue h3,
+      .queue p {
+        display: none;
+      }
+      .queue .later {
+        padding: 6px;
+        margin: 0 10px;
+      }
+      .stage {
+        padding: 14px;
+      }
+      .stage h1 {
+        font-size: 20px;
+      }
+      .intro {
+        margin-bottom: 12px;
+      }
+      .intro p {
+        font-size: 13px;
+      }
+      .evidence {
+        font-size: 12px;
+        grid-template-columns: 60px minmax(0, 1fr) 66px;
+      }
+      .stage .push {
+        margin: 0;
+      }
+      #app.focus {
+        padding-top: 16px;
+      }
+      .footline {
+        gap: 2px;
+      }
+      .logo em {
+        display: none;
+      }
+      header .push {
+        margin-left: 0;
+      }
+    }
   </style>
   <header>
-    <b class="logo"><i>✤</i> 行云</b
-    ><button class="active" onclick="deskHome()">▣　工作台</button
-    ><button onclick="apps()">▦　应用</button
-    ><button onclick="hub()">✧　AI 创作中心</button
-    ><button class="push link" onclick="suggest()">✦ AI 助手</button
-    ><select
+    <b class="logo"><i>✤</i> 行云 <em>Next</em></b>
+    <button id="today" onclick="showView(false)">今天</button>
+    <button id="board" onclick="showView(true)">角色看板</button>
+    <button onclick="apps()">应用</button>
+    <button class="push" onclick="searchAll()">⌕　搜索</button>
+    <button id="mailAlert" onclick="inbox()">交接</button>
+    <select
       id="role"
       aria-label="切换角色"
       onchange="switchRole(+this.value)"
-    ></select
-    ><span class="avatar">林</span>
+    ></select>
+    <span class="avatar">林</span>
   </header>
   <div id="rail">
     <button title="工作动态" onclick="historyPanel()">◷</button
@@ -990,6 +1303,9 @@
       $("drawer").close();
     }
     function switchRole(i) {
+      chosen = null;
+      expanded = false;
+      brief = false;
       r = state.role = i;
       activeGroup = groups[r][order[r][0]];
       created = false;
@@ -1325,7 +1641,285 @@
     }
 
     const incoming = () => state.mail.filter((x) => x.to === r && !x.seen);
+    let brief = false;
+    const effort = [
+      [10, 15, 20, 5],
+      [5, 10, 15, 10],
+      [20, 10, 5, 15],
+      [10, 20, 15, 5],
+      [15, 20, 10, 5],
+    ];
+    const reason = [
+      ["兼容回归失败，已影响两个开发项", "实测超过验收上限，优先核查性能偏差"],
+      ["两项开发正在等待同一决策", "性能偏差可能影响冻结前复测"],
+      ["已通过的需求与设计契约不一致", "共享额度口径会影响实现和测试"],
+      ["代码已合入，异常路径尚未验证", "失败用例需要核查预期"],
+      ["合入前需要验证跨实例共享额度", "旧模板的解析规则仍需澄清"],
+    ];
+    function priorityItems() {
+      const eligible = pending().filter(
+        (i) => !state.later[r]?.includes(i) && (!brief || effort[r][i] <= 10),
+      );
+      return [
+        ...new Set([
+          ...(state.boost[r] || []).filter((i) => eligible.includes(i)),
+          ...eligible.filter((i) => brief || order[r].indexOf(i) < 2),
+        ]),
+      ].slice(0, 2);
+    }
+    function whyNow() {
+      modal(
+        "为什么优先看这些工作？",
+        priorityItems()
+          .map((i) => {
+            const rank = order[r].indexOf(i);
+            return (
+              '<div class="box"><b>' +
+              actions[r][i] +
+              "</b><p>" +
+              (state.boost[r]?.includes(i)
+                ? "你已主动关注。"
+                : rank < 2
+                  ? reason[r][rank === 0 ? (r === 0 ? 1 : 0) : r === 0 ? 0 : 1]
+                  : shortImpact[i]) +
+              "</p><p>" +
+              tasks[i].ref +
+              " · " +
+              groups[r][i] +
+              " · 预计 " +
+              effort[r][i] +
+              " 分钟</p>" +
+              btn("查看原始依据", jump(i), "link") +
+              btn("移到稍后", "closePanel();snooze(" + i + ")", "secondary") +
+              "</div>"
+            );
+          })
+          .join("") +
+          '<p class="space">' +
+          (brief
+            ? "只优先显示预计 10 分钟内可处理的事项。"
+            : "优先展示与当前岗位相关的交付阻塞或验证缺口。") +
+          " 时间为本次人工判断或交接的估计，不含 Agent 执行时间。</p>",
+      );
+    }
+    function changeBudget(v) {
+      brief = v;
+      chosen = null;
+      expanded = false;
+      render();
+    }
+    let boardView = false,
+      chosen = null,
+      expanded = false;
+    const focusTitles = [
+      "旧模板导入失败，兼容范围还没对齐",
+      "单实例验证通过，跨实例限流仍待确认",
+      "批量导入从达标变为超时",
+      "同步重试已合入，还差一次异常回归",
+    ];
+    const shortImpact = [
+      "需求与契约不一致，影响 2 项开发",
+      "共享额度缺一项关键验证",
+      "2 万条导入超出上限 4.2 秒",
+      "重试可能重复写入同一规则",
+    ];
+    const context = [
+      [
+        "先确认旧模板的影响范围，再判断是否纳入本轮质量专项。",
+        "先查清共享额度是否得到验证，再评估剩余风险。",
+        "同等数据量下，耗时增加 5.6 秒。已超过验收上限 14%，本轮性能目标有风险。",
+        "核对重复写入风险是否纳入发布前的回归范围。",
+      ],
+      [
+        "接口基线已等待 2 小时，US-101 和 US-102 都在等同一个决定。确认一次即可让两个开发项继续。",
+        "代码已待审，缺少并发验证结论。先安排验证责任人，避免合入后返工。",
+        "先协调同环境复测，再决定是否调整本轮交付安排。",
+        "代码已合入。测试负责人需要拿到异常场景，才能准备回归。",
+      ],
+      [
+        "需求已要求兼容旧模板，接口契约却只定义了标准级别。需要明确旧值如何映射。",
+        "设计需要明确限额按租户共享，避免实现人员按实例分别计数。",
+        "需要明确验收数据量和计时起止点，避免不同轮次的结果无法比较。",
+        "需要明确重复请求以哪个版本为准，给测试一个可判定的预期。",
+      ],
+      [
+        "先区分预期错误和实现错误，再确定失败用例的回归范围。",
+        "现有用例只证明单实例正确，仍需覆盖跨实例竞争。",
+        "本次实测不达标。复测前需要保留环境、输入和阶段耗时。",
+        "常规用例已通过，但服务端写入成功、响应丢失时的重试还未验证。",
+      ],
+      [
+        "旧值解析返回空。先对齐兼容规则，避免把未确认的口径写进代码。",
+        "MR !248 已通过两项验证。合入前还要确认两个实例能否共用同一份租户额度。",
+        "解析耗时已排除，下一步定位校验和写入分别增加了多少耗时。",
+        "核查重试是否复用同一请求标识，避免多次落库。",
+      ],
+    ];
+    const nextStep = [
+      [
+        "请 SE 确认旧值映射，再由 QA 复测旧模板。",
+        "请 QA 补充双实例验证，再核查共享计数。",
+        "先比较校验和写入耗时。现有报告还不能证明逐条校验就是原因。",
+        "把响应丢失场景交给 QA，关注重复写入。",
+      ],
+      [
+        "将需求与契约的差异一并交给 SE，明确旧模板能否直接导入。",
+        "请 QA 复核测试设计，开发同步核对额度共享机制。",
+        "把两次结果交给开发，补充分段耗时。",
+        "向 QA 交接重试时序、历史用例和验收条件。",
+      ],
+      [
+        "建议在入口把历史值映射到标准枚举，并补充未知值的处理规则。",
+        "写明每个租户所有实例合计每秒 100 次，作为实现与测试的共同依据。",
+        "在验收条件里补齐数据量、环境与耗时上限。",
+        "补充同一规则重复到达及旧版本晚到时的预期。",
+      ],
+      [
+        "保留旧模板输入和实际空值，向 SE 核对映射规则。",
+        "让两个实例在同一秒各发 60 次，验证合计只接受 100 次。",
+        "沿用前次环境重新采样，分别记录校验和写入耗时。",
+        "模拟服务端成功写入后响应丢失，验证两次重试后仍只有一条最新记录。",
+      ],
+      [
+        "对照接口契约列出未覆盖的历史枚举，交 SE 确认。",
+        "检查计数键是否跨实例共享，补充并发边界用例。",
+        "比较相同数据下的写入批次与校验开销，暂缓改动批次大小。",
+        "核对请求幂等键和版本比较逻辑，再交给 QA 回归。",
+      ],
+    ];
+    const matrix = [
+      [
+        ["需求 v1.4", "旧模板应可直接导入", "已通过"],
+        ["契约 v1.3", "只定义了标准枚举", "缺少映射"],
+        ["TC-017", "期望 CRITICAL，实际 null", "1 项失败"],
+      ],
+      [
+        ["租户额度", "每秒 100 次，所有实例共享", "SR-024"],
+        ["已验证", "单租户超限、租户间隔离", "2 项通过"],
+        ["待验证", "两个实例同时请求同一额度", "1 项缺口"],
+      ],
+      [
+        ["前次压测", 28.6, "28.6 秒"],
+        ["本次压测", 34.2, "34.2 秒"],
+      ],
+      [
+        ["代码变更", "同步超时后最多重试两次", "US-108"],
+        ["已验证", "单元测试已通过", "代码仓"],
+        ["待验证", "服务端已写入，客户端未收到响应", "TC-108"],
+      ],
+    ];
+    function showView(v) {
+      boardView = v;
+      render();
+      window.scrollTo(0, 0);
+    }
+    function selectIssue(i) {
+      chosen = i;
+      state.last = i;
+      save();
+      render();
+      if (innerWidth < 741) $("stage").scrollIntoView({ block: "start" });
+    }
+    function snooze(i) {
+      const list = (state.later[r] ??= []);
+      if (!list.includes(i)) list.push(i);
+      chosen = null;
+      expanded = false;
+      record(tasks[i].ref + " 已移至稍后看");
+      toast("已移至稍后看");
+    }
+    function restore(i) {
+      if (!(state.boost[r] ??= []).includes(i)) state.boost[r].push(i);
+      brief = false;
+      state.boost[r] = (state.boost[r] || []).filter((j) => j !== i);
+      state.later[r] = (state.later[r] || []).filter((j) => j !== i);
+      chosen = i;
+      record(tasks[i].ref + " 已恢复优先关注");
+    }
+    function evidence(i) {
+      return (
+        '<div class="proof">' +
+        title(
+          i === 2
+            ? "两次压测　<small>同环境 · 2 万条 · 虚线为 30 秒上限</small>"
+            : "判断依据",
+          btn("核对 3 份来源 ›", jump(i), "link"),
+        ) +
+        matrix[i]
+          .map(
+            ([a, b, c], k) =>
+              `<div class="evidence"><b>${a}</b>${i === 2 ? `<div class="scale"><i style="width:${b * 2.5}%;background:${k ? "#e68a50" : "#6085ed"}"></i></div>` : `<strong>${b}</strong>`}<small>${c}</small></div>`,
+          )
+          .join("") +
+        "</div>"
+      );
+    }
+    function stage(i) {
+      if (i == null)
+        return (
+          '<div class="sense"><b>已处理完当前待办</b><p>已跟进的事项可在工作动态中恢复。</p>' +
+          btn("查看工作动态", "historyPanel()", "link") +
+          "</div>"
+        );
+      const t = tasks[i],
+        ready = state.results.includes(i),
+        busy = state.jobs.includes(i) && !ready,
+        delayed = !priorityItems().includes(i);
+      const msg = state.mail.find((x) => x.i === i && x.to === r);
+      return `<div class="row"><b>${t.name}　<small>${t.num}　/　${t.ref}</small></b>${btn("接着上次做 ›", jump(i, 0), "link")}</div>
+ <h1>${focusTitles[i]}</h1><p>${context[r][i]}</p>
+ ${msg ? btn(roles[msg.from] + " 已交接材料　查看 ›", "inbox()", "ai") : ""}
+ ${evidence(i)}
+ <div class="sense"><b>✦　${ready ? "AgentSpace 分析结果" : "白小泽建议"}</b><p>${ready ? result[i] : nextStep[r][i]}</p></div>
+ <div class="row"><div class="flex wrap">${ready || [1, 3].includes(r) ? btn("准备交接　→", jump(i, 3), "primary") + btn(ready ? "查看分析" : "委托分析", jump(i, 2), "secondary") : btn(busy ? "已委托分析" : "委托分析　→", jump(i, 2), "primary") + btn("准备交接", jump(i, 3), "secondary")}</div>
+ <div>${btn(delayed ? "优先关注" : "稍后看", delayed ? `restore(${i})` : `snooze(${i})`)}${btn("✓ 已跟进", `current=${i};mark()`, "link")}</div></div>`;
+    }
     function render() {
+      $("role").value = r;
+      Array.from($("role").options).forEach(
+        (x, i) =>
+          (x.textContent =
+            roles[i] +
+            (state.mail.some((m) => m.to === i && !m.seen) ? " ●" : "")),
+      );
+      $("mailAlert").textContent =
+        "交接" + (incoming().length ? " " + incoming().length : "");
+      $("today").className = boardView ? "" : "active";
+      $("board").className = boardView ? "active" : "";
+      $("rail").hidden = boardView ? false : true;
+      $("rail").style.display = boardView && innerWidth > 760 ? "grid" : "none";
+      $("app").className = boardView ? "" : "focus";
+      if (boardView) return renderBoard();
+      const ids = pending(),
+        now = priorityItems(),
+        later = ids.filter((i) => !now.includes(i));
+      const i = ids.includes(chosen)
+        ? chosen
+        : (now[0] ?? (expanded ? later[0] : undefined));
+      const item = (j) =>
+        btn(
+          `<div class="row">${tag(state.results.includes(j) ? "分析就绪" : groups[r][j], j)}<time>约 ${effort[r][j]} 分钟</time></div><strong>${actions[r][j]}</strong><p>${shortImpact[j]}</p>`,
+          `selectIssue(${j})`,
+          j === i ? "picked" : "",
+        );
+      $("app").innerHTML =
+        `<div class="intro"><div><h1>${now.length ? (brief ? "10 分钟内可处理 " + now.length + " 件事" : "今天，先看这 " + now.length + " 件事") : later.length ? "其余事项已放在稍后看" : "今天的待办已处理"}</h1><p>${roles[r]}　/　${views[r][0]}　 ·　 R27C10　 ·　12 月 16 日</p></div><div class="flex" style="background:white;border-radius:10px;padding:5px;gap:4px">${btn("按优先级", "changeBudget(false)", brief ? "" : "active")}${btn("我有 10 分钟", "changeBudget(true)", brief ? "active" : "")}</div></div>
+ ${incoming().length ? btn(roles[incoming()[0].from] + " 向你交接了「" + tasks[incoming()[0].i].name + "」　查看 ›", "inbox()", "ai") : ""}
+ <div class="workspace"><div class="queue"><div class="row" style="margin:0 6px 10px"><b>优先关注</b><button style="width:auto;padding:4px;color:#4568ba;font-size:13px" onclick="whyNow()">排序依据 ⓘ</button></div>${now.map(item).join("")}
+ ${later.length ? btn(`<div class="row"><b>稍后看　${later.length}</b><span>${expanded ? "收起 ︿" : "展开 ﹀"}</span></div>`, "toggleLater()", "later") : ""}
+ ${expanded ? later.map(item).join("") : later.map((j) => btn(`<div class="row"><span>${actions[r][j]}</span><small>${tasks[j].ref} ›</small></div>`, `expanded=true;selectIssue(${j})`)).join("")}</div>
+ <div class="stage" id="stage">${i == null && later.length ? btn("查看稍后事项　→", "expanded=true;render()", "active") : stage(i)}</div></div>
+ <div class="footline">${btn("↻　继续上次工作 · " + tasks[state.last].name, jump(state.last, 0))}<span class="push"></span>${btn("分析成果 " + state.results.length, "hub()")}${btn("工作动态 ›", "historyPanel()")}</div>`;
+    }
+    function toggleLater() {
+      expanded = !expanded;
+      if (!expanded) chosen = null;
+      render();
+    }
+    state.later ??= {};
+    state.boost ??= {};
+
+    function renderBoard() {
       $("role").value = r;
       $("app").innerHTML =
         `<div class="strip"><strong>您好，林澈</strong>${roles.map((s, i) => btn(s + (state.mail.some((x) => x.to === i && !x.seen) ? " ●" : ""), "switchRole(" + i + ")", r === i ? "active" : "")).join("")}<span class="push"></span>${btn("⌕ 搜索", "searchAll()")}${btn("交接收件箱 " + incoming().length, "inbox()", incoming().length ? "active" : "")}${btn("分析成果 " + state.results.length, "hub()", "link")}${btn("编辑工作台", "edit()")}</div>` +
@@ -1531,6 +2125,7 @@
     }
     function mark() {
       const k = key(current);
+      chosen = null;
       if (done(current)) state.done = state.done.filter((x) => x !== k);
       else state.done.push(k);
       activeGroup = groups[r][pending()[0]];
@@ -1574,6 +2169,9 @@
     function receive(k) {
       const x = state.mail[k];
       x.seen = true;
+      chosen = x.i;
+      boardView = false;
+      restore(x.i);
       state.done = state.done.filter((y) => y !== key(x.i));
       activeGroup = groups[r][x.i];
       created = false;
