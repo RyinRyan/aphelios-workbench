@@ -1,2367 +1,2061 @@
 <!doctype html>
 <html lang="zh-CN">
-  <meta charset="utf-8" /><meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  />
-  <title>行云 Next · 我的工作台</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      margin: 0;
-      font:
-        14px/1.65 "Microsoft YaHei",
-        "Noto Sans CJK SC",
-        sans-serif;
-      color: #172846;
-      background: #f3f6fc;
-    }
-    button,
-    input,
-    textarea,
-    select {
-      font: inherit;
-      color: inherit;
-    }
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      padding: 6px 10px;
-      border-radius: 7px;
-    }
-    button:hover,
-    .active {
-      color: #235de2;
-      background: #eff5ff;
-    }
-    header,
-    .flex,
-    .row,
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    header {
-      background: white;
-      height: 66px;
-      padding: 0 4%;
-      border-bottom: 1px solid #e3eaf6;
-      gap: 32px;
-    }
-    .logo {
-      font-size: 21px;
-      letter-spacing: -1px;
-      white-space: nowrap;
-    }
-    .logo i,
-    em {
-      color: #2262ea;
-      font-style: normal;
-    }
-    .logo svg {
-      vertical-align: middle;
-      margin-right: 7px;
-    }
-    nav {
-      height: 100%;
-    }
-    nav button {
-      height: 100%;
-      border-radius: 0;
-      border-bottom: 3px solid transparent;
-      padding-top: 10px;
-    }
-    nav .active {
-      background: none;
-      border-color: #2866ed;
-      font-weight: bold;
-    }
-    .push {
-      margin-left: auto;
-    }
-    input,
-    textarea,
-    select {
-      background: #f5f7fb;
-      border: 1px solid #e1e8f3;
-      padding: 8px 12px;
-      border-radius: 8px;
-    }
-    input {
-      width: 235px;
-    }
-    select {
-      background: white;
-    }
-    main {
-      width: 92%;
-      max-width: 1480px;
-      margin: auto;
-      padding: 25px 0;
-    }
-    h1,
-    h2,
-    h3,
-    p {
-      margin: 0;
-    }
-    h1 {
-      font-size: 24px;
-    }
-    h2 {
-      font-size: 18px;
-    }
-    h3 {
-      font-size: 16px;
-    }
-    small,
-    .muted,
-    time {
-      color: #647592;
-      font-size: 13px;
-    }
-    .avatar,
-    .icon {
-      display: grid;
-      place-items: center;
-      background: #e8efff;
-      color: #285edc;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      font-weight: 600;
-      flex: none;
-    }
-    .avatar {
-      background: #285ee0;
-      color: white;
-    }
-    .icon {
-      border-radius: 10px;
-    }
-    .row {
-      justify-content: space-between;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
-      gap: 20px;
-      margin-top: 20px;
-    }
-    section,
-    .hero {
-      background: white;
-      border: 1px solid #e2e9f4;
-      border-radius: 14px;
-      padding: 20px 24px;
-      box-shadow: 0 3px 10px #18366904;
-      margin-bottom: 18px;
-    }
-    .hero {
-      background: linear-gradient(108deg, #f7fbff, #e4eeff 63%, #edeaff);
-      position: relative;
-      overflow: hidden;
-      border-color: #d3e1ff;
-      padding: 24px 28px;
-    }
-    .hero > * {
-      position: relative;
-    }
-    .hero > svg {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 42%;
-      mask-image: linear-gradient(90deg, transparent, #000 35%);
-      height: 100%;
-    }
-    .hero h1 {
-      margin: 12px 0 6px;
-    }
-    .hero p {
-      max-width: 76%;
-      color: #465a7b;
-      margin-bottom: 19px;
-    }
-    .primary,
-    .primary:hover {
-      background: #2763e7;
-      color: white;
-      padding: 9px 18px;
-    }
-    .primary:hover {
-      background: #124acc;
-    }
-    .secondary {
-      background: white;
-      border: 1px solid #d8e1f1;
-      padding: 8px 14px;
-    }
-    .tag {
-      display: inline-block;
-      color: #235dc9;
-      background: #ebf2ff;
-      font-size: 12px;
-      padding: 3px 9px;
-      border-radius: 5px;
-    }
-    .red {
-      color: #c04b23;
-      background: #fff0e7;
-    }
-    .green {
-      color: #087b69;
-      background: #e3f7f2;
-    }
-    .purple {
-      color: #7652ca;
-      background: #f2ecff;
-    }
-    .item {
-      width: 100%;
-      text-align: left;
-      padding: 17px 0;
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      border-top: 1px solid #edf0f6;
-      border-radius: 0;
-    }
-    .item:hover {
-      background: #f8faff;
-    }
-    .grow {
-      flex: 1;
-      min-width: 0;
-    }
-    .item b {
-      font-size: 15px;
-    }
-    .item small {
-      display: block;
-      margin-top: 4px;
-    }
-    .filters {
-      display: flex;
-      gap: 5px;
-      margin: 15px 0;
-    }
-    .filters button {
-      font-size: 13px;
-    }
-    .item:last-child {
-      padding-bottom: 6px;
-    }
-    .line {
-      margin: 15px 0;
-      border-top: 1px solid #e9edf6;
-    }
-    .feed {
-      display: block;
-      width: 100%;
-      text-align: left;
-      padding: 0 0 19px 20px;
-      border-radius: 0;
-      border-left: 1px solid #dce5f5;
-      position: relative;
-      margin-left: 5px;
-    }
-    .feed:last-child {
-      padding-bottom: 0;
-      border-color: white;
-    }
-    .feed:before {
-      content: "";
-      position: absolute;
-      left: -5px;
-      top: 7px;
-      background: #5083f0;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      box-shadow: 0 0 0 4px #eff5ff;
-    }
-    .feed span {
-      display: block;
-      margin-bottom: 4px;
-    }
-    .feed time {
-      float: right;
-    }
-    .count {
-      color: #3367d9;
-      font-weight: bold;
-    }
-    .list {
-      margin-top: 18px;
-    }
-    dialog {
-      margin: 0 0 0 auto;
-      height: 100dvh;
-      max-height: none;
-      width: min(650px, 100%);
-      max-width: none;
-      border: none;
-      color: inherit;
-      padding: 0;
-    }
-    dialog::backdrop {
-      background: #14284950;
-    }
-    #panel {
-      padding: 25px 28px;
-    }
-    .box {
-      background: #f6f8fc;
-      padding: 16px;
-      border-radius: 10px;
-      margin: 14px 0;
-    }
-    .box p,
-    details p {
-      margin: 8px 0;
-    }
-    details {
-      padding: 12px 0;
-      border-bottom: 1px solid #edf0f6;
-    }
-    summary {
-      cursor: pointer;
-      font-weight: bold;
-    }
-    textarea {
-      width: 100%;
-      height: 200px;
-      resize: vertical;
-    }
-    .wrap {
-      flex-wrap: wrap;
-    }
-    .status {
-      padding: 22px 0;
-      color: #677999;
-    }
-    #panel h2 {
-      margin: 14px 0;
-    }
-    .space {
-      margin: 18px 0;
-    }
-    .end {
-      text-align: right;
-    }
-    button:focus-visible {
-      outline: 2px solid #2167fa;
-    }
-    @media (max-width: 980px) {
-      .grid {
-        grid-template-columns: 1fr;
-        gap: 0;
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>行云 Next · 今日</title>
+    <style>
+      * {
+        box-sizing: border-box;
       }
-      header {
-        gap: 8px;
-        flex-wrap: wrap;
-        height: auto;
-        padding: 10px 4%;
+      body {
+        margin: 0;
+        font:
+          14px/1.6 "Inter",
+          "Microsoft YaHei",
+          "Noto Sans CJK SC",
+          sans-serif;
+        color: #192742;
+        background: #f8faff;
+        --blue: #285ee5;
+        --line: #e7ebf3;
+        --dim: #63718b;
       }
-      nav {
-        order: 3;
-        width: 100%;
-        gap: 5px;
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
       }
-      input {
-        width: 175px;
-      }
-      .hero p {
-        max-width: 100%;
-      }
-      .hero > svg {
-        opacity: 0.25;
-      }
-      .row,
-      .flex {
-        flex-wrap: wrap;
-        gap: 8px;
-      }
-      section,
-      .hero {
-        padding: 16px;
-      }
-      .filters {
-        overflow: auto;
-        white-space: nowrap;
-      }
-      .item .icon {
-        display: none;
-      }
-      .item {
-        gap: 7px;
-      }
-      .item .end {
-        max-width: 95px;
-      }
-      h1 {
-        font-size: 20px;
-      }
-    }
-    body {
-      background: linear-gradient(120deg, #d6e9ff, #e7eaff 70%, #d8ddfb) fixed;
-      font:
-        13px/1.55 "Microsoft YaHei",
-        "Noto Sans CJK SC",
-        sans-serif;
-      color: #23314b;
-    }
-    header {
-      height: 44px;
-      padding: 0 16px;
-      gap: 14px;
-      background: #ffffffed;
-    }
-    button {
-      padding: 4px 8px;
-      transition: background 0.12s;
-    }
-    input,
-    select {
-      padding: 4px 7px;
-      background: white;
-      border-radius: 4px;
-    }
-    .logo {
-      font-size: 18px;
-    }
-    .logo i,
-    .avatar {
-      display: inline-grid;
-      place-items: center;
-      color: white;
-      background: linear-gradient(145deg, #80bcff, #3655ef);
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-    }
-    .avatar {
-      border-radius: 50%;
-      font-size: 13px;
-    }
-    main {
-      margin: 12px 14px 14px 56px;
-      background: white;
-      border-radius: 18px;
-      padding: 0 16px 16px;
-      width: auto;
-      max-width: none;
-      min-height: 92vh;
-    }
-    #rail {
-      position: absolute;
-      left: 8px;
-      top: 61px;
-      display: grid;
-      gap: 14px;
-    }
-    #rail button {
-      font-size: 19px;
-      color: #4a62b0;
-      background: #ffffffab;
-    }
-    #desk {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 13px;
-    }
-    section {
-      margin: 0;
-      padding: 14px 16px;
-      border: 1px solid #e9ecf3;
-      box-shadow: 0 2px 8px #263d6710;
-      border-radius: 9px;
-      min-width: 0;
-    }
-    h2 {
-      font-size: 16px;
-    }
-    h3 {
-      font-size: 14px;
-    }
-    .wide {
-      grid-column: span 2;
-    }
-    .strip {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      flex-wrap: wrap;
-      padding: 12px 0;
-    }
-    .strip strong {
-      font-size: 15px;
-      margin-right: 10px;
-    }
-    .stats {
-      display: flex;
-      border-radius: 7px;
-      background: #f6f8fc;
-      margin: 12px 0;
-    }
-    .stats div {
-      flex: 1;
-      text-align: center;
-      padding: 9px 0;
-      font-size: 12px;
-      color: #66738a;
-    }
-    .stats b {
-      display: block;
-      font-size: 21px;
-      color: #203962;
-      font-weight: 500;
-    }
-    .stats div:first-child {
-      background: #e7eeff;
-      border-radius: 6px;
-    }
-    .stats div:first-child b {
-      color: #305ee0;
-    }
-    .link {
-      color: #315fd4;
-    }
-    .ai {
-      background: linear-gradient(110deg, #eef7ff, #f3f0ff);
-      color: #3e53b0;
-      padding: 10px;
-      text-align: left;
-      width: 100%;
-      margin: 9px 0;
-    }
-    .group,
-    .entry,
-    .prog {
-      display: flex;
-      align-items: center;
-      text-align: left;
-      gap: 7px;
-      width: 100%;
-      padding: 8px 6px;
-    }
-    .group {
-      background: #f1f4fb;
-      margin: 4px 0;
-      font-weight: bold;
-    }
-    .group i {
-      border-radius: 15px;
-      padding: 0 6px;
-      background: #f97471;
-      color: white;
-      font: 12px/18px Arial;
-    }
-    .entry,
-    .prog {
-      border-bottom: 1px solid #eff2f8;
-      border-radius: 0;
-      min-height: 40px;
-    }
-    .entry span:first-child,
-    .clip {
-      overflow: hidden;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-      flex: 1;
-    }
-    .prog span {
-      flex: 1;
-    }
-    .prog small {
-      width: 72px;
-      text-align: right;
-    }
-    progress {
-      width: 34%;
-      height: 7px;
-      appearance: none;
-    }
-    progress::-webkit-progress-bar {
-      background: #ebeffb;
-      border-radius: 5px;
-    }
-    progress::-webkit-progress-value {
-      background: #5883ef;
-      border-radius: 5px;
-    }
-    .tag {
-      white-space: nowrap;
-      padding: 2px 6px;
-    }
-    small,
-    time {
-      font-size: 12px;
-    }
-    .flow {
-      display: grid;
-      grid-template-columns: 1.3fr 1fr 1fr 1fr 70px;
-      gap: 6px;
-      width: 100%;
-      align-items: center;
-      text-align: left;
-      padding: 10px 6px;
-      border-bottom: 1px solid #edf0f6;
-    }
-    .flow span {
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .heading {
-      color: #6b7890;
-      background: #f6f8fc;
-      margin-top: 12px;
-      font-size: 12px;
-    }
-    .graph {
-      width: 100%;
-      height: 142px;
-    }
-    .log {
-      padding: 10px;
-      border-left: 2px solid #658eff;
-      background: #f7faff;
-      margin: 8px 0;
-    }
-    #toast {
-      position: fixed;
-      bottom: 32px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 10px 25px;
-      color: white;
-      background: #183459;
-      border-radius: 8px;
-      pointer-events: none;
-      z-index: 9;
-    }
-    #toast:empty {
-      display: none;
-    }
-    .filters {
-      margin: 9px 0;
-    }
-    .row {
-      gap: 5px;
-    }
-    .active {
-      color: #235bd1;
-      background: #eaf0ff;
-      font-weight: bold;
-    }
-    #panel {
-      font-size: 14px;
-    }
-    #panel .row {
-      flex-wrap: wrap;
-    }
-    @media (max-width: 1150px) {
-      #desk {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .wide {
-        grid-column: 1/-1;
-      }
-    }
-    @media (max-width: 760px) {
-      header {
-        height: auto;
-        gap: 3px;
-        padding: 6px;
-      }
-      main {
-        margin: 8px;
-        padding: 0 9px 10px;
-      }
-      #rail {
-        display: none;
-      }
-      #desk {
-        display: block;
-      }
-      section {
-        margin-bottom: 10px;
-        padding: 12px;
-      }
-      .strip strong {
-        width: 100%;
-      }
-      .flow {
-        grid-template-columns: 1.6fr 1fr 1fr;
-      }
-      .flow span:nth-child(3),
-      .flow span:nth-child(4) {
-        display: none;
-      }
-      .row {
-        flex-wrap: wrap;
-      }
-      #panel {
-        padding: 15px;
-      }
-      #toast {
-        width: 86%;
-      }
-    }
-    body {
-      background: linear-gradient(136deg, #edf5ff 0, #f6f8fc 43%, #f1f2fc 100%)
-        fixed;
-      font-size: 14px;
-    }
-    header {
-      height: 60px;
-      padding: 0 3.5%;
-      gap: 20px;
-      background: #ffffffed;
-    }
-    header button {
-      height: 100%;
-      border-radius: 0;
-      padding: 0 10px;
-      color: #51617c;
-    }
-    header .active {
-      border-bottom: 3px solid #3766ec;
-      background: none;
-    }
-    .logo {
-      letter-spacing: 0;
-    }
-    .logo i {
-      border-radius: 10px;
-      vertical-align: middle;
-    }
-    .logo em {
-      font-size: 15px;
-    }
-    #role {
-      padding: 6px 10px;
-      color: #264477;
-      border: 1px solid #dae3f5;
-      border-radius: 7px;
-    }
-    #rail {
-      top: 78px;
-    }
-    #app.focus {
-      max-width: 1390px;
-      width: 93%;
-      background: none;
-      margin: 0 auto;
-      padding: 28px 0;
-      min-height: 0;
-    }
-    .intro {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 23px;
-      gap: 15px;
-    }
-    .intro h1 {
-      font-size: 26px;
-      letter-spacing: -0.6px;
-      margin-bottom: 5px;
-    }
-    .intro p {
-      color: #586985;
-      font-size: 14px;
-    }
-    .workspace {
-      background: white;
-      display: grid;
-      grid-template-columns: 32% minmax(0, 1fr);
-      border: 1px solid #dfe6f2;
-      box-shadow: 0 10px 36px #334d8909;
-      border-radius: 17px;
-      overflow: hidden;
-    }
-    .queue {
-      background: #fbfcff;
-      border-right: 1px solid #e6ebf4;
-      padding: 18px 15px;
-    }
-    .queue h3 {
-      margin: 5px 10px 14px;
-      font-size: 14px;
-      color: #51627c;
-    }
-    .queue button {
-      width: 100%;
-      text-align: left;
-      padding: 15px 16px;
-      border: 1px solid transparent;
-      border-radius: 11px;
-      margin-bottom: 4px;
-    }
-    .queue .picked {
-      background: #edf3ff;
-      border-color: #c9dbff;
-      box-shadow: inset 3px 0 #3970ed;
-    }
-    .queue strong {
-      display: block;
-      font-size: 16px;
-      margin: 7px 0 4px;
-    }
-    .queue p {
-      font-size: 13px;
-      color: #5b6b85;
-    }
-    .queue .later {
-      border-top: 1px solid #e5eaf3;
-      padding-top: 16px;
-      margin: 12px 10px 5px;
-      width: calc(100% - 20px);
-      border-radius: 0;
-      padding-left: 0;
-    }
-    .focus .row {
-      flex-wrap: wrap;
-    }
-    .stage {
-      padding: 28px 4.5%;
-      min-width: 0;
-    }
-    .stage h1 {
-      font-size: 26px;
-      margin: 15px 0 7px;
-      line-height: 1.42;
-    }
-    .stage p {
-      color: #52617a;
-      line-height: 1.8;
-    }
-    .stage h3 {
-      font-size: 15px;
-    }
-    .proof {
-      margin: 22px 0 16px;
-      border: 1px solid #e5eaf4;
-      padding: 15px 20px;
-      border-radius: 12px;
-    }
-    .proof .row {
-      margin-bottom: 12px;
-    }
-    .evidence {
-      display: grid;
-      grid-template-columns: 100px 1fr 108px;
-      align-items: center;
-      border-top: 1px solid #edf0f7;
-      gap: 12px;
-      padding: 12px 0;
-    }
-    .evidence:last-child {
-      padding-bottom: 2px;
-    }
-    .evidence b {
-      font-weight: 500;
-      color: #526284;
-    }
-    .evidence small {
-      text-align: right;
-    }
-    .scale {
-      position: relative;
-      height: 12px;
-      background: #eef2fa;
-      border-radius: 3px;
-    }
-    .scale i {
-      display: block;
-      background: #668eef;
-      height: 100%;
-      border-radius: 3px;
-    }
-    .scale:after {
-      content: "";
-      position: absolute;
-      left: 75%;
-      top: -5px;
-      height: 22px;
-      border-left: 2px dashed #7683a4;
-    }
-    .evidence strong {
-      overflow-wrap: anywhere;
-    }
-    .sense {
-      padding: 16px 20px;
-      background: linear-gradient(112deg, #eef5ff, #f4f2ff);
-      border-radius: 11px;
-      margin: 16px 0 19px;
-    }
-    .sense b {
-      color: #3659bc;
-    }
-    .sense p {
-      margin-top: 6px;
-      color: #344868;
-    }
-    .stage .primary {
-      border-radius: 8px;
-      background: #305feb;
-      font-weight: 500;
-    }
-    .stage .primary:hover {
-      background: #173daa;
-    }
-    .footline {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      padding: 17px 0;
-      color: #63718b;
-      font-size: 13px;
-      flex-wrap: wrap;
-    }
-    .footline button {
-      color: #48618a;
-    }
-    .focus .tag {
-      font-weight: 500;
-    }
-    #mailAlert {
-      color: #244cd4;
-    }
-    @media (max-width: 990px) {
-      header {
-        height: auto;
-        gap: 6px;
-        flex-wrap: wrap;
-        padding: 10px;
-      }
-      header button {
-        padding: 7px;
-      }
-      .workspace {
-        grid-template-columns: 36% 64%;
-      }
-      .stage h1 {
-        font-size: 21px;
-      }
-      .evidence {
-        grid-template-columns: 74px 1fr 78px;
-        gap: 6px;
-      }
-      .queue {
-        padding: 12px 5px;
-      }
-      .stage {
-        padding: 19px;
-      }
-      .proof {
-        padding: 11px;
-      }
-      .intro {
-        flex-wrap: wrap;
-      }
-      .intro h1 {
-        font-size: 22px;
-      }
-    }
-    @media (max-width: 740px) {
-      .workspace {
-        display: flex;
-        flex-direction: column;
-      }
-      .queue {
+      button {
         border: 0;
-        border-bottom: 1px solid #e5ebf6;
+        background: none;
+        cursor: pointer;
+        border-radius: 8px;
+        padding: 7px 11px;
+        display: inline-flex;
+        gap: 7px;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.14s,
+          color 0.14s;
       }
-      .queue button {
-        padding: 10px;
+      button:hover {
+        color: var(--blue);
+        background: #edf2ff;
       }
-      .queue strong {
-        font-size: 14px;
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
       }
-      .queue h3,
-      .queue p {
-        display: none;
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: 2px solid #699aff;
+        outline-offset: 2px;
       }
-      .queue .later {
-        padding: 6px;
-        margin: 0 10px;
+      svg {
+        width: 18px;
+        height: 18px;
+        vertical-align: middle;
+        flex: none;
       }
-      .stage {
-        padding: 14px;
-      }
-      .stage h1 {
-        font-size: 20px;
-      }
-      .intro {
-        margin-bottom: 12px;
-      }
-      .intro p {
-        font-size: 13px;
-      }
-      .evidence {
-        font-size: 12px;
-        grid-template-columns: 60px minmax(0, 1fr) 66px;
-      }
-      .stage .push {
+      h1,
+      h2,
+      h3,
+      p {
         margin: 0;
       }
-      #app.focus {
-        padding-top: 16px;
+      h1 {
+        font-size: 28px;
+        letter-spacing: -0.6px;
       }
-      .footline {
-        gap: 2px;
+      h2 {
+        font-size: 19px;
       }
-      .logo em {
+      h3 {
+        font-size: 15px;
+      }
+      small,
+      .dim {
+        font-size: 13px;
+        color: var(--dim);
+      }
+      strong {
+        font-weight: 600;
+      }
+      a,
+      .blue {
+        color: var(--blue);
+      }
+      .primary,
+      .primary:hover {
+        color: white;
+        background: #2c61e8;
+        box-shadow: 0 2px 5px #3667eb20;
+        padding: 9px 16px;
+      }
+      .primary:hover {
+        background: #194cd1;
+      }
+      .outline {
+        border: 1px solid #dfe5f0;
+        background: white;
+      }
+      .ghost {
+        background: #eff4ff;
+        color: #285dd6;
+      }
+      .row,
+      .spread,
+      .stack,
+      .flex {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .spread {
+        justify-content: space-between;
+      }
+      .stack {
+        align-items: stretch;
+        flex-direction: column;
+      }
+      .flex {
+        flex-wrap: wrap;
+      }
+      .grow {
+        flex: 1;
+        min-width: 0;
+      }
+      .push {
+        margin-left: auto;
+      }
+      .clip {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+      .break {
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+      .line {
+        border-top: 1px solid var(--line);
+        margin: 17px 0;
+      }
+      .space {
+        margin: 16px 0;
+      }
+      .small {
+        font-size: 12px;
+      }
+      .tiny {
+        padding: 5px;
+      }
+      .flat {
+        padding: 0;
+      }
+      aside {
+        position: fixed;
+        inset: 0 auto 0 0;
+        background: #fff;
+        width: 216px;
+        border-right: 1px solid #e5eaf3;
+        padding: 22px 14px 14px;
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
+        z-index: 4;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 20px;
+        padding: 0 10px;
+        gap: 9px;
+        margin-bottom: 27px;
+        letter-spacing: -0.5px;
+      }
+      .brand svg {
+        width: 34px;
+        height: 34px;
+      }
+      .brand i {
+        font-style: normal;
+        color: #3564e3;
+        font-size: 16px;
+      }
+      aside button {
+        width: 100%;
+        justify-content: flex-start;
+        gap: 13px;
+        padding: 11px 14px;
+        margin-bottom: 4px;
+        font-size: 14px;
+        color: #44516b;
+      }
+      aside button.on,
+      .on {
+        background: #eaf0ff;
+        color: #2456d3;
+        font-weight: 600;
+      }
+      aside button svg {
+        width: 19px;
+        height: 19px;
+      }
+      aside label {
+        font-size: 12px;
+        color: #8490a6;
+        display: block;
+        margin: 20px 14px 9px;
+      }
+      .navCount {
+        font-size: 12px;
+        margin-left: auto;
+        border-radius: 6px;
+        background: #eef2fa;
+        color: #556686;
+        padding: 0 7px;
+      }
+      .bottom {
+        margin-top: auto;
+        padding-top: 26px;
+      }
+      .avatar {
+        height: 33px;
+        width: 33px;
+        border-radius: 50%;
+        display: inline-grid;
+        place-items: center;
+        background: linear-gradient(140deg, #5aa9fd, #515fec);
+        color: white;
+        flex: none;
+      }
+      .account {
+        padding: 12px 9px 0;
+        border-top: 1px solid var(--line);
+      }
+      #surface {
+        margin-left: 216px;
+        min-height: 100vh;
+        background:
+          radial-gradient(ellipse 74% 330px at 12% 6%, #e9f2ff, transparent),
+          radial-gradient(ellipse 60% 380px at 86% 10%, #efecff, transparent),
+          #f8faff;
+      }
+      header {
+        padding: 0 32px;
+        height: 64px;
+        border-bottom: 1px solid #e5ebf55e;
+      }
+      .slash {
+        color: #a9b4c9;
+      }
+      header button,
+      header select {
+        font-size: 13px;
+      }
+      .select {
+        border: 1px solid #dbe3f5;
+        border-radius: 8px;
+        padding: 6px 10px;
+        background: #ffffffb0;
+      }
+      main {
+        margin: auto;
+        width: 91%;
+        max-width: 1140px;
+        padding: 20px 0 48px;
+      }
+      main.home {
+        max-width: 1030px;
+      }
+      .greeting {
+        padding: 9px 0 22px;
+      }
+      .greeting p {
+        margin-top: 5px;
+        color: #52637e;
+      }
+      .spark {
+        display: inline-flex;
+        width: 42px;
+        height: 42px;
+        color: white;
+        background: linear-gradient(140deg, #4ac8fb, #4668f9 53%, #ab76ff);
+        align-items: center;
+        justify-content: center;
+        border-radius: 15px;
+        box-shadow: 0 5px 14px #4c72ff30;
+      }
+      .spark svg {
+        width: 24px;
+        height: 24px;
+      }
+      .composer {
+        background: linear-gradient(105deg, #9ec8ff, #778ef9 47%, #c9b3ff);
+        padding: 1.4px;
+        border-radius: 19px;
+        box-shadow: 0 8px 26px #455cc014;
+        position: relative;
+        z-index: 2;
+      }
+      .inner {
+        background: white;
+        padding: 14px 16px 12px;
+        border-radius: 18px;
+      }
+      .inner textarea {
+        resize: vertical;
+        min-height: 57px;
+        width: 100%;
+        border: none;
+        outline: none;
+        font-size: 16px;
+        padding: 4px 6px;
+        display: block;
+        background: none;
+      }
+      .inner textarea::placeholder {
+        color: #8792ab;
+      }
+      .send {
+        background: #3366ed;
+        color: white;
+        border-radius: 10px;
+        padding: 9px;
+      }
+      .send:hover {
+        color: white;
+        background: #1948c5;
+      }
+      .toolbox {
+        color: #4c5d79;
+      }
+      .toolbox button {
+        font-size: 13px;
+      }
+      .toolbox .send {
+        color: white;
+      }
+      .pills {
+        margin: 13px 0 29px;
+        gap: 8px;
+      }
+      .pills button {
+        font-size: 13px;
+        border: 1px solid #dce4f4;
+        border-radius: 22px;
+        background: #ffffffb8;
+        color: #465675;
+        padding: 6px 13px;
+      }
+      .pills button:first-child {
+        color: #2157d6;
+        background: #eaf1ff;
+        border-color: #cbdcff;
+      }
+      .pills button:hover {
+        border-color: #92aaf8;
+      }
+      .panel {
+        background: white;
+        border-radius: 15px;
+        border: 1px solid #e4e9f3;
+        box-shadow: 0 3px 12px #1b355004;
+        overflow: hidden;
+      }
+      .groupTitle {
+        margin: 22px 0 11px;
+      }
+      .topic {
+        padding: 17px 20px;
+        gap: 15px;
+      }
+      .topic + .topic,
+      .border {
+        border-top: 1px solid var(--line);
+      }
+      .topic h3 {
+        margin-bottom: 4px;
+      }
+      .topic .dim {
+        line-height: 1.7;
+      }
+      .topic button {
+        white-space: nowrap;
+        font-size: 13px;
+      }
+      .sym {
+        flex: none;
+        width: 37px;
+        height: 37px;
+        display: grid;
+        place-items: center;
+        border-radius: 11px;
+        color: #3461db;
+        background: #eaf1ff;
+      }
+      .sym.warn,
+      .tag.warn {
+        background: #fff0e8;
+        color: #bc521f;
+      }
+      .sym.purple,
+      .tag.purple {
+        background: #f2ecff;
+        color: #774ae2;
+      }
+      .sym.ok,
+      .tag.ok {
+        background: #e5f7f2;
+        color: #087763;
+      }
+      .tag {
+        font-size: 12px;
+        background: #edf3ff;
+        color: #355dcc;
+        border-radius: 5px;
+        padding: 2px 7px;
+        white-space: nowrap;
+        display: inline-block;
+        font-weight: 400;
+      }
+      .tag.grey {
+        background: #f0f3f8;
+        color: #64758e;
+      }
+      .soft {
+        background: #f5f8fd;
+        border-radius: 11px;
+        padding: 14px 16px;
+      }
+      .subtle {
+        background: #fbfcff;
+        padding: 12px 18px;
+      }
+      .appIcon {
+        color: #4271eb;
+      }
+      .number {
+        font: 600 24px/1.45 Arial;
+        display: block;
+        color: #263755;
+      }
+      #commands {
+        position: absolute;
+        left: 0;
+        top: calc(100% + 6px);
+        width: min(530px, 100%);
+        border-radius: 13px;
+        background: white;
+        box-shadow: 0 15px 36px #152e5621;
+        max-height: 320px;
+        overflow: auto;
+      }
+      #commands:not(:empty) {
+        padding: 7px;
+        border: 1px solid #dee5f2;
+      }
+      #commands button {
+        width: 100%;
+        justify-content: flex-start;
+        text-align: left;
+      }
+      #commands b {
+        min-width: 76px;
+        color: #355cc6;
+      }
+      .chat {
+        margin: 0 0 16px;
+        display: grid;
+        gap: 14px;
+      }
+      .me {
+        justify-self: end;
+        border-radius: 15px 15px 3px 15px;
+        background: #e1ebff;
+        padding: 12px 17px;
+        max-width: 90%;
+      }
+      .reply {
+        background: #fff;
+        padding: 18px 22px;
+        border-radius: 3px 15px 15px 15px;
+        border: 1px solid #dee6f5;
+        min-width: 0;
+      }
+      .reply h2 {
+        margin: 9px 0;
+      }
+      .reply .topic {
+        padding: 12px 0;
+      }
+      .reply .soft {
+        margin: 12px 0;
+      }
+      .reply .topic button {
+        white-space: normal;
+      }
+      .reply p {
+        margin: 6px 0;
+      }
+      .mini {
+        font-size: 12px;
+        color: #64718d;
+      }
+      .field {
+        display: grid;
+        gap: 5px;
+        color: #586986;
+        font-size: 13px;
+        flex: 1;
+      }
+      .field input,
+      .field select,
+      .field textarea,
+      .search {
+        width: 100%;
+        padding: 9px 11px;
+        border: 1px solid #dce3ef;
+        border-radius: 8px;
+        background: white;
+        color: #243453;
+        min-width: 0;
+        font-size: 14px;
+      }
+      .field textarea {
+        resize: vertical;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        padding: 18px 0;
+        margin: 20px 0;
+      }
+      .metrics div {
+        padding: 0 20px;
+      }
+      .metrics div + div {
+        border-left: 1px solid var(--line);
+      }
+      .tableWrap {
+        overflow: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: left;
+        white-space: nowrap;
+      }
+      th,
+      td {
+        padding: 13px 15px;
+        font-size: 13px;
+        border-bottom: 1px solid #eef1f7;
+      }
+      th {
+        background: #f4f7fc;
+        font-weight: 500;
+        color: #64728c;
+      }
+      td button {
+        text-align: left;
+      }
+      tr:last-child td {
+        border: none;
+      }
+      .taskName {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        min-width: 190px;
+        max-width: 360px;
+      }
+      progress {
+        appearance: none;
+        height: 7px;
+        width: 95px;
+      }
+      progress::-webkit-progress-bar {
+        background: #e9effa;
+        border-radius: 10px;
+      }
+      progress::-webkit-progress-value {
+        background: #6389ee;
+        border-radius: 10px;
+      }
+      .empty {
+        padding: 30px;
+        text-align: center;
+        color: #657593;
+      }
+      .wide {
+        width: 100%;
+      }
+      .inset {
+        padding: 18px 21px;
+      }
+      .tick {
+        color: #098161;
+      }
+      .files {
+        margin-bottom: 6px;
+      }
+      .files:empty {
         display: none;
       }
-      header .push {
-        margin-left: 0;
+      dialog {
+        margin: 0 0 0 auto;
+        max-height: 100dvh;
+        height: 100dvh;
+        width: min(565px, 100%);
+        max-width: none;
+        border: 0;
+        color: inherit;
+        box-shadow: -10px 0 44px #22366213;
+        padding: 0;
       }
-    }
-  </style>
-  <header>
-    <b class="logo"><i>✤</i> 行云 <em>Next</em></b>
-    <button id="today" onclick="showView(false)">今天</button>
-    <button id="board" onclick="showView(true)">角色看板</button>
-    <button onclick="apps()">应用</button>
-    <button class="push" onclick="searchAll()">⌕　搜索</button>
-    <button id="mailAlert" onclick="inbox()">交接</button>
-    <select
-      id="role"
-      aria-label="切换角色"
-      onchange="switchRole(+this.value)"
-    ></select>
-    <span class="avatar">林</span>
-  </header>
-  <div id="rail">
-    <button title="工作动态" onclick="historyPanel()">◷</button
-    ><button title="添加 widget" onclick="edit()">＋</button
-    ><button title="交接收件箱" onclick="inbox()">✉</button>
-  </div>
-  <main id="app"></main>
-  <div id="toast" role="status"></div>
-  <dialog id="drawer"><div id="panel"></div></dialog>
-  <script>
-    const $ = (id) => document.getElementById(id);
-    const tasks = [
-      {
-        num: "RR-0086",
-        name: "告警配置升级",
-        ref: "SR-021",
-        kind: "待决策",
-        title: "历史告警级别是否继续兼容？",
-        why: "接口基线已等待 2 小时，US-101、US-102 尚未开始。",
-        owner: "接口负责人",
-        time: "10:00",
-        source: "需求平台",
-        change: "需求 4.2 新增历史级别兼容要求",
-        last: "昨天 17:20 已比较两种接口方案，等待确认旧模板的兼容范围。",
-        facts: [
-          [
-            "需求平台 · RR-0086 §4.2",
-            "已通过 · v1.4",
-            "从 v1.3 的“支持标准级别”变更为“旧模板可直接导入，历史级别映射为标准级别”。",
-          ],
-          [
-            "设计仓 · SR-021 接口契约",
-            "已归档 · v1.3",
-            "枚举仅包含 CRITICAL、MAJOR、MINOR。未定义 CRITICAL_LEGACY 的解析行为。",
-          ],
-          [
-            "测试平台 · TC-017",
-            "回归失败",
-            "输入 CRITICAL_LEGACY，预期 CRITICAL，实际 null。其余 6 个样例通过。该结果尚不能证明具体根因。",
-          ],
+      dialog::backdrop {
+        background: #162b4b45;
+      }
+      dialog .head {
+        position: sticky;
+        top: 0;
+        background: white;
+        padding: 19px 23px;
+        border-bottom: 1px solid var(--line);
+        z-index: 2;
+      }
+      #detail {
+        padding: 22px;
+      }
+      #detail p {
+        margin: 8px 0;
+      }
+      #detail h3 {
+        margin: 15px 0 5px;
+      }
+      #detail .topic {
+        padding: 13px 0;
+      }
+      details {
+        margin: 13px 0;
+      }
+      summary {
+        cursor: pointer;
+        color: #3859ae;
+      }
+      #toast {
+        position: fixed;
+        z-index: 10;
+        bottom: 26px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 10px;
+        color: white;
+        background: #203657;
+        padding: 10px 20px;
+        pointer-events: none;
+      }
+      #toast:empty,
+      .mobile {
+        display: none;
+      }
+      @media (max-width: 1030px) {
+        aside {
+          width: 184px;
+          padding: 18px 8px;
+        }
+        #surface {
+          margin-left: 184px;
+        }
+        header {
+          padding: 0 16px;
+        }
+        .pills {
+          margin-bottom: 18px;
+        }
+        .topic {
+          padding: 13px;
+        }
+        .topic .sym {
+          display: none;
+        }
+        .topic .flex {
+          gap: 3px;
+        }
+        .topic .dim {
+          font-size: 12px;
+        }
+        .toolbox {
+          flex-wrap: wrap;
+        }
+        .flex {
+          gap: 6px;
+        }
+        h1 {
+          font-size: 24px;
+        }
+      }
+      @media (max-width: 800px) {
+        aside {
+          display: none;
+        }
+        aside.visible {
+          display: flex;
+          width: 230px;
+          box-shadow: 0 0 0 100vw #192c4f55;
+        }
+        #surface {
+          margin: 0;
+        }
+        .mobile {
+          display: inline-flex;
+        }
+        header {
+          padding: 0 10px;
+          gap: 4px;
+          height: 55px;
+        }
+        .desktop {
+          display: none;
+        }
+        .topic {
+          align-items: flex-start;
+          flex-wrap: wrap;
+          gap: 7px;
+        }
+        .topic .grow {
+          flex-basis: 100%;
+        }
+        .topic .flex {
+          margin: 0;
+        }
+        .topic .row {
+          flex-wrap: wrap;
+        }
+        .metrics {
+          grid-template-columns: 1fr 1fr;
+          gap: 15px;
+        }
+        .metrics div:nth-child(3) {
+          border: 0;
+        }
+        .inset,
+        .reply {
+          padding: 13px;
+        }
+        .greeting {
+          padding: 0 0 15px;
+        }
+        .greeting .spark {
+          display: none;
+        }
+        .pills button {
+          font-size: 12px;
+          padding: 5px 9px;
+        }
+        .toolbox {
+          gap: 2px;
+        }
+        .toolbox button {
+          padding: 6px;
+        }
+        .inner {
+          padding: 10px;
+        }
+        .spread {
+          flex-wrap: wrap;
+        }
+        .field {
+          min-width: 145px;
+        }
+        h1 {
+          font-size: 22px;
+        }
+        .greeting p {
+          font-size: 13px;
+        }
+        .topic .flex {
+          margin-left: auto;
+        }
+        .reply .topic .flex {
+          margin-left: 0;
+        }
+        .subtle {
+          padding: 10px;
+        }
+        .topic h3 {
+          overflow-wrap: anywhere;
+        }
+        .me {
+          max-width: 100%;
+        }
+        .stage {
+          width: 100%;
+        }
+      }
+      @media (max-width: 800px) {
+        .toolbox .send {
+          margin-left: auto;
+        }
+      }
+      .chat:empty {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <aside id="side"></aside>
+    <div id="surface">
+      <header id="head" class="row"></header>
+      <main id="main"></main>
+    </div>
+    <dialog id="modal">
+      <div class="head spread">
+        <h2 id="caption"></h2>
+        <button onclick="closeModal()">关闭　×</button>
+      </div>
+      <div id="detail"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const esc = (v) =>
+        String(v ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      const paths = {
+        today: "M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z",
+        me: "M5 3h14v18H5z M8 9l2 2 5-5M9 16h6",
+        team: "M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 4q6 3 0 7M17 14q5 1 5 7",
+        version: "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
+        quality: "M12 2L3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6",
+        plan: "M4 21V3h15l-3 5 3 5H4",
+        plus: "M12 4v16M4 12h16",
+        menu: "M3 5h18M3 12h18M3 19h18",
+        clock: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 6v6l4 2",
+        search: "M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M16 16l6 6",
+        paper: "M8 12l7-7q6-4 6 3L10 20Q2 25 2 15L14 3M16 9l-8 8q-3 0-1-3l6-6",
+        up: "M12 20V4M5 11l7-7 7 7",
+        risk: "M12 3L2 20h20zM12 9v4M12 16v.3",
+        box: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+        check: "M4 12l5 5L20 6",
+        file: "M5 2h9l5 5v15H5zM14 2v6h5M9 12h6M9 16h6",
+        lock: "M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3",
+      };
+      const icon = (name) =>
+        `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`;
+      const btn = (s, f, c = "") =>
+        `<button type="button" class="${c}" onclick="${esc(f)}">${s}</button>`;
+      const tag = (s, c = "") => `<span class="tag ${c}">${esc(s)}</span>`;
+      const names = [
+          "今日",
+          "个人看板",
+          "团队看板",
+          "版本看板",
+          "质量分析",
+          "专项工作",
         ],
-        advice:
-          "建议入口兼容旧值，内部统一使用标准枚举。另一方案是导入前转换模板，需要先确认存量用户迁移成本。",
-        ask: "对照接口契约和回归用例，评估两种兼容方案，不修改代码。",
-        risk: "兼容边界未定，开发和测试可能使用不同口径。",
-        next: "确认接口基线后，开发可启动 US-101 和 US-102。",
-      },
-      {
-        num: "RR-0087",
-        name: "北向接口限流",
-        ref: "SR-024",
-        kind: "待审核",
-        title: "限流策略变更的验证是否充分？",
-        why: "两项验证通过，跨实例突发流量仍未覆盖。",
-        owner: "代码评审人",
-        time: "09:42",
-        source: "CodeHub",
-        change: "MR !248 新增按租户隔离的限流策略",
-        last: "已检查单租户限流逻辑，等待补充并发验证。",
-        facts: [
-          [
-            "需求平台 · SR-024",
-            "已通过",
-            "每租户每秒最多 100 次请求，多实例共用额度。",
-          ],
-          ["CodeHub · MR !248", "待审核", "计数键加入租户 ID，按秒过期。"],
-          [
-            "测试平台 · UT-106",
-            "2/3 已验证",
-            "单租户超限、不同租户隔离通过。未验证两个实例同时接收 60 次请求。",
-          ],
+        symbols = ["today", "me", "team", "version", "quality", "plan"];
+      const roles = ["PL", "SE", "开发工程师", "QA", "CMC"];
+      const people = ["林澈", "许宁", "秦川", "陈露", "周远"];
+      const day = "2026-12-16",
+        freeze = "2026-12-18";
+      const seed = [
+        ["W-101", "SR-021", "协调告警接口基线确认", "版本计划", 0, 4, 16, 0],
+        ["W-102", "SR-021", "确认历史级别的映射规则", "设计评审", 1, 0, 15, 0],
+        ["W-103", "SR-021", "补充旧模板回归场景", "DTS", 3, 1, 17, 0],
+        [
+          "W-104",
+          "SR-024",
+          "检视 MR !248 共享计数逻辑",
+          "CodeHub",
+          2,
+          0,
+          16,
+          1,
         ],
-        advice: "建议补充双实例并发用例，检查是否只有 100 个请求被接受。",
-        ask: "根据 MR !248 生成跨实例限流的验证方案。",
-        risk: "单实例测试无法证明共享额度生效。",
-        next: "补齐验证后由评审人在 CodeHub 审核。",
-      },
-      {
-        num: "RR-0088",
-        name: "批量导入性能优化",
-        ref: "SR-025",
-        kind: "待接续",
-        title: "继续分析批量导入性能回归",
-        why: "新增 2 万条压测结果，耗时超过基线 4.2 秒。",
-        owner: "开发负责人",
-        time: "09:18",
-        source: "测试平台",
-        change: "2 万条导入耗时由 28.6 秒升至 34.2 秒",
-        last: "已排除文件解析耗时，下一步比较写入批次。",
-        facts: [
-          ["需求平台 · SR-025", "已通过", "2 万条导入不超过 30 秒。"],
-          [
-            "测试平台 · PERF-07",
-            "未达标",
-            "同环境同数据，前次 28.6 秒，本次 34.2 秒。",
-          ],
-          [
-            "代码仓 · US-107",
-            "开发中",
-            "本轮新增逐条校验。缺少分阶段耗时，无法确认因果。",
-          ],
+        ["W-105", "SR-024", "补测双实例并发限流", "测试用例", 3, 2, 17, 0],
+        ["W-106", "SR-025", "协调同环境复测资源", "weTask", 0, 3, 17, 1],
+        ["W-107", "SR-025", "采集写入与校验阶段耗时", "性能专项", 2, 0, 16, 0],
+        [
+          "W-108",
+          "SR-025",
+          "评估性能偏差对验收的影响",
+          "质量专题",
+          4,
+          0,
+          17,
+          0,
         ],
-        advice: "先对比校验和写入阶段耗时，再决定是否调整批次。",
-        ask: "比较两次压测结果，列出仍需采集的指标。",
-        risk: "当前结果超出验收基线 14%。",
-        next: "将分阶段耗时和复测条件交给性能测试人员。",
-      },
-      {
-        num: "RR-0089",
-        name: "告警规则同步",
-        ref: "SR-026",
-        kind: "待交接",
-        title: "将规则同步变更交给测试",
-        why: "US-108 已完成，重试与幂等场景需要回归。",
-        owner: "测试负责人",
-        time: "08:46",
-        source: "代码仓",
-        change: "US-108 已合入，规则同步增加重试",
-        last: "已核对代码变更和单元测试，待整理回归范围。",
-        facts: [
-          [
-            "需求平台 · SR-026",
-            "已通过",
-            "重复同步同一条规则时只保留最新版本。",
-          ],
-          ["代码仓 · US-108", "已完成", "同步超时后最多重试两次。"],
-          [
-            "测试平台 · TC-108",
-            "待回归",
-            "单元测试通过，尚未模拟服务端成功但响应丢失的场景。",
-          ],
-        ],
-        advice: "交接时附上重复请求及乱序到达的验证条件。",
-        ask: "整理重试和幂等场景的回归用例。",
-        risk: "响应丢失可能触发重复写入。",
-        next: "由测试负责人验证重复请求和乱序响应。",
-      },
-    ];
-    const tabs = ["工作摘要", "依据与差异", "委托分析", "交接材料"];
-    let current = 0,
-      mode = 0;
-    const initial = {
-      read: [],
-      jobs: [],
-      drafts: {},
-      last: 2,
-      log: [],
-      mail: [],
-      done: [],
-      hidden: {},
-      created: [],
-      results: [],
-      role: 0,
-    };
-    let state = initial;
-    try {
-      state = JSON.parse(localStorage.getItem("xingyunDesk3")) || initial;
-    } catch {}
-    function save() {
+        ["W-109", "SR-026", "归档重试策略变更", "Wiki 审核", 1, 2, 16, 2],
+        ["W-110", "SR-026", "复核规则同步重试结果", "DTS", 3, 0, 17, 2],
+        ["W-111", "SR-026", "整理规则同步验收材料", "weTask", 0, 4, 18, 0],
+        ["W-112", "SR-024", "确定租户限流定义", "需求", 1, 0, 14, 2],
+        ["W-113", "SR-021", "复核旧模板影响范围", "质量专题", 4, 1, 17, 1],
+        ["W-114", "SR-025", "归档前次压测结果", "性能专项", 2, 0, 14, 2],
+      ];
+      const status = ["待处理", "进行中", "已完成"];
+      function fresh() {
+        return {
+          tasks: seed.map(([id, ref, title, type, owner, by, d, state]) => ({
+            id,
+            ref,
+            title,
+            type,
+            owner,
+            by,
+            due: "2026-12-" + d,
+            state,
+          })),
+          apps: [],
+          events: [],
+          seq: 114,
+          role: 0,
+          muted: [],
+          thread: [],
+        };
+      }
+      let db = fresh(),
+        durable = true;
       try {
-        localStorage.setItem("xingyunDesk3", JSON.stringify(state));
-      } catch {}
-    }
-    const btn = (label, action, cls = "") =>
-      '<button class="' +
-      cls +
-      '" onclick="' +
-      action +
-      '">' +
-      label +
-      "</button>";
-    const tone = ["red", "purple", "", "green"],
-      roles = ["CMC", "PL", "SE", "QA", "开发工程师"];
-    const views = [
-      ["质量效能", "质量", "待办", "专项", "趋势", "动态"],
-      ["团队交付", "交付", "待办", "计划", "协作", "动态"],
-      ["需求设计", "资产", "版本需求", "待办", "协作", "动态"],
-      ["质量保障", "导航", "待办", "报告", "验证", "动态"],
-      ["代码与验证", "代码", "待办", "验证", "协作", "动态"],
-    ];
-    const order = [
-      [2, 0, 1, 3],
-      [0, 2, 1, 3],
-      [0, 1, 3, 2],
-      [3, 2, 0, 1],
-      [1, 0, 2, 3],
-    ];
-    const actions = [
-      ["核查兼容缺陷影响", "复核限流覆盖", "跟进性能回退", "查看同步质量"],
-      ["协调基线确认", "安排并发评审", "协调压测资源", "安排测试交接"],
-      ["澄清旧枚举映射", "核对租户额度", "核对验收条件", "确认重试边界"],
-      ["复核失败用例", "补齐并发验证", "复核性能门槛", "安排幂等回归"],
-      ["评估兼容改动", "检视 MR !248", "分析写入耗时", "核对重试实现"],
-    ];
-    const groups = [
-      ["DTS", "CodeCheck", "性能专项", "weTask"],
-      ["需求", "CodeHub", "PM版本计划", "weTask"],
-      ["Wiki 审核", "需求", "需求", "设计评审"],
-      ["DTS", "测试用例", "性能专项", "回归验证"],
-      ["DTS", "CodeHub", "流水线", "weTask"],
-    ];
-    const result = [
-      "入口增加历史枚举映射可保留旧模板。建议补测未知枚举和空值，待 SE 确认契约。",
-      "两实例各发送 60 次请求，预期共接受 100 次，拒绝 20 次。需补充实测。",
-      "较上次增加 5.6 秒，超过目标 4.2 秒。需分别采集校验与写入耗时。",
-      "建议覆盖响应丢失后重试、重复请求和乱序写入，核对最终版本号。",
-    ];
-    let r = state.role,
-      activeGroup = groups[r][order[r][0]],
-      created = false,
-      table = false,
-      period = 0,
-      query = "",
-      timer;
-    $("role").innerHTML = roles
-      .map((n, i) => `<option value="${i}">${n}</option>`)
-      .join("");
-    const esc = (s) =>
-      String(s)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    const key = (i) => r + ":" + i,
-      done = (i) => state.done.includes(key(i)),
-      pending = () => order[r].filter((i) => !done(i));
-    const tag = (s, i = 2) => `<span class="tag ${tone[i]}">${s}</span>`;
-    const stats = (...rows) =>
-      '<div class="stats">' +
-      rows.map(([s, n]) => `<div><b>${n}</b>${s}</div>`).join("") +
-      "</div>";
-    const title = (s, a = "") => `<div class="row"><h2>${s}</h2>${a}</div>`;
-    const line = (s, a, c) =>
-      btn(`<span>${s}</span>${a} <em>›</em>`, c, "entry");
-    const jump = (i, m = 1) => `openTask(${i},${m})`;
-    function toast(s) {
-      $("toast").textContent = s;
-      clearTimeout(timer);
-      timer = setTimeout(() => ($("toast").textContent = ""), 3200);
-    }
-    function record(s) {
-      state.log.unshift(roles[r] + " · " + s);
-      save();
-      render();
-    }
-    function finish(s) {
-      record(s);
-      $("drawer").close();
-      toast(s);
-    }
-    function modal(s, html) {
-      $("panel").innerHTML =
-        title(s, btn("关闭 ×", "closePanel()")) +
-        '<div class="line"></div>' +
-        html;
-      if (!$("drawer").open) $("drawer").showModal();
-      $("drawer").scrollTop = 0;
-    }
-    function closePanel() {
-      $("drawer").close();
-    }
-    function switchRole(i) {
-      chosen = null;
-      expanded = false;
-      brief = false;
-      r = state.role = i;
-      activeGroup = groups[r][order[r][0]];
-      created = false;
-      query = "";
-      closePanel();
-      save();
-      render();
-      toast("已切换至 " + roles[r] + " · " + views[r][0]);
-    }
-    function deskHome() {
-      query = "";
-      created = false;
-      render();
-      window.scrollTo(0, 0);
-      toast("已更新工作台");
-    }
-    function todo() {
-      const list = pending().filter((i) =>
-        JSON.stringify(tasks[i]).toLowerCase().includes(query.toLowerCase()),
-      );
-      const first = pending()[0];
-      return (
-        title(
-          "事务 / 待办",
-          btn("刷新", "refreshDesk()", "link") +
-            btn("＋ 创建", "createTask()", "link"),
-        ) +
-        btn(
-          "✦ 白小泽　" +
-            (first == null
-              ? "本角色待办已处理"
-              : actions[r][first] + " · " + tasks[first].ref) +
-            "　›",
-          "suggest()",
-          "ai",
-        ) +
-        `<div class="filters">${btn("我的待办 " + pending().length, "changeList(false)", created ? "" : "active")}${btn("我的创建 " + state.created.filter((x) => x.role === r).length, "changeList(true)", created ? "active" : "")}${btn("搜索", "searchAll()", "link push")}</div>` +
-        (created
-          ? state.created
-              .map((x, k) =>
-                x.role === r
-                  ? line(
-                      esc(x.name),
-                      tag(tasks[x.i].ref),
-                      "showCreated(" + k + ")",
-                    )
-                  : "",
-              )
-              .join("") || "<p>暂无创建事项</p>"
-          : [...new Set(list.map((i) => groups[r][i]))]
-              .map((g) => {
-                const rows = list.filter((i) => groups[r][i] === g),
-                  open = activeGroup === g;
-                return (
-                  btn(
-                    (open ? "⌄" : "›") +
-                      "　" +
-                      g +
-                      "<i>" +
-                      rows.length +
-                      "</i>",
-                    "toggleGroup(" + rows[0] + ")",
-                    "group",
-                  ) +
-                  (open
-                    ? rows
-                        .map((i) =>
-                          line(
-                            actions[r][i] + " · " + tasks[i].ref,
-                            tag(
-                              state.results.includes(i)
-                                ? "分析就绪"
-                                : tasks[i].kind,
-                              i,
-                            ),
-                            jump(i, 0),
-                          ),
-                        )
-                        .join("")
-                    : "")
-                );
-              })
-              .join("") || "<p>当前没有待办</p>")
-      );
-    }
-    function toggleGroup(i) {
-      activeGroup = activeGroup === groups[r][i] ? "" : groups[r][i];
-      render();
-    }
-    function changeList(v) {
-      created = v;
-      render();
-    }
-    function refreshDesk() {
-      render();
-      toast("待办已刷新 · " + new Date().toLocaleTimeString());
-    }
-    function chart() {
-      const a = period ? [31, 37, 42, 41, 46, 48] : [35, 42, 39, 52, 55, 61],
-        b = period ? [22, 24, 28, 34, 35, 38] : [25, 28, 31, 36, 40, 44];
-      return `<svg class="graph" viewBox="0 0 450 144" preserveAspectRatio="none">${[0, 20, 40, 60].map((n) => `<text x="1" y="${122 - n * 1.7}" font-size="10" fill="#75859f">${n}</text><path d="M24 ${118 - n * 1.7}H440" stroke="#e6ebf5"/>`).join("")}${[a, b].map((set, k) => `<polyline points="${set.map((v, i) => [34 + i * 79, 118 - v * 1.7].join(",")).join(" ")}" fill="none" stroke="${k ? "#9276eb" : "#5283ff"}" stroke-width="2.8"/>${set.map((v, i) => `<circle cx="${34 + i * 79}" cy="${118 - v * 1.7}" r="4" fill="${k ? "#9276eb" : "#5283ff"}"><title>${v} KLOC</title></circle>`).join("")}`).join("")}${a.map((_, i) => `<text x="${20 + i * 79}" y="140" font-size="11" fill="#65748d">${period ? 11 : 12}/${i * 3 + 1}</text>`).join("")}</svg>`;
-    }
-    const labels = ["旧模板兼容", "多租户限流", "批量导入", "规则同步"],
-      rates = [50, 67, 80, 90];
-    function progressRows() {
-      return order[r]
-        .map((i) =>
+        db = JSON.parse(localStorage.getItem("workbench.app.4")) || fresh();
+      } catch {
+        durable = false;
+      }
+      function save() {
+        try {
+          localStorage.setItem("workbench.app.4", JSON.stringify(db));
+        } catch {
+          durable = false;
+        }
+      }
+      const work = [
+        {
+          ref: "SR-021",
+          name: "告警配置升级",
+          ir: "IR-0109",
+          lead: 1,
+          dependencies: ["US-101", "US-102"],
+          plan: "接口基线确认",
+          due: 16,
+          rate: 50,
+          gate: "基线未确认",
+          facts: [
+            ["需求 / v1.4", "旧模板应可直接导入，历史告警需要映射到标准级别。"],
+            [
+              "设计契约 / v1.3",
+              "只定义 CRITICAL、MAJOR 和 MINOR，未说明历史值映射。",
+            ],
+            [
+              "回归 / TC-017",
+              "7 项用例通过 6 项。旧值 CRITICAL_LEGACY 返回 null，预期 CRITICAL。",
+            ],
+          ],
+          next: "先确认历史级别映射，再同步开发与测试。",
+        },
+        {
+          ref: "SR-024",
+          name: "北向接口限流",
+          ir: "IR-0113",
+          lead: 2,
+          dependencies: [],
+          plan: "限流代码评审",
+          due: 17,
+          rate: 67,
+          gate: "验证缺口",
+          facts: [
+            ["需求 / SR-024", "租户每秒最多 100 次请求，多实例共用额度。"],
+            ["CodeHub / MR !248", "计数键已加入租户标识，代码等待评审。"],
+            [
+              "测试 / UT-106",
+              "单租户超限、租户隔离均通过，跨实例并发尚未验证。",
+            ],
+          ],
+          next: "用两个实例分别发起 60 次请求，验证总量上限。",
+        },
+        {
+          ref: "SR-025",
+          name: "批量导入性能优化",
+          ir: "IR-0121",
+          lead: 2,
+          dependencies: [],
+          plan: "性能复测",
+          due: 17,
+          rate: 80,
+          gate: "性能未达标",
+          facts: [
+            ["需求 / SR-025", "同环境导入 2 万条数据，耗时不超过 30 秒。"],
+            [
+              "性能专项 / PERF-07",
+              "前次 28.6 秒，本次 34.2 秒，同环境、同数据。",
+            ],
+            [
+              "开发 / US-107",
+              "本次变更增加逐条校验，暂缺阶段耗时，原因待核实。",
+            ],
+          ],
+          next: "补齐校验与写入阶段耗时，再判断性能回退原因。",
+          actual: 34.2,
+          target: 30,
+        },
+        {
+          ref: "SR-026",
+          name: "告警规则同步",
+          ir: "IR-0126",
+          lead: 3,
+          dependencies: [],
+          plan: "验收归档",
+          due: 18,
+          rate: 90,
+          gate: "待归档",
+          facts: [
+            ["需求 / SR-026", "重复同步只保留最新版本。"],
+            ["开发 / US-108", "同步超时最多重试两次，已合入。"],
+            ["测试 / TC-108", "响应丢失与乱序请求复测通过，待归档。"],
+          ],
+          next: "汇总验收材料，保留异常场景的复测记录。",
+        },
+      ];
+      const find = (ref) => work.find((w) => w.ref === ref),
+        task = (id) => db.tasks.find((t) => t.id === id);
+      const all = () => db.tasks.filter((t) => t.state !== 3),
+        openTasks = () => all().filter((t) => t.state < 2);
+      const related = (w) => all().filter((t) => t.ref === w.ref);
+      const mine = () => openTasks().filter((t) => t.owner === db.role);
+      const scope = () => roles[db.role] + " · " + people[db.role];
+      let page = 0,
+        tab = 0,
+        filter = "",
+        timer,
+        proposal = null,
+        files = [],
+        serial = 0,
+        reading = false,
+        menuIndex = 0,
+        draft = "",
+        menuItems = [];
+      function notify(s) {
+        $("toast").textContent = s;
+        clearTimeout(timer);
+        timer = setTimeout(() => ($("toast").textContent = ""), 3400);
+      }
+      function modal(title, html) {
+        $("caption").textContent = title;
+        $("detail").innerHTML = html;
+        if (!$("modal").open) $("modal").showModal();
+        $("modal").scrollTop = 0;
+      }
+      function closeModal() {
+        $("modal").close();
+      }
+      function audit(text, id = "") {
+        db.events.unshift({
+          text,
+          id,
+          role: db.role,
+          time: new Date().toLocaleTimeString("zh-CN", { hour12: false }),
+        });
+        save();
+      }
+      function changeRole(i) {
+        if (i === db.role) return;
+        db.role = i;
+        proposal = null;
+        draft = "";
+        files = [];
+        serial++;
+        reading = false;
+        db.muted = [];
+        save();
+        go(0);
+      }
+      function go(n, newTab = 0, q = "") {
+        closeModal();
+        page = n;
+        tab = newTab;
+        filter = q;
+        $("side").classList.remove("visible");
+        render();
+        window.scrollTo(0, 0);
+      }
+      function chrome() {
+        const nav = (i) =>
           btn(
-            `<span>${labels[i]}</span>${table ? tasks[i].ref + "　" + tasks[i].owner : `<progress value="${rates[i]}" max="100"></progress>`}<small>${rates[i]}%</small>`,
-            jump(i),
-            "prog",
-          ),
-        )
-        .join("");
-    }
-    function grid(headers, rows) {
-      return [headers, ...rows]
-        .map((row, k) => {
-          const cells = row.map((s) => "<span>" + s + "</span>").join("");
-          return k
-            ? btn(cells, jump(order[r][k - 1]), "flow")
-            : '<div class="flow heading">' + cells + "</div>";
-        })
-        .join("");
-    }
-    const sources = ["TC-017", "MR !248", "PERF-07", "US-108"];
-    function widget(n) {
-      const ids = order[r],
-        more = btn("查看全部 ›", "searchAll()", "link");
-      const rows = (arr, flags) =>
-        ids.map((i) => line(arr[i], tag(flags[i], i), jump(i))).join("");
-      switch (n) {
-        case "待办":
-          return todo();
-        case "质量":
+            icon(symbols[i]) +
+              names[i] +
+              (i === 1 && mine().length
+                ? `<span class="navCount">${mine().length}</span>`
+                : ""),
+            "go(" + i + ")",
+            page === i ? "on" : "",
+          );
+        $("side").innerHTML =
+          `<div class="brand row"><svg viewBox="0 0 36 36"><defs><linearGradient id="logo" x2=".9" y2="1"><stop stop-color="#55c7ff"/><stop offset="1" stop-color="#3851ed"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#logo)"/><path d="M8 24l9-15h6l-9 15zm9 2 8-13h5l-8 13z" fill="white"/></svg>行云 <i>Next</i></div>
+ ${nav(0)}<label>我的应用</label>${[1, 2, 3, ...db.apps].map(nav).join("")}${btn(icon("plus") + "安装应用", "storePanel()")}
+ <div class="bottom">${btn(icon("clock") + "操作记录", "records()")}${btn(icon("lock") + "数据与授权", "permissions()")}<div class="account row"><span class="avatar">${people[db.role][0]}</span><div><strong>${people[db.role]}</strong><br><small>云管平台研发组</small></div></div></div>`;
+        $("head").innerHTML =
+          btn(icon("menu"), "$('side').classList.toggle('visible')", "mobile") +
+          `<span class="desktop dim">云管平台研发组　 /　 R27C10　 /　</span><b>${names[page]}</b><div class="push"></div>${btn(icon("search") + "搜索", "searchPanel()")}<select aria-label="切换角色" class="select" onchange="changeRole(+this.value)">${roles.map((r, i) => `<option value="${i}" ${i === db.role ? "selected" : ""}>${r} · ${people[i]}</option>`).join("")}</select>`;
+      }
+      function render() {
+        chrome();
+        $("main").className = page === 0 ? "home" : "";
+        if (!page) today();
+        else boards();
+      }
+
+      const rank = [
+        [0, 2, 1, 3],
+        [0, 1, 3, 2],
+        [1, 2, 0, 3],
+        [0, 1, 2, 3],
+        [2, 0, 1, 3],
+      ];
+      const headlines = [
+        [
+          "两个开发项在等接口基线",
+          "并发验证还差一项",
+          "明天复测，导入耗时仍超出上限",
+          "验收材料可以归档",
+        ],
+        [
+          "旧模板兼容规则尚未写入契约",
+          "核对跨实例额度口径",
+          "确认性能验收口径",
+          "重试设计已归档",
+        ],
+        [
+          "核对旧枚举解析逻辑",
+          "MR !248 缺少跨实例验证",
+          "还需采集两个阶段的耗时",
+          "重试逻辑已合入",
+        ],
+        [
+          "旧模板回归有一项失败",
+          "双实例共享额度尚未验证",
+          "需要按原条件复测",
+          "重试场景已通过回归",
+        ],
+        [
+          "旧模板导入存在兼容风险",
+          "限流覆盖存在缺口",
+          "批量导入超过上限 14%",
+          "同步异常场景已验证",
+        ],
+      ];
+      function insight(i) {
+        const w = work[i],
+          late = related(w).find((t) => t.due < day && t.state < 2);
+        if (!i && db.role === 0)
           return (
-            title(
-              "CleanCode 数字化运营",
-              btn("质量明细 ›", "quality()", "link"),
-            ) +
-            '<div class="strip">云管平台研发部 CMC　 /　 R27C10</div><b>▎开发者测试</b>' +
-            stats(
-              ["全量行覆盖率", "86.4%"],
-              ["增量行覆盖率", "94.2%"],
-              ["用例通过率", "98.6%"],
-            ) +
-            title("质量偏差 · 关联事项") +
-            rows(
-              [
-                "历史模板级别映射",
-                "双实例限流校验",
-                "批量导入 · 2 万条",
-                "规则同步重试",
-              ],
-              ["1 项失败", "缺少验证", "超时 4.2 s", "待回归"],
+            (late
+              ? people[late.owner] + "负责的映射规则已逾期 1 天。"
+              : "映射跟进已处理，基线状态仍待确认。") +
+            "需求关联 " +
+            w.dependencies.join("、") +
+            "。"
+          );
+        if (i === 0 && db.role === 1)
+          return "需求 v1.4 要兼容历史值，接口契约 v1.3 只列出标准级别。";
+        if (i === 0) return w.facts[2][1];
+        if (i === 1) return w.facts[2][1];
+        if (i === 2)
+          return `2 万条导入用时 ${w.actual} 秒，上限 ${w.target} 秒。需要再核实耗时增加的原因。`;
+        return w.facts[2][1];
+      }
+      function topic(i, compact = false) {
+        const w = work[i],
+          late = related(w).some((t) => t.due < day && t.state < 2);
+        const live = related(w).find(
+          (t) => t.source === "agent" && t.state < 2,
+        );
+        return `<div class="topic row"><div class="sym ${["warn", "purple", "", "ok"][i]}">${icon(["risk", "file", "clock", "check"][i])}</div><div class="grow"><div class="flex"><h3>${headlines[db.role][i]}</h3>${tag(live ? "已发起跟进" : late ? "已逾期" : w.gate, live ? "ok" : late ? "warn" : "grey")}</div><div class="dim">${insight(i)}</div><div class="mini">${w.ref}　·　${["版本计划 / 需求依赖", "CodeHub / 测试用例", "性能专项 / 验收条件", "DTS / 回归记录"][i]}</div></div><div class="flex">${btn("看依据", `evidence(${i})`, "blue")}${live ? btn("查看跟进", `detail('${live.id}')`, "ghost") : btn("发起跟进", `prepare(${i})`, "ghost")}${compact ? "" : btn("稍后", `defer(${i})`, "dim")}</div></div>`;
+      }
+      function defer(i) {
+        db.muted.push(i);
+        save();
+        render();
+        notify("已移入稍后关注");
+      }
+      function later() {
+        modal(
+          "稍后关注",
+          db.muted
+            .map(
+              (i) => topic(i, true) + btn("恢复关注", `restore(${i})`, "ghost"),
             )
-          );
-        case "专项":
-          return (
-            title(
-              "事务 / 专项工作",
-              btn("图", "table=false;render()", table ? "" : "active") +
-                btn("表", "table=true;render()", table ? "active" : ""),
-            ) +
-            stats(["专项总数", 4], ["进度 ≥ 80%", 2], ["进度 < 80%", 2]) +
-            "<b>专项工作进展情况</b>" +
-            progressRows() +
-            btn("✦ 批量导入超出验收上限 14%　查看依据 ›", jump(2), "ai")
-          );
-        case "趋势":
-          return (
-            title(
-              "代码量趋势　<small>云管平台研发部 · KLOC</small>",
-              btn(
-                period ? "11 月 ⇄" : "12 月 ⇄",
-                "period=1-period;render()",
-                "active",
-              ),
-            ) +
-            stats(
-              ["基线代码量", period ? 53 : 60],
-              ["当前代码量", period ? 86 : 105],
-              ["增幅", period ? "62.3%" : "75.0%"],
-            ) +
-            '<em>● 存量代码</em>　<span style="color:#9064da">● 新增代码</span>' +
-            chart()
-          );
-        case "交付":
-          return (
-            title("交付进展 / 需求", more) +
-            stats(["IR", 3], ["SR", 4], ["US", 6]) +
-            "<b>团队迭代　 /　交付完成度</b>" +
-            progressRows() +
-            btn("✦ 接口基线等待 2 小时 · 影响 2 项 US", jump(0), "ai")
-          );
-        case "计划":
-          return (
-            title(
-              "版本计划 / R27C10",
-              btn("变更记录", "historyPanel()", "link"),
-            ) +
-            stats(["当前迭代", "I4"], ["冻结日", "12/18"], ["阻塞项", "1"]) +
-            rows(
-              [
-                "12/16　接口基线确认",
-                "12/17　限流代码评审",
-                "12/17　压测复核",
-                "12/18　规则回归",
-              ],
-              ["等待", "待评审", "进行中", "待验证"],
+            .join(""),
+        );
+      }
+      function restore(i) {
+        db.muted = db.muted.filter((v) => v !== i);
+        save();
+        closeModal();
+        render();
+      }
+      function evidence(i) {
+        (db.lastViewed ??= {})[db.role] = i;
+        save();
+        const w = work[i];
+        modal(
+          w.ref + "　" + w.name,
+          `<div class="soft"><b>${headlines[db.role][i]}</b><p>${insight(i)}</p><small>优先依据　${roles[db.role]} 岗位关注范围 · ${w.plan} 12/${w.due} · ${w.gate}</small></div>
+ ${w.facts.map(([a, b]) => `<h3>${a}</h3><p>${b}</p>`).join("")}
+ ${w.dependencies.length ? "<h3>明确依赖</h3>" + w.dependencies.map((t) => tag(t + " · 等待基线")).join(" ") : ""}
+ <div class="line"></div><h3>关联事项</h3>${related(w).map(taskLine).join("")}
+ <div class="soft space"><b>建议</b><p>${w.next}</p></div><div class="flex">${btn("发起跟进", `prepare(${i})`, "primary")}${btn("带到对话", `fill('/依据 ${w.ref}')`, "outline")}</div>`,
+        );
+      }
+      function taskLine(t) {
+        return `<div class="topic row"><div class="grow"><b class="break">${esc(t.title)}</b><br><small>${t.id}　·　${people[t.owner]}　·　${t.due.slice(5)} 到期</small></div>${stateBadge(t)}${btn("查看 ›", `detail('${t.id}')`, "blue")}</div>`;
+      }
+      function stateBadge(t) {
+        return t.state < 2 && t.due < day
+          ? tag("已逾期", "warn")
+          : tag(status[t.state], ["grey", "", "ok", "grey"][t.state]);
+      }
+      function detail(id) {
+        const t = task(id);
+        modal(
+          id + "　/　" + t.type,
+          `<h2 class="break">${esc(t.title)}</h2><p>${stateBadge(t)}　${t.ref} · ${find(t.ref).name}</p>
+ <div class="soft space">发起人　${people[t.by]}　　责任人　${people[t.owner]}<br>到期日　${t.due}　　来源　${t.source === "agent" ? "今日对话" : t.source ? "手动创建" : t.type}</div>
+ ${t.note ? '<p class="break">' + esc(t.note) + "</p>" : ""}${attachments(t.files || [])}
+ ${btn("查看需求与验证依据", `evidence(${work.indexOf(find(t.ref))})`, "blue")}
+ <div class="line"></div><div class="flex">${t.owner === db.role && t.state < 2 ? btn(t.state ? "完成跟进" : "开始处理", `advance('${id}')`, "primary") : ""}${t.source && t.by === db.role && t.state === 0 ? btn("撤回跟进", `undo('${id}')`, "outline") : ""}</div>`,
+        );
+      }
+      function advance(id) {
+        const t = task(id);
+        if (t.owner !== db.role || t.state >= 2) return;
+        t.state++;
+        audit(id + " · " + status[t.state], id);
+        closeModal();
+        render();
+        notify("已更新 · " + status[t.state]);
+      }
+      function undo(id) {
+        const t = task(id);
+        if (!t.source || t.by !== db.role || t.state) return;
+        t.state = 3;
+        t.files = [];
+        audit(id + " · 已撤回", id);
+        closeModal();
+        render();
+        notify(id + " 已从看板撤回");
+      }
+      function storePanel() {
+        modal(
+          "安装应用",
+          `<h3>已固定</h3>${[1, 2, 3].map((i) => btn(icon(symbols[i]) + names[i], `go(${i})`, "ghost")).join(" ")}<div class="line"></div>${[4, 5].map((i) => `<div class="topic row"><span class="sym">${icon(symbols[i])}</span><div class="grow"><b>${names[i]}</b><p class="dim">${i === 4 ? "对照本版验证结果、验收条件和未覆盖场景。" : "追踪专项进度，查看负责人和到期节点。"}</p></div>${btn(db.apps.includes(i) ? "移除" : "安装", `toggleApp(${i})`, db.apps.includes(i) ? "outline" : "primary")}</div>`).join("")}<small>仅调整侧栏入口，不变更数据权限。</small>`,
+        );
+      }
+      function toggleApp(i) {
+        const added = !db.apps.includes(i);
+        db.apps = added ? [...db.apps, i] : db.apps.filter((k) => k !== i);
+        audit((added ? "安装" : "移除") + names[i]);
+        go(added ? i : 0);
+        notify(names[i] + (added ? " 已安装" : " 已移除"));
+      }
+      function records() {
+        modal(
+          "操作记录",
+          db.events
+            .map(
+              (e) =>
+                `<div class="topic row"><div class="grow"><b>${esc(e.text)}</b><br><small>${people[e.role]} · ${roles[e.role]} · ${e.time}</small></div>${e.id ? btn("查看", `detail('${e.id}')`, "blue") : ""}</div>`,
             )
-          );
-        case "资产":
-          return (
-            title("设计资产", more) +
-            stats(["场景", 87], ["用例", 118], ["功能", 3892]) +
-            "<b>设计基线与变更</b>" +
-            rows(
-              [
-                "接口契约 v1.3 → 需求 v1.4",
-                "限流额度定义",
-                "性能验收口径",
-                "重试时序",
-              ],
-              ["冲突", "评审中", "已基线", "待交接"],
+            .join("") || "<p>暂无操作</p>",
+        );
+      }
+      function permissions() {
+        modal(
+          "数据与授权",
+          `<h3>当前身份　${scope()}</h3><p>云管平台研发组　/　R27C10</p>
+ <div class="soft space"><b>可读取</b><p>本人待办与发起记录、团队共享事项、版本计划、需求基线、关联验证记录。</p><b>需要本次授权</b><p>创建一条团队跟进，包含你选择的附件。不可代为审批、合入、改变版本或需求状态。</p></div>
+ <h3>数据连接</h3><p>本机工作区 · ${durable ? "保存在当前浏览器" : "仅当前会话"}。未连接企业数据源与 AgentSpace。</p><p>常用命令由本地规则执行，不发送模型请求。切换角色会清除未提交的授权。</p>${btn("查看操作记录", "records()", "blue")}${btn("重置本机工作区", "resetAsk()", "outline")}`,
+        );
+      }
+      function resetAsk() {
+        modal(
+          "重置本机工作区",
+          btn("确认清空本机新增事项、附件与记录", "resetAll()", "outline"),
+        );
+      }
+      function resetAll() {
+        db = fresh();
+        save();
+        files = [];
+        serial++;
+        reading = false;
+        proposal = null;
+        draft = "";
+        go(0);
+      }
+      function searchPanel() {
+        modal(
+          "搜索工作区",
+          '<input class="search" id="s" placeholder="输入事项编号、关键词、责任人" oninput="doSearch()"><div id="hits"></div>',
+        );
+        doSearch();
+        $("s").focus();
+      }
+      function doSearch() {
+        const q = $("s").value.trim().toLowerCase();
+        $("hits").innerHTML =
+          work
+            .map((w, i) =>
+              JSON.stringify(w).toLowerCase().includes(q)
+                ? btn(w.ref + "　" + w.name, `evidence(${i})`, "blue")
+                : "",
             )
-          );
-        case "版本需求":
-          return (
-            title("版本需求", btn("导出 CSV", "csv()", "link")) +
-            stats(["IR", 3], ["SR", 4], ["AR", 5]) +
-            grid(
-              ["需求名称", "需求编码", "责任人", "分解", "状态"],
-              ids.map((i) => [
-                labels[i],
-                tasks[i].ref,
-                ["林澈", "许宁", "苏杭", "周远"][i],
-                ["2 US", "1 US", "1 US", "1 US"][i],
-                tag(["待澄清", "评审中", "开发中", "已完成"][i], i),
-              ]),
-            )
-          );
-        case "导航":
-          return (
-            title("QA 导航 / 风险节点", more) +
-            stats(["回归失败", 1], ["待验证", 2], ["性能偏差", 1]) +
-            rows(
-              [
-                "转测 · 旧模板兼容",
-                "评审 · 限流验证",
-                "验收 · 导入性能",
-                "回归 · 幂等性",
-              ],
-              ["阻塞", "缺用例", "未达标", "待执行"],
-            )
-          );
-        case "报告":
-          return (
-            title("数字化报告", btn("质量应用", "apps()", "link")) +
-            stats(["待复核", 2], ["草稿", 2]) +
-            rows(
-              ["兼容性回归报告", "并发测试方案", "性能专项报告", "重试用例集"],
-              ["待复核", "草稿", "待复核", "草稿"],
-            )
-          );
-        case "代码":
-          return (
-            title("代码检视 / 构建", more) +
-            stats(["待检视", 1], ["开发中", 1], ["待合入", 0]) +
-            rows(
-              [
-                "US-101 · 枚举解析",
-                "MR !248 · 租户隔离",
-                "US-107 · 写入优化",
-                "US-108 · 同步重试",
-              ],
-              ["未开始", "待检视", "开发中", "已合入"],
-            )
-          );
-        case "验证":
-          return (
-            title("测试与验证", btn("质量明细", "quality()", "link")) +
-            rows(
-              [
-                "TC-017 · 级别映射",
-                "UT-106 · 租户隔离",
-                "PERF-07 · 2 万条",
-                "TC-108 · 重复请求",
-              ],
-              ["6 / 7", "2 / 3", "34.2 秒", "待回归"],
-            )
-          );
-        case "协作":
-          return (
-            title(
-              "跨角色协作 / 交付依赖",
-              btn("交接收件箱", "inbox()", "link"),
-            ) +
-            grid(
-              ["工作事项", "关联对象", "责任岗位", "当前影响", "我的跟进"],
-              ids.map((i) => [
-                tasks[i].name,
-                sources[i],
-                tasks[i].owner,
-                ["阻塞 2 US", "缺并发用例", "超出 14%", "需回归"][i],
-                tag(done(i) ? "已跟进" : "待跟进", done(i) ? 3 : 2),
-              ]),
-            )
-          );
-        case "动态":
-          return (
-            title("工作动态", btn("全部 ›", "historyPanel()", "link")) +
+            .join("") +
+            all()
+              .filter((t) =>
+                [t.id, t.title, t.type, t.ref, people[t.owner]]
+                  .join(" ")
+                  .toLowerCase()
+                  .includes(q),
+              )
+              .map(taskLine)
+              .join("") || "没有匹配事项";
+      }
+      const commandDefs = [
+        ["/待办", "查询我的待办与逾期事项"],
+        ["/风险", "核对版本风险和依据"],
+        ["/跟进", "创建一条跟进并关联需求"],
+        ["/依据", "查看需求、设计和测试记录"],
+        ["/附件", "从附件提取待办并起草跟进"],
+        ["/周报", "汇总团队进展，导出报告"],
+      ];
+      const samples = [
+        "/跟进 SR-021 请许宁明天前确认旧模板映射并同步开发与测试",
+        "/跟进 SR-024 请陈露明天前补充双实例共享额度验证",
+        "/跟进 SR-025 请秦川明天前对比校验与写入耗时",
+        "/跟进 SR-026 请林澈明天前归档重试验证结果",
+      ];
+      function prepare(i) {
+        fill(samples[i]);
+      }
+      function fill(s) {
+        if (proposal) {
+          closeModal();
+          if (page) go(0);
+          notify("请先确认或取消当前授权");
+          $("titleInput").focus();
+          return;
+        }
+        menuItems = [];
+        closeModal();
+        if (page) go(0);
+        draft = s;
+        $("prompt").value = s;
+        $("prompt").focus();
+        $("commands").innerHTML = "";
+        $("prompt").scrollIntoView({ block: "center" });
+      }
+      function commands() {
+        const q = draft.trimStart();
+        menuIndex = 0;
+        menuItems =
+          q.startsWith("/") && !q.includes(" ")
+            ? commandDefs.filter(([c]) => c.startsWith(q))
+            : [];
+        showMenu();
+      }
+      function showMenu() {
+        $("commands").innerHTML = menuItems
+          .map(([c, desc], k) =>
             btn(
-              "↻　继续工作　" + tasks[state.last].name + "　›",
-              jump(state.last, 0),
-              "ai",
-            ) +
-            state.log
-              .slice(0, 2)
-              .map((s) => '<div class="log">' + esc(s) + "</div>")
-              .join("") +
-            ids
-              .map((i) =>
-                line(
-                  tasks[i].change,
-                  "<time>" + tasks[i].time + "</time>",
-                  jump(i),
+              "<b>" + c + "</b>" + desc,
+              `choose(${k})`,
+              k === menuIndex ? "on" : "",
+            ),
+          )
+          .join("");
+      }
+      function choose(k) {
+        const c = menuItems[k][0];
+        menuItems = [];
+        fill(c === "/跟进" ? samples[0] : c === "/依据" ? "/依据 SR-021" : c);
+      }
+      function keyDown(e) {
+        if (e.isComposing) return;
+        if (e.key === "Escape") {
+          menuItems = [];
+          showMenu();
+        }
+        if (menuItems.length && ["ArrowDown", "ArrowUp"].includes(e.key)) {
+          e.preventDefault();
+          menuIndex =
+            (menuIndex + (e.key === "ArrowUp" ? -1 : 1) + menuItems.length) %
+            menuItems.length;
+          showMenu();
+        }
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          if (menuItems.length && draft.trim() !== menuItems[menuIndex][0])
+            choose(menuIndex);
+          else send();
+        }
+      }
+      function composer() {
+        return `<div class="composer"><div class="inner"><div class="files flex" id="attached">${filePills()}</div>
+<textarea id="prompt" rows="2" maxlength="650" onkeydown="keyDown(event)" oninput="draft=this.value;commands()" placeholder="问问白小泽，或输入 / 快速查待办、看风险、发起跟进…">${esc(draft)}</textarea>
+<div class="toolbox row">${btn(icon("paper") + "附件", "$('upload').click()")}<input hidden type="file" id="upload" multiple accept=".txt,.md,.csv,.png,.jpg,.jpeg,.pdf" onchange="attach(this)">${btn("/　命令", "fill('/');commands()")}${btn(icon("lock") + "本团队 · R27C10", "permissions()", "dim")}<span class="push dim desktop">Enter 发送</span><button class="send" aria-label="发送" onclick="send()">${icon("up")}</button></div></div><div id="commands"></div></div>
+ <div class="pills flex">${btn(icon("today") + "试一试：跟进接口基线", "prepare(0)")}${btn("查我的待办", "quick('/待办')")}${btn("看版本风险", "quick('/风险')")}${btn("生成团队周报", "quick('/周报')")}</div>`;
+      }
+      function filePills() {
+        return (
+          files
+            .map((f, i) =>
+              btn(esc(f.name) + " ×", `removeFile(${i})`, "ghost clip"),
+            )
+            .join("") + (reading ? "<small>读取中…</small>" : "")
+        );
+      }
+      function removeFile(i) {
+        files.splice(i, 1);
+        $("attached").innerHTML = filePills();
+      }
+      async function attach(input) {
+        if (reading) return;
+        const list = [...input.files];
+        input.value = "";
+        if (
+          files.length + list.length > 3 ||
+          list.some(
+            (f) =>
+              f.size > 450000 ||
+              !/[.](txt|md|csv|png|jpg|jpeg|pdf)$/i.test(f.name),
+          )
+        )
+          return notify(
+            "最多 3 个附件，每个不超过 450 KB，支持 TXT、MD、CSV、图片和 PDF",
+          );
+        const token = ++serial;
+        reading = true;
+        $("attached").innerHTML = filePills();
+        try {
+          for (const f of list) {
+            const data = await new Promise((ok, no) => {
+              const fr = new FileReader();
+              fr.onload = () => ok(fr.result.split(",")[1]);
+              fr.onerror = no;
+              fr.readAsDataURL(f);
+            });
+            const text = /[.](md|txt|csv)$/i.test(f.name)
+              ? (await f.text()).slice(0, 12000)
+              : "";
+            if (token !== serial) return;
+            files.push({ name: f.name, data, text });
+          }
+        } catch {
+          notify("附件读取失败，请重选");
+        } finally {
+          if (token === serial) {
+            reading = false;
+            if ($("attached")) $("attached").innerHTML = filePills();
+          }
+        }
+      }
+      function attachments(list) {
+        return list
+          .map(
+            (f) =>
+              `<p><a download="${esc(f.name)}" href="data:application/octet-stream;base64,${f.data}">${icon("paper")} ${esc(f.name)}</a></p>`,
+          )
+          .join("");
+      }
+
+      function today() {
+        const messages = db.thread.filter((x) => x.role === db.role);
+        const ids = priorities().filter(
+          (i) => !db.muted.includes(i) && work[i].gate !== "待归档",
+        );
+        const late = mine().filter((t) => t.due < day).length;
+        $("main").innerHTML =
+          `<div class="spread greeting"><div class="row"><span class="spark">${icon("today")}</span><div><h1>${messages.length || proposal ? "与白小泽协作" : people[db.role] + "，今天先处理什么？"}</h1><p>${messages.length ? "当前范围 · 云管平台研发组 / R27C10" : `12 月 16 日　星期三　 ·　 ${mine().length} 项待处理${late ? "，其中 " + late + " 项逾期" : ""}　 ·　 距版本冻结 2 天`}</p></div></div>${messages.length && !proposal ? btn("新对话", "clearChat()", "outline") : btn("我的待办　" + mine().length + " ›", "go(1)", "outline")}</div>
+ <div class="chat">${messages.slice(-4).map(reply).join("")}${proposal ? preview() : ""}</div>
+ ${proposal ? "" : composer()}
+ <div class="spread groupTitle"><div class="row"><h2>优先关注</h2>${tag(roles[db.role])}</div><div class="row">${db.muted.length ? btn("稍后 " + db.muted.length, "later()", "blue") : ""}${btn("筛选依据", "reasons()", "dim")}</div></div>
+ <div class="panel">${
+   ids
+     .slice(0, 2)
+     .map((i) => topic(i))
+     .join("") || '<div class="empty">当前关注已移到稍后</div>'
+ }<div class="spread subtle"><small>版本计划　·　需求交付　·　质量记录</small>${btn("全部风险 ›", "go(3)", "blue")}</div></div>
+ <div class="spread groupTitle"><h2>接着上次做</h2>${btn("操作记录 ›", "records()", "dim")}</div><div class="panel">${recent()}</div>`;
+      }
+      function recent() {
+        const e = db.events.find(
+          (x) => x.role === db.role && x.id && task(x.id)?.state < 3,
+        );
+        if (e) return taskLine(task(e.id));
+        const i = db.lastViewed?.[db.role] ?? rank[db.role][1],
+          w = work[i];
+        return `<div class="topic row"><span class="sym">${icon("file")}</span><div class="grow"><b>${w.ref}　${w.name}</b><div class="dim">上次查看 · ${w.facts[1][0]}　｜　${w.facts[2][1]}</div></div>${btn("继续查看 ›", `evidence(${i})`, "blue")}</div>`;
+      }
+      function priority(i) {
+        const w = work[i],
+          assigned = related(w).filter(
+            (t) => t.owner === db.role && t.state < 2,
+          );
+        const factors = [
+          ["岗位相关性", (4 - rank[db.role].indexOf(i)) * 4],
+          ["本人待办", assigned.length ? 3 : 0],
+          ["本人逾期", assigned.some((t) => t.due < day) ? 6 : 0],
+          ["明确依赖", Math.min(w.dependencies.length, 2)],
+          ["超出验收上限", w.actual > w.target ? 2 : 0],
+          [
+            "跟进已发起",
+            related(w).some((t) => t.source && t.state < 2) ? -4 : 0,
+          ],
+        ];
+        return {
+          value: factors.reduce((a, b) => a + b[1], 0),
+          reason: factors
+            .filter((x) => x[1])
+            .map((x) => x[0])
+            .join(" · "),
+        };
+      }
+      function priorities() {
+        return [...rank[db.role]].sort(
+          (a, b) => priority(b).value - priority(a).value,
+        );
+      }
+      function reasons() {
+        modal(
+          "优先关注的筛选依据",
+          `<p>当前岗位：${roles[db.role]}。按岗位相关性、本人待办及逾期、明确依赖与验收偏差排序。已发起跟进的事项降低优先级，优先显示前两项。</p><div class="soft space">${["交付依赖 → 性能门槛 → 验证缺口", "契约冲突 → 需求覆盖 → 验收条件", "待检视代码 → 性能偏差 → 兼容问题", "失败用例 → 缺失用例 → 复测", "质量偏差 → 兼容风险 → 覆盖缺口"][db.role]}</div><p>依赖来自需求关联；逾期按未完成事项与 12 月 16 日比较；超限按实测耗时与验收上限比较。跟进完成后仍以原平台记录判断风险。</p>${priorities()
+            .filter((i) => work[i].gate !== "待归档")
+            .map(
+              (i) =>
+                "<h3>" +
+                work[i].name +
+                "</h3><p>" +
+                priority(i).reason +
+                "</p>",
+            )
+            .join("")}<small>本地规则 · 不调用大模型</small>`,
+        );
+      }
+      function clearChat() {
+        db.thread = db.thread.filter((m) => m.role !== db.role);
+        proposal = null;
+        draft = "";
+        files = [];
+        serial++;
+        reading = false;
+        save();
+        render();
+      }
+      function quick(s) {
+        if (proposal) return fill(s);
+        if (files.length || draft) {
+          fill(s);
+          return;
+        }
+        draft = s;
+        send();
+      }
+      function logMessage(m) {
+        db.thread.push({ ...m, role: db.role });
+        db.thread = db.thread.slice(-32);
+        save();
+      }
+      function chatEnd() {
+        render();
+        const el = document.querySelector(".chat>div:last-child");
+        if (el) el.scrollIntoView({ block: "nearest" });
+      }
+      function send() {
+        const q = draft.trim();
+        if (reading) return notify("附件读取中");
+        if (!q) return notify("请输入指令，或键入 / 选择");
+        if (proposal) return;
+        menuItems = [];
+        draft = "";
+        const readFile = q.startsWith("/附件"),
+          lines = readFile
+            ? files
+                .flatMap((f) => f.text.split(/\r?\n/))
+                .map((x) => x.trim())
+                .filter(Boolean)
+            : [],
+          todo =
+            lines.find((s) => /^(待办|TODO|[-*] \[ \])/i.test(s)) || lines[0];
+        const source = readFile ? todo || "" : q,
+          ref = source.match(/SR-\d+/i)?.[0].toUpperCase(),
+          w = find(ref);
+        let m = { q, kind: "help" };
+        if (readFile && !todo) {
+          m.kind = "noText";
+        } else if (
+          readFile ||
+          /^\/跟进|发起跟进|创建(一条)?(任务|跟进)|^请.{1,12}(确认|处理|复核)/.test(
+            q,
+          )
+        ) {
+          if (ref && !w) {
+            m.kind = "badRef";
+          } else {
+            const owner = people.findIndex((n) => source.includes(n));
+            const text = source
+              .replace(
+                /^(\/跟进|发起跟进|创建(一条)?(任务|跟进)|待办[:：]?\s*|TODO[:：]?|[-*] \[ \])/i,
+                "",
+              )
+              .replace(/SR-\d+/i, "")
+              .trim()
+              .replace(/^请/, "")
+              .replace(people[owner] || "", "")
+              .replace(/(今天|明天|后天)前?/, "")
+              .trim();
+            proposal = {
+              q,
+              ref: w?.ref || "",
+              title: text.slice(0, 100),
+              owner,
+              due: source.includes("后天")
+                ? freeze
+                : source.includes("今天")
+                  ? day
+                  : "2026-12-17",
+              files: files.slice(),
+              role: db.role,
+              note: w ? w.next : "",
+              readFile,
+              initial: w?.ref,
+            };
+            files = [];
+            chatEnd();
+            return;
+          }
+        } else if (/待办|待处理/.test(q)) m.kind = "mine";
+        else if (/风险|阻塞|逾期|版本/.test(q)) m.kind = "risk";
+        else if (/周报|总结/.test(q)) {
+          m.kind = "report";
+          m.text = report();
+        } else if (w) {
+          m.kind = "facts";
+          m.i = work.indexOf(w);
+        } else if (ref) m.kind = "badRef";
+        logMessage(m);
+        chatEnd();
+      }
+      function report() {
+        return [
+          "云管平台研发组　R27C10　截至 12 月 16 日",
+          "本版事项 " +
+            all().length +
+            " 项，已完成 " +
+            all().filter((t) => t.state === 2).length +
+            " 项。未完成事项中逾期 " +
+            openTasks().filter((t) => t.due < day).length +
+            " 项。",
+          "",
+          ...work.map(
+            (w) =>
+              w.ref +
+              " " +
+              w.name +
+              " · " +
+              w.rate +
+              "% · " +
+              w.gate +
+              "\n" +
+              w.next +
+              "\n待处理：" +
+              (related(w)
+                .filter((t) => t.state < 2)
+                .map((t) => t.id + " " + people[t.owner] + " " + t.title)
+                .join("；") || "无"),
+          ),
+        ].join("\n");
+      }
+      function downloadReport(k) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([db.thread[k].text], { type: "text/plain;charset=utf-8" }),
+        );
+        a.download = "R27C10-团队周报.txt";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+      function reply(m) {
+        const t = m.id ? task(m.id) : null;
+        let html = "";
+        switch (m.kind) {
+          case "mine":
+            html =
+              "<b>个人看板 · 当前 " +
+              mine().length +
+              " 项待处理</b>" +
+              mine().map(taskLine).join("") +
+              btn("进入个人看板", "go(1)", "blue");
+            break;
+          case "risk":
+            html =
+              "<b>版本计划 · 交付依赖与质量风险</b>" +
+              [0, 1, 2].map((i) => topic(i, true)).join("") +
+              btn("版本看板 ›", "go(3)", "blue");
+            break;
+          case "report":
+            html =
+              '<h3>团队周报已生成</h3><div class="soft break">' +
+              esc(m.text) +
+              "</div>" +
+              btn(
+                "下载周报",
+                `downloadReport(${db.thread.indexOf(m)})`,
+                "ghost",
+              );
+            break;
+          case "facts":
+            html =
+              topic(m.i, true) +
+              work[m.i].facts
+                .map(([a, b]) => "<p><b>" + a + "</b>　" + b + "</p>")
+                .join("");
+            break;
+          case "created":
+            html = `<h2>${t.state === 3 ? "跟进已撤回" : "已创建跟进 " + t.id}</h2><p class="break">${esc(t.title)}</p><div class="soft"><b class="tick">✓　已读取 ${t.ref} 的需求与版本信息</b><br>✓　已使用一次授权 · ${t.id} · 责任人 ${people[t.owner]} · ${t.due} 到期<br>✓　个人发起记录、团队分工及版本关联已更新</div>
+ <div class="flex">${stateBadge(t)}${btn("查看回执", `detail('${t.id}')`, "blue")}${t.state === 3 ? "" : btn("我发起的", "go(1,1)", "ghost") + btn("团队分工", `go(2,0,'${t.id}')`, "ghost") + btn("版本关联", `go(3,0,'${t.ref}')`, "ghost")}${t.state === 0 ? btn("撤回", `undo('${t.id}')`, "dim") : ""}</div>`;
+            break;
+          case "cancel":
+            html = "已取消本次授权，未创建任务。";
+            break;
+          case "badRef":
+            html = "未找到可访问的需求编号。请先确认版本与编号。";
+            break;
+          case "noText":
+            html =
+              "请附加 TXT、MD 或 CSV 文件。优先提取第一条“待办”或 TODO，图片与 PDF 仅作为附件。";
+            break;
+          default:
+            html =
+              "这条请求需要接入 AgentSpace 后才能处理。当前可直接查询待办、版本风险和需求依据，或创建跟进、提取附件待办、生成周报。";
+        }
+        return `<div class="me break">${esc(m.q)}</div><div class="reply"><b class="blue">✦　白小泽</b>　<small>行云 · ${["created", "cancel"].includes(m.kind) ? "操作回执" : "本地能力"}</small><div style="margin-top:9px">${html}</div></div>`;
+      }
+      function fields(p) {
+        return `<div class="stack space"><label class="field">跟进事项<input id="titleInput" required maxlength="100" placeholder="填写要跟进的事项" value="${esc(p.title)}"></label>
+ <div class="flex"><label class="field">关联需求<select id="reference" required><option value="">选择需求</option>${work.map((w) => `<option ${p.ref === w.ref ? "selected" : ""} value="${w.ref}">${w.ref} · ${w.name}</option>`).join("")}</select></label>
+ <label class="field">责任人<select id="owner" required><option value="">请选择</option>${people.map((n, i) => `<option ${p.owner === i ? "selected" : ""} value="${i}">${n} · ${roles[i]}</option>`).join("")}</select></label>
+ <label class="field">截止日期<input id="due" type="date" min="${day}" required value="${p.due}"></label></div>
+ <label class="field">补充信息<textarea id="note" rows="2" maxlength="800">${esc(p.note)}</textarea></label></div>`;
+      }
+      function rememberProposal(e) {
+        if (!proposal) return;
+        const ref = $("reference").value;
+        if (ref !== proposal.ref) {
+          $("note").value = find(ref)?.next || "";
+          $("matched").textContent = ref
+            ? "已匹配 " + ref + " · " + find(ref).name
+            : "请选择关联需求";
+        }
+        Object.assign(proposal, {
+          ref,
+          owner: $("owner").value === "" ? -1 : +$("owner").value,
+          title: $("titleInput").value,
+          due: $("due").value,
+          note: $("note").value,
+        });
+      }
+      function preview() {
+        const p = proposal;
+        return `<div class="me break">${esc(p.q)}</div><div class="reply"><b class="blue">✦　白小泽</b>　${tag("等待你的授权", "warn")}
+ <h2>${p.readFile ? "已提取附件中的一项工作" : "准备创建一条跟进"}</h2>
+ <p id="matched">${p.ref ? "已匹配 " + p.ref + " · " + find(p.ref).name + "，请核对责任人和截止时间。" : "请选择关联需求，并核对以下信息。"}</p>
+ <form oninput="rememberProposal(event)" onsubmit="commitTask(event,true)">${fields(p)}
+ ${attachments(p.files)}
+ <div class="soft">${icon("lock")}　<b>白小泽申请授权</b><br>仅本次 · 创建 1 条团队可见的跟进${p.files.length ? "，附带 " + p.files.length + " 个文件" : ""}。不修改需求、审批或版本状态。</div>
+ <p class="blue" id="error"></p><div class="flex"><button class="primary">仅本次授权并创建</button>${btn("取消", "cancelProposal()", "outline")}</div></form></div>`;
+      }
+      function cancelProposal() {
+        files = proposal.files;
+        logMessage({ kind: "cancel", q: proposal.q });
+        proposal = null;
+        chatEnd();
+      }
+      function manually() {
+        modal(
+          "新建跟进",
+          `<form onsubmit="commitTask(event,false)">${fields({ owner: db.role, due: "2026-12-17" })}<p id="error" class="blue"></p><button class="primary">创建跟进</button></form>`,
+        );
+      }
+      function commitTask(e, agent) {
+        e.preventDefault();
+        if (agent && (!proposal || proposal.role !== db.role)) return;
+        const title = $("titleInput").value.trim(),
+          ref = $("reference").value,
+          owner = +$("owner").value,
+          due = $("due").value,
+          note = $("note").value;
+        if (!title || !find(ref) || !people[owner] || due < day) {
+          $("error").textContent = "请核对事项名称、需求、负责人和日期。";
+          return;
+        }
+        if (
+          openTasks().some(
+            (t) => t.title === title && t.ref === ref && t.owner === owner,
+          )
+        ) {
+          $("error").textContent = "已有相同未完成事项，请勿重复创建。";
+          return;
+        }
+        const id = "W-" + ++db.seq,
+          t = {
+            id,
+            title,
+            ref,
+            owner,
+            due,
+            note,
+            files: agent ? proposal.files : [],
+            type: "weTask",
+            source: agent ? "agent" : "manual",
+            state: 0,
+            by: db.role,
+          };
+        db.tasks.unshift(t);
+        if (JSON.stringify(db).length > 3600000) {
+          db.tasks.shift();
+          db.seq--;
+          $("error").textContent =
+            "本地工作区空间不足。请减少附件大小或清理数据。";
+          return;
+        }
+        if (agent) {
+          logMessage({ kind: "created", q: proposal.q, id });
+          proposal = null;
+        }
+        audit(
+          id + " · " + (agent ? "单次授权" : "手动") + "创建跟进 · " + ref,
+          id,
+        );
+        if (agent) chatEnd();
+        else go(1, 1);
+        if (!durable) notify("已保存在当前会话，浏览器存储不可用或空间不足");
+      }
+
+      function metrics(entries) {
+        return (
+          '<div class="metrics panel">' +
+          entries
+            .map(
+              ([l, n]) =>
+                `<div><small>${l}</small><span class="number">${n}</span></div>`,
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      function table(head, rows) {
+        return `<div class="panel tableWrap"><table><thead><tr>${head.map((h) => "<th>" + h + "</th>").join("")}</tr></thead><tbody>${rows.map((cells) => "<tr>" + cells.map((c) => "<td>" + c + "</td>").join("") + "</tr>").join("")}</tbody></table>${rows.length ? "" : '<div class="empty">没有匹配的记录</div>'}</div>`;
+      }
+      function boards() {
+        const sets = [
+          mine(),
+          all().filter((t) => t.by === db.role),
+          all().filter((t) => t.owner === db.role && t.state === 2),
+        ];
+        const personal = page === 1;
+        const controls = personal
+          ? ["待我处理", "我发起的", "我已完成"]
+              .map((s, i) =>
+                btn(
+                  s + " " + sets[i].length,
+                  `go(1,${i})`,
+                  tab === i ? "on" : "",
                 ),
               )
               .join("")
-          );
+          : page === 2
+            ? ["全部事项", "按成员", "未完成"]
+                .map((s, i) => btn(s, `go(2,${i})`, tab === i ? "on" : ""))
+                .join("")
+            : "";
+        const summary = personal
+          ? [
+              ["待我处理", mine().length],
+              ["已逾期", mine().filter((t) => t.due < day).length],
+              ["我发起的", sets[1].length],
+              ["我已完成", sets[2].length],
+            ]
+          : page === 2
+            ? [
+                ["团队成员", people.length],
+                ["待处理", all().filter((t) => !t.state).length],
+                ["进行中", all().filter((t) => t.state === 1).length],
+                ["已完成", all().filter((t) => t.state === 2).length],
+              ]
+            : [
+                ["版本冻结", "12 / 18"],
+                ["需求数", work.length],
+                ["受阻开发项", work.flatMap((w) => w.dependencies).length],
+                ["关联未完成事项", openTasks().length],
+              ];
+        const sub = [
+          "",
+          "本人负责及发起的事项",
+          "云管平台研发组 · 5 人",
+          "R27C10 · 迭代 4 · 回归与发布",
+          "R27C10 · 验收条件与测试结果",
+          "R27C10 · 专项工作进展",
+        ][page];
+        $("main").innerHTML =
+          `<div class="spread"><div><h1>${names[page]}</h1><p class="dim">${sub}</p></div>${page < 3 ? btn("＋ 新建跟进", "manually()", "primary") : page === 3 ? btn("查看风险", "go(0);quick('/风险')", "primary") : btn("管理应用", "storePanel()", "outline")}</div>
+ ${page < 4 ? metrics(summary) : ""}
+ <div class="spread space"><div class="tabs">${controls || "<b>关联需求</b>"}</div><input class="search" style="max-width:255px" placeholder="搜索编号、标题、责任人" value="${esc(filter)}" oninput="filter=this.value;dataView()"></div><div id="data"></div>`;
+        dataView();
       }
-    }
-
-    const incoming = () => state.mail.filter((x) => x.to === r && !x.seen);
-    let brief = false;
-    const effort = [
-      [10, 15, 20, 5],
-      [5, 10, 15, 10],
-      [20, 10, 5, 15],
-      [10, 20, 15, 5],
-      [15, 20, 10, 5],
-    ];
-    const reason = [
-      ["兼容回归失败，已影响两个开发项", "实测超过验收上限，优先核查性能偏差"],
-      ["两项开发正在等待同一决策", "性能偏差可能影响冻结前复测"],
-      ["已通过的需求与设计契约不一致", "共享额度口径会影响实现和测试"],
-      ["代码已合入，异常路径尚未验证", "失败用例需要核查预期"],
-      ["合入前需要验证跨实例共享额度", "旧模板的解析规则仍需澄清"],
-    ];
-    function priorityItems() {
-      const eligible = pending().filter(
-        (i) => !state.later[r]?.includes(i) && (!brief || effort[r][i] <= 10),
-      );
-      return [
-        ...new Set([
-          ...(state.boost[r] || []).filter((i) => eligible.includes(i)),
-          ...eligible.filter((i) => brief || order[r].indexOf(i) < 2),
-        ]),
-      ].slice(0, 2);
-    }
-    function whyNow() {
-      modal(
-        "为什么优先看这些工作？",
-        priorityItems()
-          .map((i) => {
-            const rank = order[r].indexOf(i);
-            return (
-              '<div class="box"><b>' +
-              actions[r][i] +
-              "</b><p>" +
-              (state.boost[r]?.includes(i)
-                ? "你已主动关注。"
-                : rank < 2
-                  ? reason[r][rank === 0 ? (r === 0 ? 1 : 0) : r === 0 ? 0 : 1]
-                  : shortImpact[i]) +
-              "</p><p>" +
-              tasks[i].ref +
-              " · " +
-              groups[r][i] +
-              " · 预计 " +
-              effort[r][i] +
-              " 分钟</p>" +
-              btn("查看原始依据", jump(i), "link") +
-              btn("移到稍后", "closePanel();snooze(" + i + ")", "secondary") +
-              "</div>"
-            );
-          })
-          .join("") +
-          '<p class="space">' +
-          (brief
-            ? "只优先显示预计 10 分钟内可处理的事项。"
-            : "优先展示与当前岗位相关的交付阻塞或验证缺口。") +
-          " 时间为本次人工判断或交接的估计，不含 Agent 执行时间。</p>",
-      );
-    }
-    function changeBudget(v) {
-      brief = v;
-      chosen = null;
-      expanded = false;
-      render();
-    }
-    let boardView = false,
-      chosen = null,
-      expanded = false;
-    const focusTitles = [
-      "旧模板导入失败，兼容范围还没对齐",
-      "单实例验证通过，跨实例限流仍待确认",
-      "批量导入从达标变为超时",
-      "同步重试已合入，还差一次异常回归",
-    ];
-    const shortImpact = [
-      "需求与契约不一致，影响 2 项开发",
-      "共享额度缺一项关键验证",
-      "2 万条导入超出上限 4.2 秒",
-      "重试可能重复写入同一规则",
-    ];
-    const context = [
-      [
-        "先确认旧模板的影响范围，再判断是否纳入本轮质量专项。",
-        "先查清共享额度是否得到验证，再评估剩余风险。",
-        "同等数据量下，耗时增加 5.6 秒。已超过验收上限 14%，本轮性能目标有风险。",
-        "核对重复写入风险是否纳入发布前的回归范围。",
-      ],
-      [
-        "接口基线已等待 2 小时，US-101 和 US-102 都在等同一个决定。确认一次即可让两个开发项继续。",
-        "代码已待审，缺少并发验证结论。先安排验证责任人，避免合入后返工。",
-        "先协调同环境复测，再决定是否调整本轮交付安排。",
-        "代码已合入。测试负责人需要拿到异常场景，才能准备回归。",
-      ],
-      [
-        "需求已要求兼容旧模板，接口契约却只定义了标准级别。需要明确旧值如何映射。",
-        "设计需要明确限额按租户共享，避免实现人员按实例分别计数。",
-        "需要明确验收数据量和计时起止点，避免不同轮次的结果无法比较。",
-        "需要明确重复请求以哪个版本为准，给测试一个可判定的预期。",
-      ],
-      [
-        "先区分预期错误和实现错误，再确定失败用例的回归范围。",
-        "现有用例只证明单实例正确，仍需覆盖跨实例竞争。",
-        "本次实测不达标。复测前需要保留环境、输入和阶段耗时。",
-        "常规用例已通过，但服务端写入成功、响应丢失时的重试还未验证。",
-      ],
-      [
-        "旧值解析返回空。先对齐兼容规则，避免把未确认的口径写进代码。",
-        "MR !248 已通过两项验证。合入前还要确认两个实例能否共用同一份租户额度。",
-        "解析耗时已排除，下一步定位校验和写入分别增加了多少耗时。",
-        "核查重试是否复用同一请求标识，避免多次落库。",
-      ],
-    ];
-    const nextStep = [
-      [
-        "请 SE 确认旧值映射，再由 QA 复测旧模板。",
-        "请 QA 补充双实例验证，再核查共享计数。",
-        "先比较校验和写入耗时。现有报告还不能证明逐条校验就是原因。",
-        "把响应丢失场景交给 QA，关注重复写入。",
-      ],
-      [
-        "将需求与契约的差异一并交给 SE，明确旧模板能否直接导入。",
-        "请 QA 复核测试设计，开发同步核对额度共享机制。",
-        "把两次结果交给开发，补充分段耗时。",
-        "向 QA 交接重试时序、历史用例和验收条件。",
-      ],
-      [
-        "建议在入口把历史值映射到标准枚举，并补充未知值的处理规则。",
-        "写明每个租户所有实例合计每秒 100 次，作为实现与测试的共同依据。",
-        "在验收条件里补齐数据量、环境与耗时上限。",
-        "补充同一规则重复到达及旧版本晚到时的预期。",
-      ],
-      [
-        "保留旧模板输入和实际空值，向 SE 核对映射规则。",
-        "让两个实例在同一秒各发 60 次，验证合计只接受 100 次。",
-        "沿用前次环境重新采样，分别记录校验和写入耗时。",
-        "模拟服务端成功写入后响应丢失，验证两次重试后仍只有一条最新记录。",
-      ],
-      [
-        "对照接口契约列出未覆盖的历史枚举，交 SE 确认。",
-        "检查计数键是否跨实例共享，补充并发边界用例。",
-        "比较相同数据下的写入批次与校验开销，暂缓改动批次大小。",
-        "核对请求幂等键和版本比较逻辑，再交给 QA 回归。",
-      ],
-    ];
-    const matrix = [
-      [
-        ["需求 v1.4", "旧模板应可直接导入", "已通过"],
-        ["契约 v1.3", "只定义了标准枚举", "缺少映射"],
-        ["TC-017", "期望 CRITICAL，实际 null", "1 项失败"],
-      ],
-      [
-        ["租户额度", "每秒 100 次，所有实例共享", "SR-024"],
-        ["已验证", "单租户超限、租户间隔离", "2 项通过"],
-        ["待验证", "两个实例同时请求同一额度", "1 项缺口"],
-      ],
-      [
-        ["前次压测", 28.6, "28.6 秒"],
-        ["本次压测", 34.2, "34.2 秒"],
-      ],
-      [
-        ["代码变更", "同步超时后最多重试两次", "US-108"],
-        ["已验证", "单元测试已通过", "代码仓"],
-        ["待验证", "服务端已写入，客户端未收到响应", "TC-108"],
-      ],
-    ];
-    function showView(v) {
-      boardView = v;
-      render();
-      window.scrollTo(0, 0);
-    }
-    function selectIssue(i) {
-      chosen = i;
-      state.last = i;
-      save();
-      render();
-      if (innerWidth < 741) $("stage").scrollIntoView({ block: "start" });
-    }
-    function snooze(i) {
-      const list = (state.later[r] ??= []);
-      if (!list.includes(i)) list.push(i);
-      chosen = null;
-      expanded = false;
-      record(tasks[i].ref + " 已移至稍后看");
-      toast("已移至稍后看");
-    }
-    function restore(i) {
-      if (!(state.boost[r] ??= []).includes(i)) state.boost[r].push(i);
-      brief = false;
-      state.boost[r] = (state.boost[r] || []).filter((j) => j !== i);
-      state.later[r] = (state.later[r] || []).filter((j) => j !== i);
-      chosen = i;
-      record(tasks[i].ref + " 已恢复优先关注");
-    }
-    function evidence(i) {
-      return (
-        '<div class="proof">' +
-        title(
-          i === 2
-            ? "两次压测　<small>同环境 · 2 万条 · 虚线为 30 秒上限</small>"
-            : "判断依据",
-          btn("核对 3 份来源 ›", jump(i), "link"),
-        ) +
-        matrix[i]
-          .map(
-            ([a, b, c], k) =>
-              `<div class="evidence"><b>${a}</b>${i === 2 ? `<div class="scale"><i style="width:${b * 2.5}%;background:${k ? "#e68a50" : "#6085ed"}"></i></div>` : `<strong>${b}</strong>`}<small>${c}</small></div>`,
-          )
-          .join("") +
-        "</div>"
-      );
-    }
-    function stage(i) {
-      if (i == null)
-        return (
-          '<div class="sense"><b>已处理完当前待办</b><p>已跟进的事项可在工作动态中恢复。</p>' +
-          btn("查看工作动态", "historyPanel()", "link") +
-          "</div>"
-        );
-      const t = tasks[i],
-        ready = state.results.includes(i),
-        busy = state.jobs.includes(i) && !ready,
-        delayed = !priorityItems().includes(i);
-      const msg = state.mail.find((x) => x.i === i && x.to === r);
-      return `<div class="row"><b>${t.name}　<small>${t.num}　/　${t.ref}</small></b>${btn("接着上次做 ›", jump(i, 0), "link")}</div>
- <h1>${focusTitles[i]}</h1><p>${context[r][i]}</p>
- ${msg ? btn(roles[msg.from] + " 已交接材料　查看 ›", "inbox()", "ai") : ""}
- ${evidence(i)}
- <div class="sense"><b>✦　${ready ? "AgentSpace 分析结果" : "白小泽建议"}</b><p>${ready ? result[i] : nextStep[r][i]}</p></div>
- <div class="row"><div class="flex wrap">${ready || [1, 3].includes(r) ? btn("准备交接　→", jump(i, 3), "primary") + btn(ready ? "查看分析" : "委托分析", jump(i, 2), "secondary") : btn(busy ? "已委托分析" : "委托分析　→", jump(i, 2), "primary") + btn("准备交接", jump(i, 3), "secondary")}</div>
- <div>${btn(delayed ? "优先关注" : "稍后看", delayed ? `restore(${i})` : `snooze(${i})`)}${btn("✓ 已跟进", `current=${i};mark()`, "link")}</div></div>`;
-    }
-    function render() {
-      $("role").value = r;
-      Array.from($("role").options).forEach(
-        (x, i) =>
-          (x.textContent =
-            roles[i] +
-            (state.mail.some((m) => m.to === i && !m.seen) ? " ●" : "")),
-      );
-      $("mailAlert").textContent =
-        "交接" + (incoming().length ? " " + incoming().length : "");
-      $("today").className = boardView ? "" : "active";
-      $("board").className = boardView ? "active" : "";
-      $("rail").hidden = boardView ? false : true;
-      $("rail").style.display = boardView && innerWidth > 760 ? "grid" : "none";
-      $("app").className = boardView ? "" : "focus";
-      if (boardView) return renderBoard();
-      const ids = pending(),
-        now = priorityItems(),
-        later = ids.filter((i) => !now.includes(i));
-      const i = ids.includes(chosen)
-        ? chosen
-        : (now[0] ?? (expanded ? later[0] : undefined));
-      const item = (j) =>
-        btn(
-          `<div class="row">${tag(state.results.includes(j) ? "分析就绪" : groups[r][j], j)}<time>约 ${effort[r][j]} 分钟</time></div><strong>${actions[r][j]}</strong><p>${shortImpact[j]}</p>`,
-          `selectIssue(${j})`,
-          j === i ? "picked" : "",
-        );
-      $("app").innerHTML =
-        `<div class="intro"><div><h1>${now.length ? (brief ? "10 分钟内可处理 " + now.length + " 件事" : "今天，先看这 " + now.length + " 件事") : later.length ? "其余事项已放在稍后看" : "今天的待办已处理"}</h1><p>${roles[r]}　/　${views[r][0]}　 ·　 R27C10　 ·　12 月 16 日</p></div><div class="flex" style="background:white;border-radius:10px;padding:5px;gap:4px">${btn("按优先级", "changeBudget(false)", brief ? "" : "active")}${btn("我有 10 分钟", "changeBudget(true)", brief ? "active" : "")}</div></div>
- ${incoming().length ? btn(roles[incoming()[0].from] + " 向你交接了「" + tasks[incoming()[0].i].name + "」　查看 ›", "inbox()", "ai") : ""}
- <div class="workspace"><div class="queue"><div class="row" style="margin:0 6px 10px"><b>优先关注</b><button style="width:auto;padding:4px;color:#4568ba;font-size:13px" onclick="whyNow()">排序依据 ⓘ</button></div>${now.map(item).join("")}
- ${later.length ? btn(`<div class="row"><b>稍后看　${later.length}</b><span>${expanded ? "收起 ︿" : "展开 ﹀"}</span></div>`, "toggleLater()", "later") : ""}
- ${expanded ? later.map(item).join("") : later.map((j) => btn(`<div class="row"><span>${actions[r][j]}</span><small>${tasks[j].ref} ›</small></div>`, `expanded=true;selectIssue(${j})`)).join("")}</div>
- <div class="stage" id="stage">${i == null && later.length ? btn("查看稍后事项　→", "expanded=true;render()", "active") : stage(i)}</div></div>
- <div class="footline">${btn("↻　继续上次工作 · " + tasks[state.last].name, jump(state.last, 0))}<span class="push"></span>${btn("分析成果 " + state.results.length, "hub()")}${btn("工作动态 ›", "historyPanel()")}</div>`;
-    }
-    function toggleLater() {
-      expanded = !expanded;
-      if (!expanded) chosen = null;
-      render();
-    }
-    state.later ??= {};
-    state.boost ??= {};
-
-    function renderBoard() {
-      $("role").value = r;
-      $("app").innerHTML =
-        `<div class="strip"><strong>您好，林澈</strong>${roles.map((s, i) => btn(s + (state.mail.some((x) => x.to === i && !x.seen) ? " ●" : ""), "switchRole(" + i + ")", r === i ? "active" : "")).join("")}<span class="push"></span>${btn("⌕ 搜索", "searchAll()")}${btn("交接收件箱 " + incoming().length, "inbox()", incoming().length ? "active" : "")}${btn("分析成果 " + state.results.length, "hub()", "link")}${btn("编辑工作台", "edit()")}</div>` +
-        (incoming().length
-          ? btn(
-              "新交接　" + tasks[incoming()[0].i].name + "　查看材料 ›",
-              "inbox()",
-              "ai",
-            )
-          : "") +
-        '<div id="desk">' +
-        views[r]
-          .slice(1)
-          .filter((n) => !(state.hidden[r] || []).includes(n))
-          .map(
-            (n) =>
-              '<section class="' +
-              (["趋势", "协作", "验证"].includes(n) &&
-              !(r === 4 && n === "验证")
-                ? "wide"
-                : "") +
-              '">' +
-              widget(n) +
-              "</section>",
-          )
-          .join("") +
-        "</div>";
-    }
-    function edit() {
-      modal(
-        "编辑工作台 · " + roles[r],
-        views[r]
-          .slice(1)
-          .map(
-            (n) =>
-              `<p class="space"><label><input type="checkbox" value="${n}" ${(state.hidden[r] || []).includes(n) ? "" : "checked"}>　${n}</label></p>`,
-          )
-          .join("") + btn("保存布局", "saveLayout()", "primary"),
-      );
-    }
-    function saveLayout() {
-      if (!$("panel").querySelector(":checked"))
-        return toastIn("至少选择一个组件");
-      state.hidden[r] = [
-        ...$("panel").querySelectorAll("input:not(:checked)"),
-      ].map((e) => e.value);
-      finish("布局已保存");
-    }
-    function toastIn(s) {
-      $("panel").insertAdjacentHTML(
-        "beforeend",
-        '<p class="log">' + s + "</p>",
-      );
-    }
-    function apps() {
-      modal(
-        "应用 / 关联工作",
-        tasks
-          .map(
-            (t, i) =>
-              '<h3 class="space">' +
-              t.name +
-              "</h3>" +
-              t.facts.map(([a, b]) => line(a, tag(b), jump(i))).join(""),
-          )
-          .join(""),
-      );
-    }
-    function suggest() {
-      modal(
-        "白小泽 · " + roles[r] + " 工作建议",
-        pending()
-          .map(
-            (i) =>
-              '<div class="box"><b>' +
-              actions[r][i] +
-              "</b><p>" +
-              tasks[i].risk +
-              "</p>" +
-              btn("查看依据", jump(i), "active") +
-              btn("委托分析", jump(i, 2), "link") +
-              "</div>",
-          )
-          .join("") || "当前待办已处理",
-      );
-    }
-    function historyPanel() {
-      modal(
-        "工作动态",
-        state.log.map((s) => '<div class="log">' + esc(s) + "</div>").join("") +
-          tasks.map((t, i) => line(t.change, t.time, jump(i))).join("") +
-          state.done
-            .filter((x) => x.startsWith(r + ":"))
-            .map((x) =>
-              line(
-                tasks[+x.split(":")[1]].name,
-                "已跟进",
-                jump(+x.split(":")[1], 0),
-              ),
-            )
-            .join(""),
-      );
-    }
-    function quality() {
-      modal(
-        "质量明细 · R27C10",
-        tasks
-          .map(
-            (t, i) =>
-              line(t.facts[2][0], tag(t.facts[2][1], i), jump(i)) +
-              '<p class="space">' +
-              t.facts[2][2] +
-              "</p>",
-          )
-          .join(""),
-      );
-    }
-    function hub() {
-      modal(
-        "AI 创作中心 / AgentSpace 分析成果",
-        order[r]
-          .map((i) =>
-            line(
-              tasks[i].name,
-              tag(
-                state.results.includes(i)
-                  ? "查看结果"
-                  : state.jobs.includes(i)
-                    ? "已委托"
-                    : "准备委托",
-              ),
-              jump(i, 2),
-            ),
-          )
-          .join(""),
-      );
-    }
-    function searchAll() {
-      modal(
-        "搜索工作与依据",
-        '<input id="q" style="width:100%" placeholder="需求编号、标题、用例" oninput="filterDeskResults()"><div id="matches"></div>',
-      );
-      filterDeskResults();
-      $("q").focus();
-    }
-    function filterDeskResults() {
-      $("matches").innerHTML =
-        order[r]
-          .filter((i) =>
-            JSON.stringify(tasks[i])
-              .toLowerCase()
-              .includes($("q").value.toLowerCase()),
-          )
-          .map((i) =>
-            line(tasks[i].num + "　" + tasks[i].name, tasks[i].ref, jump(i, 0)),
-          )
-          .join("") || "未找到相关工作";
-    }
-    function createTask() {
-      modal(
-        "创建个人跟进",
-        '<input style="width:100%" id="newTitle" maxlength="80" placeholder="事项名称"><p class="space">关联需求　<select id="rel">' +
-          tasks
-            .map((t, i) => '<option value="' + i + '">' + t.name + "</option>")
-            .join("") +
-          "</select></p>" +
-          btn("创建事项", "addTask()", "primary"),
-      );
-    }
-    function addTask() {
-      const name = $("newTitle").value.trim();
-      if (!name) return toastIn("请填写事项名称");
-      state.created.unshift({ role: r, name, i: +$("rel").value });
-      created = true;
-      finish("已加入我的创建");
-    }
-    function showCreated(k) {
-      const x = state.created[k];
-      modal(
-        esc(x.name),
-        line(tasks[x.i].name, "关联需求", jump(x.i, 0)) +
-          btn(
-            "完成个人跟进",
-            "state.created.splice(" +
-              k +
-              ",1);finish(&quot;个人跟进已完成&quot;)",
-            "primary",
+      function dataView() {
+        const matches = (v) =>
+          v.toLowerCase().includes(filter.trim().toLowerCase());
+        const list = all().filter((t) =>
+          matches(
+            [
+              t.id,
+              t.title,
+              t.ref,
+              find(t.ref).name,
+              t.type,
+              people[t.owner],
+              people[t.by],
+            ].join(" "),
           ),
-      );
-    }
-    function csv() {
-      const a = document.createElement("a");
-      a.download = "R27C10.csv";
-      a.href = URL.createObjectURL(
-        new Blob([
-          "\ufeff需求,编号,标题\n" +
-            tasks.map((t) => [t.num, t.ref, t.name].join(",")).join("\n"),
-        ]),
-      );
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-      toast("已导出 4 条需求");
-    }
-    function mark() {
-      const k = key(current);
-      chosen = null;
-      if (done(current)) state.done = state.done.filter((x) => x !== k);
-      else state.done.push(k);
-      activeGroup = groups[r][pending()[0]];
-      finish(
-        tasks[current].ref +
-          (done(current) ? " 已跟进 · 移出我的待办" : " 已恢复至待办"),
-      );
-    }
-    function handoff() {
-      const to = +$("target").value,
-        content = $("draft").value.trim();
-      if (!content) return toastIn("请填写材料");
-      state.mail.unshift({ from: r, to, i: current, content });
-      if (!done(current)) state.done.push(key(current));
-      activeGroup = groups[r][pending()[0]];
-      finish(tasks[current].ref + " 已交接至 " + roles[to]);
-    }
-    function inbox() {
-      modal(
-        "交接收件箱 · " + roles[r],
-        state.mail
-          .map((x, k) =>
-            x.to === r
-              ? '<div class="box"><b>' +
-                roles[x.from] +
-                "　/　" +
-                tasks[x.i].name +
-                '</b><p style="white-space:pre-wrap;overflow-wrap:anywhere">' +
-                esc(x.content) +
-                "</p>" +
-                btn("关联依据", jump(x.i), "link") +
-                (x.seen
-                  ? "已签收"
-                  : btn("签收并加入待办", "receive(" + k + ")", "primary")) +
-                "</div>"
-              : "",
-          )
-          .join("") || "暂无交接材料",
-      );
-    }
-    function receive(k) {
-      const x = state.mail[k];
-      x.seen = true;
-      chosen = x.i;
-      boardView = false;
-      restore(x.i);
-      state.done = state.done.filter((y) => y !== key(x.i));
-      activeGroup = groups[r][x.i];
-      created = false;
-      finish(tasks[x.i].ref + " 已签收 · 查看我的待办");
-    }
-    function delegate() {
-      const i = current;
-      state.jobs.push(i);
-      record(tasks[i].ref + " 已委托 AgentSpace");
-      openTask(i, 2);
-      setTimeout(() => complete(i), 1200);
-    }
-    function complete(i) {
-      if (state.results.includes(i)) return;
-      state.results.push(i);
-      record(tasks[i].ref + " 分析成果已返回");
-      if (
-        $("drawer").open &&
-        current === i &&
-        mode === 2 &&
-        $("panel").querySelector("#taskTop")
-      )
-        openTask(i, 2);
-      else toast(tasks[i].ref + " 分析已就绪");
-    }
-
-    function openTask(i, m = 0) {
-      current = i;
-      mode = m;
-      state.last = i;
-      if (m === 1 && !state.read.includes(i)) state.read.push(i);
-      save();
-      render();
-      const t = tasks[i],
-        facts = t.facts
-          .map(
-            ([a, b, c]) =>
-              "<details open><summary>" +
-              a +
-              '　<span class="tag">' +
-              b +
-              "</span></summary><p>" +
-              c +
-              "</p></details>",
-          )
-          .join("");
-      const body = [
-        '<h3>上次进展</h3><p class="space">' +
-          t.last +
-          '</p><h3>离开后的变化</h3><p class="space">' +
-          t.change +
-          '</p><h3>影响范围</h3><p class="space">' +
-          t.next +
-          "</p>" +
-          btn("查看依据与差异", "openTask(current,1)", "primary"),
-        facts +
-          '<div class="box"><b>✦ 白小泽建议</b><p>' +
-          t.advice +
-          '</p></div><div class="flex">' +
-          btn("委托分析", "openTask(current,2)", "primary") +
-          btn("整理交接", "openTask(current,3)", "secondary") +
-          "</div>",
-        '<h3>AgentSpace　·　只读分析</h3><p class="space">' +
-          t.ask +
-          "</p><b>授权引用范围</b>" +
-          t.facts
-            .map(
-              ([a, b], k) =>
-                '<p class="space"><label><input style="width:auto" type="checkbox" checked disabled> ' +
-                a +
-                " · " +
-                b +
-                "</label></p>",
-            )
-            .join("") +
-          (state.jobs.includes(i)
-            ? '<div class="box"><b>已委托分析 · ' +
-              t.ref +
-              "</b><p>执行与观测平台　AgentSpace</p></div>"
-            : btn("确认委托 AgentSpace", "delegate()", "primary")),
-        "<h3>交接给　" +
-          ["开发与测试负责人", "代码评审人", "性能测试人员", "测试负责人"][i] +
-          '</h3><textarea id="draft" class="space" aria-label="交接内容"></textarea><div class="flex">' +
-          btn("复制交接材料", "copyDraft()", "primary") +
-          btn("保存草稿", "keepDraft()", "secondary") +
-          '<em id="notice" role="status"></em></div>',
-      ];
-      $("panel").innerHTML =
-        '<div class="row"><small>' +
-        t.num +
-        "　/　" +
-        t.name +
-        "　/　" +
-        t.ref +
-        "</small>" +
-        btn("关闭 ×", "$(&quot;drawer&quot;).close()") +
-        "</div><h2>" +
-        t.title +
-        '</h2><span class="tag ' +
-        tone[i] +
-        '">' +
-        t.kind +
-        "</span>　" +
-        t.owner +
-        '<div class="filters">' +
-        tabs
-          .map((s, k) =>
-            btn(s, "openTask(current," + k + ")", m === k ? "active" : ""),
-          )
-          .join("") +
-        '</div><div class="box"><b>' +
-        t.why +
-        "</b><p>" +
-        t.risk +
-        "</p></div>" +
-        body[m];
-      $("panel").insertAdjacentHTML(
-        "afterbegin",
-        '<div id="taskTop"><b>' +
-          roles[r] +
-          " · " +
-          actions[r][i] +
-          "</b>　" +
-          btn(done(i) ? "恢复待办" : "标记已跟进", "mark()", "active") +
-          "</div>",
-      );
-      if (m === 2 && state.results.includes(i))
-        $("panel").insertAdjacentHTML(
-          "beforeend",
-          '<div class="box"><b>分析已就绪</b><p>' +
-            result[i] +
-            "</p>" +
-            btn("带入交接材料", "openTask(current,3)", "primary") +
-            "</div>",
         );
-      if (m === 3) {
-        $("draft").previousElementSibling.innerHTML =
-          '交接给　<select id="target">' +
-          roles
-            .map((s, j) =>
-              j === r ? "" : '<option value="' + j + '">' + s + "</option>",
-            )
-            .join("") +
-          "</select>";
-        $("target").value = r === 0 ? 2 : r === 2 ? 4 : r === 4 ? 3 : 0;
-        $("panel").insertAdjacentHTML(
-          "beforeend",
-          '<p class="space">' +
-            btn("发送交接并移出待办", "handoff()", "primary") +
-            "</p>",
+        let result = "";
+        if (page === 2 && tab === 1)
+          result = table(
+            ["成员", "岗位", "未完成", "逾期", "已完成", ""],
+            people.map((n, i) => {
+              const a = list.filter((t) => t.owner === i);
+              return [
+                n,
+                roles[i],
+                a.filter((t) => t.state < 2).length,
+                a.filter((t) => t.due < day && t.state < 2).length,
+                a.filter((t) => t.state === 2).length,
+                btn("查看分工", `member(${i})`, "blue"),
+              ];
+            }),
+          );
+        else if (page <= 2) {
+          const rows = list.filter((t) =>
+            page === 1
+              ? [
+                  t.owner === db.role && t.state < 2,
+                  t.by === db.role,
+                  t.owner === db.role && t.state === 2,
+                ][tab]
+              : tab === 0 || t.state < 2,
+          );
+          result = table(
+            ["事项", "关联需求", "发起人", "责任人", "截止", "状态", ""],
+            rows.map((t) => [
+              `<div class="taskName break"><b>${esc(t.title)}</b><br><small>${t.id} · ${t.type}</small></div>`,
+              btn(t.ref, `evidence(${work.indexOf(find(t.ref))})`, "blue"),
+              people[t.by],
+              people[t.owner],
+              t.due.slice(5),
+              stateBadge(t),
+              btn("查看 ›", `detail('${t.id}')`, "blue"),
+            ]),
+          );
+        } else {
+          const ws = work.filter(
+            (w) =>
+              matches(
+                [w.ref, w.name, w.plan, people[w.lead], w.ir].join(" "),
+              ) || list.some((t) => t.ref === w.ref),
+          );
+          if (page === 4)
+            result =
+              '<div class="panel">' +
+              ws
+                .map(
+                  (w) =>
+                    `<div class="topic row"><div class="grow"><h3>${w.name}　${tag(w.gate)}</h3><p class="dim">${w.facts[2][0]} · ${w.facts[2][1]}</p><p class="dim">${w.facts[0][1]}</p></div>${btn("查看依据", `evidence(${work.indexOf(w)})`, "blue")}${btn("发起跟进", `prepare(${work.indexOf(w)})`, "ghost")}</div>`,
+                )
+                .join("") +
+              (ws.length ? "" : '<div class="empty">暂无匹配</div>') +
+              "</div>";
+          else
+            result = table(
+              [
+                page === 5 ? "专项" : "需求 / 交付节点",
+                "负责人",
+                "计划",
+                "交付进展",
+                "状态",
+                "关联事项",
+              ],
+              ws.map((w) => [
+                `<b>${page === 5 ? w.plan : w.name}</b><br><small>${w.ref} · ${page === 5 ? w.name : w.plan}</small>`,
+                people[w.lead],
+                "12 / " + w.due,
+                `<progress value="${w.rate}" max="100"></progress>　${w.rate}%`,
+                tag(w.gate, w.rate < 80 ? "warn" : "grey"),
+                btn(
+                  related(w).length + " 项 ›",
+                  `evidence(${work.indexOf(w)})`,
+                  "blue",
+                ),
+              ]),
+            );
+          if (page === 3)
+            result +=
+              '<h2 class="space">跟进清单</h2><div class="panel">' +
+              ws.flatMap((w) => related(w).map(taskLine)).join("") +
+              "</div>";
+        }
+        $("data").innerHTML = result;
+      }
+      function member(i) {
+        modal(
+          people[i] + " · " + roles[i],
+          all()
+            .filter((t) => t.owner === i)
+            .map(taskLine)
+            .join(""),
         );
       }
-      if (m === 3) {
-        $("draft").value =
-          state.drafts[i] ??
-          [
-            t.num + " " + t.name,
-            t.title,
-            t.change,
-            ...t.facts.map((f) => f.join(" · ")),
-            "建议：" + t.advice,
-            "后续：" + t.next,
-          ].join("\n");
-        if (state.results.includes(i) && !$("draft").value.includes(result[i]))
-          $("draft").value += "\n分析：" + result[i];
-        $("draft").oninput = () => {
-          state.drafts[current] = $("draft").value;
-          save();
-        };
-      }
-      if (!$("drawer").open) $("drawer").showModal();
-      $("drawer").scrollTop = m === 2 ? $("drawer").scrollHeight : 0;
-    }
-    function keepDraft() {
-      state.drafts[current] = $("draft").value;
-      save();
+      $("surface").addEventListener("pointerdown", () =>
+        $("side").classList.remove("visible"),
+      );
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") $("side").classList.remove("visible");
+        if (
+          e.key === "/" &&
+          !page &&
+          !proposal &&
+          !$("modal").open &&
+          !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
+        ) {
+          e.preventDefault();
+          fill("/");
+          commands();
+        }
+      });
       render();
-      $("notice").textContent = "已保存";
-    }
-    async function copyDraft() {
-      try {
-        await navigator.clipboard.writeText($("draft").value);
-        $("notice").textContent = "已复制";
-      } catch {
-        $("draft").select();
-        $("notice").textContent = "已选中，请按 Ctrl+C";
-      }
-    }
-    $("drawer").onclose = render;
-    render();
-    state.jobs.forEach(complete);
-  </script>
+    </script>
+  </body>
 </html>
