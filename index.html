@@ -50,14 +50,44 @@ aside .card{display:block;text-align:left;width:100%;margin:10px 0;padding:14px;
 #tip.fixed{pointer-events:auto}#tip p{margin:10px 0}.steps{gap:8px;margin:13px 0;font-size:13px}.steps span{background:#f2f6fe;padding:6px;border-radius:6px}.steps i{margin-right:5px}
 @media(max-width:1120px){.grid{grid-template-columns:1fr}article{padding:12px}aside .card{max-width:100%}}
 @media(max-width:740px){#stats{grid-template-columns:repeat(2,1fr);gap:6px}article{font-size:13px}article strong{font-size:20px}section,aside{padding:10px}.head,.open .head{grid-template-columns:1fr}.head small{text-align:left}.mini{grid-row:auto}.legend{gap:9px}header{padding:12px}}
+[hidden]{display:none!important}
+nav{display:flex;background:#f1f5ff;padding:4px;border-radius:10px}
+nav button,#tabs button{padding:7px 15px;font-weight:600}
+nav button[aria-pressed=true]{background:#fff;color:#235deb;box-shadow:0 2px 7px #2b50821a}
+#personal{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:start;gap:16px}
+#tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0;color:#536783}
+#tabs button[aria-pressed=true]{color:#164fd9;background:#eaf1ff}
+#tasks details{border:1px solid #dfe8f7;border-radius:12px;margin-top:12px;overflow:hidden}
+#tasks summary{padding:14px;cursor:pointer;background:#fafcff;list-style:none}
+#tasks details[open] summary{background:#edf4ff}
+#tasks summary strong:before{content:'›';margin-right:12px;color:#235deb}
+#tasks details[open] summary strong:before{content:'⌄'}
+#tasks summary small{display:block;margin:6px 0 0 19px}
+.badge{font-size:12px;padding:4px 10px;border-radius:7px;background:#eaf0fa;color:#516587}
+.badge.mine{background:#ffebbc;color:#8e4800}.badge.auto{background:#dfebff;color:#1552bd}
+.content{padding:16px}.content .mini{margin:10px 0 20px}
+.taskbox{border-radius:10px;background:#f6f9ff;padding:14px;margin:10px 0}
+.taskbox.mine{background:#fff8e7;border:1px solid #ffdf9c}
+.primary{background:#245bea;color:white;padding:8px 15px}
+.primary:hover{background:#1745c2;color:white}
+#personal aside button{width:100%;text-align:left;margin:6px 0;padding:12px;background:#f5f8ff}
+#notice{color:#11684b;margin:6px 0}
+@media(max-width:1050px){#personal{grid-template-columns:1fr}}
 </style></head>
 <body><main>
-<header><strong><b>◢ Aphelios</b>　 /　团队空间</strong><div class="line"><small>MAE-CN 产品部　·　V100R027C10　·　模拟数据</small><select id="team" aria-label="按参与团队过滤需求"><option value="">全部团队</option></select></div></header>
-<div id="stats"></div>
+<header><strong><b>◢ Aphelios</b></strong><nav><button id="teamTab">团队空间</button><button id="mineTab">我的待办</button></nav><div class="line"><small>MAE-CN 产品部　·　V100R027C10　·　模拟数据</small><select id="team" aria-label="按参与团队过滤需求"><option value="">全部团队</option></select></div></header>
+<div id="personal" hidden>
+<section>
+<div class="title"><h2>我的待办</h2><label>模拟身份　<select id="person"></select></label></div>
+<small>按参与的 RR 汇总，交接后可继续跟踪。并行分支中优先显示需要我处理的事项。</small>
+<div id="tabs"></div><div role="status" id="notice"></div><div id="tasks"></div>
+</section>
+<aside><h2>我的任务追踪</h2><div id="trace"></div><footer>点击记录定位到团队线路。所有操作仅在当前页面模拟，刷新后恢复。</footer></aside>
+</div><div id="shared"><div id="stats"></div>
 <div class="grid"><section>
 <div class="title"><h2>需求交付 · IPD 价值流</h2><div id="legend" class="legend"></div><button class="border" id="toggle">全部展开</button></div>
 <div id="list"></div></section><aside><h2>团队协调</h2><div id="coord"></div></aside></div>
-<footer>按参与团队筛选整条 RR，保留跨团队依赖。悬停查看内部工作流，点击固定详情，按 Esc 关闭。所有状态均为原型演示。</footer>
+<footer>按参与团队筛选整条 RR，保留跨团队依赖。悬停查看内部工作流，点击固定详情，按 Esc 关闭。所有状态均为原型演示。</footer></div>
 </main><div id="tip" hidden></div>
 <script>
 const $=id=>document.getElementById(id)
@@ -104,8 +134,13 @@ const data=[
  ['IR-0110',[['SR-023',3,[['US-105','done']],'review']]]]),
  build('RR-0087','北向接口限流',[['IR-0113',[['SR-024',1,[['US-106','done']],'test']]]]),
  build('RR-0088','批量导入性能优化',[['IR-0121',[['SR-025',2,[['US-107','run']],'dev']]]]),
- build('RR-0089','告警规则同步',[['IR-0126',[['SR-026',3,[['US-108','done']],'review']]]])
+ build('RR-0089','告警规则同步',[['IR-0126',[['SR-026',2,[['US-108','done']],'review']]]]),
+ build('RR-0090','导入模板兼容改造',[['IR-0128',[['SR-027',2,[['US-109','review']],'dev']]]])
 ]
+const pendingReview=data.at(-1).nodes.find(n=>n.key==='US-109')
+pendingReview.plan=['需求理解','方案评审','单测','提交MR']
+pendingReview.step=1
+pendingReview.note='CodeAgent 等待评审 · 新模板将兼容旧字段，是否通过该方案？'
 function impacts(nodes,source){
  const seen=new Set([source])
  for(const n of nodes)if(n.status==='wait'&&n.needs.some(p=>seen.has(p)))seen.add(n)
@@ -121,6 +156,18 @@ function closeTip(){
  focusNode?.classList.remove('selected');focusNode=null;tip.hidden=true;tip.className=''
  document.querySelectorAll('.impact').forEach(el=>el.classList.remove('impact'))
 }
+function workflow(n){return n.plan.map((step,i)=>{
+ const s=n.status==='wait'?'wait':n.status==='done'||i<n.step?'done':i===n.step?n.status:'wait'
+ return '<span>'+dot(s)+step+'</span>'
+ }).join(' › ')}
+function miniature(f){
+  const groups=phases.map((_,i)=>f.nodes.filter(n=>n.col===i))
+  return groups.map((g,i)=>{
+   const status=priority.find(s=>g.some(n=>n.status===s))
+   return `<span class="${status}" title="${phases[i]} · ${state[status]}">${dot(status)}${phases[i]}</span>`
+  }).join('')
+
+}
 function show(n,b,flow,pin){
  if(focusNode&&!pin)return
  closeTip()
@@ -128,10 +175,7 @@ function show(n,b,flow,pin){
  const affected=n.status==='stop'?impacts(flow.nodes,n):[]
  affected.forEach(a=>$(a.uid).classList.add('impact'))
  const pending=n.needs.filter(p=>p.status!=='done')
- tip.innerHTML='<div class="row"><strong>'+n.key+' · '+phases[n.col]+'</strong>'+(pin?'<button id="close" aria-label="关闭">✕</button>':'')+'</div><p>'+people[n.owner]+'　'+state[n.status]+'</p><b>AgentSpace Workflow</b><div class="steps">'+n.plan.map((step,i)=>{
- const s=n.status==='wait'?'wait':n.status==='done'||i<n.step?'done':i===n.step?n.status:'wait'
- return '<span>'+dot(s)+step+'</span>'
- }).join(' › ')+'</div><small>'+(n.note||(pending.length?'等待 '+pending.map(p=>p.key+' '+phases[p.col]).join('、'):state[n.status]))+(affected.length?' · 影响 '+affected.map(a=>a.key).join('、'):'')+'</small>'
+ tip.innerHTML='<div class="row"><strong>'+n.key+' · '+phases[n.col]+'</strong>'+(pin?'<button id="close" aria-label="关闭">✕</button>':'')+'</div><p>'+people[n.owner]+'　'+state[n.status]+'</p><b>AgentSpace Workflow</b><div class="steps">'+workflow(n)+'</div><small>'+(n.note||(pending.length?'等待 '+pending.map(p=>p.key+' '+phases[p.col]).join('、'):state[n.status]))+(affected.length?' · 影响 '+affected.map(a=>a.key).join('、'):'')+'</small>'
  if(pin)$('close').onclick=closeTip
  tip.hidden=false
  const r=b.getBoundingClientRect()
@@ -167,7 +211,7 @@ function render(){
  const count=s=>nodes.filter(n=>n.status===s).length
  const blockers=nodes.filter(n=>n.status==='stop')
  const affected=new Set(blockers.flatMap(n=>impacts(nodes,n)))
- const total=[['在途 RR',visible.length],['公共阻塞点',blockers.filter(n=>impacts(nodes,n).length>1).length],['受影响 US',affected.size],['执行中',count('run')],['待审核',count('review')]]
+ const total=[['在途 RR',visible.filter(f=>f.nodes.some(n=>n.status!=='done')).length],['公共阻塞点',blockers.filter(n=>impacts(nodes,n).length>1).length],['受影响 US',affected.size],['执行中',count('run')],['待审核',count('review')]]
  $('stats').innerHTML=total.map(([label,v],i)=>'<article><span>'+label+'</span><strong style="color:'+['#235deb','#dc2443','#364c75','#b67500','#b67500'][i]+'">'+v+'</strong></article>').join('')
  $('toggle').textContent=visible.every(f=>f.open)?'全部收起':'全部展开'
  $('list').innerHTML=''
@@ -175,11 +219,8 @@ function render(){
   const box=document.createElement('div')
   box.className='flow'+(f.open?' open':'')
   const groups=phases.map((_,i)=>f.nodes.filter(n=>n.col===i))
-  const mini=groups.map((g,i)=>{
-   const status=priority.find(s=>g.some(n=>n.status===s))
-   return `<span class="${status}" title="${phases[i]} · ${state[status]}">${dot(status)}${phases[i]}</span>`
-  }).join('')
-  const active=priority.slice(0,3).flatMap(s=>f.nodes.filter(n=>n.status===s))[0]
+  const mini=miniature(f)
+  const active=priority.slice(0,3).flatMap(s=>f.nodes.filter(n=>n.status===s))[0]||f.nodes.at(-1)
   box.innerHTML=`<button class="head" aria-expanded="${f.open}"><span>${f.open?'⌄':'›'}　${f.id}　${f.title}</span>${f.open?'':'<span class="mini">'+mini+'</span>'}<small>${f.open?groups.slice(1,4).map((g,i)=>g.length+' 个 '+['IR','SR','US'][i]).join(' · '):phases[active.col]+' · '+state[active.status]}</small></button>`
   if(f.open){
    box.innerHTML+=`<div class="scroll"><div class="map"><div class="stages">${phases.map(s=>'<span>'+s+'</span>').join('')}</div><div class="track" style="height:${f.height}px"><svg viewBox="0 0 600 ${f.height}" preserveAspectRatio="none"></svg></div></div></div><div class="foot">按 SR 汇合测试与签收　 ·　点击节点固定工作流详情</div>`
@@ -215,5 +256,114 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeTip()})
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#tip,.station'))closeTip()})
 window.addEventListener('resize',closeTip)
 window.addEventListener('scroll',()=>{if(!focusNode)closeTip();else{const b=focusNode,r=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)closeTip();else {const flow=visible.find(f=>f.nodes.some(n=>n.uid===b.id));if(flow)show(flow.nodes.find(n=>n.uid===b.id),b,flow,true)}}},true)
-render()
+// 个人和团队共用节点实例。已交接节点仍保留原责任人。
+const categories={all:'我参与的',mine:'待我处理',other:'他人处理',auto:'Agent 执行中',done:'已完成'}
+let me=2,filter='all',chosen=null
+people.forEach((p,i)=>$('person').add(new Option(p,i)))
+$('person').value=me
+function classify(n){
+ if(n.status==='run')return 'auto'
+ if(n.status==='done')return 'done'
+ if(n.status==='wait')return 'pending'
+ return n.owner===me?'mine':'other'
+}
+function inbox(){
+ return data.filter(f=>f.nodes.some(n=>n.owner===me)).map(f=>{
+  const current=f.nodes.filter(n=>['review','stop','run'].includes(n.status))
+  const rank=n=>classify(n)==='mine'?0:n.owner===me?1:classify(n)==='other'?2:3
+  current.sort((a,b)=>rank(a)-rank(b))
+  return {f,current,kind:current.length?classify(current[0]):'done'}
+ }).sort((a,b)=>Number(b.kind==='mine')-Number(a.kind==='mine'))
+}
+function jump(f,n){
+ $('team').value=''
+ f.open=true
+ switchView(false)
+ const b=$(n.uid)
+ b.scrollIntoView({block:'center',inline:'center'})
+ b.focus({preventScroll:true})
+ show(n,b,f,true)
+}
+function drawInbox(){
+ closeTip()
+ const rows=inbox()
+ $('tabs').replaceChildren()
+ for(const [key,label] of Object.entries(categories)){
+  const count=rows.filter(r=>key==='all'||r.kind===key).length
+  if(key==='done'&&!count)continue
+  const tab=document.createElement('button')
+  tab.textContent=label+'  '+count
+  tab.setAttribute('aria-pressed',filter===key)
+  tab.onclick=()=>{filter=key;chosen=null;$('notice').textContent='';drawInbox()}
+  $('tabs').append(tab)
+ }
+ const subset=rows.filter(r=>filter==='all'||r.kind===filter)
+ $('tasks').innerHTML=subset.length?'':'<p class="meta">当前没有此类需求。</p>'
+ $('trace').replaceChildren()
+ for(const {f,current,kind} of subset){
+  const box=document.createElement('details')
+  box.open=chosen===null?f===subset[0].f:chosen===f.id
+  const mine=f.nodes.filter(n=>n.owner===me)
+  const first=current[0]
+  const summary=first?first.key+' · '+phases[first.col]+' · '+people[first.owner]+' · '+state[first.status]:'所有节点已完成'
+  box.innerHTML=`<summary><div class="row"><strong>${f.id}　${f.title}</strong><span class="badge ${kind}">${categories[kind]}</span></div><small>${summary}</small></summary><div class="content"><div class="mini">${miniature(f)}</div><small>我负责的节点　${mine.map(n=>n.key+' '+phases[n.col]+'（'+state[n.status]+'）').join('、')}</small></div>`
+  const body=box.querySelector('.content')
+  for(const n of current){
+   const card=document.createElement('div')
+   const kind=classify(n)
+   card.className='taskbox '+kind
+   card.innerHTML=`<div class="row"><strong>${dot(n.status)}　${n.key} · ${phases[n.col]}</strong><span>${people[n.owner]}${n.owner===me?'（我）':''}</span></div><p>${n.note}</p><small>AgentSpace Workflow</small><div class="steps">${workflow(n)}</div><div class="line"></div>`
+   const line=card.querySelector('.line')
+   if(kind==='mine'){
+    const action=document.createElement('button')
+    action.className='primary'
+    action.textContent=n.status==='stop'?'确认基线并继续（模拟）':n.col===5?'确认签收（模拟）':'通过评审并继续（模拟）'
+    action.onclick=()=>{
+     advance(f,n)
+     chosen=f.id;filter='all'
+     $('notice').textContent=n.key+' 已模拟处理，团队空间已同步。'
+     drawInbox()
+    }
+    line.append(action)
+   }
+   const view=document.createElement('button')
+   view.className='blue';view.textContent='查看团队线路 →';view.onclick=()=>jump(f,n)
+   line.append(view);body.append(card)
+  }
+  $('tasks').append(box)
+ }
+ for(const {f} of rows){
+  for(const n of f.nodes.filter(n=>n.owner===me)){
+   const link=document.createElement('button')
+   link.innerHTML=dot(n.status)+'　<strong>'+n.key+'</strong> · '+state[n.status]+'<br><small>'+f.id+'　'+phases[n.col]+'</small>'
+   link.onclick=()=>jump(f,n)
+   $('trace').append(link)
+  }
+ }
+}
+function advance(f,n){
+ if(classify(n)!=='mine')return
+ if(n.col===3){
+  n.status='run';n.step=2;n.note='CodeAgent 正在执行单测'
+ }else{
+  n.status='done';n.note='模拟确认完成'
+  for(const child of f.nodes.filter(c=>c.status==='wait'&&c.needs.includes(n)&&c.needs.every(p=>p.status==='done'))){
+   child.status='run';child.step=0;child.note='CodeAgent 正在执行'+child.plan[0]
+  }
+ }
+}
+function switchView(personal){
+ closeTip()
+ $('personal').hidden=!personal;$('shared').hidden=personal;$('team').hidden=personal
+ $('mineTab').setAttribute('aria-pressed',personal)
+ $('teamTab').setAttribute('aria-pressed',!personal)
+ if(location.hash!==(personal?'#mine':'#team'))location.hash=personal?'mine':'team'
+ if(personal)drawInbox()
+ else render()
+}
+$('person').onchange=()=>{me=Number($('person').value);filter='all';chosen=null;$('notice').textContent='';drawInbox()}
+$('mineTab').onclick=()=>switchView(true)
+$('teamTab').onclick=()=>switchView(false)
+window.addEventListener('hashchange',()=>{if((location.hash==='#mine')===$('personal').hidden)switchView(location.hash==='#mine')})
+switchView(location.hash==='#mine')
 </script></body></html>
