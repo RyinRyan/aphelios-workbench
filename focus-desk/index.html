@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>行云 Next · 我的工作台</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font:
+        14px/1.65 "Microsoft YaHei",
+        "Noto Sans CJK SC",
+        sans-serif;
+      color: #172846;
+      background: #f3f6fc;
+    }
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 6px 10px;
+      border-radius: 7px;
+    }
+    button:hover,
+    .active {
+      color: #235de2;
+      background: #eff5ff;
+    }
+    header,
+    .flex,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    header {
+      background: white;
+      height: 66px;
+      padding: 0 4%;
+      border-bottom: 1px solid #e3eaf6;
+      gap: 32px;
+    }
+    .logo {
+      font-size: 21px;
+      letter-spacing: -1px;
+      white-space: nowrap;
+    }
+    .logo i,
+    em {
+      color: #2262ea;
+      font-style: normal;
+    }
+    .logo svg {
+      vertical-align: middle;
+      margin-right: 7px;
+    }
+    nav {
+      height: 100%;
+    }
+    nav button {
+      height: 100%;
+      border-radius: 0;
+      border-bottom: 3px solid transparent;
+      padding-top: 10px;
+    }
+    nav .active {
+      background: none;
+      border-color: #2866ed;
+      font-weight: bold;
+    }
+    .push {
+      margin-left: auto;
+    }
+    input,
+    textarea,
+    select {
+      background: #f5f7fb;
+      border: 1px solid #e1e8f3;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    input {
+      width: 235px;
+    }
+    select {
+      background: white;
+    }
+    main {
+      width: 92%;
+      max-width: 1480px;
+      margin: auto;
+      padding: 25px 0;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 24px;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    h3 {
+      font-size: 16px;
+    }
+    small,
+    .muted,
+    time {
+      color: #647592;
+      font-size: 13px;
+    }
+    .avatar,
+    .icon {
+      display: grid;
+      place-items: center;
+      background: #e8efff;
+      color: #285edc;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-weight: 600;
+      flex: none;
+    }
+    .avatar {
+      background: #285ee0;
+      color: white;
+    }
+    .icon {
+      border-radius: 10px;
+    }
+    .row {
+      justify-content: space-between;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    section,
+    .hero {
+      background: white;
+      border: 1px solid #e2e9f4;
+      border-radius: 14px;
+      padding: 20px 24px;
+      box-shadow: 0 3px 10px #18366904;
+      margin-bottom: 18px;
+    }
+    .hero {
+      background: linear-gradient(108deg, #f7fbff, #e4eeff 63%, #edeaff);
+      position: relative;
+      overflow: hidden;
+      border-color: #d3e1ff;
+      padding: 24px 28px;
+    }
+    .hero > * {
+      position: relative;
+    }
+    .hero > svg {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 42%;
+      mask-image: linear-gradient(90deg,transparent,#000 35%);
+      height: 100%;
+    }
+    .hero h1 {
+      margin: 12px 0 6px;
+    }
+    .hero p {
+      max-width: 76%;
+      color: #465a7b;
+      margin-bottom: 19px;
+    }
+    .primary,
+    .primary:hover {
+      background: #2763e7;
+      color: white;
+      padding: 9px 18px;
+    }
+    .primary:hover {
+      background: #124acc;
+    }
+    .secondary {
+      background: white;
+      border: 1px solid #d8e1f1;
+      padding: 8px 14px;
+    }
+    .tag {
+      display: inline-block;
+      color: #235dc9;
+      background: #ebf2ff;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 5px;
+    }
+    .red {
+      color: #c04b23;
+      background: #fff0e7;
+    }
+    .green {
+      color: #087b69;
+      background: #e3f7f2;
+    }
+    .purple {
+      color: #7652ca;
+      background: #f2ecff;
+    }
+    .item {
+      width: 100%;
+      text-align: left;
+      padding: 17px 0;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      border-top: 1px solid #edf0f6;
+      border-radius: 0;
+    }
+    .item:hover {
+      background: #f8faff;
+    }
+    .grow {
+      flex: 1;
+      min-width: 0;
+    }
+    .item b {
+      font-size: 15px;
+    }
+    .item small {
+      display: block;
+      margin-top: 4px;
+    }
+    .filters {
+      display: flex;
+      gap: 5px;
+      margin: 15px 0;
+    }
+    .filters button {
+      font-size: 13px;
+    }
+    .item:last-child {
+      padding-bottom: 6px;
+    }
+    .line {
+      margin: 15px 0;
+      border-top: 1px solid #e9edf6;
+    }
+    .feed {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 0 0 19px 20px;
+      border-radius: 0;
+      border-left: 1px solid #dce5f5;
+      position: relative;
+      margin-left: 5px;
+    }
+    .feed:last-child {
+      padding-bottom: 0;
+      border-color: white;
+    }
+    .feed:before {
+      content: "";
+      position: absolute;
+      left: -5px;
+      top: 7px;
+      background: #5083f0;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px #eff5ff;
+    }
+    .feed span {
+      display: block;
+      margin-bottom: 4px;
+    }
+    .feed time {
+      float: right;
+    }
+    .count {
+      color: #3367d9;
+      font-weight: bold;
+    }
+    .list {
+      margin-top: 18px;
+    }
+    dialog {
+      margin: 0 0 0 auto;
+      height: 100dvh;
+      max-height: none;
+      width: min(650px, 100%);
+      max-width: none;
+      border: none;
+      color: inherit;
+      padding: 0;
+    }
+    dialog::backdrop {
+      background: #14284950;
+    }
+    #panel {
+      padding: 25px 28px;
+    }
+    .box {
+      background: #f6f8fc;
+      padding: 16px;
+      border-radius: 10px;
+      margin: 14px 0;
+    }
+    .box p,
+    details p {
+      margin: 8px 0;
+    }
+    details {
+      padding: 12px 0;
+      border-bottom: 1px solid #edf0f6;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    textarea {
+      width: 100%;
+      height: 200px;
+      resize: vertical;
+    }
+    .wrap {
+      flex-wrap: wrap;
+    }
+    .status {
+      padding: 22px 0;
+      color: #677999;
+    }
+    #panel h2 {
+      margin: 14px 0;
+    }
+    .space {
+      margin: 18px 0;
+    }
+    .end {
+      text-align: right;
+    }
+    button:focus-visible {
+      outline: 2px solid #2167fa;
+    }
+    @media (max-width: 980px) {
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      header {
+        gap: 8px;
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px 4%;
+      }
+      nav {
+        order: 3;
+        width: 100%;
+        gap: 5px;
+      }
+      input {
+        width: 175px;
+      }
+      .hero p {
+        max-width: 100%;
+      }
+      .hero > svg {
+        opacity: 0.25;
+      }
+      .row,
+      .flex {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      section,
+      .hero {
+        padding: 16px;
+      }
+      .filters {
+        overflow: auto;
+        white-space: nowrap;
+      }
+      .item .icon {
+        display: none;
+      }
+      .item {
+        gap: 7px;
+      }
+      .item .end {
+        max-width: 95px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+  <header>
+    <b class="logo"
+      ><svg width="34" height="34" viewBox="0 0 36 36">
+        <path fill="#2564ef" d="M2 26 14 6H25L13 26Z" />
+        <path fill="#56b3ff" d="M15 30 27 10H36L24 30Z" /></svg
+      >行云 <i>Next</i></b
+    >
+    <nav id="nav"></nav>
+    <input
+      class="push"
+      id="search"
+      type="search"
+      placeholder="搜索需求、任务、证据  /"
+      aria-label="搜索"
+    /><span class="avatar">林</span>
+  </header>
+  <main id="app"></main>
+  <dialog id="drawer"><div id="panel"></div></dialog>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const tasks = [
+      {
+        num: "RR-0086",
+        name: "告警配置升级",
+        ref: "SR-021",
+        kind: "待决策",
+        title: "历史告警级别是否继续兼容？",
+        why: "接口基线已等待 2 小时，US-101、US-102 尚未开始。",
+        owner: "接口负责人",
+        time: "10:00",
+        source: "需求平台",
+        change: "需求 4.2 新增历史级别兼容要求",
+        last: "昨天 17:20 已比较两种接口方案，等待确认旧模板的兼容范围。",
+        facts: [
+          [
+            "需求平台 · RR-0086 §4.2",
+            "已通过 · v1.4",
+            "从 v1.3 的“支持标准级别”变更为“旧模板可直接导入，历史级别映射为标准级别”。",
+          ],
+          [
+            "设计仓 · SR-021 接口契约",
+            "已归档 · v1.3",
+            "枚举仅包含 CRITICAL、MAJOR、MINOR。未定义 CRITICAL_LEGACY 的解析行为。",
+          ],
+          [
+            "测试平台 · TC-017",
+            "回归失败",
+            "输入 CRITICAL_LEGACY，预期 CRITICAL，实际 null。其余 6 个样例通过。该结果尚不能证明具体根因。",
+          ],
+        ],
+        advice:
+          "建议入口兼容旧值，内部统一使用标准枚举。另一方案是导入前转换模板，需要先确认存量用户迁移成本。",
+        ask: "对照接口契约和回归用例，评估两种兼容方案，不修改代码。",
+        risk: "兼容边界未定，开发和测试可能使用不同口径。",
+        next: "确认接口基线后，开发可启动 US-101 和 US-102。",
+      },
+      {
+        num: "RR-0087",
+        name: "北向接口限流",
+        ref: "SR-024",
+        kind: "待审核",
+        title: "限流策略变更的验证是否充分？",
+        why: "两项验证通过，跨实例突发流量仍未覆盖。",
+        owner: "代码评审人",
+        time: "09:42",
+        source: "CodeHub",
+        change: "MR !248 新增按租户隔离的限流策略",
+        last: "已检查单租户限流逻辑，等待补充并发验证。",
+        facts: [
+          [
+            "需求平台 · SR-024",
+            "已通过",
+            "每租户每秒最多 100 次请求，多实例共用额度。",
+          ],
+          ["CodeHub · MR !248", "待审核", "计数键加入租户 ID，按秒过期。"],
+          [
+            "测试平台 · UT-106",
+            "2/3 已验证",
+            "单租户超限、不同租户隔离通过。未验证两个实例同时接收 60 次请求。",
+          ],
+        ],
+        advice: "建议补充双实例并发用例，检查是否只有 100 个请求被接受。",
+        ask: "根据 MR !248 生成跨实例限流的验证方案。",
+        risk: "单实例测试无法证明共享额度生效。",
+        next: "补齐验证后由评审人在 CodeHub 审核。",
+      },
+      {
+        num: "RR-0088",
+        name: "批量导入性能优化",
+        ref: "SR-025",
+        kind: "待接续",
+        title: "继续分析批量导入性能回归",
+        why: "新增 2 万条压测结果，耗时超过基线 4.2 秒。",
+        owner: "开发负责人",
+        time: "09:18",
+        source: "测试平台",
+        change: "2 万条导入耗时由 28.6 秒升至 34.2 秒",
+        last: "已排除文件解析耗时，下一步比较写入批次。",
+        facts: [
+          ["需求平台 · SR-025", "已通过", "2 万条导入不超过 30 秒。"],
+          [
+            "测试平台 · PERF-07",
+            "未达标",
+            "同环境同数据，前次 28.6 秒，本次 34.2 秒。",
+          ],
+          [
+            "代码仓 · US-107",
+            "开发中",
+            "本轮新增逐条校验。缺少分阶段耗时，无法确认因果。",
+          ],
+        ],
+        advice: "先对比校验和写入阶段耗时，再决定是否调整批次。",
+        ask: "比较两次压测结果，列出仍需采集的指标。",
+        risk: "当前结果超出验收基线 14%。",
+        next: "将分阶段耗时和复测条件交给性能测试人员。",
+      },
+      {
+        num: "RR-0089",
+        name: "告警规则同步",
+        ref: "SR-026",
+        kind: "待交接",
+        title: "将规则同步变更交给测试",
+        why: "US-108 已完成，重试与幂等场景需要回归。",
+        owner: "测试负责人",
+        time: "08:46",
+        source: "代码仓",
+        change: "US-108 已合入，规则同步增加重试",
+        last: "已核对代码变更和单元测试，待整理回归范围。",
+        facts: [
+          [
+            "需求平台 · SR-026",
+            "已通过",
+            "重复同步同一条规则时只保留最新版本。",
+          ],
+          ["代码仓 · US-108", "已完成", "同步超时后最多重试两次。"],
+          [
+            "测试平台 · TC-108",
+            "待回归",
+            "单元测试通过，尚未模拟服务端成功但响应丢失的场景。",
+          ],
+        ],
+        advice: "交接时附上重复请求及乱序到达的验证条件。",
+        ask: "整理重试和幂等场景的回归用例。",
+        risk: "响应丢失可能触发重复写入。",
+        next: "由测试负责人验证重复请求和乱序响应。",
+      },
+    ];
+    const pages = ["我的工作台", "工作动态", "协作与交接"],
+      tabs = ["工作摘要", "依据与差异", "委托分析", "交接材料"];
+    let page = 0,
+      filter = "全部",
+      current = 0,
+      mode = 0;
+    const state = JSON.parse(
+      localStorage.getItem("focusDeskV1") ||
+        '{"read":[],"jobs":[],"drafts":{},"last":2}',
+    );
+    const save = () =>
+      localStorage.setItem("focusDeskV1", JSON.stringify(state));
+    const btn = (label, action, cls = "") =>
+      '<button class="' +
+      cls +
+      '" onclick="' +
+      action +
+      '">' +
+      label +
+      "</button>";
+    const wave =
+      '<svg viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">' +
+      Array.from(
+        { length: 38 },
+        (_, i) =>
+          '<path d="M0 ' +
+          (170 + i * 2) +
+          " C160 " +
+          (220 - i * 6) +
+          " 190 " +
+          (30 + i * 6) +
+          " 410 " +
+          (14 + i * 2) +
+          '" stroke="hsl(' +
+          (211 + i) +
+          ',90%,70%)" stroke-opacity=".4" fill="none"/>',
+      ).join("") +
+      "</svg>";
+    const tone = ["red", "purple", "", "green"];
+    function activity(i) {
+      const t = tasks[i];
+      return (
+        '<button class="feed" onclick="openTask(' +
+        i +
+        ',1)"><time>' +
+        t.time +
+        "</time><span><small>" +
+        t.source +
+        " · " +
+        t.ref +
+        "</small></span>" +
+        (state.read.includes(i) ? "" : "<em>● </em>") +
+        t.change +
+        "</button>"
+      );
+    }
+    function item(i) {
+      const t = tasks[i];
+      return (
+        '<button class="item" onclick="openTask(' +
+        i +
+        ')"><span class="icon ' +
+        tone[i] +
+        '">' +
+        ["决", "审", "续", "交"][i] +
+        '</span><span class="grow"><b>' +
+        t.title +
+        "</b><small>" +
+        t.num +
+        " · " +
+        t.name +
+        "　" +
+        t.ref +
+        "</small><small>" +
+        t.why +
+        '</small></span><span class="end"><span class="tag ' +
+        tone[i] +
+        '">' +
+        t.kind +
+        "</span><small>" +
+        (state.jobs.includes(i) ? "已委托分析" : t.owner) +
+        "</small></span>›</button>"
+      );
+    }
+    function render() {
+      $("nav").innerHTML = pages
+        .map((s, i) => btn(s, "go(" + i + ")", page === i ? "active" : ""))
+        .join("");
+      const q = $("search").value.trim().toLowerCase(),
+        ids = [0, 1, 2, 3].filter((i) =>
+          JSON.stringify(tasks[i]).toLowerCase().includes(q),
+        );
+      const selected = ids.filter(
+        (i) => filter === "全部" || tasks[i].kind === filter,
+      );
+      const recent = tasks[state.last],
+        blank = '<div class="status">未找到匹配的工作</div>';
+      const feed = ids.map(activity).join("") || blank;
+      const hero =
+        '<div class="hero">' +
+        wave +
+        '<b><em>✦　白小泽 · 今日优先</em>　<span class="tag red">阻塞 2 项开发</span></b><h1>确认历史告警级别的兼容范围</h1><p>需求 v1.4 要求兼容旧模板，接口契约仍为 v1.3。回归用例已复现旧级别返回空值，建议先对齐映射规则。</p><div class="flex">' +
+        btn("查看依据与差异　→", "openTask(0,1)", "primary") +
+        btn("准备交接", "openTask(0,3)", "secondary") +
+        "</div></div>";
+      const queue =
+        '<section><div class="row"><h2>' +
+        (q ? "搜索结果" : "待我处理") +
+        "　<em>" +
+        selected.length +
+        '</em></h2><small>按影响优先</small></div><div class="filters">' +
+        ["全部", ...tasks.map((t) => t.kind)]
+          .map((s, i) =>
+            btn(s, "setFilter(" + i + ")", filter === s ? "active" : ""),
+          )
+          .join("") +
+        "</div>" +
+        (selected.map(item).join("") || blank) +
+        "</section>";
+      const side =
+        '<section><div class="row"><h2>继续工作</h2><small>最近查看</small></div><div class="box"><small>' +
+        recent.num +
+        "　/　" +
+        recent.ref +
+        "</small><h3>" +
+        recent.name +
+        "</h3><p>" +
+        recent.last +
+        "</p>" +
+        btn("恢复上下文　→", "openTask(" + state.last + ")", "active") +
+        '</div><div class="row"><b>AgentSpace 委托</b><em>' +
+        state.jobs.length +
+        " 项</em></div>" +
+        state.jobs
+          .map((i) =>
+            btn(
+              tasks[i].ref + " · " + tasks[i].name + " ›",
+              "openTask(" + i + ",2)",
+            ),
+          )
+          .join("") +
+        "</section>";
+      $("app").innerHTML =
+        '<div class="row"><h1>' +
+        (page ? pages[page] : "晚上好，林澈") +
+        '</h1><small>研发中心　/　告警管理组　 ·　12 月 16 日　星期三</small></div><div class="grid"><div>' +
+        (page === 0
+          ? (q ? "" : hero) + queue
+          : page === 1
+            ? '<section><h2>今日变化</h2><div class="line"></div>' +
+              feed +
+              "</section>"
+            : ids
+                .map(
+                  (i) =>
+                    '<section><div class="row"><h3>' +
+                    tasks[i].name +
+                    '</h3><span class="tag">' +
+                    tasks[i].ref +
+                    '</span></div><p class="space">' +
+                    tasks[i].next +
+                    '</p><div class="row"><small>' +
+                    tasks[i].owner +
+                    " · " +
+                    (state.drafts[i] != null ? "草稿已保存" : "3 份关联依据") +
+                    "</small>" +
+                    btn("整理交接　→", "openTask(" + i + ",3)", "active") +
+                    "</div></section>",
+                )
+                .join("") || blank) +
+        "</div><aside>" +
+        side +
+        (page === 1
+          ? queue
+          : '<section><div class="row"><h2>工作动态</h2>' +
+            btn("全部动态 ›", "go(1)", "active") +
+            '</div><div class="line"></div>' +
+            feed +
+            "</section>") +
+        "</aside></div>";
+    }
+    function go(i) {
+      page = i;
+      filter = "全部";
+      $("search").value = "";
+      render();
+    }
+    function setFilter(i) {
+      filter = i ? tasks[i - 1].kind : "全部";
+      render();
+    }
+    function openTask(i, m = 0) {
+      current = i;
+      mode = m;
+      state.last = i;
+      if (m === 1 && !state.read.includes(i)) state.read.push(i);
+      save();
+      render();
+      const t = tasks[i],
+        facts = t.facts
+          .map(
+            ([a, b, c]) =>
+              "<details open><summary>" +
+              a +
+              '　<span class="tag">' +
+              b +
+              "</span></summary><p>" +
+              c +
+              "</p></details>",
+          )
+          .join("");
+      const body = [
+        '<h3>上次进展</h3><p class="space">' +
+          t.last +
+          '</p><h3>离开后的变化</h3><p class="space">' +
+          t.change +
+          '</p><h3>影响范围</h3><p class="space">' +
+          t.next +
+          "</p>" +
+          btn("查看依据与差异", "openTask(current,1)", "primary"),
+        facts +
+          '<div class="box"><b>✦ 白小泽建议</b><p>' +
+          t.advice +
+          '</p></div><div class="flex">' +
+          btn("委托分析", "openTask(current,2)", "primary") +
+          btn("整理交接", "openTask(current,3)", "secondary") +
+          "</div>",
+        '<h3>AgentSpace　·　只读分析</h3><p class="space">' +
+          t.ask +
+          "</p><b>授权引用范围</b>" +
+          t.facts
+            .map(
+              ([a, b], k) =>
+                '<p class="space"><label><input style="width:auto" type="checkbox" checked disabled> ' +
+                a +
+                " · " +
+                b +
+                "</label></p>",
+            )
+            .join("") +
+          (state.jobs.includes(i)
+            ? '<div class="box"><b>已委托分析 · ' +
+              t.ref +
+              "</b><p>执行与观测平台　AgentSpace</p></div>"
+            : btn("确认委托 AgentSpace", "delegate()", "primary")),
+        "<h3>交接给　" +
+          ["开发与测试负责人", "代码评审人", "性能测试人员", "测试负责人"][i] +
+          '</h3><textarea id="draft" class="space" aria-label="交接内容"></textarea><div class="flex">' +
+          btn("复制交接材料", "copyDraft()", "primary") +
+          btn("保存草稿", "keepDraft()", "secondary") +
+          '<em id="notice" role="status"></em></div>',
+      ];
+      $("panel").innerHTML =
+        '<div class="row"><small>' +
+        t.num +
+        "　/　" +
+        t.name +
+        "　/　" +
+        t.ref +
+        "</small>" +
+        btn("关闭 ×", "$(&quot;drawer&quot;).close()") +
+        "</div><h2>" +
+        t.title +
+        '</h2><span class="tag ' +
+        tone[i] +
+        '">' +
+        t.kind +
+        "</span>　" +
+        t.owner +
+        '<div class="filters">' +
+        tabs
+          .map((s, k) =>
+            btn(s, "openTask(current," + k + ")", m === k ? "active" : ""),
+          )
+          .join("") +
+        '</div><div class="box"><b>' +
+        t.why +
+        "</b><p>" +
+        t.risk +
+        "</p></div>" +
+        body[m];
+      if (m === 3) {
+        $("draft").value =
+          state.drafts[i] ??
+          [
+            t.num + " " + t.name,
+            t.title,
+            t.change,
+            ...t.facts.map((f) => f.join(" · ")),
+            "建议：" + t.advice,
+            "后续：" + t.next,
+          ].join("\n");
+        $("draft").oninput = () => {
+          state.drafts[current] = $("draft").value;
+          save();
+        };
+      }
+      if (!$("drawer").open) $("drawer").showModal();
+      $("drawer").scrollTop = 0;
+    }
+    function delegate() {
+      if (!state.jobs.includes(current)) state.jobs.push(current);
+      openTask(current, 2);
+    }
+    function keepDraft() {
+      state.drafts[current] = $("draft").value;
+      save();
+      render();
+      $("notice").textContent = "已保存";
+    }
+    async function copyDraft() {
+      try {
+        await navigator.clipboard.writeText($("draft").value);
+        $("notice").textContent = "已复制";
+      } catch {
+        $("draft").select();
+        $("notice").textContent = "已选中，请按 Ctrl+C";
+      }
+    }
+    $("search").oninput = () => {
+      page = 0;
+      filter = "全部";
+      render();
+    };
+    document.onkeydown = (e) => {
+      if (
+        e.key === "/" &&
+        !$("drawer").open &&
+        document.activeElement !== $("search")
+      ) {
+        e.preventDefault();
+        $("search").focus();
+      }
+    };
+    $("drawer").onclose = render;
+    render();
+  </script>
+</html>
