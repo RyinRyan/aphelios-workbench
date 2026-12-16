@@ -73,14 +73,19 @@ nav button[aria-pressed=true]{background:#fff;color:#235deb;box-shadow:0 2px 7px
 #personal aside button{width:100%;text-align:left;margin:6px 0;padding:12px;background:#f5f8ff}
 #notice{color:#11684b;margin:6px 0}
 @media(max-width:1050px){#personal{grid-template-columns:1fr}}
+#types{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+#types button,.type{font-weight:600;border-radius:8px;padding:6px 11px;background:#edf3ff;color:#254fbb}
+#types button[aria-pressed=true]{background:#2055dd;color:white}
+.type{font-size:12px;display:inline-block;margin-right:8px}
+.type.design{background:#eeeaff;color:#7042ac}.type.test{background:#dcf7f0;color:#086957}
 </style></head>
 <body><main>
 <header><strong><b>◢ Aphelios</b></strong><nav><button id="teamTab">团队空间</button><button id="mineTab">我的待办</button></nav><div class="line"><small>MAE-CN 产品部　·　V100R027C10　·　模拟数据</small><select id="team" aria-label="按参与团队过滤需求"><option value="">全部团队</option></select></div></header>
 <div id="personal" hidden>
 <section>
 <div class="title"><h2>我的待办</h2><label>模拟身份　<select id="person"></select></label></div>
-<small>按参与的 RR 汇总，交接后可继续跟踪。并行分支中优先显示需要我处理的事项。</small>
-<div id="tabs"></div><div role="status" id="notice"></div><div id="tasks"></div>
+<small>按本人负责的节点统计，交接后可跟踪后续进度。</small>
+<div id="types" aria-label="任务类型"></div><div id="tabs"></div><div role="status" id="notice"></div><div id="tasks"></div>
 </section>
 <aside><h2>我的任务追踪</h2><div id="trace"></div><footer>点击记录定位到团队线路。所有操作仅在当前页面模拟，刷新后恢复。</footer></aside>
 </div><div id="shared"><div id="stats"></div>
@@ -93,6 +98,8 @@ nav button[aria-pressed=true]{background:#fff;color:#235deb;box-shadow:0 2px 7px
 const $=id=>document.getElementById(id)
 const phases=['RR 原始需求分析','IR 分解','SR 分解','US 需求开发','SR 测试','SR 签收']
 const state={done:'已完成',stop:'阻塞',run:'执行中',review:'待审核',wait:'未开始'}
+const types={all:'全部任务',design:'设计任务',dev:'开发任务',test:'测试任务'}
+const phaseTypes=['design','design','design','dev','test','test']
 const people=['需求组 · 许翔宇','服务组 · 李明','平台组 · 陈默','应用组 · 林悦','质量组 · 周宁']
 const templates=['收集场景 需求澄清 范围确认','影响分析 划分服务 确认边界','接口梳理 方案确认 拆分故事','方案生成 编码 单测 提交MR','环境准备 回归测试 结果分析','材料检查 验收确认']
 // 每个 SR 单独汇合。父子分解只决定位置，needs 表示本示例明确声明的前置条件。
@@ -100,7 +107,7 @@ function build(id,title,branches){
  const nodes=[]
  function add(col,key,y,status,owner,needs=[],note='',step=0){
   const plan=col===3&&owner===3?'用例设计 编码 回归':templates[col]
-  const n={col,key,y,status,owner,needs,note,step,plan:plan.split(' '),uid:id+'-'+col+'-'+key}
+  const n={type:phaseTypes[col],col,key,y,status,owner,needs,note,step,plan:plan.split(' '),uid:id+'-'+col+'-'+key}
   nodes.push(n);return n
  }
  const root=add(0,id,0,'done',0)
@@ -109,15 +116,16 @@ function build(id,title,branches){
  for(const [ir,services] of branches){
   const parent=add(1,ir,0,'done',0,[root]),children=[]
   irs.push(parent)
-  for(const [sr,owner,stories,stage,reason] of services){
+  for(const [sr,owner,stories,stage,reason,tester=4] of services){
    const mid=y+33*(stories.length-1)
-   const design=add(2,sr,mid,stage==='stop'?'stop':'done',stage==='stop'?0:owner,[parent],reason,1)
+   const design=add(2,sr,mid,stage==='stop'?'stop':stage==='design'?'review':'done',stage==='stop'?0:owner,[parent],reason,1)
    children.push(design)
    const jobs=stories.map(([key,status])=>{
     const task=add(3,key,y,status,owner,[design],status==='run'?'CodeAgent 正在执行单测':'',2)
     y+=66;return task
    })
-   const test=add(4,sr,mid,stage==='test'?'run':stage==='review'?'done':'wait',4,jobs,stage==='test'?'TestAgent 正在执行回归测试':'',1)
+   const test=add(4,sr,mid,stage==='test'?'run':stage==='review'?'done':stage==='scope'?'review':'wait',tester,jobs,stage==='test'?'TestAgent 正在执行回归测试':stage==='scope'?'请确认回归范围包含断点续传和重复上传。':'',1)
+   if(stage==='scope')test.plan=['用例生成','范围确认','回归执行','报告生成']
    add(5,sr,mid,stage==='review'?'review':'wait',4,[test],stage==='review'?'等待签收确认':'',1)
    y+=10
   }
@@ -141,6 +149,11 @@ const pendingReview=data.at(-1).nodes.find(n=>n.key==='US-109')
 pendingReview.plan=['需求理解','方案评审','单测','提交MR']
 pendingReview.step=1
 pendingReview.note='CodeAgent 等待评审 · 新模板将兼容旧字段，是否通过该方案？'
+data.push(
+ build('RR-0091','告警订阅接口设计',[['IR-0129',[['SR-028',2,[['US-110','wait']],'design','请评审订阅接口变更方案及旧版兼容策略。']]]]),
+ build('RR-0092','文件上传可靠性验证',[['IR-0130',[['SR-029',1,[['US-111','done']],'scope','',2]]]]),
+ build('RR-0093','批量导出回归验证',[['IR-0131',[['SR-030',3,[['US-112','done']],'test','',2]]]])
+)
 function impacts(nodes,source){
  const seen=new Set([source])
  for(const n of nodes)if(n.status==='wait'&&n.needs.some(p=>seen.has(p)))seen.add(n)
@@ -257,8 +270,8 @@ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#tip,.station'
 window.addEventListener('resize',closeTip)
 window.addEventListener('scroll',()=>{if(!focusNode)closeTip();else{const b=focusNode,r=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)closeTip();else {const flow=visible.find(f=>f.nodes.some(n=>n.uid===b.id));if(flow)show(flow.nodes.find(n=>n.uid===b.id),b,flow,true)}}},true)
 // 个人和团队共用节点实例。已交接节点仍保留原责任人。
-const categories={all:'我参与的',mine:'待我处理',other:'他人处理',auto:'Agent 执行中',done:'已完成'}
-let me=2,filter='all',chosen=null
+const categories={all:'我参与的',mine:'待我处理',other:'他人处理',auto:'Agent 执行中',pending:'等待前置',done:'本人已完成'}
+let taskType="all",me=2,filter='all',chosen=null
 people.forEach((p,i)=>$('person').add(new Option(p,i)))
 $('person').value=me
 function classify(n){
@@ -267,13 +280,25 @@ function classify(n){
  if(n.status==='wait')return 'pending'
  return n.owner===me?'mine':'other'
 }
+// 只追踪本节点相关分支，避免把同一 RR 中其他分支的阻塞算到本人名下。
 function inbox(){
- return data.filter(f=>f.nodes.some(n=>n.owner===me)).map(f=>{
-  const current=f.nodes.filter(n=>['review','stop','run'].includes(n.status))
-  const rank=n=>classify(n)==='mine'?0:n.owner===me?1:classify(n)==='other'?2:3
-  current.sort((a,b)=>rank(a)-rank(b))
-  return {f,current,kind:current.length?classify(current[0]):'done'}
- }).sort((a,b)=>Number(b.kind==='mine')-Number(a.kind==='mine'))
+ const rows=[]
+ for(const f of data){
+  for(const task of f.nodes.filter(n=>n.owner===me)){
+   const related=new Set([task])
+   const before=task.status==='wait'
+   if(before){
+    for(const n of [...f.nodes].reverse())if(related.has(n))n.needs.forEach(p=>related.add(p))
+   }else if(task.status==='done'){
+    for(const n of f.nodes)if(n.needs.some(p=>related.has(p)))related.add(n)
+   }
+   const current=[...related].filter(n=>['stop','review','run'].includes(n.status))
+   const kind=task.status==='done'?(current.some(n=>n.owner!==me)?'other':'done'):classify(task)
+   rows.push({f,task,current,kind})
+  }
+ }
+ const order=['mine','auto','pending','other','done']
+ return rows.sort((a,b)=>order.indexOf(a.kind)-order.indexOf(b.kind))
 }
 function jump(f,n){
  $('team').value=''
@@ -286,11 +311,20 @@ function jump(f,n){
 }
 function drawInbox(){
  closeTip()
- const rows=inbox()
+ const all=inbox()
+ $('types').replaceChildren()
+ for(const [key,label] of Object.entries(types)){
+  const tab=document.createElement('button')
+  tab.textContent=label+'  '+all.filter(r=>key==='all'||r.task.type===key).length
+  tab.setAttribute('aria-pressed',taskType===key)
+  tab.onclick=()=>{taskType=key;filter='all';chosen=null;$('notice').textContent='';drawInbox()}
+  $('types').append(tab)
+ }
+ const rows=all.filter(r=>taskType==='all'||r.task.type===taskType)
  $('tabs').replaceChildren()
  for(const [key,label] of Object.entries(categories)){
   const count=rows.filter(r=>key==='all'||r.kind===key).length
-  if(key==='done'&&!count)continue
+  if(['pending','done'].includes(key)&&!count)continue
   const tab=document.createElement('button')
   tab.textContent=label+'  '+count
   tab.setAttribute('aria-pressed',filter===key)
@@ -298,29 +332,28 @@ function drawInbox(){
   $('tabs').append(tab)
  }
  const subset=rows.filter(r=>filter==='all'||r.kind===filter)
- $('tasks').innerHTML=subset.length?'':'<p class="meta">当前没有此类需求。</p>'
+ $('tasks').innerHTML=subset.length?'':'<p class="meta">当前没有此类任务。</p>'
  $('trace').replaceChildren()
- for(const {f,current,kind} of subset){
+ for(const {f,task,current,kind} of subset){
   const box=document.createElement('details')
-  box.open=chosen===null?f===subset[0].f:chosen===f.id
-  const mine=f.nodes.filter(n=>n.owner===me)
+  box.open=chosen===null?task===subset[0].task:chosen===task.uid
   const first=current[0]
-  const summary=first?first.key+' · '+phases[first.col]+' · '+people[first.owner]+' · '+state[first.status]:'所有节点已完成'
-  box.innerHTML=`<summary><div class="row"><strong>${f.id}　${f.title}</strong><span class="badge ${kind}">${categories[kind]}</span></div><small>${summary}</small></summary><div class="content"><div class="mini">${miniature(f)}</div><small>我负责的节点　${mine.map(n=>n.key+' '+phases[n.col]+'（'+state[n.status]+'）').join('、')}</small></div>`
+  const summary=task.key+' · '+phases[task.col]+' · '+state[task.status]+(first&&first!==task?'　'+(task.status==='wait'?'前置':'后续')+' · '+first.key+' '+phases[first.col]+' · '+people[first.owner]:'')
+  box.innerHTML=`<summary><div class="row"><strong><span class="type ${task.type}">${types[task.type]}</span>${f.title} · ${f.id}</strong><span class="badge ${kind}">${categories[kind]}</span></div><small>${summary}</small></summary><div class="content"><div class="mini">${miniature(f)}</div></div>`
   const body=box.querySelector('.content')
-  for(const n of current){
+  for(const n of [task,...current.filter(p=>p!==task)]){
    const card=document.createElement('div')
    const kind=classify(n)
    card.className='taskbox '+kind
-   card.innerHTML=`<div class="row"><strong>${dot(n.status)}　${n.key} · ${phases[n.col]}</strong><span>${people[n.owner]}${n.owner===me?'（我）':''}</span></div><p>${n.note}</p><small>AgentSpace Workflow</small><div class="steps">${workflow(n)}</div><div class="line"></div>`
+   card.innerHTML=`<div class="row"><strong>${n===task?"本人任务":task.status==="wait"?"前置进度":"后续进度"}　${dot(n.status)}　${n.key} · ${phases[n.col]}</strong><span>${people[n.owner]}${n.owner===me?'（我）':''}</span></div><p>${n.note}</p><small>AgentSpace Workflow</small><div class="steps">${workflow(n)}</div><div class="line"></div>`
    const line=card.querySelector('.line')
-   if(kind==='mine'){
+   if(kind==='mine'&&n===task){
     const action=document.createElement('button')
     action.className='primary'
-    action.textContent=n.status==='stop'?'确认基线并继续（模拟）':n.col===5?'确认签收（模拟）':'通过评审并继续（模拟）'
+    action.textContent=n.status==='stop'?'确认基线并继续（模拟）':n.col===4?'确认范围并执行回归（模拟）':n.col===2?'通过设计评审（模拟）':n.col===5?'确认签收（模拟）':'通过评审并继续（模拟）'
     action.onclick=()=>{
      advance(f,n)
-     chosen=f.id;filter='all'
+     chosen=n.uid;filter='all'
      $('notice').textContent=n.key+' 已模拟处理，团队空间已同步。'
      drawInbox()
     }
@@ -332,18 +365,18 @@ function drawInbox(){
   }
   $('tasks').append(box)
  }
- for(const {f} of rows){
-  for(const n of f.nodes.filter(n=>n.owner===me)){
+ for(const {f,task:n} of subset){
    const link=document.createElement('button')
    link.innerHTML=dot(n.status)+'　<strong>'+n.key+'</strong> · '+state[n.status]+'<br><small>'+f.id+'　'+phases[n.col]+'</small>'
    link.onclick=()=>jump(f,n)
    $('trace').append(link)
-  }
  }
 }
 function advance(f,n){
  if(classify(n)!=='mine')return
- if(n.col===3){
+ if(n.col===4){
+  n.status="run";n.step=2;n.note="TestAgent 正在执行回归测试"
+ }else if(n.col===3){
   n.status='run';n.step=2;n.note='CodeAgent 正在执行单测'
  }else{
   n.status='done';n.note='模拟确认完成'
@@ -361,7 +394,7 @@ function switchView(personal){
  if(personal)drawInbox()
  else render()
 }
-$('person').onchange=()=>{me=Number($('person').value);filter='all';chosen=null;$('notice').textContent='';drawInbox()}
+$('person').onchange=()=>{taskType="all";me=Number($('person').value);filter='all';chosen=null;$('notice').textContent='';drawInbox()}
 $('mineTab').onclick=()=>switchView(true)
 $('teamTab').onclick=()=>switchView(false)
 window.addEventListener('hashchange',()=>{if((location.hash==='#mine')===$('personal').hidden)switchView(location.hash==='#mine')})
