@@ -88,6 +88,16 @@ nav button[aria-pressed=true]{background:#fff;color:#235deb;box-shadow:0 2px 7px
 #tasks .entries summary:hover{background:#f6f9ff}
 #tasks .entries .steps{gap:8px 12px}
 #tasks .entries .taskbox{margin:0}
+.steps .wfTitle,.steps .wfPart{width:100%}
+.wfTitle{font-weight:600;color:#46587a}
+.wfPart b{display:block;font-size:12px;color:#5b6f95;margin:3px 0 5px}
+.wfPart>div{display:flex;flex-wrap:wrap;gap:6px}
+.steps .stageChip{border:1px solid #dde7f6;padding:7px 10px;line-height:1.6}
+.stageChip small{display:block;font-size:11px;margin-left:16px;color:#617397}
+.steps .stageChip.run,.steps .stageChip.review{background:#fff7dc;border-color:#eabc49}
+.steps .stageChip.stop{background:#fff1f1;border-color:#ef6677}
+#tip{max-height:85vh;overflow:auto}
+#tip .stageChip{font-size:12px;padding:4px 7px}
 </style></head>
 <body><main>
 <header><strong><b>◢ Aphelios</b></strong><nav><button id="teamTab">团队空间</button><button id="mineTab">我的待办</button></nav><div class="line"><small>MAE-CN 产品部　·　V100R027C10　·　模拟数据</small><select id="team" aria-label="按参与团队过滤需求"><option value="">全部团队</option></select></div></header>
@@ -111,23 +121,25 @@ const state={done:'已完成',stop:'阻塞',run:'执行中',review:'待审核',w
 const types={design:'设计任务',dev:'开发任务',test:'测试任务'}
 const people=['需求组 · 许翔宇','服务组 · 李明','平台组 · 陈默','应用组 · 林悦','质量组 · 周宁']
 // 类型来自工作流定义。IPD 列、关联对象、当前步骤都不参与分类。
+// 行云 Next v1.1「任务作业现场」的三套内部作业流。外层里程碑不重复生成作业实例。
 const definitions={
- analysis:['design','需求分析','场景收集 需求澄清 范围确认'],
- split:['design','服务边界设计','影响分析 服务划分 边界确认'],
- architecture:['design','软件实现设计','接口梳理 方案确认'],
- code:['dev','功能开发','方案生成 编码 单测 提交MR'],
- tdd:['dev','测试驱动开发','用例设计 编码 回归验证'],
- migration:['dev','兼容性改造','需求理解 方案评审 编码 单测 提交MR'],
- regression:['test','自动化回归','环境准备 回归测试 结果分析'],
- reliability:['test','可靠性测试','用例设计 范围确认 回归执行 报告生成'],
- acceptance:['test','验收验证','材料检查 验收确认']
+ architecture:{type:'design',name:'需求分析与设计',agent:'DesignHarness',
+  steps:['RR 需求整理','5W2H 澄清','IR 需求分析','SR 提炼','AR 软件设计','实验设计 / TR2','交付件归档'],
+  gates:{2:'SE 审核',6:'SE 审核'},groups:[[0,6,'人机协作备料'],[6,7,'自动归档']]},
+ code:{type:'dev',name:'TSDD · GDD-Light',agent:'TSDD Agent',
+  steps:['实现计划','任务细化','用例确认','调测项对齐','开发实现','代码检视','UT 校验','环境调测','提交 MR','MR 审核','确认归档'],
+  gates:{1:'人工确认',2:'人工确认',3:'人工确认',4:'人工确认',6:'LLM 门禁',7:'LLM 门禁',10:'LLM 门禁',11:'归档双门'},
+  groups:[[0,4,'人机协作备料'],[4,10,'自主循环'],[10,11,'确认归档']]},
+ regression:{type:'test',name:'测试策略与回归',agent:'TestAgent',
+  steps:['测试策略','测新用例设计','影响分析圈旧','回归执行','缺陷归因','回归评估'],
+  gates:{1:'人工审核',5:'人工确认',6:'人工审核'},groups:[[0,3,'策略与用例'],[3,6,'执行与评估']]}
 }
 // 每个 SR 单独汇合。父子分解只决定位置，needs 表示本示例明确声明的前置条件。
 function build(id,title,branches){
  const nodes=[]
  function add(template,col,key,y,status,owner,needs=[],note='',step=0){
-  const [type,name,steps]=definitions[template]
-  const n={template,type,name,col,key,y,status,owner,needs,note,step,plan:steps.split(' '),uid:id+'-'+col+'-'+key}
+  const def=definitions[template]
+  const n={template,type:def?.type,name:def?.name||phases[col],col,key,y,status,owner,needs,note,step,plan:def?.steps||[phases[col]],uid:id+'-'+col+'-'+key}
   nodes.push(n);return n
  }
  const root=add('analysis',0,id,0,'done',0)
@@ -138,14 +150,15 @@ function build(id,title,branches){
   irs.push(parent)
   for(const [sr,owner,stories,stage,reason,tester=4] of services){
    const mid=y+33*(stories.length-1)
-   const design=add('architecture',2,sr,mid,stage==='stop'?'stop':stage==='design'?'review':'done',stage==='stop'?0:owner,[parent],reason,1)
+   const design=add('architecture',2,sr,mid,stage==='stop'?'stop':stage==='design'?'review':'done',stage==='stop'?0:owner,[parent],reason,stage==='stop'?1:5)
    children.push(design)
-   const jobs=stories.map(([key,status,template="code"])=>{
-    const task=add(template,3,key,y,status,owner,[design],status==='run'?'CodeAgent 正在执行单测':'',2)
+   const jobs=stories.map(([key,status])=>{
+    const index=key==='US-107'?6:4
+    const task=add('code',3,key,y,status,owner,[design],status==='run'?'TSDD Agent 正在执行'+definitions.code.steps[index]:'',index)
     y+=66;return task
    })
-   const test=add(stage==='scope'?'reliability':'regression',4,sr,mid,stage==='test'?'run':stage==='review'?'done':stage==='scope'?'review':'wait',tester,jobs,stage==='test'?'TestAgent 正在执行回归测试':stage==='scope'?'请确认回归范围包含断点续传和重复上传。':'',1)
-   add('acceptance',5,sr,mid,stage==='review'?'review':'wait',4,[test],stage==='review'?'等待签收确认':'',1)
+   const test=add('regression',4,sr,mid,stage==='test'?'run':stage==='review'?'done':stage==='scope'?'review':'wait',tester,jobs,stage==='test'?'TestAgent 正在执行回归测试':stage==='scope'?'断点续传回归失败。TestAgent 建议检查分片偏移量，请确认归因后再复测。':'',stage==='scope'?4:3)
+   add('acceptance',5,sr,mid,stage==='review'?'review':'wait',4,[test],stage==='review'?'等待签收确认':'',0)
    y+=10
   }
   parent.y=(children[0].y+children.at(-1).y)/2
@@ -156,21 +169,21 @@ function build(id,title,branches){
 const data=[
  build('RR-0086','告警配置升级',[
  ['IR-0109',[
- ['SR-021',1,[['US-101','wait'],['US-102','wait']],'stop','接口基线未确认 · 已等待 2 小时'],
+ ['SR-021',1,[['US-101','wait'],['US-102','wait']],'stop','5W2H 澄清 · 接口基线未确认，已等待 2 小时'],
  ['SR-022',2,[['US-103','run'],['US-104','done']],'dev']]],
- ['IR-0110',[['SR-023',3,[['US-105','done','tdd']],'review']]]]),
+ ['IR-0110',[['SR-023',3,[['US-105','done']],'review']]]]),
  build('RR-0087','北向接口限流',[['IR-0113',[['SR-024',1,[['US-106','done']],'test']]]]),
  build('RR-0088','批量导入性能优化',[['IR-0121',[['SR-025',2,[['US-107','run']],'dev']]]]),
  build('RR-0089','告警规则同步',[['IR-0126',[['SR-026',2,[['US-108','done']],'review']]]]),
- build('RR-0090','导入模板兼容改造',[['IR-0128',[['SR-027',2,[['US-109','review','migration']],'dev']]]])
+ build('RR-0090','导入模板兼容改造',[['IR-0128',[['SR-027',2,[['US-109','review']],'dev']]]])
 ]
 const pendingReview=data.at(-1).nodes.find(n=>n.key==='US-109')
-pendingReview.step=1
-pendingReview.note='CodeAgent 等待评审 · 新模板将兼容旧字段，是否通过该方案？'
+pendingReview.step=3
+pendingReview.note='请确认调测项已覆盖旧字段兼容、空值和批量导入场景。'
 data.push(
- build('RR-0091','告警订阅接口设计',[['IR-0129',[['SR-028',2,[['US-110','wait']],'design','请评审订阅接口变更方案及旧版兼容策略。']]]]),
+ build('RR-0091','告警订阅接口设计',[['IR-0129',[['SR-028',2,[['US-110','wait']],'design','请审核 TR2 实验设计，确认是否覆盖旧版订阅接口的兼容性。']]]]),
  build('RR-0092','文件上传可靠性验证',[['IR-0130',[['SR-029',1,[['US-111','done']],'scope','',2]]]]),
- build('RR-0093','批量导出回归验证',[['IR-0131',[['SR-030',3,[['US-112','done','tdd']],'test','',2]]]])
+ build('RR-0093','批量导出回归验证',[['IR-0131',[['SR-030',3,[['US-112','done']],'test','',2]]]])
 )
 function impacts(nodes,source){
  const seen=new Set([source])
@@ -187,10 +200,20 @@ function closeTip(){
  focusNode?.classList.remove('selected');focusNode=null;tip.hidden=true;tip.className=''
  document.querySelectorAll('.impact').forEach(el=>el.classList.remove('impact'))
 }
-function workflow(n){return n.plan.map((step,i)=>{
- const s=n.status==='wait'?'wait':n.status==='done'||i<n.step?'done':i===n.step?n.status:'wait'
- return '<span>'+dot(s)+step+'</span>'
- }).join(' › ')}
+function workflow(n){
+ const def=definitions[n.template]
+ if(!def)return dot(n.status)+' '+state[n.status]
+ const step=n.status==='done'?n.plan.length:n.status==='wait'?0:n.step+1
+ const summary='<div class="wfTitle">'+def.agent+' · '+state[n.status]+'　'+step+' / '+n.plan.length+'</div>'
+ return summary+def.groups.map(([start,end,title])=>{
+  const chips=n.plan.slice(start,end).map((label,j)=>{
+   const i=start+j
+   const s=n.status==='wait'?'wait':n.status==='done'||i<n.step?'done':i===n.step?n.status:'wait'
+   return `<span class="stageChip ${s}">${dot(s)}${String(i+1).padStart(2,'0')} ${label}<small>${def.gates[i+1]||'AI'}</small></span>`
+  })
+  return '<div class="wfPart"><b>'+title+'</b><div>'+chips.join('')+'</div></div>'
+ }).join('')
+}
 function miniature(f){
   const groups=phases.map((_,i)=>f.nodes.filter(n=>n.col===i))
   return groups.map((g,i)=>{
@@ -206,7 +229,7 @@ function show(n,b,flow,pin){
  const affected=n.status==='stop'?impacts(flow.nodes,n):[]
  affected.forEach(a=>$(a.uid).classList.add('impact'))
  const pending=n.needs.filter(p=>p.status!=='done')
- tip.innerHTML='<div class="row"><strong>'+n.key+' · '+phases[n.col]+'</strong>'+(pin?'<button id="close" aria-label="关闭">✕</button>':'')+'</div><p>'+people[n.owner]+'　'+state[n.status]+'</p><b>AgentSpace · '+n.name+'</b><div class="steps">'+workflow(n)+'</div><small>'+(n.note||(pending.length?'等待 '+pending.map(p=>p.key+' '+phases[p.col]).join('、'):state[n.status]))+(affected.length?' · 影响 '+affected.map(a=>a.key).join('、'):'')+'</small>'
+ tip.innerHTML='<div class="row"><strong>'+n.key+' · '+phases[n.col]+'</strong>'+(pin?'<button id="close" aria-label="关闭">✕</button>':'')+'</div><p>'+people[n.owner]+'　'+state[n.status]+'</p><b>'+(n.type?'AgentSpace · ':'IPD 里程碑 · ')+n.name+'</b><div class="steps">'+workflow(n)+'</div><small>'+(n.note||(pending.length?'等待 '+pending.map(p=>p.key+' '+phases[p.col]).join('、'):state[n.status]))+(affected.length?' · 影响 '+affected.map(a=>a.key).join('、'):'')+'</small>'
  if(pin)$('close').onclick=closeTip
  tip.hidden=false
  const r=b.getBoundingClientRect()
@@ -303,7 +326,7 @@ function classify(n){
 function inbox(){
  const rows=[]
  for(const f of data){
-  for(const task of f.nodes.filter(n=>n.owner===me)){
+  for(const task of f.nodes.filter(n=>n.type&&n.owner===me)){
    const related=new Set([task])
    const before=task.status==='wait'
    if(before){
@@ -376,7 +399,7 @@ function runPanel({f,task:n,current,kind}){
  if(kind==='mine'){
   const btn=document.createElement('button')
   btn.className='primary'
-  btn.textContent=(n.status==='stop'?'确认基线':({reliability:'确认回归范围',architecture:'通过设计评审',acceptance:'确认签收'}[n.template]||'通过方案评审'))+'（模拟）'
+  btn.textContent=(n.status==='stop'?'确认基线':({regression:'确认归因并进入复测',architecture:'通过 TR2 评审',code:'确认调测项'}[n.template]))+'（模拟）'
   btn.onclick=()=>{
    advance(f,n)
    expandedGroups.add(n.type);expandedRuns.add(n.uid);filter='all'
@@ -397,13 +420,15 @@ function runPanel({f,task:n,current,kind}){
 }
 function advance(f,n){
  if(classify(n)!=='mine')return
- if(n.step+1<n.plan.length){
+ if(n.template==='regression'&&n.step===4){
+  n.status='run';n.step=3;n.note='归因已确认 · 模拟修复后 TestAgent 正在复测'
+ }else if(n.step+1<n.plan.length){
   n.status='run';n.step++
-  n.note=({design:'DesignAgent',dev:'CodeAgent',test:'TestAgent'}[n.type])+' 正在执行'+n.plan[n.step]
+  n.note=definitions[n.template].agent+' 正在执行'+n.plan[n.step]
  }else{
   n.status='done';n.note='模拟确认完成'
   for(const child of f.nodes.filter(c=>c.status==='wait'&&c.needs.includes(n)&&c.needs.every(p=>p.status==='done'))){
-   child.status='run';child.step=0;child.note=({design:'DesignAgent',dev:'CodeAgent',test:'TestAgent'}[child.type])+' 正在执行'+child.plan[0]
+   child.status='run';child.step=0;child.note=definitions[child.template].agent+' 正在执行'+child.plan[0]
   }
  }
 }
