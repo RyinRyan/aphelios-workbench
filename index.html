@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aphelios · 团队空间</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eef1ff,#e4efff);min-height:100vh;color:#14234a;font:15px Arial,"Microsoft YaHei",sans-serif}main{max-width:1540px;margin:auto;padding:24px}header,section,aside,article{background:white;border-radius:16px;padding:20px;box-shadow:0 4px 20px #2342990b}header,article,.stage{display:flex;align-items:center;justify-content:space-between}b{color:#2456ee}small{color:#627394}article{margin:18px 0;gap:15px;flex-wrap:wrap}article strong{font-size:24px;margin-left:10px}h2{font-size:19px;margin:0 0 18px} .grid{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:16px}summary,button{cursor:pointer;font:inherit;color:inherit}summary{padding:17px;border-top:1px solid #e4ebfa;font-weight:bold}summary span{float:right;font-size:13px;color:#365ab8}details[open] summary{background:#e6efff;border-radius:9px} .scroll{overflow:auto}.map{min-width:790px}.stage div{flex:1;text-align:center;background:#f2f6ff;padding:10px 0;font-size:13px;margin:8px 1px}.track{position:relative;background:linear-gradient(90deg,#e9eef9 1px,transparent) 0 0/16.6667% 100%}svg{width:100%;height:100%;position:absolute}.node{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #fff;width:21px;height:21px;background:#99a8c2;box-shadow:0 0 0 1px #abb8cf}.node span{position:absolute;top:24px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:bold}.done{background:#08b880}.stop{background:#ed384d}.run,.review{background:#ffbf00}.run{animation:pulse 1.6s infinite}.node:hover,.node:focus{outline:3px solid #366df9} @keyframes pulse{50%{box-shadow:0 0 0 10px #ffbf0044}}@media(prefers-reduced-motion:reduce){.run{animation:none;box-shadow:0 0 0 5px #ffbf0055}}#alert{border:0;background:#fff0ef;color:#a52b37;padding:16px;border-radius:12px;text-align:left;line-height:1.8;width:100%}#info{margin-top:20px;background:#f1f6ff;border-radius:12px;padding:15px;line-height:1.9}#info div{margin:10px 0}footer{margin:18px 0;color:#546389;font-size:13px}@media(max-width:1050px){.grid{display:block}aside{margin-top:12px}main{padding:9px}section{padding:9px}summary span{float:none;display:block;margin:7px}}
+</style>
+<main><header><strong><b>▲ Aphelios</b>　 /　团队空间</strong><small>需求交付 · 示例数据</small></header>
+<article id="stats"></article><div class="grid"><section><h2>交付全景　<small>IPD 价值流</small></h2><div id="list"></div></section>
+<aside><h2>团队协调</h2><button id="alert">公共阻塞点 · SR-021<br>许翔宇待确认分解方案<br>影响 US-101、US-102<br>定位到线路 ↗</button><div id="info" aria-live="polite"></div></aside></div>
+<footer>🟢 已完成　🔴 阻塞　🟡 脉冲执行中 / 常亮待审核　⚪ 未开始　 ·　悬停或点击节点查看内部工作流</footer></main>
+<script>
+const $=id=>document.getElementById(id)
+const stages=['RR 原始需求分析','IR 分解','SR 分解','US 需求开发','SR 测试','SR 签收']
+const statusText={done:'已完成',stop:'阻塞',run:'执行中',review:'待审核',wait:'未开始'}
+// 每个节点记录阶段、纵坐标、工作项、状态、前置节点索引、执行说明
+const flows=[['RR-0086　告警配置升级',[
+[0,175,'RR-0086','done',[]],[1,115,'IR-0109','done',[0]],[1,306,'IR-0110','done',[0]],
+[2,47,'SR-021','stop',[1],'服务组 · 许翔宇|范围梳理 → 分解方案待确认'],
+[2,185,'SR-022','done',[1]],[2,306,'SR-023','done',[2]],
+[3,24,'US-101','wait',[3]],[3,87,'US-102','wait',[3]],
+[3,156,'US-103','run',[4],'平台组 · 陈默|方案生成 → 编码 → 单测进行中 → 提交 MR'],
+[3,222,'US-104','done',[4]],[3,306,'US-105','done',[5],'应用组 · 林悦|用例设计 → 编码 → 回归'],
+[4,47,'SR-021','wait',[6,7]],[4,185,'SR-022','wait',[8,9]],[4,306,'SR-023','done',[10]],
+[5,47,'SR-021','wait',[11]],[5,185,'SR-022','wait',[12]],[5,306,'SR-023','review',[13],'应用组 · 周宁|测试报告复核 → 待签收']
+]],['RR-0087　北向接口限流',['RR-0087','IR-0113','SR-024','US-106','SR-024','SR-024'].map((name,i)=>[i,35,name,i<4?'done':i===4?'run':'wait',i?[i-1]:[],i===4?'网关组 · 李明|准备环境 → 回归测试中':''])]]
+const all=flows.flatMap(f=>f[1])
+$('stats').innerHTML=[['在途 RR',flows.length],...['stop','run','review'].map(s=>[statusText[s],all.filter(n=>n[3]===s).length])].map(([k,v])=>'<div>'+k+'<strong>'+v+'</strong></div>').join('')
+function show([stage,y,id,state,prev,detail]){
+const [team,steps]=(detail||'未提供团队信息|暂无内部步骤').split('|')
+$('info').innerHTML='<b>'+id+' · '+stages[stage]+'</b><div>'+team+'<br>'+statusText[state]+'</div><small>AgentSpace Workflow</small><div>'+steps+'</div>'
+}
+flows.forEach(([title,nodes],index)=>{
+const box=document.createElement('details')
+box.open=!index
+const h=Math.max(...nodes.map(n=>n[1]))+54
+box.innerHTML='<summary>'+title+'<span>'+nodes.filter(n=>['stop','run','review'].includes(n[3])).map(n=>n[2]+' '+statusText[n[3]]).join('　')+'</span></summary><div class="scroll"><div class="map"><div class="stage">'+stages.map(s=>'<div>'+s+'</div>').join('')+'</div><div class="track" style="height:'+h+'px"><svg viewBox="0 0 600 '+h+'" preserveAspectRatio="none"></svg></div></div></div>'
+$('list').append(box)
+const track=box.querySelector('.track')
+nodes.forEach(n=>{
+const [stage,y,id,state,prev]=n,x=stage*100+50
+prev.forEach(p=>{
+const [,py,,ps]=nodes[p]
+const path=document.createElementNS('http://www.w3.org/2000/svg','path')
+path.setAttribute('d','M'+(x-100)+' '+py+' C'+(x-50)+' '+py+' '+(x-50)+' '+y+' '+x+' '+y)
+path.setAttribute('stroke',ps==='done'?'#1bc398':'#c5cfdf')
+path.setAttribute('stroke-width',4);path.setAttribute('fill','none')
+track.querySelector('svg').append(path)
+})
+const b=document.createElement('button')
+b.className='node '+state;b.style.left=x/6+'%';b.style.top=y+'px'
+b.innerHTML='<span>'+id+'</span>';b.setAttribute('aria-label',id+stages[stage]+statusText[state])
+b.onmouseenter=b.onfocus=b.onclick=()=>show(n)
+track.append(b)
+})
+})
+$('alert').onclick=()=>{const n=document.querySelector('.stop');n.closest('details').open=true;n.focus();n.scrollIntoView({block:'center'})}
+show(flows[0][1][8])
+</script></html>
