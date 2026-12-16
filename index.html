@@ -16,7 +16,7 @@ button:hover{color:#174bd8}button:focus-visible,select:focus-visible{outline:3px
 select,.border{border:1px solid #d6e3fb;padding:6px 12px;background:white}
 #stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:16px 0}
 article{padding:14px 20px;font-weight:bold}article strong{font-size:27px;line-height:1.3}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(268px,23vw,350px);gap:16px;align-items:start}
+.grid>section,.grid>aside{min-width:0}.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(268px,23vw,350px);gap:16px;align-items:start}
 section,aside{padding:19px}h2{font-size:19px;margin:0}h3{font-size:15px;margin:0 0 9px}.title{margin-bottom:15px}
 .legend{font-size:12px;color:#425678}.legend span{display:inline-flex;align-items:center;gap:6px}
 .done{--c:#08b882}.stop{--c:#ec354d}.run,.review{--c:#ffbd0b}.wait{--c:#aebbd0}
@@ -48,7 +48,7 @@ aside .card{display:block;text-align:left;width:100%;margin:10px 0;padding:14px;
 .card:hover{border-color:#689aff}.card .blue{font-size:13px}aside h3{margin-top:21px}
 #tip{position:fixed;z-index:4;background:white;width:min(410px,94vw);padding:18px;border:1px solid #b3cdfc;border-radius:14px;box-shadow:0 12px 42px #12356a38;pointer-events:none}
 #tip.fixed{pointer-events:auto}#tip p{margin:10px 0}.steps{gap:8px;margin:13px 0;font-size:13px}.steps span{background:#f2f6fe;padding:6px;border-radius:6px}.steps i{margin-right:5px}
-@media(max-width:1120px){.grid{grid-template-columns:1fr}article{padding:12px}aside .card{max-width:100%}}
+@media(max-width:1120px){.grid{grid-template-columns:minmax(0,1fr)}article{padding:12px}aside .card{max-width:100%}}
 @media(max-width:740px){#stats{grid-template-columns:repeat(2,1fr);gap:6px}article{font-size:13px}article strong{font-size:20px}section,aside{padding:10px}.head,.open .head{grid-template-columns:1fr}.head small{text-align:left}.mini{grid-row:auto}.legend{gap:9px}header{padding:12px}}
 [hidden]{display:none!important}
 nav{display:flex;background:#f1f5ff;padding:4px;border-radius:10px}
@@ -70,16 +70,40 @@ nav button[aria-pressed=true]{background:#fff;color:#235deb;box-shadow:0 2px 7px
 .taskbox.mine{background:#fff8e7;border:1px solid #ffdf9c}
 .primary{background:#245bea;color:white;padding:8px 15px}
 .primary:hover{background:#1745c2;color:white}
-#personal aside button{width:100%;text-align:left;margin:6px 0;padding:12px;background:#f5f8ff}
+#personal aside{display:flex;flex-direction:column;min-width:0;min-height:0}
+#personal aside h2{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#personal aside footer{margin:10px 0 0;padding-top:10px;border-top:1px solid #e6edf8;font-size:12px}
+#trace{min-height:0;overflow-y:auto;max-height:340px;padding-right:4px;scrollbar-color:#b6c9ed transparent;scrollbar-width:thin}
+#trace button{display:block;width:100%;text-align:left;padding:10px 12px;background:#f5f8ff}
+#trace button+button{margin-top:7px}
+#trace button:hover{background:#e6efff}
+#trace button:focus-visible{outline-offset:-3px}
+@media(min-width:1051px){
+ #personal aside{align-self:stretch;position:sticky;top:14px;max-height:calc(100vh - 28px)}
+ #trace{flex:1 1 0px;height:0;max-height:none}
+}
+#tasks summary::-webkit-details-marker{display:none}
+#tasks .row strong{overflow-wrap:anywhere;flex:1 1 240px}
+#tasks .line button{overflow-wrap:anywhere}
+#personal section,.group,.entries,.content,.taskbox,.wfPart{min-width:0}
+@media(max-width:540px){
+ #personal #tasks>.group>summary{padding:13px 10px;font-size:15px;gap:6px;flex-wrap:wrap}
+ #personal #tasks>.group>summary small{font-size:11px;margin:0 0 0 auto}
+ #personal #tasks>.group>summary:after{margin-left:0}
+ #tabs button{padding:6px 8px;font-size:13px}
+ #tasks .entries{padding:0 6px 6px}
+ .content,.taskbox{padding:9px}
+ header .line{min-width:0}
+}
 #notice{color:#11684b;margin:6px 0}
-@media(max-width:1050px){#personal{grid-template-columns:1fr}}
+@media(max-width:1050px){#personal{grid-template-columns:minmax(0,1fr)}}
 #tasks>.group{border:1px solid #dbe4f5;margin:14px 0}
 #tasks>.group>summary{padding:18px 20px;background:var(--tint);color:var(--ink);font-weight:bold;font-size:17px;display:flex;align-items:center;gap:10px}
-#tasks>.group>summary:before{content:"";width:5px;height:24px;border-radius:4px;background:currentColor}
+#tasks>.group>summary:before{content:"";width:5px;margin-right:5px;height:24px;border-radius:4px;background:currentColor}
 #tasks>.group>summary:after{content:"⌄";margin-left:8px}
 #tasks>.group[open]>summary:after{transform:rotate(180deg)}
 #tasks>.group>summary small{margin-left:auto;font-weight:500;color:inherit}
-#tasks>.group>summary em{font-size:13px;font-style:normal;background:white;padding:2px 9px;border-radius:14px}
+#tasks>.group>summary em{margin-left:4px;font-size:13px;font-style:normal;background:white;padding:2px 9px;border-radius:14px}
 .group.design{--ink:#6648bb;--tint:#f1edff}
 .group.dev{--ink:#2159be;--tint:#e8f1ff}
 .group.test{--ink:#087862;--tint:#e2f7f1}
@@ -107,7 +131,7 @@ nav button[aria-pressed=true]{background:#fff;color:#235deb;box-shadow:0 2px 7px
 <small>按工作流类型分组，展开任务查看内部步骤和交接进度。</small>
 <div id="tabs"></div><div role="status" id="notice"></div><div id="tasks"></div>
 </section>
-<aside><h2>我的任务追踪</h2><div id="trace"></div><footer>点击记录定位到团队线路。所有操作仅在当前页面模拟，刷新后恢复。</footer></aside>
+<aside><h2>我的任务追踪 <small id="traceCount"></small></h2><div id="trace"></div><footer>点击记录定位到团队线路。所有操作仅在当前页面模拟，刷新后恢复。</footer></aside>
 </div><div id="shared"><div id="stats"></div>
 <div class="grid"><section>
 <div class="title"><h2>需求交付 · IPD 价值流</h2><div id="legend" class="legend"></div><button class="border" id="toggle">全部展开</button></div>
@@ -161,9 +185,9 @@ function build(id,title,branches){
    add('acceptance',5,sr,mid,stage==='review'?'review':'wait',4,[test],stage==='review'?'等待签收确认':'',0)
    y+=10
   }
-  parent.y=(children[0].y+children.at(-1).y)/2
+  parent.y=(children[0].y+children[children.length-1].y)/2
  }
- root.y=(irs[0].y+irs.at(-1).y)/2
+ root.y=(irs[0].y+irs[irs.length-1].y)/2
  return {id,title,nodes,height:y,open:id==='RR-0086'}
 }
 const data=[
@@ -177,7 +201,7 @@ const data=[
  build('RR-0089','告警规则同步',[['IR-0126',[['SR-026',2,[['US-108','done']],'review']]]]),
  build('RR-0090','导入模板兼容改造',[['IR-0128',[['SR-027',2,[['US-109','review']],'dev']]]])
 ]
-const pendingReview=data.at(-1).nodes.find(n=>n.key==='US-109')
+const pendingReview=data[data.length-1].nodes.find(n=>n.key==='US-109')
 pendingReview.step=3
 pendingReview.note='请确认调测项已覆盖旧字段兼容、空值和批量导入场景。'
 data.push(
@@ -274,7 +298,7 @@ function render(){
   box.className='flow'+(f.open?' open':'')
   const groups=phases.map((_,i)=>f.nodes.filter(n=>n.col===i))
   const mini=miniature(f)
-  const active=priority.slice(0,3).flatMap(s=>f.nodes.filter(n=>n.status===s))[0]||f.nodes.at(-1)
+  const active=priority.slice(0,3).flatMap(s=>f.nodes.filter(n=>n.status===s))[0]||f.nodes[f.nodes.length-1]
   box.innerHTML=`<button class="head" aria-expanded="${f.open}"><span>${f.open?'⌄':'›'}　${f.id}　${f.title}</span>${f.open?'':'<span class="mini">'+mini+'</span>'}<small>${f.open?groups.slice(1,4).map((g,i)=>g.length+' 个 '+['IR','SR','US'][i]).join(' · '):phases[active.col]+' · '+state[active.status]}</small></button>`
   if(f.open){
    box.innerHTML+=`<div class="scroll"><div class="map"><div class="stages">${phases.map(s=>'<span>'+s+'</span>').join('')}</div><div class="track" style="height:${f.height}px"><svg viewBox="0 0 600 ${f.height}" preserveAspectRatio="none"></svg></div></div></div><div class="foot">按 SR 汇合测试与签收　 ·　点击节点固定工作流详情</div>`
@@ -354,7 +378,7 @@ function jump(f,n){
 function drawInbox(){
  closeTip()
  const rows=inbox()
- $('tabs').replaceChildren()
+ $('tabs').textContent=''
  for(const [key,label] of Object.entries(categories)){
   const count=rows.filter(r=>key==='all'||r.kind===key).length
   if(['pending','done'].includes(key)&&!count)continue
@@ -365,8 +389,8 @@ function drawInbox(){
   $('tabs').append(tab)
  }
  const subset=rows.filter(r=>filter==='all'||r.kind===filter)
- $('tasks').replaceChildren()
- $('trace').replaceChildren()
+ $('tasks').textContent=''
+ $('trace').textContent=''
  for(const [type,label] of Object.entries(types)){
   const matches=subset.filter(r=>r.task.type===type)
   const group=document.createElement('details')
@@ -385,7 +409,9 @@ function drawInbox(){
   link.onclick=()=>jump(f,n)
   $('trace').append(link)
  }
- if(!$('trace').children.length)$('trace').textContent='暂无进行中的工作流'
+ $('traceCount').textContent='共 '+$('trace').children.length+' 项'
+ $('trace').scrollTop=0
+ if(!$('trace').children.length)$('trace').textContent='当前筛选下暂无追踪项'
 }
 function runPanel({f,task:n,current,kind}){
  const panel=document.createElement('details')
