@@ -26,9 +26,15 @@ i{display:inline-block;width:11px;height:11px;background:var(--c);border-radius:
 @keyframes pulse{0%,100%{box-shadow:0 0 0 3px #ffbf1640}50%{box-shadow:0 0 0 8px #ffbf1635,0 0 0 14px #ffbf1618}}
 @media(prefers-reduced-motion:reduce){.run i,i.run{animation:none;box-shadow:0 0 0 5px #ffd25965}}
 .flow{border-top:1px solid #e6ecf7}.open{border:1px solid #c5dbff;border-radius:12px;overflow:hidden;margin-bottom:10px}
-.head{display:grid;align-items:center;grid-template-columns:1fr 31% 23%;text-align:left;width:100%;padding:15px 12px;gap:12px;font-weight:bold;font-size:15px}
+.head{display:grid;align-items:center;grid-template-columns:1fr minmax(540px,55%) 156px;text-align:left;width:100%;padding:15px 12px;gap:12px;font-weight:bold;font-size:15px}
 .head:hover{background:#f3f8ff}.open .head{background:#e3eeff;grid-template-columns:1fr auto}.head small{text-align:right;font-weight:400}
-.mini{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#dde6f6,#dde6f6) center/100% 3px no-repeat}
+.mini{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));font-size:12px;color:#43587b;font-weight:500}
+.mini>span{display:grid;justify-items:center;align-content:start;gap:8px;text-align:center;position:relative}
+.mini>span:not(:last-child)::after{content:"";position:absolute;left:calc(50% + 7px);top:5px;width:calc(100% - 14px);height:2px;background:#dbe4f3}
+.mini>span.done::after{background:#51c6a6}
+.mini>span.stop{color:#ca243f;font-weight:bold}
+@media(max-width:1450px){.head{grid-template-columns:1fr auto}.mini{grid-column:1/-1;grid-row:2}}
+@media(max-width:650px){.mini{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.mini>span:nth-child(3)::after{display:none}}
 .scroll{overflow-x:auto}.map{min-width:765px}.stages{display:grid;grid-template-columns:repeat(6,1fr);background:#f4f7fd;text-align:center;font-size:13px;font-weight:bold;padding:10px 0}
 .track{position:relative;background:linear-gradient(90deg,#edf2fa 1px,transparent) 0 0/16.66667% 100%}
 svg{position:absolute;width:100%;height:100%;inset:0}
@@ -43,7 +49,7 @@ aside .card{display:block;text-align:left;width:100%;margin:10px 0;padding:14px;
 #tip{position:fixed;z-index:4;background:white;width:min(410px,94vw);padding:18px;border:1px solid #b3cdfc;border-radius:14px;box-shadow:0 12px 42px #12356a38;pointer-events:none}
 #tip.fixed{pointer-events:auto}#tip p{margin:10px 0}.steps{gap:8px;margin:13px 0;font-size:13px}.steps span{background:#f2f6fe;padding:6px;border-radius:6px}.steps i{margin-right:5px}
 @media(max-width:1120px){.grid{grid-template-columns:1fr}article{padding:12px}aside .card{max-width:100%}}
-@media(max-width:740px){#stats{grid-template-columns:repeat(2,1fr);gap:6px}article{font-size:13px}article strong{font-size:20px}section,aside{padding:10px}.head,.open .head{grid-template-columns:1fr}.head small{text-align:left}.mini{max-width:220px}.legend{gap:9px}header{padding:12px}}
+@media(max-width:740px){#stats{grid-template-columns:repeat(2,1fr);gap:6px}article{font-size:13px}article strong{font-size:20px}section,aside{padding:10px}.head,.open .head{grid-template-columns:1fr}.head small{text-align:left}.mini{grid-row:auto}.legend{gap:9px}header{padding:12px}}
 </style></head>
 <body><main>
 <header><strong><b>◢ Aphelios</b>　 /　团队空间</strong><div class="line"><small>MAE-CN 产品部　·　V100R027C10　·　模拟数据</small><select id="team" aria-label="按参与团队过滤需求"><option value="">全部团队</option></select></div></header>
@@ -169,9 +175,12 @@ function render(){
   const box=document.createElement('div')
   box.className='flow'+(f.open?' open':'')
   const groups=phases.map((_,i)=>f.nodes.filter(n=>n.col===i))
-  const mini=groups.map(g=>dot(priority.find(s=>g.some(n=>n.status===s)))).join('')
+  const mini=groups.map((g,i)=>{
+   const status=priority.find(s=>g.some(n=>n.status===s))
+   return `<span class="${status}" title="${phases[i]} · ${state[status]}">${dot(status)}${phases[i]}</span>`
+  }).join('')
   const active=priority.slice(0,3).flatMap(s=>f.nodes.filter(n=>n.status===s))[0]
-  box.innerHTML=`<button class="head" aria-expanded="${f.open}"><span>${f.open?'⌄':'›'}　${f.id}　${f.title}</span>${f.open?'':'<div class="mini">'+mini+'</div>'}<small>${f.open?groups.slice(1,4).map((g,i)=>g.length+' 个 '+['IR','SR','US'][i]).join(' · '):phases[active.col]+' · '+state[active.status]}</small></button>`
+  box.innerHTML=`<button class="head" aria-expanded="${f.open}"><span>${f.open?'⌄':'›'}　${f.id}　${f.title}</span>${f.open?'':'<span class="mini">'+mini+'</span>'}<small>${f.open?groups.slice(1,4).map((g,i)=>g.length+' 个 '+['IR','SR','US'][i]).join(' · '):phases[active.col]+' · '+state[active.status]}</small></button>`
   if(f.open){
    box.innerHTML+=`<div class="scroll"><div class="map"><div class="stages">${phases.map(s=>'<span>'+s+'</span>').join('')}</div><div class="track" style="height:${f.height}px"><svg viewBox="0 0 600 ${f.height}" preserveAspectRatio="none"></svg></div></div></div><div class="foot">按 SR 汇合测试与签收　 ·　点击节点固定工作流详情</div>`
    map(f,box)
