@@ -59,9 +59,9 @@ nav button[aria-pressed=true]{background:#fff;color:#235deb;box-shadow:0 2px 7px
 #tabs button[aria-pressed=true]{color:#164fd9;background:#eaf1ff}
 #tasks details{border:1px solid #dfe8f7;border-radius:12px;margin-top:12px;overflow:hidden}
 #tasks summary{padding:14px;cursor:pointer;background:#fafcff;list-style:none}
-#tasks details[open] summary{background:#edf4ff}
+#tasks details[open]>summary{background:#edf4ff}
 #tasks summary strong:before{content:'›';margin-right:12px;color:#235deb}
-#tasks details[open] summary strong:before{content:'⌄'}
+#tasks details[open]>summary strong:before{content:'⌄'}
 #tasks summary small{display:block;margin:6px 0 0 19px}
 .badge{font-size:12px;padding:4px 10px;border-radius:7px;background:#eaf0fa;color:#516587}
 .badge.mine{background:#ffebbc;color:#8e4800}.badge.auto{background:#dfebff;color:#1552bd}
@@ -73,19 +73,29 @@ nav button[aria-pressed=true]{background:#fff;color:#235deb;box-shadow:0 2px 7px
 #personal aside button{width:100%;text-align:left;margin:6px 0;padding:12px;background:#f5f8ff}
 #notice{color:#11684b;margin:6px 0}
 @media(max-width:1050px){#personal{grid-template-columns:1fr}}
-#types{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-#types button,.type{font-weight:600;border-radius:8px;padding:6px 11px;background:#edf3ff;color:#254fbb}
-#types button[aria-pressed=true]{background:#2055dd;color:white}
-.type{font-size:12px;display:inline-block;margin-right:8px}
-.type.design{background:#eeeaff;color:#7042ac}.type.test{background:#dcf7f0;color:#086957}
+#tasks>.group{border:1px solid #dbe4f5;margin:14px 0}
+#tasks>.group>summary{padding:18px 20px;background:var(--tint);color:var(--ink);font-weight:bold;font-size:17px;display:flex;align-items:center;gap:10px}
+#tasks>.group>summary:before{content:"";width:5px;height:24px;border-radius:4px;background:currentColor}
+#tasks>.group>summary:after{content:"⌄";margin-left:8px}
+#tasks>.group[open]>summary:after{transform:rotate(180deg)}
+#tasks>.group>summary small{margin-left:auto;font-weight:500;color:inherit}
+#tasks>.group>summary em{font-size:13px;font-style:normal;background:white;padding:2px 9px;border-radius:14px}
+.group.design{--ink:#6648bb;--tint:#f1edff}
+.group.dev{--ink:#2159be;--tint:#e8f1ff}
+.group.test{--ink:#087862;--tint:#e2f7f1}
+#tasks .entries{padding:0 12px 12px}
+#tasks .entries details:not([open]) summary{background:white}
+#tasks .entries summary:hover{background:#f6f9ff}
+#tasks .entries .steps{gap:8px 12px}
+#tasks .entries .taskbox{margin:0}
 </style></head>
 <body><main>
 <header><strong><b>◢ Aphelios</b></strong><nav><button id="teamTab">团队空间</button><button id="mineTab">我的待办</button></nav><div class="line"><small>MAE-CN 产品部　·　V100R027C10　·　模拟数据</small><select id="team" aria-label="按参与团队过滤需求"><option value="">全部团队</option></select></div></header>
 <div id="personal" hidden>
 <section>
 <div class="title"><h2>我的待办</h2><label>模拟身份　<select id="person"></select></label></div>
-<small>按本人负责的节点统计，交接后可跟踪后续进度。</small>
-<div id="types" aria-label="任务类型"></div><div id="tabs"></div><div role="status" id="notice"></div><div id="tasks"></div>
+<small>按工作流类型分组，展开任务查看内部步骤和交接进度。</small>
+<div id="tabs"></div><div role="status" id="notice"></div><div id="tasks"></div>
 </section>
 <aside><h2>我的任务追踪</h2><div id="trace"></div><footer>点击记录定位到团队线路。所有操作仅在当前页面模拟，刷新后恢复。</footer></aside>
 </div><div id="shared"><div id="stats"></div>
@@ -98,35 +108,44 @@ nav button[aria-pressed=true]{background:#fff;color:#235deb;box-shadow:0 2px 7px
 const $=id=>document.getElementById(id)
 const phases=['RR 原始需求分析','IR 分解','SR 分解','US 需求开发','SR 测试','SR 签收']
 const state={done:'已完成',stop:'阻塞',run:'执行中',review:'待审核',wait:'未开始'}
-const types={all:'全部任务',design:'设计任务',dev:'开发任务',test:'测试任务'}
-const phaseTypes=['design','design','design','dev','test','test']
+const types={design:'设计任务',dev:'开发任务',test:'测试任务'}
 const people=['需求组 · 许翔宇','服务组 · 李明','平台组 · 陈默','应用组 · 林悦','质量组 · 周宁']
-const templates=['收集场景 需求澄清 范围确认','影响分析 划分服务 确认边界','接口梳理 方案确认 拆分故事','方案生成 编码 单测 提交MR','环境准备 回归测试 结果分析','材料检查 验收确认']
+// 类型来自工作流定义。IPD 列、关联对象、当前步骤都不参与分类。
+const definitions={
+ analysis:['design','需求分析','场景收集 需求澄清 范围确认'],
+ split:['design','服务边界设计','影响分析 服务划分 边界确认'],
+ architecture:['design','软件实现设计','接口梳理 方案确认'],
+ code:['dev','功能开发','方案生成 编码 单测 提交MR'],
+ tdd:['dev','测试驱动开发','用例设计 编码 回归验证'],
+ migration:['dev','兼容性改造','需求理解 方案评审 编码 单测 提交MR'],
+ regression:['test','自动化回归','环境准备 回归测试 结果分析'],
+ reliability:['test','可靠性测试','用例设计 范围确认 回归执行 报告生成'],
+ acceptance:['test','验收验证','材料检查 验收确认']
+}
 // 每个 SR 单独汇合。父子分解只决定位置，needs 表示本示例明确声明的前置条件。
 function build(id,title,branches){
  const nodes=[]
- function add(col,key,y,status,owner,needs=[],note='',step=0){
-  const plan=col===3&&owner===3?'用例设计 编码 回归':templates[col]
-  const n={type:phaseTypes[col],col,key,y,status,owner,needs,note,step,plan:plan.split(' '),uid:id+'-'+col+'-'+key}
+ function add(template,col,key,y,status,owner,needs=[],note='',step=0){
+  const [type,name,steps]=definitions[template]
+  const n={template,type,name,col,key,y,status,owner,needs,note,step,plan:steps.split(' '),uid:id+'-'+col+'-'+key}
   nodes.push(n);return n
  }
- const root=add(0,id,0,'done',0)
+ const root=add('analysis',0,id,0,'done',0)
  let y=32
  const irs=[]
  for(const [ir,services] of branches){
-  const parent=add(1,ir,0,'done',0,[root]),children=[]
+  const parent=add('split',1,ir,0,'done',0,[root]),children=[]
   irs.push(parent)
   for(const [sr,owner,stories,stage,reason,tester=4] of services){
    const mid=y+33*(stories.length-1)
-   const design=add(2,sr,mid,stage==='stop'?'stop':stage==='design'?'review':'done',stage==='stop'?0:owner,[parent],reason,1)
+   const design=add('architecture',2,sr,mid,stage==='stop'?'stop':stage==='design'?'review':'done',stage==='stop'?0:owner,[parent],reason,1)
    children.push(design)
-   const jobs=stories.map(([key,status])=>{
-    const task=add(3,key,y,status,owner,[design],status==='run'?'CodeAgent 正在执行单测':'',2)
+   const jobs=stories.map(([key,status,template="code"])=>{
+    const task=add(template,3,key,y,status,owner,[design],status==='run'?'CodeAgent 正在执行单测':'',2)
     y+=66;return task
    })
-   const test=add(4,sr,mid,stage==='test'?'run':stage==='review'?'done':stage==='scope'?'review':'wait',tester,jobs,stage==='test'?'TestAgent 正在执行回归测试':stage==='scope'?'请确认回归范围包含断点续传和重复上传。':'',1)
-   if(stage==='scope')test.plan=['用例生成','范围确认','回归执行','报告生成']
-   add(5,sr,mid,stage==='review'?'review':'wait',4,[test],stage==='review'?'等待签收确认':'',1)
+   const test=add(stage==='scope'?'reliability':'regression',4,sr,mid,stage==='test'?'run':stage==='review'?'done':stage==='scope'?'review':'wait',tester,jobs,stage==='test'?'TestAgent 正在执行回归测试':stage==='scope'?'请确认回归范围包含断点续传和重复上传。':'',1)
+   add('acceptance',5,sr,mid,stage==='review'?'review':'wait',4,[test],stage==='review'?'等待签收确认':'',1)
    y+=10
   }
   parent.y=(children[0].y+children.at(-1).y)/2
@@ -139,20 +158,19 @@ const data=[
  ['IR-0109',[
  ['SR-021',1,[['US-101','wait'],['US-102','wait']],'stop','接口基线未确认 · 已等待 2 小时'],
  ['SR-022',2,[['US-103','run'],['US-104','done']],'dev']]],
- ['IR-0110',[['SR-023',3,[['US-105','done']],'review']]]]),
+ ['IR-0110',[['SR-023',3,[['US-105','done','tdd']],'review']]]]),
  build('RR-0087','北向接口限流',[['IR-0113',[['SR-024',1,[['US-106','done']],'test']]]]),
  build('RR-0088','批量导入性能优化',[['IR-0121',[['SR-025',2,[['US-107','run']],'dev']]]]),
  build('RR-0089','告警规则同步',[['IR-0126',[['SR-026',2,[['US-108','done']],'review']]]]),
- build('RR-0090','导入模板兼容改造',[['IR-0128',[['SR-027',2,[['US-109','review']],'dev']]]])
+ build('RR-0090','导入模板兼容改造',[['IR-0128',[['SR-027',2,[['US-109','review','migration']],'dev']]]])
 ]
 const pendingReview=data.at(-1).nodes.find(n=>n.key==='US-109')
-pendingReview.plan=['需求理解','方案评审','单测','提交MR']
 pendingReview.step=1
 pendingReview.note='CodeAgent 等待评审 · 新模板将兼容旧字段，是否通过该方案？'
 data.push(
  build('RR-0091','告警订阅接口设计',[['IR-0129',[['SR-028',2,[['US-110','wait']],'design','请评审订阅接口变更方案及旧版兼容策略。']]]]),
  build('RR-0092','文件上传可靠性验证',[['IR-0130',[['SR-029',1,[['US-111','done']],'scope','',2]]]]),
- build('RR-0093','批量导出回归验证',[['IR-0131',[['SR-030',3,[['US-112','done']],'test','',2]]]])
+ build('RR-0093','批量导出回归验证',[['IR-0131',[['SR-030',3,[['US-112','done','tdd']],'test','',2]]]])
 )
 function impacts(nodes,source){
  const seen=new Set([source])
@@ -188,7 +206,7 @@ function show(n,b,flow,pin){
  const affected=n.status==='stop'?impacts(flow.nodes,n):[]
  affected.forEach(a=>$(a.uid).classList.add('impact'))
  const pending=n.needs.filter(p=>p.status!=='done')
- tip.innerHTML='<div class="row"><strong>'+n.key+' · '+phases[n.col]+'</strong>'+(pin?'<button id="close" aria-label="关闭">✕</button>':'')+'</div><p>'+people[n.owner]+'　'+state[n.status]+'</p><b>AgentSpace Workflow</b><div class="steps">'+workflow(n)+'</div><small>'+(n.note||(pending.length?'等待 '+pending.map(p=>p.key+' '+phases[p.col]).join('、'):state[n.status]))+(affected.length?' · 影响 '+affected.map(a=>a.key).join('、'):'')+'</small>'
+ tip.innerHTML='<div class="row"><strong>'+n.key+' · '+phases[n.col]+'</strong>'+(pin?'<button id="close" aria-label="关闭">✕</button>':'')+'</div><p>'+people[n.owner]+'　'+state[n.status]+'</p><b>AgentSpace · '+n.name+'</b><div class="steps">'+workflow(n)+'</div><small>'+(n.note||(pending.length?'等待 '+pending.map(p=>p.key+' '+phases[p.col]).join('、'):state[n.status]))+(affected.length?' · 影响 '+affected.map(a=>a.key).join('、'):'')+'</small>'
  if(pin)$('close').onclick=closeTip
  tip.hidden=false
  const r=b.getBoundingClientRect()
@@ -271,7 +289,8 @@ window.addEventListener('resize',closeTip)
 window.addEventListener('scroll',()=>{if(!focusNode)closeTip();else{const b=focusNode,r=b.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)closeTip();else {const flow=visible.find(f=>f.nodes.some(n=>n.uid===b.id));if(flow)show(flow.nodes.find(n=>n.uid===b.id),b,flow,true)}}},true)
 // 个人和团队共用节点实例。已交接节点仍保留原责任人。
 const categories={all:'我参与的',mine:'待我处理',other:'他人处理',auto:'Agent 执行中',pending:'等待前置',done:'本人已完成'}
-let taskType="all",me=2,filter='all',chosen=null
+let me=2,filter='all'
+const expandedGroups=new Set(),expandedRuns=new Set()
 people.forEach((p,i)=>$('person').add(new Option(p,i)))
 $('person').value=me
 function classify(n){
@@ -311,16 +330,7 @@ function jump(f,n){
 }
 function drawInbox(){
  closeTip()
- const all=inbox()
- $('types').replaceChildren()
- for(const [key,label] of Object.entries(types)){
-  const tab=document.createElement('button')
-  tab.textContent=label+'  '+all.filter(r=>key==='all'||r.task.type===key).length
-  tab.setAttribute('aria-pressed',taskType===key)
-  tab.onclick=()=>{taskType=key;filter='all';chosen=null;$('notice').textContent='';drawInbox()}
-  $('types').append(tab)
- }
- const rows=all.filter(r=>taskType==='all'||r.task.type===taskType)
+ const rows=inbox()
  $('tabs').replaceChildren()
  for(const [key,label] of Object.entries(categories)){
   const count=rows.filter(r=>key==='all'||r.kind===key).length
@@ -328,60 +338,72 @@ function drawInbox(){
   const tab=document.createElement('button')
   tab.textContent=label+'  '+count
   tab.setAttribute('aria-pressed',filter===key)
-  tab.onclick=()=>{filter=key;chosen=null;$('notice').textContent='';drawInbox()}
+  tab.onclick=()=>{filter=key;$('notice').textContent='';drawInbox()}
   $('tabs').append(tab)
  }
  const subset=rows.filter(r=>filter==='all'||r.kind===filter)
- $('tasks').innerHTML=subset.length?'':'<p class="meta">当前没有此类任务。</p>'
+ $('tasks').replaceChildren()
  $('trace').replaceChildren()
- for(const {f,task,current,kind} of subset){
-  const box=document.createElement('details')
-  box.open=chosen===null?task===subset[0].task:chosen===task.uid
-  const first=current[0]
-  const summary=task.key+' · '+phases[task.col]+' · '+state[task.status]+(first&&first!==task?'　'+(task.status==='wait'?'前置':'后续')+' · '+first.key+' '+phases[first.col]+' · '+people[first.owner]:'')
-  box.innerHTML=`<summary><div class="row"><strong><span class="type ${task.type}">${types[task.type]}</span>${f.title} · ${f.id}</strong><span class="badge ${kind}">${categories[kind]}</span></div><small>${summary}</small></summary><div class="content"><div class="mini">${miniature(f)}</div></div>`
-  const body=box.querySelector('.content')
-  for(const n of [task,...current.filter(p=>p!==task)]){
-   const card=document.createElement('div')
-   const kind=classify(n)
-   card.className='taskbox '+kind
-   card.innerHTML=`<div class="row"><strong>${n===task?"本人任务":task.status==="wait"?"前置进度":"后续进度"}　${dot(n.status)}　${n.key} · ${phases[n.col]}</strong><span>${people[n.owner]}${n.owner===me?'（我）':''}</span></div><p>${n.note}</p><small>AgentSpace Workflow</small><div class="steps">${workflow(n)}</div><div class="line"></div>`
-   const line=card.querySelector('.line')
-   if(kind==='mine'&&n===task){
-    const action=document.createElement('button')
-    action.className='primary'
-    action.textContent=n.status==='stop'?'确认基线并继续（模拟）':n.col===4?'确认范围并执行回归（模拟）':n.col===2?'通过设计评审（模拟）':n.col===5?'确认签收（模拟）':'通过评审并继续（模拟）'
-    action.onclick=()=>{
-     advance(f,n)
-     chosen=n.uid;filter='all'
-     $('notice').textContent=n.key+' 已模拟处理，团队空间已同步。'
-     drawInbox()
-    }
-    line.append(action)
-   }
-   const view=document.createElement('button')
-   view.className='blue';view.textContent='查看团队线路 →';view.onclick=()=>jump(f,n)
-   line.append(view);body.append(card)
+ for(const [type,label] of Object.entries(types)){
+  const matches=subset.filter(r=>r.task.type===type)
+  const group=document.createElement('details')
+  group.className='group '+type
+  group.open=expandedGroups.has(type)
+  group.innerHTML=`<summary>${label}<em>${matches.length}</em><small>待我处理 ${matches.filter(r=>r.kind==='mine').length}　执行中 ${matches.filter(r=>r.kind==='auto').length}</small></summary><div class="entries"></div>`
+  group.ontoggle=()=>group.open?expandedGroups.add(type):expandedGroups.delete(type)
+  const entries=group.querySelector('.entries')
+  if(!matches.length)entries.innerHTML='<p class="meta">当前筛选下暂无任务</p>'
+  for(const row of matches)entries.append(runPanel(row))
+  $('tasks').append(group)
+ }
+ for(const {f,task:n} of subset.filter(r=>['mine','auto','other'].includes(r.kind))){
+  const link=document.createElement('button')
+  link.innerHTML=dot(n.status)+'　<strong>'+n.key+'</strong> · '+state[n.status]+'<br><small>'+f.id+'　'+n.name+'</small>'
+  link.onclick=()=>jump(f,n)
+  $('trace').append(link)
+ }
+ if(!$('trace').children.length)$('trace').textContent='暂无进行中的工作流'
+}
+function runPanel({f,task:n,current,kind}){
+ const panel=document.createElement('details')
+ panel.open=expandedRuns.has(n.uid)
+ panel.ontoggle=()=>panel.open?expandedRuns.add(n.uid):expandedRuns.delete(n.uid)
+ const step=n.status==='done'?'已完成':n.status==='wait'?'等待前置':n.plan[n.step]
+ panel.innerHTML=`<summary><div class="row"><strong>${n.key}　${f.title} · ${n.name}</strong><span class="badge ${kind}">${categories[kind]}</span></div><small>${f.id}　·　${step}　·　${people[n.owner]}</small></summary>
+ <div class="content"><div class="taskbox ${kind}"><div class="row"><b>AgentSpace · ${n.name}</b><span>${state[n.status]}</span></div>
+ <div class="steps">${workflow(n)}</div><p>${n.note||step}</p><div class="line"></div></div></div>`
+ const line=panel.querySelector('.line')
+ if(kind==='mine'){
+  const btn=document.createElement('button')
+  btn.className='primary'
+  btn.textContent=(n.status==='stop'?'确认基线':({reliability:'确认回归范围',architecture:'通过设计评审',acceptance:'确认签收'}[n.template]||'通过方案评审'))+'（模拟）'
+  btn.onclick=()=>{
+   advance(f,n)
+   expandedGroups.add(n.type);expandedRuns.add(n.uid);filter='all'
+   $('notice').textContent=n.key+' 已模拟处理，团队空间已同步。'
+   drawInbox()
   }
-  $('tasks').append(box)
+  line.append(btn)
  }
- for(const {f,task:n} of subset){
-   const link=document.createElement('button')
-   link.innerHTML=dot(n.status)+'　<strong>'+n.key+'</strong> · '+state[n.status]+'<br><small>'+f.id+'　'+phases[n.col]+'</small>'
-   link.onclick=()=>jump(f,n)
-   $('trace').append(link)
+ const jumpButton=document.createElement('button')
+ jumpButton.className='blue';jumpButton.textContent='查看团队线路 →';jumpButton.onclick=()=>jump(f,n)
+ line.append(jumpButton)
+ for(const p of current.filter(p=>p!==n)){
+  const next=document.createElement('button')
+  next.className='border';next.textContent=(n.status==='wait'?'前置':'后续')+' · '+p.key+' '+p.name+' · '+people[p.owner]+' ↗'
+  next.onclick=()=>jump(f,p);line.append(next)
  }
+ return panel
 }
 function advance(f,n){
  if(classify(n)!=='mine')return
- if(n.col===4){
-  n.status="run";n.step=2;n.note="TestAgent 正在执行回归测试"
- }else if(n.col===3){
-  n.status='run';n.step=2;n.note='CodeAgent 正在执行单测'
+ if(n.step+1<n.plan.length){
+  n.status='run';n.step++
+  n.note=({design:'DesignAgent',dev:'CodeAgent',test:'TestAgent'}[n.type])+' 正在执行'+n.plan[n.step]
  }else{
   n.status='done';n.note='模拟确认完成'
   for(const child of f.nodes.filter(c=>c.status==='wait'&&c.needs.includes(n)&&c.needs.every(p=>p.status==='done'))){
-   child.status='run';child.step=0;child.note='CodeAgent 正在执行'+child.plan[0]
+   child.status='run';child.step=0;child.note=({design:'DesignAgent',dev:'CodeAgent',test:'TestAgent'}[child.type])+' 正在执行'+child.plan[0]
   }
  }
 }
@@ -394,7 +416,7 @@ function switchView(personal){
  if(personal)drawInbox()
  else render()
 }
-$('person').onchange=()=>{taskType="all";me=Number($('person').value);filter='all';chosen=null;$('notice').textContent='';drawInbox()}
+$('person').onchange=()=>{expandedRuns.clear();me=Number($('person').value);filter='all';$('notice').textContent='';drawInbox()}
 $('mineTab').onclick=()=>switchView(true)
 $('teamTab').onclick=()=>switchView(false)
 window.addEventListener('hashchange',()=>{if((location.hash==='#mine')===$('personal').hidden)switchView(location.hash==='#mine')})
