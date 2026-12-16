@@ -176,7 +176,7 @@
       right: 0;
       bottom: 0;
       width: 42%;
-      mask-image: linear-gradient(90deg,transparent,#000 35%);
+      mask-image: linear-gradient(90deg, transparent, #000 35%);
       height: 100%;
     }
     .hero h1 {
@@ -408,24 +408,334 @@
         font-size: 20px;
       }
     }
+    body {
+      background: linear-gradient(120deg, #d6e9ff, #e7eaff 70%, #d8ddfb) fixed;
+      font:
+        13px/1.55 "Microsoft YaHei",
+        "Noto Sans CJK SC",
+        sans-serif;
+      color: #23314b;
+    }
+    header {
+      height: 44px;
+      padding: 0 16px;
+      gap: 14px;
+      background: #ffffffed;
+    }
+    button {
+      padding: 4px 8px;
+      transition: background 0.12s;
+    }
+    input,
+    select {
+      padding: 4px 7px;
+      background: white;
+      border-radius: 4px;
+    }
+    .logo {
+      font-size: 18px;
+    }
+    .logo i,
+    .avatar {
+      display: inline-grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(145deg, #80bcff, #3655ef);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+    }
+    .avatar {
+      border-radius: 50%;
+      font-size: 13px;
+    }
+    main {
+      margin: 12px 14px 14px 56px;
+      background: white;
+      border-radius: 18px;
+      padding: 0 16px 16px;
+      width: auto;
+      max-width: none;
+      min-height: 92vh;
+    }
+    #rail {
+      position: absolute;
+      left: 8px;
+      top: 61px;
+      display: grid;
+      gap: 14px;
+    }
+    #rail button {
+      font-size: 19px;
+      color: #4a62b0;
+      background: #ffffffab;
+    }
+    #desk {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 13px;
+    }
+    section {
+      margin: 0;
+      padding: 14px 16px;
+      border: 1px solid #e9ecf3;
+      box-shadow: 0 2px 8px #263d6710;
+      border-radius: 9px;
+      min-width: 0;
+    }
+    h2 {
+      font-size: 16px;
+    }
+    h3 {
+      font-size: 14px;
+    }
+    .wide {
+      grid-column: span 2;
+    }
+    .strip {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+    .strip strong {
+      font-size: 15px;
+      margin-right: 10px;
+    }
+    .stats {
+      display: flex;
+      border-radius: 7px;
+      background: #f6f8fc;
+      margin: 12px 0;
+    }
+    .stats div {
+      flex: 1;
+      text-align: center;
+      padding: 9px 0;
+      font-size: 12px;
+      color: #66738a;
+    }
+    .stats b {
+      display: block;
+      font-size: 21px;
+      color: #203962;
+      font-weight: 500;
+    }
+    .stats div:first-child {
+      background: #e7eeff;
+      border-radius: 6px;
+    }
+    .stats div:first-child b {
+      color: #305ee0;
+    }
+    .link {
+      color: #315fd4;
+    }
+    .ai {
+      background: linear-gradient(110deg, #eef7ff, #f3f0ff);
+      color: #3e53b0;
+      padding: 10px;
+      text-align: left;
+      width: 100%;
+      margin: 9px 0;
+    }
+    .group,
+    .entry,
+    .prog {
+      display: flex;
+      align-items: center;
+      text-align: left;
+      gap: 7px;
+      width: 100%;
+      padding: 8px 6px;
+    }
+    .group {
+      background: #f1f4fb;
+      margin: 4px 0;
+      font-weight: bold;
+    }
+    .group i {
+      border-radius: 15px;
+      padding: 0 6px;
+      background: #f97471;
+      color: white;
+      font: 12px/18px Arial;
+    }
+    .entry,
+    .prog {
+      border-bottom: 1px solid #eff2f8;
+      border-radius: 0;
+      min-height: 40px;
+    }
+    .entry span:first-child,
+    .clip {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+    .prog span {
+      flex: 1;
+    }
+    .prog small {
+      width: 72px;
+      text-align: right;
+    }
+    progress {
+      width: 34%;
+      height: 7px;
+      appearance: none;
+    }
+    progress::-webkit-progress-bar {
+      background: #ebeffb;
+      border-radius: 5px;
+    }
+    progress::-webkit-progress-value {
+      background: #5883ef;
+      border-radius: 5px;
+    }
+    .tag {
+      white-space: nowrap;
+      padding: 2px 6px;
+    }
+    small,
+    time {
+      font-size: 12px;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr 70px;
+      gap: 6px;
+      width: 100%;
+      align-items: center;
+      text-align: left;
+      padding: 10px 6px;
+      border-bottom: 1px solid #edf0f6;
+    }
+    .flow span {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .heading {
+      color: #6b7890;
+      background: #f6f8fc;
+      margin-top: 12px;
+      font-size: 12px;
+    }
+    .graph {
+      width: 100%;
+      height: 142px;
+    }
+    .log {
+      padding: 10px;
+      border-left: 2px solid #658eff;
+      background: #f7faff;
+      margin: 8px 0;
+    }
+    #toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 10px 25px;
+      color: white;
+      background: #183459;
+      border-radius: 8px;
+      pointer-events: none;
+      z-index: 9;
+    }
+    #toast:empty {
+      display: none;
+    }
+    .filters {
+      margin: 9px 0;
+    }
+    .row {
+      gap: 5px;
+    }
+    .active {
+      color: #235bd1;
+      background: #eaf0ff;
+      font-weight: bold;
+    }
+    #panel {
+      font-size: 14px;
+    }
+    #panel .row {
+      flex-wrap: wrap;
+    }
+    @media (max-width: 1150px) {
+      #desk {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .wide {
+        grid-column: 1/-1;
+      }
+    }
+    @media (max-width: 760px) {
+      header {
+        height: auto;
+        gap: 3px;
+        padding: 6px;
+      }
+      main {
+        margin: 8px;
+        padding: 0 9px 10px;
+      }
+      #rail {
+        display: none;
+      }
+      #desk {
+        display: block;
+      }
+      section {
+        margin-bottom: 10px;
+        padding: 12px;
+      }
+      .strip strong {
+        width: 100%;
+      }
+      .flow {
+        grid-template-columns: 1.6fr 1fr 1fr;
+      }
+      .flow span:nth-child(3),
+      .flow span:nth-child(4) {
+        display: none;
+      }
+      .row {
+        flex-wrap: wrap;
+      }
+      #panel {
+        padding: 15px;
+      }
+      #toast {
+        width: 86%;
+      }
+    }
   </style>
   <header>
-    <b class="logo"
-      ><svg width="34" height="34" viewBox="0 0 36 36">
-        <path fill="#2564ef" d="M2 26 14 6H25L13 26Z" />
-        <path fill="#56b3ff" d="M15 30 27 10H36L24 30Z" /></svg
-      >行云 <i>Next</i></b
-    >
-    <nav id="nav"></nav>
-    <input
-      class="push"
-      id="search"
-      type="search"
-      placeholder="搜索需求、任务、证据  /"
-      aria-label="搜索"
-    /><span class="avatar">林</span>
+    <b class="logo"><i>✤</i> 行云</b
+    ><button class="active" onclick="deskHome()">▣　工作台</button
+    ><button onclick="apps()">▦　应用</button
+    ><button onclick="hub()">✧　AI 创作中心</button
+    ><button class="push link" onclick="suggest()">✦ AI 助手</button
+    ><select
+      id="role"
+      aria-label="切换角色"
+      onchange="switchRole(+this.value)"
+    ></select
+    ><span class="avatar">林</span>
   </header>
+  <div id="rail">
+    <button title="工作动态" onclick="historyPanel()">◷</button
+    ><button title="添加 widget" onclick="edit()">＋</button
+    ><button title="交接收件箱" onclick="inbox()">✉</button>
+  </div>
   <main id="app"></main>
+  <div id="toast" role="status"></div>
   <dialog id="drawer"><div id="panel"></div></dialog>
   <script>
     const $ = (id) => document.getElementById(id);
@@ -556,18 +866,31 @@
         next: "由测试负责人验证重复请求和乱序响应。",
       },
     ];
-    const pages = ["我的工作台", "工作动态", "协作与交接"],
-      tabs = ["工作摘要", "依据与差异", "委托分析", "交接材料"];
-    let page = 0,
-      filter = "全部",
-      current = 0,
+    const tabs = ["工作摘要", "依据与差异", "委托分析", "交接材料"];
+    let current = 0,
       mode = 0;
-    const state = JSON.parse(
-      localStorage.getItem("focusDeskV1") ||
-        '{"read":[],"jobs":[],"drafts":{},"last":2}',
-    );
-    const save = () =>
-      localStorage.setItem("focusDeskV1", JSON.stringify(state));
+    const initial = {
+      read: [],
+      jobs: [],
+      drafts: {},
+      last: 2,
+      log: [],
+      mail: [],
+      done: [],
+      hidden: {},
+      created: [],
+      results: [],
+      role: 0,
+    };
+    let state = initial;
+    try {
+      state = JSON.parse(localStorage.getItem("xingyunDesk3")) || initial;
+    } catch {}
+    function save() {
+      try {
+        localStorage.setItem("xingyunDesk3", JSON.stringify(state));
+      } catch {}
+    }
     const btn = (label, action, cls = "") =>
       '<button class="' +
       cls +
@@ -576,177 +899,707 @@
       '">' +
       label +
       "</button>";
-    const wave =
-      '<svg viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">' +
-      Array.from(
-        { length: 38 },
-        (_, i) =>
-          '<path d="M0 ' +
-          (170 + i * 2) +
-          " C160 " +
-          (220 - i * 6) +
-          " 190 " +
-          (30 + i * 6) +
-          " 410 " +
-          (14 + i * 2) +
-          '" stroke="hsl(' +
-          (211 + i) +
-          ',90%,70%)" stroke-opacity=".4" fill="none"/>',
-      ).join("") +
-      "</svg>";
-    const tone = ["red", "purple", "", "green"];
-    function activity(i) {
-      const t = tasks[i];
+    const tone = ["red", "purple", "", "green"],
+      roles = ["CMC", "PL", "SE", "QA", "开发工程师"];
+    const views = [
+      ["质量效能", "质量", "待办", "专项", "趋势", "动态"],
+      ["团队交付", "交付", "待办", "计划", "协作", "动态"],
+      ["需求设计", "资产", "版本需求", "待办", "协作", "动态"],
+      ["质量保障", "导航", "待办", "报告", "验证", "动态"],
+      ["代码与验证", "代码", "待办", "验证", "协作", "动态"],
+    ];
+    const order = [
+      [2, 0, 1, 3],
+      [0, 2, 1, 3],
+      [0, 1, 3, 2],
+      [3, 2, 0, 1],
+      [1, 0, 2, 3],
+    ];
+    const actions = [
+      ["核查兼容缺陷影响", "复核限流覆盖", "跟进性能回退", "查看同步质量"],
+      ["协调基线确认", "安排并发评审", "协调压测资源", "安排测试交接"],
+      ["澄清旧枚举映射", "核对租户额度", "核对验收条件", "确认重试边界"],
+      ["复核失败用例", "补齐并发验证", "复核性能门槛", "安排幂等回归"],
+      ["评估兼容改动", "检视 MR !248", "分析写入耗时", "核对重试实现"],
+    ];
+    const groups = [
+      ["DTS", "CodeCheck", "性能专项", "weTask"],
+      ["需求", "CodeHub", "PM版本计划", "weTask"],
+      ["Wiki 审核", "需求", "需求", "设计评审"],
+      ["DTS", "测试用例", "性能专项", "回归验证"],
+      ["DTS", "CodeHub", "流水线", "weTask"],
+    ];
+    const result = [
+      "入口增加历史枚举映射可保留旧模板。建议补测未知枚举和空值，待 SE 确认契约。",
+      "两实例各发送 60 次请求，预期共接受 100 次，拒绝 20 次。需补充实测。",
+      "较上次增加 5.6 秒，超过目标 4.2 秒。需分别采集校验与写入耗时。",
+      "建议覆盖响应丢失后重试、重复请求和乱序写入，核对最终版本号。",
+    ];
+    let r = state.role,
+      activeGroup = groups[r][order[r][0]],
+      created = false,
+      table = false,
+      period = 0,
+      query = "",
+      timer;
+    $("role").innerHTML = roles
+      .map((n, i) => `<option value="${i}">${n}</option>`)
+      .join("");
+    const esc = (s) =>
+      String(s)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    const key = (i) => r + ":" + i,
+      done = (i) => state.done.includes(key(i)),
+      pending = () => order[r].filter((i) => !done(i));
+    const tag = (s, i = 2) => `<span class="tag ${tone[i]}">${s}</span>`;
+    const stats = (...rows) =>
+      '<div class="stats">' +
+      rows.map(([s, n]) => `<div><b>${n}</b>${s}</div>`).join("") +
+      "</div>";
+    const title = (s, a = "") => `<div class="row"><h2>${s}</h2>${a}</div>`;
+    const line = (s, a, c) =>
+      btn(`<span>${s}</span>${a} <em>›</em>`, c, "entry");
+    const jump = (i, m = 1) => `openTask(${i},${m})`;
+    function toast(s) {
+      $("toast").textContent = s;
+      clearTimeout(timer);
+      timer = setTimeout(() => ($("toast").textContent = ""), 3200);
+    }
+    function record(s) {
+      state.log.unshift(roles[r] + " · " + s);
+      save();
+      render();
+    }
+    function finish(s) {
+      record(s);
+      $("drawer").close();
+      toast(s);
+    }
+    function modal(s, html) {
+      $("panel").innerHTML =
+        title(s, btn("关闭 ×", "closePanel()")) +
+        '<div class="line"></div>' +
+        html;
+      if (!$("drawer").open) $("drawer").showModal();
+      $("drawer").scrollTop = 0;
+    }
+    function closePanel() {
+      $("drawer").close();
+    }
+    function switchRole(i) {
+      r = state.role = i;
+      activeGroup = groups[r][order[r][0]];
+      created = false;
+      query = "";
+      closePanel();
+      save();
+      render();
+      toast("已切换至 " + roles[r] + " · " + views[r][0]);
+    }
+    function deskHome() {
+      query = "";
+      created = false;
+      render();
+      window.scrollTo(0, 0);
+      toast("已更新工作台");
+    }
+    function todo() {
+      const list = pending().filter((i) =>
+        JSON.stringify(tasks[i]).toLowerCase().includes(query.toLowerCase()),
+      );
+      const first = pending()[0];
       return (
-        '<button class="feed" onclick="openTask(' +
-        i +
-        ',1)"><time>' +
-        t.time +
-        "</time><span><small>" +
-        t.source +
-        " · " +
-        t.ref +
-        "</small></span>" +
-        (state.read.includes(i) ? "" : "<em>● </em>") +
-        t.change +
-        "</button>"
+        title(
+          "事务 / 待办",
+          btn("刷新", "refreshDesk()", "link") +
+            btn("＋ 创建", "createTask()", "link"),
+        ) +
+        btn(
+          "✦ 白小泽　" +
+            (first == null
+              ? "本角色待办已处理"
+              : actions[r][first] + " · " + tasks[first].ref) +
+            "　›",
+          "suggest()",
+          "ai",
+        ) +
+        `<div class="filters">${btn("我的待办 " + pending().length, "changeList(false)", created ? "" : "active")}${btn("我的创建 " + state.created.filter((x) => x.role === r).length, "changeList(true)", created ? "active" : "")}${btn("搜索", "searchAll()", "link push")}</div>` +
+        (created
+          ? state.created
+              .map((x, k) =>
+                x.role === r
+                  ? line(
+                      esc(x.name),
+                      tag(tasks[x.i].ref),
+                      "showCreated(" + k + ")",
+                    )
+                  : "",
+              )
+              .join("") || "<p>暂无创建事项</p>"
+          : [...new Set(list.map((i) => groups[r][i]))]
+              .map((g) => {
+                const rows = list.filter((i) => groups[r][i] === g),
+                  open = activeGroup === g;
+                return (
+                  btn(
+                    (open ? "⌄" : "›") +
+                      "　" +
+                      g +
+                      "<i>" +
+                      rows.length +
+                      "</i>",
+                    "toggleGroup(" + rows[0] + ")",
+                    "group",
+                  ) +
+                  (open
+                    ? rows
+                        .map((i) =>
+                          line(
+                            actions[r][i] + " · " + tasks[i].ref,
+                            tag(
+                              state.results.includes(i)
+                                ? "分析就绪"
+                                : tasks[i].kind,
+                              i,
+                            ),
+                            jump(i, 0),
+                          ),
+                        )
+                        .join("")
+                    : "")
+                );
+              })
+              .join("") || "<p>当前没有待办</p>")
       );
     }
-    function item(i) {
-      const t = tasks[i];
-      return (
-        '<button class="item" onclick="openTask(' +
-        i +
-        ')"><span class="icon ' +
-        tone[i] +
-        '">' +
-        ["决", "审", "续", "交"][i] +
-        '</span><span class="grow"><b>' +
-        t.title +
-        "</b><small>" +
-        t.num +
-        " · " +
-        t.name +
-        "　" +
-        t.ref +
-        "</small><small>" +
-        t.why +
-        '</small></span><span class="end"><span class="tag ' +
-        tone[i] +
-        '">' +
-        t.kind +
-        "</span><small>" +
-        (state.jobs.includes(i) ? "已委托分析" : t.owner) +
-        "</small></span>›</button>"
-      );
+    function toggleGroup(i) {
+      activeGroup = activeGroup === groups[r][i] ? "" : groups[r][i];
+      render();
     }
-    function render() {
-      $("nav").innerHTML = pages
-        .map((s, i) => btn(s, "go(" + i + ")", page === i ? "active" : ""))
+    function changeList(v) {
+      created = v;
+      render();
+    }
+    function refreshDesk() {
+      render();
+      toast("待办已刷新 · " + new Date().toLocaleTimeString());
+    }
+    function chart() {
+      const a = period ? [31, 37, 42, 41, 46, 48] : [35, 42, 39, 52, 55, 61],
+        b = period ? [22, 24, 28, 34, 35, 38] : [25, 28, 31, 36, 40, 44];
+      return `<svg class="graph" viewBox="0 0 450 144" preserveAspectRatio="none">${[0, 20, 40, 60].map((n) => `<text x="1" y="${122 - n * 1.7}" font-size="10" fill="#75859f">${n}</text><path d="M24 ${118 - n * 1.7}H440" stroke="#e6ebf5"/>`).join("")}${[a, b].map((set, k) => `<polyline points="${set.map((v, i) => [34 + i * 79, 118 - v * 1.7].join(",")).join(" ")}" fill="none" stroke="${k ? "#9276eb" : "#5283ff"}" stroke-width="2.8"/>${set.map((v, i) => `<circle cx="${34 + i * 79}" cy="${118 - v * 1.7}" r="4" fill="${k ? "#9276eb" : "#5283ff"}"><title>${v} KLOC</title></circle>`).join("")}`).join("")}${a.map((_, i) => `<text x="${20 + i * 79}" y="140" font-size="11" fill="#65748d">${period ? 11 : 12}/${i * 3 + 1}</text>`).join("")}</svg>`;
+    }
+    const labels = ["旧模板兼容", "多租户限流", "批量导入", "规则同步"],
+      rates = [50, 67, 80, 90];
+    function progressRows() {
+      return order[r]
+        .map((i) =>
+          btn(
+            `<span>${labels[i]}</span>${table ? tasks[i].ref + "　" + tasks[i].owner : `<progress value="${rates[i]}" max="100"></progress>`}<small>${rates[i]}%</small>`,
+            jump(i),
+            "prog",
+          ),
+        )
         .join("");
-      const q = $("search").value.trim().toLowerCase(),
-        ids = [0, 1, 2, 3].filter((i) =>
-          JSON.stringify(tasks[i]).toLowerCase().includes(q),
-        );
-      const selected = ids.filter(
-        (i) => filter === "全部" || tasks[i].kind === filter,
-      );
-      const recent = tasks[state.last],
-        blank = '<div class="status">未找到匹配的工作</div>';
-      const feed = ids.map(activity).join("") || blank;
-      const hero =
-        '<div class="hero">' +
-        wave +
-        '<b><em>✦　白小泽 · 今日优先</em>　<span class="tag red">阻塞 2 项开发</span></b><h1>确认历史告警级别的兼容范围</h1><p>需求 v1.4 要求兼容旧模板，接口契约仍为 v1.3。回归用例已复现旧级别返回空值，建议先对齐映射规则。</p><div class="flex">' +
-        btn("查看依据与差异　→", "openTask(0,1)", "primary") +
-        btn("准备交接", "openTask(0,3)", "secondary") +
-        "</div></div>";
-      const queue =
-        '<section><div class="row"><h2>' +
-        (q ? "搜索结果" : "待我处理") +
-        "　<em>" +
-        selected.length +
-        '</em></h2><small>按影响优先</small></div><div class="filters">' +
-        ["全部", ...tasks.map((t) => t.kind)]
-          .map((s, i) =>
-            btn(s, "setFilter(" + i + ")", filter === s ? "active" : ""),
+    }
+    function grid(headers, rows) {
+      return [headers, ...rows]
+        .map((row, k) => {
+          const cells = row.map((s) => "<span>" + s + "</span>").join("");
+          return k
+            ? btn(cells, jump(order[r][k - 1]), "flow")
+            : '<div class="flow heading">' + cells + "</div>";
+        })
+        .join("");
+    }
+    const sources = ["TC-017", "MR !248", "PERF-07", "US-108"];
+    function widget(n) {
+      const ids = order[r],
+        more = btn("查看全部 ›", "searchAll()", "link");
+      const rows = (arr, flags) =>
+        ids.map((i) => line(arr[i], tag(flags[i], i), jump(i))).join("");
+      switch (n) {
+        case "待办":
+          return todo();
+        case "质量":
+          return (
+            title(
+              "CleanCode 数字化运营",
+              btn("质量明细 ›", "quality()", "link"),
+            ) +
+            '<div class="strip">云管平台研发部 CMC　 /　 R27C10</div><b>▎开发者测试</b>' +
+            stats(
+              ["全量行覆盖率", "86.4%"],
+              ["增量行覆盖率", "94.2%"],
+              ["用例通过率", "98.6%"],
+            ) +
+            title("质量偏差 · 关联事项") +
+            rows(
+              [
+                "历史模板级别映射",
+                "双实例限流校验",
+                "批量导入 · 2 万条",
+                "规则同步重试",
+              ],
+              ["1 项失败", "缺少验证", "超时 4.2 s", "待回归"],
+            )
+          );
+        case "专项":
+          return (
+            title(
+              "事务 / 专项工作",
+              btn("图", "table=false;render()", table ? "" : "active") +
+                btn("表", "table=true;render()", table ? "active" : ""),
+            ) +
+            stats(["专项总数", 4], ["进度 ≥ 80%", 2], ["进度 < 80%", 2]) +
+            "<b>专项工作进展情况</b>" +
+            progressRows() +
+            btn("✦ 批量导入超出验收上限 14%　查看依据 ›", jump(2), "ai")
+          );
+        case "趋势":
+          return (
+            title(
+              "代码量趋势　<small>云管平台研发部 · KLOC</small>",
+              btn(
+                period ? "11 月 ⇄" : "12 月 ⇄",
+                "period=1-period;render()",
+                "active",
+              ),
+            ) +
+            stats(
+              ["基线代码量", period ? 53 : 60],
+              ["当前代码量", period ? 86 : 105],
+              ["增幅", period ? "62.3%" : "75.0%"],
+            ) +
+            '<em>● 存量代码</em>　<span style="color:#9064da">● 新增代码</span>' +
+            chart()
+          );
+        case "交付":
+          return (
+            title("交付进展 / 需求", more) +
+            stats(["IR", 3], ["SR", 4], ["US", 6]) +
+            "<b>团队迭代　 /　交付完成度</b>" +
+            progressRows() +
+            btn("✦ 接口基线等待 2 小时 · 影响 2 项 US", jump(0), "ai")
+          );
+        case "计划":
+          return (
+            title(
+              "版本计划 / R27C10",
+              btn("变更记录", "historyPanel()", "link"),
+            ) +
+            stats(["当前迭代", "I4"], ["冻结日", "12/18"], ["阻塞项", "1"]) +
+            rows(
+              [
+                "12/16　接口基线确认",
+                "12/17　限流代码评审",
+                "12/17　压测复核",
+                "12/18　规则回归",
+              ],
+              ["等待", "待评审", "进行中", "待验证"],
+            )
+          );
+        case "资产":
+          return (
+            title("设计资产", more) +
+            stats(["场景", 87], ["用例", 118], ["功能", 3892]) +
+            "<b>设计基线与变更</b>" +
+            rows(
+              [
+                "接口契约 v1.3 → 需求 v1.4",
+                "限流额度定义",
+                "性能验收口径",
+                "重试时序",
+              ],
+              ["冲突", "评审中", "已基线", "待交接"],
+            )
+          );
+        case "版本需求":
+          return (
+            title("版本需求", btn("导出 CSV", "csv()", "link")) +
+            stats(["IR", 3], ["SR", 4], ["AR", 5]) +
+            grid(
+              ["需求名称", "需求编码", "责任人", "分解", "状态"],
+              ids.map((i) => [
+                labels[i],
+                tasks[i].ref,
+                ["林澈", "许宁", "苏杭", "周远"][i],
+                ["2 US", "1 US", "1 US", "1 US"][i],
+                tag(["待澄清", "评审中", "开发中", "已完成"][i], i),
+              ]),
+            )
+          );
+        case "导航":
+          return (
+            title("QA 导航 / 风险节点", more) +
+            stats(["回归失败", 1], ["待验证", 2], ["性能偏差", 1]) +
+            rows(
+              [
+                "转测 · 旧模板兼容",
+                "评审 · 限流验证",
+                "验收 · 导入性能",
+                "回归 · 幂等性",
+              ],
+              ["阻塞", "缺用例", "未达标", "待执行"],
+            )
+          );
+        case "报告":
+          return (
+            title("数字化报告", btn("质量应用", "apps()", "link")) +
+            stats(["待复核", 2], ["草稿", 2]) +
+            rows(
+              ["兼容性回归报告", "并发测试方案", "性能专项报告", "重试用例集"],
+              ["待复核", "草稿", "待复核", "草稿"],
+            )
+          );
+        case "代码":
+          return (
+            title("代码检视 / 构建", more) +
+            stats(["待检视", 1], ["开发中", 1], ["待合入", 0]) +
+            rows(
+              [
+                "US-101 · 枚举解析",
+                "MR !248 · 租户隔离",
+                "US-107 · 写入优化",
+                "US-108 · 同步重试",
+              ],
+              ["未开始", "待检视", "开发中", "已合入"],
+            )
+          );
+        case "验证":
+          return (
+            title("测试与验证", btn("质量明细", "quality()", "link")) +
+            rows(
+              [
+                "TC-017 · 级别映射",
+                "UT-106 · 租户隔离",
+                "PERF-07 · 2 万条",
+                "TC-108 · 重复请求",
+              ],
+              ["6 / 7", "2 / 3", "34.2 秒", "待回归"],
+            )
+          );
+        case "协作":
+          return (
+            title(
+              "跨角色协作 / 交付依赖",
+              btn("交接收件箱", "inbox()", "link"),
+            ) +
+            grid(
+              ["工作事项", "关联对象", "责任岗位", "当前影响", "我的跟进"],
+              ids.map((i) => [
+                tasks[i].name,
+                sources[i],
+                tasks[i].owner,
+                ["阻塞 2 US", "缺并发用例", "超出 14%", "需回归"][i],
+                tag(done(i) ? "已跟进" : "待跟进", done(i) ? 3 : 2),
+              ]),
+            )
+          );
+        case "动态":
+          return (
+            title("工作动态", btn("全部 ›", "historyPanel()", "link")) +
+            btn(
+              "↻　继续工作　" + tasks[state.last].name + "　›",
+              jump(state.last, 0),
+              "ai",
+            ) +
+            state.log
+              .slice(0, 2)
+              .map((s) => '<div class="log">' + esc(s) + "</div>")
+              .join("") +
+            ids
+              .map((i) =>
+                line(
+                  tasks[i].change,
+                  "<time>" + tasks[i].time + "</time>",
+                  jump(i),
+                ),
+              )
+              .join("")
+          );
+      }
+    }
+
+    const incoming = () => state.mail.filter((x) => x.to === r && !x.seen);
+    function render() {
+      $("role").value = r;
+      $("app").innerHTML =
+        `<div class="strip"><strong>您好，林澈</strong>${roles.map((s, i) => btn(s + (state.mail.some((x) => x.to === i && !x.seen) ? " ●" : ""), "switchRole(" + i + ")", r === i ? "active" : "")).join("")}<span class="push"></span>${btn("⌕ 搜索", "searchAll()")}${btn("交接收件箱 " + incoming().length, "inbox()", incoming().length ? "active" : "")}${btn("分析成果 " + state.results.length, "hub()", "link")}${btn("编辑工作台", "edit()")}</div>` +
+        (incoming().length
+          ? btn(
+              "新交接　" + tasks[incoming()[0].i].name + "　查看材料 ›",
+              "inbox()",
+              "ai",
+            )
+          : "") +
+        '<div id="desk">' +
+        views[r]
+          .slice(1)
+          .filter((n) => !(state.hidden[r] || []).includes(n))
+          .map(
+            (n) =>
+              '<section class="' +
+              (["趋势", "协作", "验证"].includes(n) &&
+              !(r === 4 && n === "验证")
+                ? "wide"
+                : "") +
+              '">' +
+              widget(n) +
+              "</section>",
           )
           .join("") +
-        "</div>" +
-        (selected.map(item).join("") || blank) +
-        "</section>";
-      const side =
-        '<section><div class="row"><h2>继续工作</h2><small>最近查看</small></div><div class="box"><small>' +
-        recent.num +
-        "　/　" +
-        recent.ref +
-        "</small><h3>" +
-        recent.name +
-        "</h3><p>" +
-        recent.last +
-        "</p>" +
-        btn("恢复上下文　→", "openTask(" + state.last + ")", "active") +
-        '</div><div class="row"><b>AgentSpace 委托</b><em>' +
-        state.jobs.length +
-        " 项</em></div>" +
-        state.jobs
+        "</div>";
+    }
+    function edit() {
+      modal(
+        "编辑工作台 · " + roles[r],
+        views[r]
+          .slice(1)
+          .map(
+            (n) =>
+              `<p class="space"><label><input type="checkbox" value="${n}" ${(state.hidden[r] || []).includes(n) ? "" : "checked"}>　${n}</label></p>`,
+          )
+          .join("") + btn("保存布局", "saveLayout()", "primary"),
+      );
+    }
+    function saveLayout() {
+      if (!$("panel").querySelector(":checked"))
+        return toastIn("至少选择一个组件");
+      state.hidden[r] = [
+        ...$("panel").querySelectorAll("input:not(:checked)"),
+      ].map((e) => e.value);
+      finish("布局已保存");
+    }
+    function toastIn(s) {
+      $("panel").insertAdjacentHTML(
+        "beforeend",
+        '<p class="log">' + s + "</p>",
+      );
+    }
+    function apps() {
+      modal(
+        "应用 / 关联工作",
+        tasks
+          .map(
+            (t, i) =>
+              '<h3 class="space">' +
+              t.name +
+              "</h3>" +
+              t.facts.map(([a, b]) => line(a, tag(b), jump(i))).join(""),
+          )
+          .join(""),
+      );
+    }
+    function suggest() {
+      modal(
+        "白小泽 · " + roles[r] + " 工作建议",
+        pending()
+          .map(
+            (i) =>
+              '<div class="box"><b>' +
+              actions[r][i] +
+              "</b><p>" +
+              tasks[i].risk +
+              "</p>" +
+              btn("查看依据", jump(i), "active") +
+              btn("委托分析", jump(i, 2), "link") +
+              "</div>",
+          )
+          .join("") || "当前待办已处理",
+      );
+    }
+    function historyPanel() {
+      modal(
+        "工作动态",
+        state.log.map((s) => '<div class="log">' + esc(s) + "</div>").join("") +
+          tasks.map((t, i) => line(t.change, t.time, jump(i))).join("") +
+          state.done
+            .filter((x) => x.startsWith(r + ":"))
+            .map((x) =>
+              line(
+                tasks[+x.split(":")[1]].name,
+                "已跟进",
+                jump(+x.split(":")[1], 0),
+              ),
+            )
+            .join(""),
+      );
+    }
+    function quality() {
+      modal(
+        "质量明细 · R27C10",
+        tasks
+          .map(
+            (t, i) =>
+              line(t.facts[2][0], tag(t.facts[2][1], i), jump(i)) +
+              '<p class="space">' +
+              t.facts[2][2] +
+              "</p>",
+          )
+          .join(""),
+      );
+    }
+    function hub() {
+      modal(
+        "AI 创作中心 / AgentSpace 分析成果",
+        order[r]
           .map((i) =>
-            btn(
-              tasks[i].ref + " · " + tasks[i].name + " ›",
-              "openTask(" + i + ",2)",
+            line(
+              tasks[i].name,
+              tag(
+                state.results.includes(i)
+                  ? "查看结果"
+                  : state.jobs.includes(i)
+                    ? "已委托"
+                    : "准备委托",
+              ),
+              jump(i, 2),
             ),
           )
-          .join("") +
-        "</section>";
-      $("app").innerHTML =
-        '<div class="row"><h1>' +
-        (page ? pages[page] : "晚上好，林澈") +
-        '</h1><small>研发中心　/　告警管理组　 ·　12 月 16 日　星期三</small></div><div class="grid"><div>' +
-        (page === 0
-          ? (q ? "" : hero) + queue
-          : page === 1
-            ? '<section><h2>今日变化</h2><div class="line"></div>' +
-              feed +
-              "</section>"
-            : ids
-                .map(
-                  (i) =>
-                    '<section><div class="row"><h3>' +
-                    tasks[i].name +
-                    '</h3><span class="tag">' +
-                    tasks[i].ref +
-                    '</span></div><p class="space">' +
-                    tasks[i].next +
-                    '</p><div class="row"><small>' +
-                    tasks[i].owner +
-                    " · " +
-                    (state.drafts[i] != null ? "草稿已保存" : "3 份关联依据") +
-                    "</small>" +
-                    btn("整理交接　→", "openTask(" + i + ",3)", "active") +
-                    "</div></section>",
-                )
-                .join("") || blank) +
-        "</div><aside>" +
-        side +
-        (page === 1
-          ? queue
-          : '<section><div class="row"><h2>工作动态</h2>' +
-            btn("全部动态 ›", "go(1)", "active") +
-            '</div><div class="line"></div>' +
-            feed +
-            "</section>") +
-        "</aside></div>";
+          .join(""),
+      );
     }
-    function go(i) {
-      page = i;
-      filter = "全部";
-      $("search").value = "";
-      render();
+    function searchAll() {
+      modal(
+        "搜索工作与依据",
+        '<input id="q" style="width:100%" placeholder="需求编号、标题、用例" oninput="filterDeskResults()"><div id="matches"></div>',
+      );
+      filterDeskResults();
+      $("q").focus();
     }
-    function setFilter(i) {
-      filter = i ? tasks[i - 1].kind : "全部";
-      render();
+    function filterDeskResults() {
+      $("matches").innerHTML =
+        order[r]
+          .filter((i) =>
+            JSON.stringify(tasks[i])
+              .toLowerCase()
+              .includes($("q").value.toLowerCase()),
+          )
+          .map((i) =>
+            line(tasks[i].num + "　" + tasks[i].name, tasks[i].ref, jump(i, 0)),
+          )
+          .join("") || "未找到相关工作";
     }
+    function createTask() {
+      modal(
+        "创建个人跟进",
+        '<input style="width:100%" id="newTitle" maxlength="80" placeholder="事项名称"><p class="space">关联需求　<select id="rel">' +
+          tasks
+            .map((t, i) => '<option value="' + i + '">' + t.name + "</option>")
+            .join("") +
+          "</select></p>" +
+          btn("创建事项", "addTask()", "primary"),
+      );
+    }
+    function addTask() {
+      const name = $("newTitle").value.trim();
+      if (!name) return toastIn("请填写事项名称");
+      state.created.unshift({ role: r, name, i: +$("rel").value });
+      created = true;
+      finish("已加入我的创建");
+    }
+    function showCreated(k) {
+      const x = state.created[k];
+      modal(
+        esc(x.name),
+        line(tasks[x.i].name, "关联需求", jump(x.i, 0)) +
+          btn(
+            "完成个人跟进",
+            "state.created.splice(" +
+              k +
+              ",1);finish(&quot;个人跟进已完成&quot;)",
+            "primary",
+          ),
+      );
+    }
+    function csv() {
+      const a = document.createElement("a");
+      a.download = "R27C10.csv";
+      a.href = URL.createObjectURL(
+        new Blob([
+          "\ufeff需求,编号,标题\n" +
+            tasks.map((t) => [t.num, t.ref, t.name].join(",")).join("\n"),
+        ]),
+      );
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast("已导出 4 条需求");
+    }
+    function mark() {
+      const k = key(current);
+      if (done(current)) state.done = state.done.filter((x) => x !== k);
+      else state.done.push(k);
+      activeGroup = groups[r][pending()[0]];
+      finish(
+        tasks[current].ref +
+          (done(current) ? " 已跟进 · 移出我的待办" : " 已恢复至待办"),
+      );
+    }
+    function handoff() {
+      const to = +$("target").value,
+        content = $("draft").value.trim();
+      if (!content) return toastIn("请填写材料");
+      state.mail.unshift({ from: r, to, i: current, content });
+      if (!done(current)) state.done.push(key(current));
+      activeGroup = groups[r][pending()[0]];
+      finish(tasks[current].ref + " 已交接至 " + roles[to]);
+    }
+    function inbox() {
+      modal(
+        "交接收件箱 · " + roles[r],
+        state.mail
+          .map((x, k) =>
+            x.to === r
+              ? '<div class="box"><b>' +
+                roles[x.from] +
+                "　/　" +
+                tasks[x.i].name +
+                '</b><p style="white-space:pre-wrap;overflow-wrap:anywhere">' +
+                esc(x.content) +
+                "</p>" +
+                btn("关联依据", jump(x.i), "link") +
+                (x.seen
+                  ? "已签收"
+                  : btn("签收并加入待办", "receive(" + k + ")", "primary")) +
+                "</div>"
+              : "",
+          )
+          .join("") || "暂无交接材料",
+      );
+    }
+    function receive(k) {
+      const x = state.mail[k];
+      x.seen = true;
+      state.done = state.done.filter((y) => y !== key(x.i));
+      activeGroup = groups[r][x.i];
+      created = false;
+      finish(tasks[x.i].ref + " 已签收 · 查看我的待办");
+    }
+    function delegate() {
+      const i = current;
+      state.jobs.push(i);
+      record(tasks[i].ref + " 已委托 AgentSpace");
+      openTask(i, 2);
+      setTimeout(() => complete(i), 1200);
+    }
+    function complete(i) {
+      if (state.results.includes(i)) return;
+      state.results.push(i);
+      record(tasks[i].ref + " 分析成果已返回");
+      if (
+        $("drawer").open &&
+        current === i &&
+        mode === 2 &&
+        $("panel").querySelector("#taskTop")
+      )
+        openTask(i, 2);
+      else toast(tasks[i].ref + " 分析已就绪");
+    }
+
     function openTask(i, m = 0) {
       current = i;
       mode = m;
@@ -837,6 +1690,42 @@
         t.risk +
         "</p></div>" +
         body[m];
+      $("panel").insertAdjacentHTML(
+        "afterbegin",
+        '<div id="taskTop"><b>' +
+          roles[r] +
+          " · " +
+          actions[r][i] +
+          "</b>　" +
+          btn(done(i) ? "恢复待办" : "标记已跟进", "mark()", "active") +
+          "</div>",
+      );
+      if (m === 2 && state.results.includes(i))
+        $("panel").insertAdjacentHTML(
+          "beforeend",
+          '<div class="box"><b>分析已就绪</b><p>' +
+            result[i] +
+            "</p>" +
+            btn("带入交接材料", "openTask(current,3)", "primary") +
+            "</div>",
+        );
+      if (m === 3) {
+        $("draft").previousElementSibling.innerHTML =
+          '交接给　<select id="target">' +
+          roles
+            .map((s, j) =>
+              j === r ? "" : '<option value="' + j + '">' + s + "</option>",
+            )
+            .join("") +
+          "</select>";
+        $("target").value = r === 0 ? 2 : r === 2 ? 4 : r === 4 ? 3 : 0;
+        $("panel").insertAdjacentHTML(
+          "beforeend",
+          '<p class="space">' +
+            btn("发送交接并移出待办", "handoff()", "primary") +
+            "</p>",
+        );
+      }
       if (m === 3) {
         $("draft").value =
           state.drafts[i] ??
@@ -848,17 +1737,15 @@
             "建议：" + t.advice,
             "后续：" + t.next,
           ].join("\n");
+        if (state.results.includes(i) && !$("draft").value.includes(result[i]))
+          $("draft").value += "\n分析：" + result[i];
         $("draft").oninput = () => {
           state.drafts[current] = $("draft").value;
           save();
         };
       }
       if (!$("drawer").open) $("drawer").showModal();
-      $("drawer").scrollTop = 0;
-    }
-    function delegate() {
-      if (!state.jobs.includes(current)) state.jobs.push(current);
-      openTask(current, 2);
+      $("drawer").scrollTop = m === 2 ? $("drawer").scrollHeight : 0;
     }
     function keepDraft() {
       state.drafts[current] = $("draft").value;
@@ -875,22 +1762,8 @@
         $("notice").textContent = "已选中，请按 Ctrl+C";
       }
     }
-    $("search").oninput = () => {
-      page = 0;
-      filter = "全部";
-      render();
-    };
-    document.onkeydown = (e) => {
-      if (
-        e.key === "/" &&
-        !$("drawer").open &&
-        document.activeElement !== $("search")
-      ) {
-        e.preventDefault();
-        $("search").focus();
-      }
-    };
     $("drawer").onclose = render;
     render();
+    state.jobs.forEach(complete);
   </script>
 </html>
