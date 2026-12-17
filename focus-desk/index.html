@@ -812,6 +812,157 @@
       .chat:empty {
         display: none;
       }
+      aside {
+        width: 234px;
+      }
+      aside button {
+        padding: 8px 11px;
+        font-size: 13px;
+      }
+      aside label {
+        margin: 14px 10px 6px;
+      }
+      .brand {
+        margin-bottom: 16px;
+      }
+      #surface {
+        margin-left: 234px;
+        background:
+          radial-gradient(ellipse at 40% 33%, #ebf3ff, transparent 56%),
+          linear-gradient(125deg, #fafbff, #f6f6ff 65%, #f9fbff);
+      }
+      .home {
+        max-width: 930px !important;
+      }
+      .prior,
+      .appGrid {
+        display: grid;
+        gap: 11px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 8px;
+      }
+      .appGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .appBtn {
+        text-align: left;
+        padding: 15px;
+        justify-content: flex-start;
+        background: #ffffffcc;
+        border: 1px solid #e2e8f4;
+        border-radius: 14px;
+        gap: 13px;
+        min-width: 0;
+        box-shadow: 0 3px 8px #4560aa04;
+      }
+      .appBtn:hover {
+        background: white;
+        border-color: #a5baff;
+        box-shadow: 0 5px 14px #3757b50c;
+      }
+      .appBtn small {
+        display: block;
+        margin-top: 3px;
+      }
+      .welcome {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin: 48px 0 23px;
+      }
+      .inner textarea {
+        min-height: 91px;
+      }
+      .appGrid button:nth-child(3n) .sym {
+        background: #f0ebff;
+        color: #744bd8;
+      }
+      .appGrid button:nth-child(3n + 2) .sym {
+        background: #e3f7f5;
+        color: #038971;
+      }
+      .appBtn br {
+        display: none;
+      }
+      .groupTitle {
+        margin-top: 30px;
+      }
+      iframe {
+        width: 100%;
+        height: 410px;
+        border: 1px solid #e1e8f4;
+        border-radius: 12px;
+        margin: 10px 0;
+      }
+      .chat .reply {
+        overflow: hidden;
+      }
+      .chat:not(:empty) + .composer {
+        position: sticky;
+        bottom: 10px;
+      }
+      .chat:not(:empty) + .composer textarea {
+        min-height: 40px;
+      }
+      .chat:not(:empty) + .composer #commands {
+        bottom: 102%;
+        top: auto;
+      }
+      .chat {
+        padding-bottom: 10px;
+      }
+      .bottom {
+        padding-top: 12px;
+      }
+      #side .clip {
+        text-align: left;
+      }
+      #side .bottom button {
+        padding: 5px 11px;
+      }
+      .prior .appBtn {
+        background: #ffffff99;
+      }
+      .appGrid .appBtn {
+        font-size: 14px;
+      }
+      @media (max-width: 1050px) {
+        .appGrid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .appBtn {
+          padding: 11px;
+        }
+        .welcome h1 {
+          font-size: 22px;
+        }
+      }
+      @media (max-width: 800px) {
+        #surface {
+          margin: 0;
+        }
+        .prior,
+        .appGrid {
+          grid-template-columns: 1fr;
+        }
+        .welcome {
+          margin: 22px 0 15px;
+        }
+        .welcome h1 {
+          font-size: 18px;
+        }
+        .appBtn {
+          padding: 9px;
+        }
+        .chat iframe {
+          height: 535px;
+        }
+        .welcome .spark {
+          width: 34px;
+          height: 34px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -932,13 +1083,13 @@
       let db = fresh(),
         durable = true;
       try {
-        db = JSON.parse(localStorage.getItem("workbench.app.4")) || fresh();
+        db = JSON.parse(localStorage.getItem("workbench.app.5")) || fresh();
       } catch {
         durable = false;
       }
       function save() {
         try {
-          localStorage.setItem("workbench.app.4", JSON.stringify(db));
+          localStorage.setItem("workbench.app.5", JSON.stringify(db));
         } catch {
           durable = false;
         }
@@ -1073,6 +1224,8 @@
       }
       function changeRole(i) {
         if (i === db.role) return;
+        if (proposal && sid) db.pins[sid] = proposal;
+        sid = "";
         db.role = i;
         proposal = null;
         draft = "";
@@ -1105,11 +1258,10 @@
           );
         $("side").innerHTML =
           `<div class="brand row"><svg viewBox="0 0 36 36"><defs><linearGradient id="logo" x2=".9" y2="1"><stop stop-color="#55c7ff"/><stop offset="1" stop-color="#3851ed"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#logo)"/><path d="M8 24l9-15h6l-9 15zm9 2 8-13h5l-8 13z" fill="white"/></svg>行云 <i>Next</i></div>
- ${nav(0)}<label>我的应用</label>${[1, 2, 3, ...db.apps].map(nav).join("")}${btn(icon("plus") + "安装应用", "storePanel()")}
- <div class="bottom">${btn(icon("clock") + "操作记录", "records()")}${btn(icon("lock") + "数据与授权", "permissions()")}<div class="account row"><span class="avatar">${people[db.role][0]}</span><div><strong>${people[db.role]}</strong><br><small>云管平台研发组</small></div></div></div>`;
+ ${btn(icon("plus") + "新对话", "enter()", "primary")}${btn(icon("today") + "今日", "enter()", !sid && !page ? "on" : "")}${btn(icon("clock") + "每日工作", "daily()")}${btn(icon("box") + "应用中心", "appsPanel()")}<label>工作台</label>${[1, 2, 3, ...db.apps].map(nav).join("")}<label>最近对话</label>${historyNav()}${btn("全部历史 ›", "historyPanel()", "blue")}<div class="bottom">${btn(icon("today") + "工作记忆", "memory()")}${btn(icon("clock") + "操作记录", "records()")}${btn(icon("lock") + "数据与授权", "permissions()")}<div class="account row"><span class="avatar">${people[db.role][0]}</span><div><strong>${people[db.role]}</strong><br><small>云管平台研发组</small></div></div></div>`;
         $("head").innerHTML =
           btn(icon("menu"), "$('side').classList.toggle('visible')", "mobile") +
-          `<span class="desktop dim">云管平台研发组　 /　 R27C10　 /　</span><b>${names[page]}</b><div class="push"></div>${btn(icon("search") + "搜索", "searchPanel()")}<select aria-label="切换角色" class="select" onchange="changeRole(+this.value)">${roles.map((r, i) => `<option value="${i}" ${i === db.role ? "selected" : ""}>${r} · ${people[i]}</option>`).join("")}</select>`;
+          `<span class="desktop dim">云管平台研发组　 /　 R27C10　 /　</span><b>${!page && sid ? "对话" : names[page]}</b><div class="push"></div>${btn(icon("search") + "搜索", "searchPanel()")}<select aria-label="切换角色" class="select" onchange="changeRole(+this.value)">${roles.map((r, i) => `<option value="${i}" ${i === db.role ? "selected" : ""}>${r} · ${people[i]}</option>`).join("")}</select>`;
       }
       function render() {
         chrome();
@@ -1298,6 +1450,8 @@
       }
       function resetAll() {
         db = fresh();
+        initChat();
+        sid = "";
         save();
         files = [];
         serial++;
@@ -1417,7 +1571,7 @@
         return `<div class="composer"><div class="inner"><div class="files flex" id="attached">${filePills()}</div>
 <textarea id="prompt" rows="2" maxlength="650" onkeydown="keyDown(event)" oninput="draft=this.value;commands()" placeholder="问问白小泽，或输入 / 快速查待办、看风险、发起跟进…">${esc(draft)}</textarea>
 <div class="toolbox row">${btn(icon("paper") + "附件", "$('upload').click()")}<input hidden type="file" id="upload" multiple accept=".txt,.md,.csv,.png,.jpg,.jpeg,.pdf" onchange="attach(this)">${btn("/　命令", "fill('/');commands()")}${btn(icon("lock") + "本团队 · R27C10", "permissions()", "dim")}<span class="push dim desktop">Enter 发送</span><button class="send" aria-label="发送" onclick="send()">${icon("up")}</button></div></div><div id="commands"></div></div>
- <div class="pills flex">${btn(icon("today") + "试一试：跟进接口基线", "prepare(0)")}${btn("查我的待办", "quick('/待办')")}${btn("看版本风险", "quick('/风险')")}${btn("生成团队周报", "quick('/周报')")}</div>`;
+`;
       }
       function filePills() {
         return (
@@ -1482,25 +1636,455 @@
           .join("");
       }
 
-      function today() {
-        const messages = db.thread.filter((x) => x.role === db.role);
-        const ids = priorities().filter(
-          (i) => !db.muted.includes(i) && work[i].gate !== "待归档",
-        );
-        const late = mine().filter((t) => t.due < day).length;
-        $("main").innerHTML =
-          `<div class="spread greeting"><div class="row"><span class="spark">${icon("today")}</span><div><h1>${messages.length || proposal ? "与白小泽协作" : people[db.role] + "，今天先处理什么？"}</h1><p>${messages.length ? "当前范围 · 云管平台研发组 / R27C10" : `12 月 16 日　星期三　 ·　 ${mine().length} 项待处理${late ? "，其中 " + late + " 项逾期" : ""}　 ·　 距版本冻结 2 天`}</p></div></div>${messages.length && !proposal ? btn("新对话", "clearChat()", "outline") : btn("我的待办　" + mine().length + " ›", "go(1)", "outline")}</div>
- <div class="chat">${messages.slice(-4).map(reply).join("")}${proposal ? preview() : ""}</div>
- ${proposal ? "" : composer()}
- <div class="spread groupTitle"><div class="row"><h2>优先关注</h2>${tag(roles[db.role])}</div><div class="row">${db.muted.length ? btn("稍后 " + db.muted.length, "later()", "blue") : ""}${btn("筛选依据", "reasons()", "dim")}</div></div>
- <div class="panel">${
-   ids
-     .slice(0, 2)
-     .map((i) => topic(i))
-     .join("") || '<div class="empty">当前关注已移到稍后</div>'
- }<div class="spread subtle"><small>版本计划　·　需求交付　·　质量记录</small>${btn("全部风险 ›", "go(3)", "blue")}</div></div>
- <div class="spread groupTitle"><h2>接着上次做</h2>${btn("操作记录 ›", "records()", "dim")}</div><div class="panel">${recent()}</div>`;
+      let sid = "",
+        appTab = 0;
+      const queries = [
+        "帮我查看当前需求交付进展",
+        "帮我查看版本计划",
+        "帮我查看测试进展",
+        "查看流水线执行情况",
+      ];
+      const labels = ["需求交付进展", "版本计划", "测试进展", "流水线执行情况"];
+      const pipelines = [
+        ["#2184", "告警配置", "基线检查", "等待", "—"],
+        ["#2183", "北向接口", "单元测试", "通过", "3m 20s"],
+        ["#2182", "导入服务", "性能验证", "失败", "7m 12s"],
+        ["#2181", "同步服务", "集成验证", "通过", "4m 02s"],
+      ];
+      const tests = [
+        ["旧模板导入", 6, 7, "历史级别返回空值"],
+        ["多租户限流", 2, 3, "缺双实例并发用例"],
+        ["批量导入", 0, 1, "34.2 秒，超限 4.2 秒"],
+        ["规则同步", 2, 2, "响应丢失及乱序复测通过"],
+      ];
+      const stages = [
+        "核对版本与读取范围",
+        "读取业务记录",
+        "汇总指标并核对关联项",
+        "生成 HTML 看板",
+      ];
+      function initChat() {
+        db.tpl ??= [];
+        db.pref ??= {};
+        db.n ??= 0;
+        db.pins ??= {};
+        db.history ??= [];
+        db.thread ??= [];
       }
+      initChat();
+      const prefs = () => (db.pref[db.role] ??= { enabled: true, usage: [] });
+      const mineTpl = () =>
+        db.tpl.filter((t) => t.owner === db.role || t.public);
+      const historyRows = () => db.history.filter((x) => x.role === db.role);
+      const active = () =>
+        db.thread.filter((m) => m.role === db.role && m.sid === sid);
+      const busy = (id) =>
+        db.thread.some((m) => m.sid === id && m.kind === "dash" && !m.snapshot);
+      const stamp = () =>
+        new Date().toLocaleTimeString("zh-CN", {
+          hour12: false,
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      function start(q) {
+        if (!sid) {
+          sid = "s" + ++db.n;
+          db.history.unshift({
+            sid,
+            q,
+            role: db.role,
+            date: new Date().toLocaleDateString("sv-SE"),
+            time: stamp(),
+          });
+        }
+      }
+      function enter(id = "") {
+        if (proposal && sid) db.pins[sid] = proposal;
+        sid = id;
+        proposal = db.pins[id] || null;
+        draft = "";
+        files = [];
+        reading = false;
+        serial++;
+        menuItems = [];
+        save();
+        go(0);
+        if (id) window.scrollTo(0, document.body.scrollHeight);
+      }
+      function historyNav() {
+        return historyRows()
+          .slice(0, 5)
+          .map((h) =>
+            btn(
+              '<span class="clip">' +
+                esc(h.q) +
+                "</span>" +
+                (busy(h.sid)
+                  ? '<span class="blue">•••</span>'
+                  : db.pins[h.sid]
+                    ? "待确认"
+                    : ""),
+              `enter('${h.sid}')`,
+              h.sid === sid && !page ? "on" : "",
+            ),
+          )
+          .join("");
+      }
+      function historyPanel() {
+        modal(
+          "历史对话",
+          '<input class="search" id="histSearch" placeholder="搜索对话" oninput="historyFilter()"><div id="histRows"></div>',
+        );
+        historyFilter();
+      }
+      function historyFilter() {
+        $("histRows").innerHTML =
+          historyRows()
+            .filter((h) => h.q.includes($("histSearch").value))
+            .map((h) =>
+              btn(
+                '<div class="grow clip">' +
+                  esc(h.q) +
+                  "</div><small>" +
+                  h.date +
+                  " " +
+                  h.time +
+                  "</small>",
+                `enter('${h.sid}')`,
+                "wide",
+              ),
+            )
+            .join("") || "<p>暂无对话</p>";
+      }
+      function period() {
+        const h = new Date().getHours();
+        return h < 12 ? "上午" : h < 18 ? "下午" : "晚上";
+      }
+      function remember(k) {
+        const p = prefs();
+        if (!p.enabled) return;
+        p.usage.unshift({ k, at: period() });
+        p.usage = p.usage.slice(0, 60);
+      }
+      function favorite() {
+        const p = prefs();
+        if (!p.enabled) return null;
+        if (p.pin != null) return { k: p.pin, text: "个人偏好" };
+        const a = labels
+          .map((l, k) => ({
+            k,
+            n: p.usage.filter((x) => x.k === k && x.at === period()).length,
+            total: p.usage.filter((x) => x.k === k).length,
+          }))
+          .sort((a, b) => b.n - a.n || b.total - a.total)[0];
+        return a.total >= 2
+          ? {
+              k: a.k,
+              text: a.n >= 2 ? period() + "已查看 " + a.n + " 次" : "经常查看",
+            }
+          : null;
+      }
+      function memory() {
+        const p = prefs();
+        modal(
+          "工作记忆",
+          `<h3>${scope()}</h3><p>在本机按时段记录最近 60 次看板查询类型，用于调整今日推荐。关闭后停止记录与推荐。</p>
+ ${btn(p.enabled ? "关闭记忆" : "开启记忆", "prefs().enabled=!prefs().enabled;refreshMem()", "ghost")}
+ ${btn("清除记忆", "prefs().usage=[];delete prefs().pin;refreshMem()", "outline")}
+ <div class="line"></div><h3>优先推荐</h3><div class="flex">${labels.map((l, k) => btn(l, `prefs().pin=${k};refreshMem()`, p.pin === k ? "on" : "")).join("")}${btn("自动推荐", "delete prefs().pin;refreshMem()")}</div>
+ <h3>使用频次</h3>${table(
+   ["看板", "上午", "下午", "晚上"],
+   labels.map((s, k) => [
+     s,
+     ...["上午", "下午", "晚上"].map(
+       (at) => p.usage.filter((x) => x.at === at && x.k === k).length,
+     ),
+   ]),
+ )}`,
+        );
+      }
+      function refreshMem() {
+        save();
+        render();
+        memory();
+      }
+      function daily() {
+        const days = [...new Set(historyRows().map((h) => h.date))];
+        modal(
+          "每日工作",
+          `<h3>已完成 · ${all().filter((t) => t.owner === db.role && t.state === 2).length}</h3>${all()
+            .filter((t) => t.owner === db.role && t.state === 2)
+            .map(taskLine)
+            .join(
+              "",
+            )}<h3>当前待处理 · ${mine().length}</h3>${mine().map(taskLine).join("")}<div class="line"></div>${days
+            .map(
+              (d) =>
+                `<h3>${d}</h3>${historyRows()
+                  .filter((h) => h.date === d)
+                  .map((h) =>
+                    btn(
+                      esc(h.time + "　" + h.q),
+                      `enter('${h.sid}')`,
+                      "wide clip",
+                    ),
+                  )
+                  .join("")}`,
+            )
+            .join(
+              "",
+            )}<div class="line"></div>${btn("查看所有操作", "records()", "link")}`,
+        );
+      }
+      function appBtn(title, sub, ic, act) {
+        return btn(
+          `<span class="sym">${icon(ic)}</span><span class="grow clip"><b>${esc(title)}</b><br><small>${esc(sub)}</small></span>`,
+          act,
+          "appBtn",
+        );
+      }
+      function launch(k) {
+        closeModal();
+        if (page || sid) enter();
+        draft = queries[k];
+        send();
+      }
+      function libraryApps() {
+        const own = mineTpl().filter((t) => t.owner === db.role);
+        return `<div class="spread groupTitle"><h2>常用应用</h2>${btn("全部应用 ›", "appsPanel()", "dim")}</div><div class="appGrid">${own
+          .slice(0, 2)
+          .map((t) => appBtn(t.name, "我的执行模板", "today", `launch(${t.k})`))
+          .join(
+            "",
+          )}${labels.map((l, k) => appBtn(l, ["按需求汇总交付风险", "里程碑与计划节点", "用例通过与验证缺口", "构建结果与失败阶段"][k], ["box", "plan", "quality", "version"][k], `launch(${k})`)).join("")}${appBtn("团队周报", "工作流 · 生成并下载", "file", "quick('/周报')")}${appBtn("发起跟进", "提示词 · 编辑后授权", "me", "prepare(0)")}</div>`;
+      }
+      function appsPanel() {
+        const list = mineTpl();
+        modal(
+          "应用中心",
+          `<h3>个人应用</h3>${
+            list
+              .filter((t) => t.owner === db.role)
+              .map((t) => tplRow(t, true))
+              .join("") || '<p class="dim">暂无个人模板</p>'
+          }<h3>公共应用 · 本机工作区</h3>${
+            list
+              .filter((t) => t.public)
+              .map((t) => tplRow(t, false))
+              .join("") || '<p class="dim">暂无公共模板</p>'
+          }<div class="line"></div>${btn("安装专业应用", "storePanel()", "outline")}<h3>常用工作流</h3>${labels.map((l, k) => btn(l, `launch(${k})`, "ghost")).join(" ")}`,
+        );
+      }
+      function tplRow(t, own) {
+        return `<div class="topic row"><div class="grow break"><strong>${esc(t.name)}</strong><p class="dim">${queries[t.k]} · ${people[t.owner]}</p></div>${btn("执行", `launch(${t.k})`, "primary")}${own ? btn(t.public ? "取消发布" : "发布为公共应用", `publish(${t.id})`, "blue") : ""}</div>`;
+      }
+      function saveTemplate(k) {
+        const t = {
+          k,
+          id: ++db.n,
+          name: labels[k] + " · " + roles[db.role],
+          owner: db.role,
+          public: false,
+        };
+        db.tpl.unshift(t);
+        audit("保存模板 · " + t.name);
+        render();
+        modal(
+          "已保存到个人应用",
+          `<label class="field">应用名称<input id="tname" maxlength="36" value="${esc(t.name)}"></label><p>${queries[k]}</p><p class="dim">保存只读查询和看板布局，每次执行重新读取当前工作区。不会复制附件、历史结果或授权。</p>${btn("完成", `renameTpl(${t.id});closeModal()`, "primary")}${btn("发布为公共应用", `renameTpl(${t.id});publish(${t.id})`, "blue")}`,
+        );
+      }
+      function renameTpl(id) {
+        const t = db.tpl.find((x) => x.id === id);
+        t.name = $("tname").value.trim() || t.name;
+        save();
+        render();
+      }
+      function publish(id) {
+        const t = db.tpl.find((x) => x.id === id && x.owner === db.role);
+        if (!t) return;
+        if (t.public) {
+          t.public = false;
+          save();
+          appsPanel();
+          return;
+        }
+        modal(
+          "发布为公共应用",
+          '<h3 class="break">' +
+            esc(t.name) +
+            "</h3><p>本机工作区所有角色均可执行。仅共享名称、查询和布局，使用者按自身权限重新取数。</p>" +
+            btn("确认发布", `confirmPublish(${id})`, "primary") +
+            btn("取消", "appsPanel()"),
+        );
+      }
+      function confirmPublish(id) {
+        const t = db.tpl.find((x) => x.id === id && x.owner === db.role);
+        if (!t) return;
+        t.public = true;
+        audit("发布应用 · " + t.name);
+        appsPanel();
+      }
+      function today() {
+        if (!sid) {
+          const score = (t) =>
+              priority(work.indexOf(find(t.ref))).value +
+              (t.due < day ? 20 : t.due === day ? 8 : 0),
+            first = mine()
+              .sort((a, b) => score(b) - score(a))
+              .slice(0, 2),
+            fav = favorite();
+          $("main").innerHTML =
+            `<div class="spread"><h3>优先待办　${tag(roles[db.role])}</h3><div>${btn("筛选依据", "reasons()", "dim")}${btn("我的待办 " + mine().length + " ›", "go(1)", "blue")}</div></div><div class="prior">${first.map((t) => btn(`<span class="sym ${t.due > day ? "purple" : "warn"}">${icon(t.due > day ? "clock" : "risk")}</span><div class="grow clip"><b>${esc(t.title)}</b><small>${t.ref} · ${t.due < day ? "已逾期" : t.due === day ? "今天到期" : t.due.slice(5) + " 到期"} · ${find(t.ref).gate}　›</small></div>`, `detail('${t.id}')`, "appBtn")).join("") || "<small>暂无待处理事项</small>"}</div>
+ <div class="welcome"><span class="spark">${icon("today")}</span><h1>${people[db.role]}，今天想做些什么？</h1></div>
+ ${composer()}<div class="flex space">${btn(esc(fav ? fav.text + " · " + queries[fav.k] : "帮我查看当前需求交付进展") + " ↗", `fill(queries[${fav?.k ?? 0}])`, "ghost")}${btn("帮我查看测试进展", "fill(queries[2])", "outline")}${btn("查看流水线执行情况", "fill(queries[3])", "outline")}</div>${libraryApps()}`;
+          return;
+        }
+        const h = historyRows().find((x) => x.sid === sid);
+        $("main").innerHTML =
+          `<div class="spread groupTitle"><h2 class="clip grow">${esc(h?.q)}</h2>${btn("＋ 新对话", "enter()", "outline")}</div><div class="chat">${active()
+            .map((m) => (m.kind === "dash" ? block(m) : reply(m)))
+            .join(
+              "",
+            )}${proposal ? preview() : ""}</div>${proposal ? "" : composer()}`;
+        active().forEach((m) => {
+          if (m.snapshot) mount(m);
+        });
+      }
+
+      function snapshot(k) {
+        const rows = work.map((w, i) => [
+          w.ref + " " + w.name,
+          people[w.lead],
+          w.rate + "%",
+          w.gate,
+          related(w).filter((x) => x.state < 2).length,
+        ]);
+        const datasets = [
+          [["需求", "负责人", "交付进展", "当前状态", "未完事项"], rows],
+          [
+            ["计划节点", "负责人", "计划日期", "状态"],
+            work.map((w) => [w.plan, people[w.lead], "12 / " + w.due, w.gate]),
+          ],
+          [
+            ["场景", "通过 / 总数", "通过率", "结果"],
+            tests.map(([a, b, c, d]) => [
+              a,
+              b + " / " + c,
+              Math.round((b / c) * 100) + "%",
+              d,
+            ]),
+          ],
+          [["流水线", "服务", "阶段", "状态", "耗时"], pipelines],
+        ];
+        const metrics = [
+          [
+            ["版本需求", rows.length],
+            ["基线受阻", work.flatMap((w) => w.dependencies).length + " US"],
+            ["未完事项", openTasks().length],
+            ["逾期", openTasks().filter((t) => t.due < day).length],
+          ],
+          [
+            ["节点", work.length],
+            ["今日计划", 1],
+            ["明日计划", 2],
+            ["冻结日", "12/18"],
+          ],
+          [
+            ["用例", 13],
+            ["已通过", 10],
+            ["未通过或待验", 3],
+            ["通过率", "77%"],
+          ],
+          [
+            ["构建", 4],
+            ["通过", 2],
+            ["等待", 1],
+            ["失败", 1],
+          ],
+        ];
+        return {
+          at: stamp(),
+          who: scope(),
+          data: datasets[k],
+          metrics: metrics[k],
+          summary: [
+            "SR-021 尚未确认接口基线，关联 US-101、US-102。SR-025 实测超时 4.2 秒，建议在冻结前复测。",
+            "冻结日前需完成限流代码评审及性能复测。",
+            "旧模板映射与性能验证未通过，双实例限流尚未验证。",
+            "导入服务 #2182 未通过性能验证。告警配置 #2184 等待基线。",
+          ][k],
+        };
+      }
+      function documentHTML(m) {
+        const s = m.snapshot,
+          [cols, rows] = s.data;
+        return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${labels[m.k]}</title><style>*{box-sizing:border-box}body{margin:0;padding:17px;font:14px/1.55 sans-serif;color:#1a3050;background:#f7faff}strong{font-size:18px}small{color:#687891}article{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;gap:9px}div{background:white;padding:12px;border-radius:9px}b{display:block;font:600 23px/1.4 Arial;color:#2757d0}table{font-size:13px;width:100%;border-collapse:collapse;text-align:left;background:white}th,td{padding:10px;border-bottom:1px solid #e9eef7}th{background:#eaf1fe}progress{width:60px;height:10px;accent-color:#456ee6}p{margin:12px 0 0;color:#46587b}@media(max-width:560px){body{padding:7px}article{grid-template-columns:1fr 1fr}td,th{padding:5px}progress{display:none}}aside{width:234px}aside button{padding:8px 11px;font-size:13px}aside label{margin:14px 10px 6px}.brand{margin-bottom:16px}#surface{margin-left:234px;background:radial-gradient(ellipse at 40% 33%,#ebf3ff,transparent 56%),linear-gradient(125deg,#fafbff,#f6f6ff 65%,#f9fbff)}.home{max-width:930px!important}.prior,.appGrid{display:grid;gap:11px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}.appGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.appBtn{text-align:left;padding:15px;justify-content:flex-start;background:#ffffffcc;border:1px solid #e2e8f4;border-radius:14px;gap:13px;min-width:0;box-shadow:0 3px 8px #4560aa04}.appBtn:hover{background:white;border-color:#a5baff;box-shadow:0 5px 14px #3757b50c}.appBtn small{display:block;margin-top:3px}.welcome{display:flex;align-items:center;justify-content:center;gap:14px;margin:48px 0 23px}.inner textarea{min-height:91px}.appGrid button:nth-child(3n) .sym{background:#f0ebff;color:#744bd8}.appGrid button:nth-child(3n+2) .sym{background:#e3f7f5;color:#038971}.appBtn br{display:none}.groupTitle{margin-top:30px}iframe{width:100%;height:410px;border:1px solid #e1e8f4;border-radius:12px;margin:10px 0}.chat .reply{overflow:hidden}.chat:not(:empty)+.composer{position:sticky;bottom:10px}.chat:not(:empty)+.composer textarea{min-height:40px}.chat:not(:empty)+.composer #commands{bottom:102%;top:auto}.chat{padding-bottom:10px}.bottom{padding-top:12px}#side .clip{text-align:left}#side .bottom button{padding:5px 11px}.prior .appBtn{background:#ffffff99}.appGrid .appBtn{font-size:14px}
+@media(max-width:1050px){.appGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.appBtn{padding:11px}.welcome h1{font-size:22px}}
+@media(max-width:800px){#surface{margin:0}.prior,.appGrid{grid-template-columns:1fr}.welcome{margin:22px 0 15px}.welcome h1{font-size:18px}.appBtn{padding:9px}.chat iframe{height:535px}.welcome .spark{width:34px;height:34px}}
+</style><strong>R27C10 · ${labels[m.k]}</strong>　<small>${s.who}　${s.at} 快照</small><article>${s.metrics.map(([l, v]) => `<div>${l}<b>${v}</b></div>`).join("")}</article><table><tr>${cols.map((c) => "<th>" + c + "</th>").join("")}</tr>${rows.map((row) => "<tr>" + row.map((c) => "<td>" + (/%$/.test(c) ? `<progress max="100" value="${parseInt(c)}"></progress>　` : "") + esc(c) + "</td>").join("") + "</tr>").join("")}</table><p>${s.summary}</p></html>`;
+      }
+      function mount(m) {
+        const f = $("frame" + m.id);
+        if (f) f.srcdoc = documentHTML(m);
+      }
+      function download(id) {
+        const m = active().find((x) => x.id === id && x.snapshot);
+        if (!m) return;
+        const a = document.createElement("a");
+        a.download = "R27C10-" + labels[m.k] + ".html";
+        a.href = URL.createObjectURL(
+          new Blob([documentHTML(m)], { type: "text/html;charset=utf-8" }),
+        );
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      }
+      function block(m) {
+        const sources = [
+          "需求交付 · 版本计划 · 团队事项",
+          "版本计划 · 需求基线",
+          "测试记录 · 验收条件",
+          "流水线 · 构建结果",
+        ][m.k];
+        return `<div class="me break">${esc(m.q)}</div><div class="reply"><div class="spread"><b class="blue">✦　白小泽</b><small>本机工作区 · 只读</small></div><div id="progress${m.id}">${m.snapshot ? `<details><summary>已完成 4 步　·　${sources}</summary>${stages.map((s) => "<p>✓ " + s + "</p>").join("")}</details><div class="spread"><b>R27C10-${labels[m.k]}.html</b>${btn("下载 HTML", `download(${m.id})`, "blue")}</div><iframe title="看板预览" sandbox="" id="frame${m.id}"></iframe><div class="flex">${btn("保存为执行模板", `saveTemplate(${m.k})`, "primary")}${btn("刷新数据", `draft=queries[${m.k}];send()`, "outline")}${btn("查看关联需求", "go(3)", "blue")}</div>` : `<div class="soft space">${stages.map((s, i) => `<p class="${i === m.step ? "blue" : "dim"}">${i < m.step ? "✓" : i === m.step ? "◉" : "○"}　${s} ${i === 1 ? " · " + sources : ""}</p>`).join("")}</div>`}</div></div>`;
+      }
+      function run(m) {
+        if (!db.thread.includes(m) || m.snapshot) return;
+        if (m.step === 2)
+          m.data = {
+            ...snapshot(m.k),
+            who: roles[m.role] + " · " + people[m.role],
+          };
+        if (m.step === 4) {
+          m.snapshot = m.data;
+          delete m.data;
+          save();
+        }
+        if (!page && sid === m.sid && $("progress" + m.id)) {
+          const tmp = document.createElement("div");
+          tmp.innerHTML = block(m);
+          $("progress" + m.id).innerHTML = tmp.querySelector(
+            "#progress" + m.id,
+          ).innerHTML;
+          if (m.snapshot) mount(m);
+        }
+        chrome();
+        if (!m.snapshot)
+          setTimeout(() => {
+            m.step++;
+            run(m);
+          }, 650);
+        else if (sid !== m.sid && db.role === m.role)
+          notify(labels[m.k] + " 已生成，可在历史对话查看");
+      }
+      function queryDash(k, q) {
+        start(q);
+        remember(k);
+        logMessage({ q, k, kind: "dash", step: 0, id: ++db.n });
+        chatEnd();
+        run(db.thread.at(-1));
+      }
+
       function recent() {
         const e = db.events.find(
           (x) => x.role === db.role && x.id && task(x.id)?.state < 3,
@@ -1542,7 +2126,7 @@
       function reasons() {
         modal(
           "优先关注的筛选依据",
-          `<p>当前岗位：${roles[db.role]}。按岗位相关性、本人待办及逾期、明确依赖与验收偏差排序。已发起跟进的事项降低优先级，优先显示前两项。</p><div class="soft space">${["交付依赖 → 性能门槛 → 验证缺口", "契约冲突 → 需求覆盖 → 验收条件", "待检视代码 → 性能偏差 → 兼容问题", "失败用例 → 缺失用例 → 复测", "质量偏差 → 兼容风险 → 覆盖缺口"][db.role]}</div><p>依赖来自需求关联；逾期按未完成事项与 12 月 16 日比较；超限按实测耗时与验收上限比较。跟进完成后仍以原平台记录判断风险。</p>${priorities()
+          `<p>当前岗位：${roles[db.role]}。仅从本人未完成的事项中选择。优先考虑逾期与今天到期的事项，再结合岗位、明确依赖及验收偏差排序。</p><div class="soft space">${["交付依赖 → 性能门槛 → 验证缺口", "契约冲突 → 需求覆盖 → 验收条件", "待检视代码 → 性能偏差 → 兼容问题", "失败用例 → 缺失用例 → 复测", "质量偏差 → 兼容风险 → 覆盖缺口"][db.role]}</div><p>依赖来自需求关联；逾期按未完成事项与 12 月 16 日比较；超限按实测耗时与验收上限比较。跟进完成后仍以原平台记录判断风险。</p>${priorities()
             .filter((i) => work[i].gate !== "待归档")
             .map(
               (i) =>
@@ -1555,16 +2139,6 @@
             .join("")}<small>本地规则 · 不调用大模型</small>`,
         );
       }
-      function clearChat() {
-        db.thread = db.thread.filter((m) => m.role !== db.role);
-        proposal = null;
-        draft = "";
-        files = [];
-        serial++;
-        reading = false;
-        save();
-        render();
-      }
       function quick(s) {
         if (proposal) return fill(s);
         if (files.length || draft) {
@@ -1575,8 +2149,9 @@
         send();
       }
       function logMessage(m) {
-        db.thread.push({ ...m, role: db.role });
-        db.thread = db.thread.slice(-32);
+        start(m.q);
+        db.thread.push({ ...m, sid, role: db.role });
+
         save();
       }
       function chatEnd() {
@@ -1591,6 +2166,15 @@
         if (proposal) return;
         menuItems = [];
         draft = "";
+        if (!/^\/(跟进|附件)/.test(q) && !/(创建|发起|请.*确认)/.test(q)) {
+          const k = [
+            /需求.*(进展|交付|看板)|交付进度/,
+            /版本计划|里程碑/,
+            /测试(进展|进度|结果)|用例通过/,
+            /流水线/,
+          ].findIndex((rule) => rule.test(q));
+          if (k >= 0) return queryDash(k, q);
+        }
         const readFile = q.startsWith("/附件"),
           lines = readFile
             ? files
@@ -1627,6 +2211,7 @@
               .replace(people[owner] || "", "")
               .replace(/(今天|明天|后天)前?/, "")
               .trim();
+            start(q);
             proposal = {
               q,
               ref: w?.ref || "",
@@ -1644,6 +2229,8 @@
               initial: w?.ref,
             };
             files = [];
+            db.pins[sid] = proposal;
+            save();
             chatEnd();
             return;
           }
@@ -1790,6 +2377,7 @@
       }
       function cancelProposal() {
         files = proposal.files;
+        delete db.pins[sid];
         logMessage({ kind: "cancel", q: proposal.q });
         proposal = null;
         chatEnd();
@@ -1843,6 +2431,7 @@
           return;
         }
         if (agent) {
+          delete db.pins[sid];
           logMessage({ kind: "created", q: proposal.q, id });
           proposal = null;
         }
@@ -1921,7 +2510,7 @@
           "R27C10 · 专项工作进展",
         ][page];
         $("main").innerHTML =
-          `<div class="spread"><div><h1>${names[page]}</h1><p class="dim">${sub}</p></div>${page < 3 ? btn("＋ 新建跟进", "manually()", "primary") : page === 3 ? btn("查看风险", "go(0);quick('/风险')", "primary") : btn("管理应用", "storePanel()", "outline")}</div>
+          `<div class="spread"><div><h1>${!page && sid ? "对话" : names[page]}</h1><p class="dim">${sub}</p></div>${page < 3 ? btn("＋ 新建跟进", "manually()", "primary") : page === 3 ? btn("查看风险", "go(0);quick('/风险')", "primary") : btn("管理应用", "storePanel()", "outline")}</div>
  ${page < 4 ? metrics(summary) : ""}
  <div class="spread space"><div class="tabs">${controls || "<b>关联需求</b>"}</div><input class="search" style="max-width:255px" placeholder="搜索编号、标题、责任人" value="${esc(filter)}" oninput="filter=this.value;dataView()"></div><div id="data"></div>`;
         dataView();
@@ -2056,6 +2645,12 @@
         }
       });
       render();
+      db.thread
+        .filter((m) => m.kind === "dash" && !m.snapshot)
+        .forEach((m) => {
+          m.step = 0;
+          run(m);
+        });
     </script>
   </body>
 </html>
