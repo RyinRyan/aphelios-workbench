@@ -2266,6 +2266,43 @@
       .qualityPanel input[type=search] { max-width:100%; }
       #qualityRows tr:has(input[data-ref]) { cursor:pointer; }
       #qualityRows tr:has(input[data-ref]):hover { background:#eef2ff; }
+      .pivals{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:12px;color:#536783;margin:0 0 12px;border-bottom:1px solid #e6ebf3;padding-bottom:12px}
+      .sourcePanel .road{padding-bottom:6px}
+      .sourcePanel .dot{align-items:center}
+      .sourceHint{color:#576887;font-size:11px;line-height:1.55;padding:5px 10px}
+      .sourcePanel .recordTools .flex{flex-wrap:wrap}
+      .scopeName{color:#344973;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:inherit;padding:0}
+      .scopeName:hover{color:var(--blue)}
+      .versionPage .sourcePanel{padding:16px 20px 10px;margin:16px 0 20px;min-width:0}
+      .sourcePanel .road{margin:12px 0 18px;overflow-x:auto}
+      .sourcePanel .dot{min-width:90px}
+      .sourcePanel .recordTools{margin-bottom:8px;gap:8px;flex-wrap:wrap}
+      .sourceTab{padding:7px 10px;color:#50607b;border-radius:7px;font-weight:600}
+      .sourceTab[aria-pressed=true]{background:#e4ecff;color:#2356c2}
+      .recordPager{justify-content:flex-end;margin-top:6px}
+      .recordPager button{font-size:18px;color:#244fa8;padding:2px 8px}
+      .recordPager button:disabled{opacity:.32;cursor:default}
+      #sourceResults .tableWrap{border:0;max-width:100%;overflow:auto;padding:0;box-shadow:none;background:transparent}
+      #sourceResults table{width:100%;min-width:630px;white-space:nowrap;font-size:13px}
+      #sourceResults th,#sourceResults td{padding:8px 12px;text-align:left;border-bottom:1px solid #e9edf5}
+      #sourceResults td:nth-child(2){max-width:0;width:100%;min-width:175px;white-space:normal}
+      #sourceResults td:nth-child(2) span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+      #sourceResults td button{padding:0;font-variant-numeric:tabular-nums}
+      .recordDetails{display:grid;grid-template-columns:85px minmax(0,1fr);gap:12px;line-height:1.6;overflow-wrap:anywhere}
+      .recordDetails small{padding-top:3px}
+      .simHeading{gap:8px;flex-wrap:wrap}
+      .versionPage .versionMetrics{margin-top:10px}
+      .teamHead .flex{flex-wrap:wrap}
+      .routeSelect,.routeHeading,.mapTitle,.personalRow,.ev,.sourcePanel,.testApp .break{overflow-wrap:anywhere}
+      .testApp #qualityRows .reqName{display:block;min-width:230px;max-width:330px;white-space:normal;overflow-wrap:anywhere}
+      @media(max-width:760px){.sourceHint{display:none}.versionPage .sourcePanel{padding:12px}.recordTools input{width:100%}.sourceTab{font-size:12px;padding:6px}.sourcePanel .spread{flex-wrap:wrap}.scopeName{max-width:35vw}}
+
+      .versionPage .sourcePanel{overflow:hidden}
+      .sourcePanel .recordTools .select{min-width:190px}
+      .testApp .flowMap .mapTitle,.testApp .routeHeading{min-width:0}
+      .testApp .routeSelect .workName,.testApp .mapTitle b,.testApp .routeHeading b{min-width:0;overflow-wrap:anywhere}
+      .versionPage .versionTitle>.row{flex-wrap:wrap;min-width:0}
+      .versionPage .versionTitle .tag{white-space:normal}
     </style>
   </head>
   <body class="desk">
@@ -2359,53 +2396,75 @@
         "TE",
       ];
       const people = [
-        "林澈",
-        "许宁",
-        "秦川",
-        "陈露",
-        "周远",
-        "林夕",
-        "陈清",
-        "陆宁",
-        "沈航",
-        "方乔",
+        "顾行舟",
+        "叶知夏",
+        "陆嘉言",
+        "周晴",
+        "宋思齐",
+        "秦明月",
+        "许安然",
+        "沈墨",
+        "林溪",
+        "梁星河",
       ];
-      const day = "2026-12-17",
-        freeze = "2026-12-18";
+      // Synthetic data for the public demo. Simulation state is stored separately.
+      const requirements = [
+        ["IR20250101000101", "光纤路由优化", "PI2_B"],
+        ["IR20250102000102", "终端接入区域校验", "PI1_A"],
+        ["IR20250103000103", "进程启停时延优化", "PI1"],
+        ["IR20250104000104", "补丁升级流程优化", "GA后PI3"],
+        ["IR20250105000105", "应用质量字段补充", "PI1_A"],
+        ["IR20250106000106", "光分路器拓扑展示", "PI1_A"],
+        ["IR20250107000107", "核心服务独立发布", "PI1"],
+        ["IR20250108000108", "移动端设备清单", "PI1_A"],
+        ["IR20250109000109", "光接入链路识别优化", "PI1_A"],
+        ["IR20250110000110", "终端接入策略配置", "PI1_A"],
+        ["IR20250111000111", "历史服务下线", "PI1"],
+        ["IR20250112000112", "树表组件升级", "PI1"],
+        ["IR20250113000113", "无线终端漫游轨迹查询", "PI2_B"],
+        ["IR20250114000114", "访客网络连接统计", "PI1_A"],
+        ["IR20250115000115", "设备管理容量扩展", "PI2"],
+        ["IR20250116000116", "基础组件兼容性升级", "PI1"]
+      ], issues = [
+        ["DTS2025060100101", "【US20250101000101】【客户端用户管理】基础模式的提示信息与实际操作不一致", "一般", "开发人员实施修改", "林溪", "2025-06-01 10:00:00"],
+        ["DTS2025060200102", "设备状态变化后列表未自动更新", "一般", "开发人员实施修改", "林溪", "2025-06-02 10:00:00"],
+        ["DTS2025060300103", "修改设备名称后搜索记录未更新", "一般", "开发人员实施修改", "梁星河", "2025-06-03 10:00:00"],
+        ["DTS2025060400104", "批量设置端口速率时提示信息不完整", "一般", "开发人员实施修改", "梁星河", "2025-06-04 10:00:00"],
+        ["DTS2025060500105", "删除接入策略后列表偶现空白", "提示", "开发人员实施修改", "何嘉宁", "2025-06-05 10:00:00"]
+      ], checkpoints = [
+        ["Planned", "2024-10-09"],
+        ["Charter", "2024-10-09"],
+        ["TR1", "2024-12-16"],
+        ["TR2", "2025-01-17"],
+        ["Active", "2025-02-01"],
+        ["PDCP", "2025-02-01"],
+        ["Pilot", "2025-06-30"],
+        ["TR5", "2025-06-30"],
+        ["TR6", "2025-09-15"],
+        ["Production", "2025-09-23"],
+        ["ADCP", "2025-09-23"],
+        ["GA", "2025-09-30"],
+        ["EOM", "2026-06-30"],
+        ["EOFS", "2026-06-30"],
+        ["EOS", "2026-06-30"]
+      ];
+      const day = "2026-12-17";
       const seed = [
-        ["W-101", "SR-021", "协调告警接口基线确认", "版本计划", 0, 4, 16, 0],
-        ["W-102", "SR-021", "确认历史级别的映射规则", "设计评审", 1, 0, 15, 0],
-        ["W-103", "SR-021", "补充旧模板回归场景", "DTS", 3, 1, 17, 0],
-        [
-          "W-104",
-          "SR-024",
-          "检视 MR !248 共享计数逻辑",
-          "CodeHub",
-          2,
-          0,
-          16,
-          1,
-        ],
-        ["W-105", "SR-024", "补测双实例并发限流", "测试用例", 3, 2, 17, 0],
-        ["W-106", "SR-025", "协调同环境复测资源", "weTask", 0, 3, 17, 1],
-        ["W-107", "SR-025", "采集写入与校验阶段耗时", "性能专项", 2, 0, 16, 0],
-        [
-          "W-108",
-          "SR-025",
-          "评估性能偏差对验收的影响",
-          "质量专题",
-          4,
-          0,
-          17,
-          0,
-        ],
-        ["W-109", "SR-026", "归档重试策略变更", "Wiki 审核", 1, 2, 16, 2],
-        ["W-110", "SR-026", "复核规则同步重试结果", "DTS", 3, 0, 17, 2],
-        ["W-111", "SR-026", "整理规则同步验收材料", "weTask", 0, 4, 18, 0],
-        ["W-112", "SR-024", "确定租户限流定义", "需求", 1, 0, 14, 2],
-        ["W-113", "SR-021", "复核旧模板影响范围", "质量专题", 4, 1, 17, 1],
-        ["W-114", "SR-025", "归档前次压测结果", "性能专项", 2, 0, 14, 2],
-      ];
+        [0,"确认光纤路由优化范围","版本计划",0,4,16,0],
+        [0,"评审光纤路由设计","设计评审",1,0,15,0],
+        [0,"补充光纤路由验证场景","测试用例",3,1,17,0],
+        [1,"检视 终端区域校验功能实现","CodeHub",2,0,16,1],
+        [1,"补测 终端区域校验场景","测试用例",3,2,17,0],
+        [2,"协调进程启停复测环境","weTask",0,3,17,1],
+        [2,"采集进程启动和停止耗时","性能专项",2,0,16,0],
+        [2,"核对启停耗时与验收标准","质量专题",4,0,17,0],
+        [3,"归档补丁升级方案","设计评审",1,2,16,2],
+        [3,"复核补丁升级结果","测试用例",3,0,17,2],
+        [3,"整理补丁升级验收材料","weTask",0,4,18,0],
+        [1,"确认 终端区域校验需求范围","需求",1,0,14,2],
+        [0,"复核路由变更影响范围","质量专题",4,1,17,1],
+        [2,"归档进程启停测试记录","性能专项",2,0,14,2],
+      ].map(([index,...task],i)=>["W-"+(101+i),requirements[index][0],...task]);
       const status = ["待处理", "进行中", "已完成", "已撤回"];
       function fresh() {
         return {
@@ -2427,93 +2486,18 @@
           thread: [],
         };
       }
-      const baseWork = [
-        {
-          ref: "SR-021",
-          name: "告警配置升级",
-          ir: "IR-0109",
-          lead: 1,
-          dependencies: ["US-101", "US-102"],
-          plan: "接口基线确认",
-          due: 16,
-          rate: 50,
-          gate: "基线未确认",
-          facts: [
-            ["需求 / v1.4", "旧模板应可直接导入，历史告警需要映射到标准级别。"],
-            [
-              "设计契约 / v1.3",
-              "只定义 CRITICAL、MAJOR 和 MINOR，未说明历史值映射。",
-            ],
-            [
-              "回归 / TC-017",
-              "7 项用例通过 6 项。旧值 CRITICAL_LEGACY 返回 null，预期 CRITICAL。",
-            ],
-          ],
-          next: "先确认历史级别映射，再同步开发与测试。",
-        },
-        {
-          ref: "SR-024",
-          name: "北向接口限流",
-          ir: "IR-0113",
-          lead: 2,
-          dependencies: [],
-          plan: "限流代码评审",
-          due: 17,
-          rate: 67,
-          gate: "验证缺口",
-          facts: [
-            ["需求 / SR-024", "租户每秒最多 100 次请求，多实例共用额度。"],
-            ["CodeHub / MR !248", "计数键已加入租户标识，代码等待评审。"],
-            [
-              "测试 / UT-106",
-              "单租户超限、租户隔离均通过，跨实例并发尚未验证。",
-            ],
-          ],
-          next: "用两个实例分别发起 60 次请求，验证总量上限。",
-        },
-        {
-          ref: "SR-025",
-          name: "批量导入性能优化",
-          ir: "IR-0121",
-          lead: 2,
-          dependencies: [],
-          plan: "性能复测",
-          due: 17,
-          rate: 80,
-          gate: "性能未达标",
-          facts: [
-            ["需求 / SR-025", "同环境导入 2 万条数据，耗时不超过 30 秒。"],
-            [
-              "性能专项 / PERF-07",
-              "前次 28.6 秒，本次 34.2 秒，同环境、同数据。",
-            ],
-            [
-              "开发 / US-107",
-              "本次变更增加逐条校验，暂缺阶段耗时，原因待核实。",
-            ],
-          ],
-          next: "补齐校验与写入阶段耗时，再判断性能回退原因。",
-          actual: 34.2,
-          target: 30,
-        },
-        {
-          ref: "SR-026",
-          name: "告警规则同步",
-          ir: "IR-0126",
-          lead: 3,
-          dependencies: [],
-          plan: "验收归档",
-          due: 18,
-          rate: 90,
-          gate: "待归档",
-          facts: [
-            ["需求 / SR-026", "重复同步只保留最新版本。"],
-            ["开发 / US-108", "同步超时最多重试两次，已合入。"],
-            ["测试 / TC-108", "响应丢失与乱序请求复测通过，待归档。"],
-          ],
-          next: "汇总验收材料，保留异常场景的复测记录。",
-        },
-      ];
+      const baseWork = requirements.slice(0,4).map(([ref,name,pi],i)=>{
+        const plan = ["设计评审","需求验证","性能复测","验收归档"][i];
+        const gate = ["基线未确认","待验证","性能未达标","待归档"][i];
+        const next = ["确认光纤路由优化范围并完成设计评审。","补测 终端区域校验场景。","在相同环境复测进程启停耗时。","整理补丁升级验收记录。"][i];
+        return {ref,name,ir:pi,lead:[1,2,2,3][i],dependencies:i?[]:["路由设计评审","验证范围确认"],
+          plan,due:16+i,rate:[50,67,80,90][i],gate,next,
+          facts:[["需求E2E追溯 / "+ref,name],["PI",pi],["演示 · "+plan,baseCheck(i)]],
+          ...(i===2?{actual:11.2,target:10}:{})};
+      });
+      function baseCheck(i) {
+        return ["路由设计待确认","区域校验场景待补测","启动耗时 11.2 秒，超出 1.2 秒","补丁升级验证通过"][i];
+      }
       const find = (ref) => work.find((w) => w.ref === ref),
         task = (id) => db.tasks.find((t) => t.id === id);
       const all = () => db.tasks.filter((t) => t.state !== 3),
@@ -2595,7 +2579,7 @@
       function changeRole(i) {
         if (i === db.role) return;
         if (!rolesHere().includes(i)) {
-          if (![1, 2].includes(page) || !spacesFor(i).length) return;
+          if (!spacesFor(i).length) return;
           root.role = i;
           return changeSpace(spacesFor(i)[0], true);
         }
@@ -2668,7 +2652,7 @@
         $("surface").scrollTop = 0;
         if (!page && !sid) $("prompt")?.focus({preventScroll:true});
       }
-      // Test work and release projections. IR-001 continues to use the delivery receipts.
+      // Test work and release projections. US20250101000101 continues to use the delivery receipts.
       const laneNames = ["测试策略", "测试设计", "测试执行"];
       const stepNames = [
         ["测试策略"],
@@ -2681,7 +2665,7 @@
         inboxQuery: "",
         inboxTab: 0,
         cycle: 0, planKey: "", picks: new Map(),
-        milestone: 3,
+        milestone: 7,
         move: 0,
         zoom: 1,
         kind: 0,
@@ -2696,7 +2680,7 @@
           inboxQuery: "",
           inboxTab: 0,
           cycle: 0, planKey: "", picks: new Map(),
-          milestone: 3,
+          milestone: 7,
           move: 0,
           zoom: 1,
           kind: 0,
@@ -2707,29 +2691,10 @@
       }
       function caseData() {
         if (!db.lab) {
-          const subjects = [
-            "统一登录认证",
-            "跨域登录认证",
-            "账号绑定",
-            "会话续期",
-            "光层保护切换",
-            "跨层资源管理",
-            "接口安全验证",
-            "身份凭据轮换",
-            "访问控制回归",
-            "高可用切换",
-            "消息转发",
-            "审计追溯",
-            "数据恢复",
-            "批处理性能",
-          ];
-          if (idx !== 4)
-            subjects.forEach(
-              (v, i) => (subjects[i] = work[i % 4].name + " · " + v),
-            );
           const mk = (n, l, step, owner, tests = [], type = "") => ({
-            id: "IR-" + pad(n),
-            title: subjects[n - 2],
+            id: requirements[n-2][0],
+            title: requirements[n-2][1],
+            pi: requirements[n-2][2],
             l,
             step,
             owner,
@@ -2764,15 +2729,15 @@
         }
         if (idx===deliveryIndex && db.lab.inboxSample!==2) {
           // Refresh only untouched demo fixtures. Keep user receipts, assignments and created work.
-          const design = db.lab.jobs.find(j=>j.id==="IR-002");
-          const execution = db.lab.jobs.find(j=>j.id==="IR-009");
+          const design = db.lab.jobs.find(j=>j.id==="IR20250101000101");
+          const execution = db.lab.jobs.find(j=>j.id==="IR20250108000108");
           if (design && !design.trail.length && design.l===0 && !design.done)
             Object.assign(design,{l:1,step:1,points:12});
           if (execution && !execution.trail.length && execution.l===2 && !execution.done &&
               ((execution.step===2 && execution.tests[0]===55) || (execution.step===1 && execution.tests[0]===0)))
             Object.assign(execution,{step:3,tests:[100,100,30,55,1,2,45]});
           if (!db.tasks.some(t=>t.id==="W-114" || (!t.event && t.by===7))) {
-            db.tasks.push({id:"W-114",ref:"Fur-002",title:"补充旧版规则导入样本",type:"weTask",
+            db.tasks.push({id:"W-114",ref:"基础模式",title:"补充基础模式的提示信息截图",type:"weTask",
               by:7,owner:9,due:"2026-12-18",state:0,source:"sample",files:[]});
           }
           db.lab.inboxSample = 2;
@@ -2907,8 +2872,8 @@
         }
         return ({
           plan: "迭代计划", cadence: "测试排期", strategy: "测试策略", cases: "用例基线",
-          b11: "B1 首测", b12: "B1 首测", b23: "B2 首测", cause: "失败归因", dts: "缺陷登记",
-          fix: "修复交付", reg: "B2 回归", close: "缺陷关闭", b3: "B3 评审", ir: "需求回填", version: "版本回填",
+          b11: "首轮测试", b12: "首轮测试", b23: "次轮首测", cause: "失败归因", dts: "缺陷登记",
+          fix: "修复交付", reg: "次轮回归", close: "缺陷关闭", b3: "末轮评审", ir: "需求回填", version: "版本回填",
         })[key] || e.name;
       };
       function eventStep(e, stage = stagesIR[e.stage]) {
@@ -2916,7 +2881,7 @@
         const waitFor = missing(e).map(key => byKey(key).name);
         const note = received ? [e.output, received.note].filter(Boolean).join("　")
           : waitFor.length ? "等待 " + waitFor.join("、")
-          : e.key === "cause" ? "TC-017 旧版规则导入失败。预期 CRITICAL，实际为空，请核对用例与需求基线。"
+          : e.key === "cause" ? "基础模式的提示信息与实际操作不符，请核对用例与需求基线。"
           : "请在" + e.origin + "核对交付物，完成后等待平台回传。";
         return { key: e.key, label: shortEvent(e), stage, gate: roles[e.owner],
           state: received ? "done" : waitFor.length ? "waiting" : "ready",
@@ -2938,7 +2903,7 @@
           const state = i < cursor ? "done" : i === cursor ? current.state : "waiting";
           const gate = gates[i] || "AI";
           const stage = phases[design ? +(i === 6) : i < 4 ? 0 : i < 10 ? 1 : 2];
-          const note = i === cursor ? (i === 3 ? "请核对调测项是否覆盖历史规则、空值和批量导入。" : current.note)
+          const note = i === cursor ? (i === 3 ? "请核对调测项是否覆盖基础模式及密码提示信息。" : current.note)
             : i < cursor ? label + "已完成 · " + gate
             : "等待「" + labels[i-1] + "」完成，再进入" + label + "。";
           return {label,state,stage,gate,note};
@@ -2984,11 +2949,11 @@
           return { name: t.id, steps, cursor: t.state === 2 ? 2 : 1 };
         }
         const e = r.event;
-        // This is the same TC-017 chain as the defect evidence view, not a new approval flow.
+        // This is the same 基础模式用例 chain as the defect evidence view, not a new approval flow.
         if (/^(dev|design)\d+$/.test(e.key)) return activityWorkflow(e);
         const chain = defectChain;
         if (chain.includes(e.key)) {
-          return { name: "TC-017 · 缺陷追溯", cursor: chain.indexOf(e.key),
+          return { name: "基础模式用例 · 缺陷追溯", cursor: chain.indexOf(e.key),
             steps: chain.map((key, i) => eventStep(byKey(key), ["首测与归因","登记与修复","回归与关闭"][Math.floor(i/2)])) };
         }
         // A fan-in or fan-out is one group, never a sequence of approvals.
@@ -3061,7 +3026,7 @@
       const taskGroups = ["交付协作", ...laneNames, "协作跟进", "测试任务"];
       const personalFilters = ["待我处理", "我发起的", "我已处理", "等待前置", "Agent 执行中", "他人处理", "我参与的"];
       const progressTabs = [6, 0, 4, 5, 3, 2, 1];
-      const eventObject = e => e.unit < 0 ? "IR-001" : units[e.unit].id;
+      const eventObject = e => e.unit < 0 ? "US20250101000101" : units[e.unit].id;
       const following = e => flow.filter(x => x.needs.includes(e.key));
       const personLabel = i => roles[i] + " · " + people[i];
       const stateLabel = { ready: "待处理", active: "进行中", agent: "Agent 执行中", waiting: "等待前置", done: "已完成" };
@@ -3069,9 +3034,9 @@
       // Example summaries supplied by AgentSpace. No inference from a task's availability or AI capability.
       function agentSummary(j) {
         if (idx !== deliveryIndex || j.done || j.l !== 2 || j.step !== 2) return null;
-        return ({ "IR-006": "AS-27006", "IR-009": "AS-27009" })[j.id] || null;
+        return ({ "IR20250105000105": "AS-27006", "IR20250108000108": "AS-27009" })[j.id] || null;
       }
-      const eventTaskId = e => "IR-" + e.key;
+      const eventTaskId = e => "活动-" + e.key;
       function progressRows() {
         const rows = [];
         if (idx === deliveryIndex) {
@@ -3138,7 +3103,7 @@
         }
         for (const r of rows) {
           r.space = idx;
-          r.info = [r.ref, r.event ? eventTaskId(r.event) : r.task?.id, r.origin, personLabel(r.owner)].filter(Boolean).join(" · ");
+          r.info = [r.ref, r.event && ["dts","fix","reg","close"].includes(r.key) ? issues[0][0] : "", r.event ? (r.ref===irCode ? "" : irCode) : r.job?.pi || r.task?.id, r.origin, personLabel(r.owner)].filter(Boolean).join(" · ");
           r.badge = statusTag(r);
         }
         return rows;
@@ -3252,20 +3217,11 @@
           const x = catalog[idx][3],
             dt = (d) => "2026-12-" + String(d).padStart(2, "0");
           db.release = {
-            nodes: [
-              ["Planned", "2026-09-07"],
-              ["Charter", "2026-09-28"],
-              ["TR1", "2026-10-14"],
-              ["TR2", "2026-10-30"],
-              ["Active", "2026-11-10"],
-              ["TR4", dt(x - 11)],
-              ["TR5", dt(x)],
-              ["GA", dt(Math.min(31, x + 2))],
-            ].map(([name, date]) => ({ name, date })),
+            nodes: checkpoints.map(([name,date]) => ({name,date})),
             plans: [
-              ["B1 · 首轮验证", x - 9, x - 5],
-              ["B2 · 回归与新增首测", x - 4, x - 2],
-              ["B3 · 质量收敛", x - 1, x],
+              ["首轮 · 功能验证", x - 9, x - 5],
+              ["次轮 · 回归与新增首测", x - 4, x - 2],
+              ["末轮 · 质量收敛", x - 1, x],
             ].map(([name, a, b]) => ({
               name,
               start: dt(a),
@@ -3280,10 +3236,11 @@
       function showMilestones() {
         modal("版本里程碑", timeline());
       }
-      function timeline() {
+      function timeline(inline = false) {
+        const refresh = inline ? "render()" : "showMilestones()";
         const a = release().nodes,
           pos = Math.min(pc.milestone, Math.max(0, a.length - 5));
-        return `<div class="road">${btn("‹", "pc.milestone=Math.max(0,pc.milestone-1);showMilestones()", "arrow")}${a
+        return `<div class="road">${btn("‹", "pc.milestone=Math.max(0,pc.milestone-1);"+refresh, "arrow")}${a
           .slice(pos, pos + 5)
           .map((o, j) =>
             btn(
@@ -3294,23 +3251,23 @@
           )
           .join(
             "",
-          )}${btn("›", `pc.milestone=Math.min(${Math.max(0, a.length - 5)},pc.milestone+1);showMilestones()`, "arrow")}</div>`;
+          )}${btn("›", `pc.milestone=Math.min(${Math.max(0, a.length - 5)},pc.milestone+1);${refresh}`, "arrow")}</div>`;
       }
       function nodeInfo(i) {
         const o = release().nodes[i];
         modal(
           o.name,
-          `<p>${scopeKey(idx)}　·　计划日期 ${o.date}</p><p>${o.date <= day ? "已到计划日期" : "尚未到计划日期"}　${o.draft ? "本地草稿" : "版本计划"}</p>${idx === 4 && o.name === "TR5" ? eventButton(byKey("b3")) : ""}`,
+          `<p>${scopeKey(idx)}　·　计划日期 ${o.date}</p><p>${o.date <= day ? "已到计划日期" : "尚未到计划日期"}　${o.draft ? "本地草稿" : "版本计划"}</p>`,
         );
       }
       const dayMs = 86400000;
       const dateAdd = (origin, n) =>
         new Date(Date.parse(origin) + dayMs * n).toISOString().slice(0, 10);
-      // The supplied B1–B3 dates describe the final monthly iteration. Earlier
+      // Simulation dates are independent of the historical milestones. Earlier
       // sample iterations use the same cadence, without changing source records.
       function iterations() {
-        const {nodes, plans} = release();
-        const start = nodes[0].date, finish = nodes.find(n=>n.name==="TR5").date;
+        const {plans} = release();
+        const start = "2026-09-07", finish = plans[2].end;
         const first = new Date(start), last = new Date(finish);
         const months = 12*(last.getUTCFullYear()-first.getUTCFullYear()) + last.getUTCMonth()-first.getUTCMonth()+1;
         let next = start;
@@ -3504,7 +3461,7 @@
         notify(t.outcome ? "已向 "+people[t.by]+" 反馈测试结果" : "已开始测试");
       }
       function planCSV() {
-        const lines = ["测试计划,开始日期,结束日期,责任人"];
+        const lines = ["演示测试计划,开始日期,结束日期,模拟责任人"];
         allPlans().forEach((x) =>
           lines.push([x.label, x.start, x.end, people[x.person]].join(",")),
         );
@@ -3514,13 +3471,13 @@
             type: "text/csv;charset=utf-8",
           }),
         );
-        a.download = version() + "-测试计划.csv";
+        a.download = version() + "-演示测试计划.csv";
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       }
       const metricCols = [
         "需求编号",
-        "需求标题",
+        "需求名称",
         "当前阶段",
         "当前责任人",
         "设计策略闭环率",
@@ -3555,8 +3512,8 @@
             ok = count(["b11", "reg", "b23"]),
             e = byKey(focusKey());
           list.unshift([
-            "IR-001",
-            "商用功能增强",
+            "US20250101000101",
+            "客户端用户管理",
             phase(),
             e ? people[e.owner] : "—",
             has("strategy") ? "100%" : "进行中",
@@ -3569,6 +3526,7 @@
           ]);
         } else
           work.forEach((w, i) => {
+            if (list.some(row=>row[0]===w.ref)) return;
             const t = tests[i];
             list.push([
               w.ref,
@@ -3594,9 +3552,9 @@
         $("qualityRows").scrollIntoView({ block: "center" });
       }
       function reqDetail(id) {
-        if (id === "IR-001") {
+        if (id === "US20250101000101") {
           modal(
-            "IR-001 · 商用功能增强",
+            "US20250101000101 · 客户端用户管理",
             `<p>${overview()}</p><div class="soft">已验证功能单元 ${count(["b11", "b12", "b23"])} / 3，按最新验证结果通过 ${count(["b11", "reg", "b23"])} 项。测试点及完整用例总数尚未回传。</div>${batchTable()}${btn("交付全景", "openDelivery()", "blue")}${btn("缺陷追溯", "defects()", "blue")}`,
           );
           return;
@@ -3629,7 +3587,7 @@
             const pick = `<input type="checkbox" data-ref="${esc(r[0])}" aria-label="选择 ${esc(r[0])}" onchange="pickTests(this)">`;
             return [
               ...(issue ? [t ? icon("check") : pick] : []),
-              pcBtn(r[0], `reqDetail('${r[0]}')`), esc(r[1]),
+              pcBtn(r[0], `reqDetail('${r[0]}')`), `<span class="reqName">${esc(r[1])}</span>`,
               t ? pcBtn(people[t.owner]+" · "+(t.outcome || ["已下发","进行中"][t.state]),`openTestTask('${t.id}')`)
                 : p ? '<small>未下发</small>' : "—",
               tag(r[2],r[2]==="已完成"?"ok":"grey"), ...r.slice(3),
@@ -3648,7 +3606,7 @@
         pc.q = "";
         pc.stage = "全部阶段";
         render();
-        notify("已刷新样例 · " + metricsRows().length + " 项");
+        notify("已刷新本地记录 · " + metricsRows().length + " 项");
       }
       function testingSpace() {
         const stages = [...new Set(["全部阶段", ...metricsRows().map(r=>r[2])])];
@@ -3657,7 +3615,7 @@
         $("main").innerHTML = `
           <div class="planGrid">
             <section class="pblock">
-              <div class="spread blockhead"><h3>版本计划　<small>${scopeKey(idx)} · ${catalog[idx][2]}</small></h3>
+              <div class="spread blockhead"><h3>版本计划　<small>${scopeKey(idx)} · 模拟排期</small></h3>
                 ${pcBtn("版本里程碑 ›","showMilestones()")}</div>
               ${iterationRail(context)}
               <div class="spread blockhead border">
@@ -3670,12 +3628,12 @@
             <section class="pblock">${planSummary(p)}</section>
           </div>
           <section class="pblock qualityPanel">
-            <div class="spread blockhead"><h3>版本需求　<span id="qualityCount"></span></h3>
+            <div class="spread blockhead"><h3>需求验证进度　<span id="qualityCount"></span></h3>
               <div class="flex"><small>${release().sync?"上次同步 "+release().sync:""}</small>
-                <input type="search" value="${esc(pc.q)}" class="select" placeholder="查编号、标题或责任人" oninput="pc.q=this.value;showMetrics()">
+                <input type="search" value="${esc(pc.q)}" class="select" placeholder="查需求编号、名称或责任人" oninput="pc.q=this.value;showMetrics()">
                 <select class="select" aria-label="当前阶段" onchange="pc.stage=this.value;showMetrics()">
                   ${stages.map(n=>`<option ${n===pc.stage?"selected":""}>${n}</option>`).join("")}</select>
-                ${btn("刷新样例数据","syncQuality()","blue tiny")}</div></div>
+                ${btn("刷新","syncQuality()","blue tiny")}</div></div>
             ${p ? `<div class="spread issueBar"><b>${esc(p.label)}　<small>${md(p.start)} – ${md(p.end)}</small></b>
               ${canIssue(p) ? `<div class="flex"><span id="pickCount" aria-live="polite"></span>
                 <button id="clearPicks" class="blue tiny" onclick="picks(planContext().plan).clear();updatePicks()">清空</button>
@@ -3684,7 +3642,7 @@
             <div id="qualityRows"></div>
             <div class="spread subtle"><small>— 暂无有效数据　·　通过率按已执行用例计算</small>${btn("指标口径","metricHelp()","blue")}</div>
           </section>
-          ${idx===4 ? '<div class="spread space"><h3>IR-001 · 批次与验收</h3>'+btn("查看验收与回填","openDelivery()","blue")+"</div>"+batchTable()+traceTable() : ""}`;
+          ${idx===4 ? '<div class="spread space"><h3>US20250101000101 · 批次与验收</h3>'+btn("查看验收与回填","openDelivery()","blue")+"</div>"+batchTable()+traceTable() : ""}`;
         const selected = document.querySelector('.iterationRail [aria-pressed="true"]');
         if (selected) selected.parentElement.scrollLeft = selected.offsetLeft - selected.parentElement.offsetLeft
           - (selected.parentElement.clientWidth - selected.offsetWidth)/2;
@@ -3716,14 +3674,14 @@
             name: "测试团队",
             members: isIR ? [6, 7, 9] : [0, 3],
             owner: isIR ? 6 : 3,
-            summary: "版本计划、测试排期与需求质量",
+            summary: "版本计划、需求验证进度 · 模拟分工",
           },
           {
             id: 1,
             name: "研发团队",
             members: rolesHere(),
             owner: isIR ? 5 : 0,
-            summary: "跨角色交付全景与协作依赖",
+            summary: "交付进展与协作依赖 · 模拟分工",
           },
         ].map(t => ({ ...t, ...db.teamSettings?.[t.id] }));
       }
@@ -3766,7 +3724,8 @@
             </div>
           </div>
           <div class="flex">
-            ${t.id===0 && idx===deliveryIndex && canVisit(1) ? btn("IR-001 交付全景"+icon("next"),"openDelivery()","outline") : ""}
+            ${btn("演示快照","go(3)","outline")}
+            ${t.id===0 && idx===deliveryIndex && canVisit(1) ? btn("交付全景"+icon("next"),"openDelivery()","outline") : ""}
             ${t.id===0 ? btn("生成看板","launch(1)","outline") : ""}${manage}
             ${btn(icon("plus")+"新建团队","teamEditor()","primary")}
           </div>
@@ -3840,7 +3799,7 @@
           `<form id="teamForm" class="stack" oninput="$('teamErr').textContent=''" onsubmit="saveTeam(event,${edit ? t.id : -1})">
  <div class="soft"><b>${scopeKey(idx)}</b><div class="dim">仅团队成员可进入此空间。成员变更不影响原平台权限。</div></div>
  <label class="field">团队名称<input id="teamName" ${builtin ? "readonly" : ""} required maxlength="28" value="${esc(t.name)}" placeholder="例如：性能攻关组"></label>
- <label class="field">团队目标（选填）<input id="teamSummary" maxlength="80" value="${esc(t.summary)}" placeholder="例如：在 B2 关闭遗留性能问题"></label>
+ <label class="field">团队目标（选填）<input id="teamSummary" maxlength="80" value="${esc(t.summary)}" placeholder="例如：在次轮关闭遗留性能问题"></label>
  <div class="spread"><b>选择成员</b>${btn("全选", "allMembers()", "tiny blue")}</div><div class="choices">${memberChoices}</div>
  <label class="field">团队负责人<select required id="teamOwner"></select></label>
  <div ${builtin ? "hidden" : ""}><b>关注范围</b><div class="choices">${work.map((w) => `<label><input name="refs" type="checkbox" value="${w.ref}" ${builtin || t.refs.includes(w.ref) ? "checked" : ""}>${w.ref} · ${esc(w.name)}</label>`).join("")}</div>
@@ -3973,7 +3932,7 @@
    ["事项", "关联对象", "责任人", "来源", "状态", "操作"],
    group.map((r) => [
      '<span class="break">' + esc(r.title) + "</span>",
-     r.event && byKey(r.event).unit < 0 ? "IR-001" : r.ref,
+     r.event && byKey(r.event).unit < 0 ? "US20250101000101" : r.ref,
      people[r.owner],
      r.teamId != null ? "团队跟进" : r.type,
      stateBadge(r),
@@ -4077,7 +4036,7 @@
           const end = phases.length - 1;
           put("design"+n,0,130);
           unit.dev.forEach((id,i) => {
-            put("dev"+id,1,i ? 175 : 85,"Dev "+pad(id));
+            put("dev"+id,1,i ? 175 : 85,"开发 "+pad(id));
             put("signD"+id,end-1,i ? 245 : 19,"开发签收 "+pad(id));
           });
           put("pack"+n,2,102);
@@ -4087,7 +4046,7 @@
           unit.test.forEach((id,i) => put("signT"+id,end-1,131+54*(i-(unit.test.length-1)/2),"测试签收 "+pad(id)));
           put("accept"+n,end,130);
         } else if (e.stage === 7) {
-          title = "IR-001 · 签收与交付";
+          title = "US20250101000101 · 签收与交付";
           selected = e.key;
           height = 270;
           phases = ["测试结果","验收与发布评审","需求交付","版本交付"];
@@ -4099,7 +4058,7 @@
           put("ir",2,122);
           put("version",3,122);
         } else {
-          title = "IR-001 · 计划与分解";
+          title = "US20250101000101 · 计划与分解";
           selected = e.key;
           height = 270;
           phases = ["版本计划","排期与设计","测试策略","用例基线","整体转测"];
@@ -4341,7 +4300,7 @@
         }
         const sections = [...groups].map(([key,items]) => {
           const first = items[0], event = first.event;
-          const title = event ? key+" · "+(find(key)?.name || "告警配置增强") : key;
+          const title = event ? key+" · "+(find(key)?.name || "客户端用户管理") : key;
           const preview = event && event.unit>=0 && event.unit!==focus.event?.unit ?
             btn(`<span class="mapMini">${miniRoute(first)}</span>查看线路 ›`,`focusWork('${first.key}')`,"routePreview") : "";
           return `<details class="pblock routeSection" open><summary class="routeHeading">
@@ -4407,6 +4366,62 @@
       function releaseReceipts() {
         modal("验收与版本回填 · " + version(), buttonsFor(["b3","ir","version"]));
       }
+      const piNames = ["PI1_A","PI1","PI1_B","PI2_A","PI2","PI2_B","GA后PI3"];
+      const sourceTables = [
+        {title:"需求E2E追溯", rows:requirements, cols:["需求编号","需求名称","PI","迭代"]},
+        {title:"缺陷跟踪", rows:issues, cols:["问题单编号","简要描述","严重程度","当前状态","当前责任人","提单时间"]},
+      ];
+      let recordTab=0, recordPage=0, recordFilter="";
+      function sourceRow(t,i) {
+        const row=sourceTables[t].rows[i];
+        return t ? row : [...row, [3,7,9,10,11,12].includes(i) ? "—" : "未获取到迭代"];
+      }
+      function showRecord(t,i) {
+        const model=sourceTables[t], fields=sourceRow(t,i);
+        modal(model.title+" · "+fields[0], `<div class="recordDetails">${model.cols.map((name,j)=>
+          `<small>${name}</small><div>${esc(fields[j])}</div>`).join("")}
+          <small>C版本</small><div>${scopeKey(idx)}</div></div>
+          <p class="dim">行云演示 · 样例数据 只读快照</p>
+          ${t===1 && i===0 ? '<p>简要描述中提及 '+irCode+'，交付流程和回执仅用于演示。</p>':""}
+          ${!t && jobFor(fields[0]) ? btn("查看演示任务","openJob('"+fields[0]+"')","outline"):""}`);
+      }
+      function snapshotMatches(q) {
+        if(!q) return "";
+        return sourceTables.map(({rows,title},t)=>rows.map((row,i)=>
+          sourceRow(t,i).join(" ").toLowerCase().includes(q) ?
+            btn(`<span class="grow break">${esc(row[0])} · ${esc(row[1])}<small>演示快照 / ${title}</small></span>`,"showRecord("+t+","+i+")","ev wide"):""
+        ).join("")).join("");
+      }
+      function snapshotPanel() {
+        return `<section class="sourcePanel tile"><div class="spread"><h2>版本计划</h2>
+          <small>行云演示 · 样例数据 快照 · 部分记录</small></div>
+          ${timeline(true)}
+          <div class="pivals"><b>PI</b>${piNames.map(s=>`<span>${s}</span>`).join("")}</div>
+          <div class="spread recordTools"><div class="flex">${sourceTables.map((t,i)=>
+             btn(t.title+"　"+t.rows.length,"selectRecords("+i+")","sourceTab")).join("")}</div>
+             <input type="search" class="select" aria-label="搜索演示快照" placeholder="编号、名称、PI 或责任人" value="${esc(recordFilter)}"
+              oninput="recordFilter=this.value;recordPage=0;drawRecords()"></div>
+          <div id="sourceResults"></div></section>
+          <div class="spread simHeading"><h2>交付演示</h2><small>以下角色分配、排期、进度及回执均为模拟</small></div>`;
+      }
+      function selectRecords(t) {
+        recordTab=t;recordPage=0;recordFilter="";
+        document.querySelector(".recordTools input").value="";
+        drawRecords();
+      }
+      function drawRecords() {
+        const m=sourceTables[recordTab],q=recordFilter.trim().toLowerCase();
+        const hits=m.rows.map((row,i)=>i).filter(i=>sourceRow(recordTab,i).join(" ").toLowerCase().includes(q));
+        const size=4, start=recordPage*size;
+        document.querySelectorAll(".sourceTab").forEach((el,i)=>el.setAttribute("aria-pressed",i===recordTab));
+        $("sourceResults").innerHTML=table(m.cols,hits.slice(start,start+size).map(i=>{
+          const [id,title,...rest]=sourceRow(recordTab,i);
+          return [btn(id,"showRecord("+recordTab+","+i+")","blue flat"),`<span title="${esc(title)}">${esc(title)}</span>`,...rest.map(esc)];
+        }))+`<div class="flex recordPager"><small>${hits.length?start+1:0}–${Math.min(start+size,hits.length)} / ${hits.length} 条</small>
+          <button ${start?"":"disabled"} onclick="recordPage--;drawRecords()" aria-label="上一页">‹</button>
+          <button ${start+size<hits.length?"":"disabled"} onclick="recordPage++;drawRecords()" aria-label="下一页">›</button></div>`;
+      }
+
       function versionSummary() {
         const tasks = all(), done = tasks.filter(t=>t.state===2).length, pending = tasks.length-done;
         const ir = idx===deliveryIndex;
@@ -4415,35 +4430,35 @@
         const teams = myTeams().map(t => btn(`<b class="break">${esc(t.name)}</b>
           <small><span class="faces">${t.members.slice(0,4).map(portrait).join("")}</span>
           ${people[t.owner]} · ${t.members.length} 位成员 ${icon("next")}</small>`, `openTeam(${t.id})`, "tile teamShortcut")).join("");
-        // The freeze field is a December date. The ring tracks days elapsed up to that date.
-        const freeze = catalog[idx][3], remaining = freeze - Number(day.slice(-2));
         const headline = current ? roles[current.owner] + " · " + current.name : ir ? "版本回填已完成" :
           blocked.length ? blocked.length + " 项需求存在上游依赖" : "当前没有上游阻塞";
         const urgent = ir ? !!current : !!blocked.length;
         const action = ir ? `inspectEvent('${key || "version"}')` : blocked.length ? `evidence(${work.indexOf(blocked[0])})` : "launch(0)";
         const delivery = ir ? traceTable(true) : table(
-          ["需求","名称","负责人","状态","进度","操作"],
+          ["需求编号","需求名称","当前责任人","当前状态","交付进展","操作"],
           work.map((w,i)=>[w.ref,w.name,people[w.lead],tag(w.gate),w.rate+"%",btn("查看依据",`evidence(${i})`,"blue flat")]));
         $("main").classList.add("versionPage");
         $("main").innerHTML = `<div class="spread versionTitle"><div class="row"><h1>版本空间</h1>${tag(scopeKey(idx))}</div>
           <div class="flex">${canVisit(1) ? btn("研发团队","openDelivery()","outline") : ""}
           ${canVisit(0) ? btn("进入测试团队"+icon("arrow"),"openTeam(0)","primary") : ""}</div></div>
+          ${snapshotPanel()}
           <section class="versionMetrics" aria-label="版本概览">
-            ${versionMetric("版本冻结",12,freeze,"freeze",remaining>0 ? "余"+remaining+"天" : "已到期",1-remaining/freeze)}
+            ${versionMetric("GA · 2025",9,30,"freeze")}
             ${versionMetric(ir?"功能单元":"需求",work.length,null,"units")}
             ${versionMetric("已完成事项",done,tasks.length,"finished",percent(done,tasks.length),done/(tasks.length||1))}
             ${versionMetric("未完成事项",pending,null,"pending","",pending/(tasks.length||1))}
           </section>
           <section class="tile releaseFocus spread ${urgent?"attention":""}">
-            <div><span class="tag">${urgent?"当前关键阻塞":"交付进展"}</span><b>${catalog[idx][2]}　${headline}</b></div>
+            <div><span class="tag">${urgent?"演示阻塞项":"交付进展"}</span><b>${catalog[idx][2]}　${headline}</b></div>
             ${btn((key==="cause" ? "去复核" : "查看详情")+icon("next"),action,"outline")}
           </section>
-          <section class="releaseTable"><div class="spread"><h2>交付状态</h2>${btn("生成交付看板","launch(0)","outline")}</div>${delivery}</section>
+          <section class="releaseTable"><div class="spread"><h2>交付状态 · 演示</h2>${btn("生成交付看板","launch(0)","outline")}</div>${delivery}</section>
           <div class="releaseFoot"><section><h2>我参与的团队</h2><div class="teamShortcuts">${teams||"<small>暂无可访问的团队</small>"}</div></section>
           ${ir ? `<section><h2>验收与版本回填</h2>
             ${btn(`<span>${tag(has("version")?"已回填":can(byKey("version"))?"待回填":"待核验",has("version")?"ok":"warn")}</span>
               <b>${version()} 版本回填${has("version")?"已完成":can(byKey("version"))?"待确认":"准备中"} · <span class="blue">查看明细 ›</span></b>`,"releaseReceipts()","tile receiptLink")}
           </section>` : ""}</div>`;
+        drawRecords();
         const statusTable = document.querySelector(".releaseTable table");
         const headings = statusTable.tHead.rows[0].cells;
         for (const row of statusTable.tBodies[0].rows) {
@@ -4502,18 +4517,18 @@
             ${[queries[0],"/待办","定时 · 需求交付进展",queries[1]]
               .map(q=>btn(`<span class="clip">${esc(q)}</span>`,`runPreset(${JSON.stringify(q)})`)).join("")}
           </details></div>
-          <div class="bottom"><label>个人配置</label>${[...settingsPages.keys()].map(nav).join("")}
+          <div class="bottom"><div class="sourceHint">演示快照 · 离线演示<br>角色分配、任务及回执为模拟</div><label>个人配置</label>${[...settingsPages.keys()].map(nav).join("")}
           <div class="utilities">${btn(icon("lightbulb") + "工作记忆", "memory()")}${btn(icon("clock") + "操作记录", "records()")}${btn(icon("lock") + "数据与授权", "permissions()")}</div></div>`;
         document.querySelector("#side .navList").scrollTop = navScroll;
         const activeNav = !page && !sid ? "#side .primary" : "#side .on";
         document.querySelector(activeNav)?.setAttribute("aria-current","page");
         const menu = `<button class="mobile" aria-label="展开或收起导航" aria-controls="side" onclick="$('side').classList.toggle('visible')">${icon("menu")}</button>`;
-        const roleOptions = ([1,2].includes(page) ? roles.map((_,i)=>i) : rolesHere()).map(i=>
+        const roleOptions = roles.map((_,i)=>i).map(i=>
           `<option value="${i}" ${i===db.role?"selected":""}>${roles[i]} · ${people[i]}</option>`).join("");
         const rolePicker = `<select aria-label="切换角色" class="select" onchange="changeRole(+this.value)">${roleOptions}</select>`;
         const account = `<label class="inboxRole" style="--name-width:${/^[A-Z]+$/.test(roles[db.role]) ? 5.2 : roles[db.role].length+3.5}em">${portrait(db.role)}${rolePicker}</label>`;
         if (page === 1) {
-          $("head").innerHTML = `<div class="inboxHeading">${menu}<h1>个人待办</h1><small>跨产品汇总 · 样例回执</small></div>
+          $("head").innerHTML = `<div class="inboxHeading">${menu}<h1>个人待办</h1><small>角色分配与回执为演示</small></div>
             <label class="inboxSearch">${icon("search")}<input id="inboxSearch" type="search" aria-label="搜索待办或编号"
               value="${esc(pc.inboxQuery)}" placeholder="搜索待办或编号…" oninput="searchInbox(this.value)"></label>
             ${account}
@@ -4553,59 +4568,8 @@
         [0, 1, 2, 3],
         [2, 0, 1, 3],
       ];
-      const baseHeadlines = [
-        [
-          "两个开发项在等接口基线",
-          "并发验证还差一项",
-          "明天复测，导入耗时仍超出上限",
-          "验收材料可以归档",
-        ],
-        [
-          "旧模板兼容规则尚未写入契约",
-          "核对跨实例额度口径",
-          "确认性能验收口径",
-          "重试设计已归档",
-        ],
-        [
-          "核对旧枚举解析逻辑",
-          "MR !248 缺少跨实例验证",
-          "还需采集两个阶段的耗时",
-          "重试逻辑已合入",
-        ],
-        [
-          "旧模板回归有一项失败",
-          "双实例共享额度尚未验证",
-          "需要按原条件复测",
-          "重试场景已通过回归",
-        ],
-        [
-          "旧模板导入存在兼容风险",
-          "限流覆盖存在缺口",
-          "批量导入超过上限 14%",
-          "同步异常场景已验证",
-        ],
-      ];
-      function insight(i) {
-        if (idx) return work[i].next;
-        const w = work[i],
-          late = related(w).find((t) => t.due < day && t.state < 2);
-        if (!i && db.role === 0)
-          return (
-            (late
-              ? people[late.owner] + "负责的关联事项已逾期。"
-              : "映射跟进已处理，基线状态仍待确认。") +
-            "需求关联 " +
-            w.dependencies.join("、") +
-            "。"
-          );
-        if (i === 0 && db.role === 1)
-          return "需求 v1.4 要兼容历史值，接口契约 v1.3 只列出标准级别。";
-        if (i === 0) return w.facts[2][1];
-        if (i === 1) return w.facts[2][1];
-        if (i === 2)
-          return `2 万条导入用时 ${w.actual} 秒，上限 ${w.target} 秒。需要再核实耗时增加的原因。`;
-        return w.facts[2][1];
-      }
+      const baseHeadlines = roles.map(()=>baseWork.map(w=>w.name+" · "+w.gate));
+      function insight(i) { return work[i].next; }
       function topic(i, compact = false) {
         if (idx === 4)
           return btn(
@@ -4618,7 +4582,7 @@
         const live = related(w).find(
           (t) => t.source === "agent" && t.state < 2,
         );
-        return `<div class="topic row"><div class="sym ${["warn", "purple", "", "ok"][i]}">${icon(["risk", "file", "clock", "check"][i])}</div><div class="grow"><div class="flex"><h3>${headlines[db.role][i]}</h3>${tag(live ? "已发起跟进" : late ? "已逾期" : w.gate, live ? "ok" : late ? "warn" : "grey")}</div><div class="dim">${insight(i)}</div><div class="mini">${w.ref}　·　${["版本计划 / 需求依赖", "CodeHub / 测试用例", "性能专项 / 验收条件", "DTS / 回归记录"][i]}</div></div><div class="flex">${btn("看依据", `evidence(${i})`, "blue")}${live ? btn("查看跟进", `detail('${live.id}')`, "ghost") : btn("发起跟进", `prepare(${i})`, "ghost")}${compact ? "" : btn("稍后", `defer(${i})`, "dim")}</div></div>`;
+        return `<div class="topic row"><div class="sym ${["warn", "purple", "", "ok"][i]}">${icon(["risk", "file", "clock", "check"][i])}</div><div class="grow"><div class="flex"><h3>${headlines[db.role][i]}</h3>${tag(live ? "已发起跟进" : late ? "已逾期" : w.gate, live ? "ok" : late ? "warn" : "grey")}</div><div class="dim">${insight(i)}</div><div class="mini">${w.ref}　·　${["版本计划 / 需求依赖", "CodeHub / 测试用例", "性能专项 / 验收条件", "测试用例 / 回归记录"][i]}</div></div><div class="flex">${btn("看依据", `evidence(${i})`, "blue")}${live ? btn("查看跟进", `detail('${live.id}')`, "ghost") : btn("发起跟进", `prepare(${i})`, "ghost")}${compact ? "" : btn("稍后", `defer(${i})`, "dim")}</div></div>`;
       }
       function defer(i) {
         db.muted.push(i);
@@ -4657,7 +4621,7 @@
         );
       }
       function taskLine(t) {
-        return `<div class="topic row"><div class="grow"><b class="break">${esc(t.title)}</b><br><small>${t.id}　·　${people[t.owner]}　·　${t.due.slice(5)} 到期</small></div>${stateBadge(t)}${btn("查看 ›", `detail('${t.id}')`, "blue")}</div>`;
+        return `<div class="topic row"><div class="grow"><b class="break">${esc(t.title)}</b><br><small>${t.event ? irCode : t.id}　·　${people[t.owner]}　·　${t.due.slice(5)} 到期</small></div>${stateBadge(t)}${btn("查看 ›", `detail('${t.id}')`, "blue")}</div>`;
       }
       function stateBadge(t) {
         return t.state < 2 && t.due < day
@@ -4717,7 +4681,7 @@
         handovers.clear();
         resetPc();
         root = blank();
-        bind(0);
+        bind(root.index);
         initChat();
         sid = "";
         save();
@@ -4749,7 +4713,7 @@
           return;
         }
         $("hits").innerHTML =
-          work
+          snapshotMatches(q) + work
             .map((w, i) =>
               JSON.stringify(w).toLowerCase().includes(q)
                 ? btn(w.ref + "　" + w.name, `evidence(${i})`, "blue")
@@ -4758,7 +4722,7 @@
             .join("") +
             all()
               .filter((t) =>
-                [t.id, t.title, t.type, t.ref, people[t.owner]]
+                [t.event ? irCode : t.id, t.title, t.type, t.ref, people[t.owner]]
                   .join(" ")
                   .toLowerCase()
                   .includes(q),
@@ -4775,12 +4739,7 @@
         ["/附件", "从附件提取待办并起草跟进"],
         ["/周报", "汇总团队进展，导出报告"],
       ];
-      const baseSamples = [
-        "/跟进 SR-021 请许宁明天前确认旧模板映射并同步开发与测试",
-        "/跟进 SR-024 请陈露明天前补充双实例共享额度验证",
-        "/跟进 SR-025 请秦川明天前对比校验与写入耗时",
-        "/跟进 SR-026 请林澈明天前归档重试验证结果",
-      ];
+      const baseSamples = baseWork.map(w=>"/跟进 "+w.ref+" 请"+people[w.lead]+"明天前"+w.next);
       function prepare(i) {
         suggest(samples[i]);
       }
@@ -4884,7 +4843,7 @@
         }
       }
       function composer() {
-        const scopeLabel = esc("本团队 · " + version());
+        const scopeLabel = esc("本团队 · " + scopeKey(idx));
         return `<div class="composer">
           <div class="inner">
             <div class="files flex" id="attached">${filePills()}</div>
@@ -4975,17 +4934,12 @@
       ];
       const labels = ["需求交付进展", "版本计划", "测试进展", "流水线执行情况"];
       const basePipelines = [
-        ["#2184", "告警配置", "基线检查", "等待", "—"],
-        ["#2183", "北向接口", "单元测试", "通过", "3m 20s"],
-        ["#2182", "导入服务", "性能验证", "失败", "7m 12s"],
-        ["#2181", "同步服务", "集成验证", "通过", "4m 02s"],
+        ["路由优化", "ODN", "设计评审", "等待", "—"],
+        ["区域校验", "接入终端", "单元测试", "通过", "3m 20s"],
+        ["进程启停", "网管平台", "性能验证", "失败", "7m 12s"],
+        ["补丁升级", "网管平台", "集成验证", "通过", "4m 02s"],
       ];
-      const baseTests = [
-        ["旧模板导入", 6, 7, "历史级别返回空值"],
-        ["多租户限流", 2, 3, "缺双实例并发用例"],
-        ["批量导入", 0, 1, "34.2 秒，超限 4.2 秒"],
-        ["规则同步", 2, 2, "响应丢失及乱序复测通过"],
-      ];
+      const baseTests = baseWork.map((w,i)=>[w.name,[6,2,0,2][i],[7,3,1,2][i],baseCheck(i)]);
       function initChat() {
         db.tpl ??= [];
         db.pref ??= {};
@@ -4997,48 +4951,48 @@
       // Workspaces isolate business records and conversations. Templates and preferences follow the user.
       // Reference scenario. All gates below are projections of sample source receipts.
       const deliveryIndex = 4,
-        irCode = "DEMO-R27A-IR-001",
+        irCode = "US20250101000101",
         testSystem = "测试管理平台";
       const participants = [5, 6, 7, 1, 8, 9];
       const rolesHere = (space = idx) =>
         space === deliveryIndex ? participants : [0, 1, 2, 3, 4];
-      const spacesFor = person => catalog.map((_, i) => i).filter(i => rolesHere(i).includes(person));
+      const spacesFor = person => [4,0].filter(i => rolesHere(i).includes(person));
       const stagesIR = [
         "版本与测试计划",
         "测试策略",
         "用例基线",
         "设计与开发",
         "整体转测",
-        "B1 测试",
-        "缺陷与 B2",
+        "首轮测试",
+        "缺陷与次轮",
         "签收与交付",
       ];
       const units = [
         {
-          id: "Fur-001",
-          label: "配置录入",
+          id: "密码设置",
+          label: "用户密码设置",
           dev: [1, 2],
           test: [1, 2],
-          batch: "B1",
+          batch: "首轮",
         },
         {
-          id: "Fur-002",
-          label: "规则校验",
+          id: "基础模式",
+          label: "提示文案核对",
           dev: [3, 4],
           test: [3, 4, 5],
-          batch: "B1 → B2",
+          batch: "首轮 → 次轮",
         },
         {
-          id: "Fur-003",
-          label: "结果同步",
+          id: "提示信息",
+          label: "客户端展示",
           dev: [5, 6],
           test: [6, 7],
-          batch: "B2",
+          batch: "次轮",
         },
       ];
       const pad = (n) => String(n).padStart(3, "0");
-      const devLabel = (n) => "Dev AR-" + pad(n),
-        qaLabel = (n) => "Test AR-" + pad(n);
+      const devLabel = (n) => "开发活动 " + pad(n),
+        qaLabel = (n) => "测试活动 " + pad(n);
       const flow = [];
       function eventDef(
         key,
@@ -5069,24 +5023,24 @@
         5,
         "确认版本迭代计划",
         "版本计划",
-        "IR-001 纳入 R27A，月度迭代按 B1、B2、B3 滚动交付。",
+        "演示按首测、回归、收敛三个批次安排 US20250101000101 的测试。",
       );
       eventDef(
         "cadence",
         0,
         6,
-        "对齐测试窗口与 发布评审 节奏",
+        "确认测试时间和发布评审计划",
         "测试计划",
-        "B1 首测两项，B2 回归与新增首测并行，B3 收敛遗留。",
+        "首轮测试两项，次轮回归与新增首测并行，末轮收敛遗留。",
         ["plan"],
       );
       eventDef(
         "strategy",
         1,
         7,
-        "评估 IR 风险并制定测试策略",
+        "评估 US 风险并制定测试策略",
         "测试策略",
-        "需求分类、风险评估、测试论证与执行策略已基线。重点覆盖异常输入和重试。",
+        "需求分类、风险评估、测试论证与执行策略已基线。重点覆盖密码设置及提示信息。",
         ["cadence"],
       );
       eventDef(
@@ -5095,7 +5049,7 @@
         7,
         "评审并发布用例基线",
         testSystem,
-        "测试设计规格与文本用例基线已归档，关联 7 个 Test AR。",
+        "测试设计规格与文本用例基线已归档，关联 7 个 测试活动。",
         ["strategy"],
         -1,
         "AI 辅助整理规格，TSE 负责评审",
@@ -5118,7 +5072,7 @@
             8,
             devLabel(n) + " 开发自验证",
             "代码仓 / 流水线",
-            "MR !" + (220 + n) + " · 实现、UT、检视、构建、MR、自验证均完成。",
+            "代码变更 · 实现、UT、检视、构建、MR、自验证均完成。",
             ["design" + i],
             i,
             "AgentSpace 执行开发工作流，SWE 核对交付证据",
@@ -5140,7 +5094,7 @@
           "take" + i,
           4,
           6,
-          "接收 " + u.id + " 转测包并排入 " + (i === 2 ? "B2" : "B1"),
+          "接收 " + u.id + " 转测包并排入 " + (i === 2 ? "次轮" : "首轮"),
           "测试计划",
           u.id + " 已纳入版本测试，测试侧按基线执行。",
           ["pack" + i, "cases"],
@@ -5151,9 +5105,9 @@
         "b11",
         5,
         9,
-        "执行 B1 · Fur-001 首测",
+        "执行首轮 · 密码设置验证",
         testSystem,
-        "B1 首测通过，Test AR-001、002 有效。",
+        "首轮测试通过，两项测试记录有效。",
         ["take0"],
         0,
       );
@@ -5161,9 +5115,9 @@
         "b12",
         5,
         9,
-        "执行 B1 · Fur-002 首测",
+        "执行首轮 · 基础模式验证",
         testSystem,
-        "用例 TC-017 失败。输入旧版规则时期望返回标准级别，实际返回空值。保留 B1 原始结果。",
+        "基础模式用例失败。基础模式的提示信息与实际操作不符。保留首轮原始结果。",
         ["take1"],
         1,
       );
@@ -5171,7 +5125,7 @@
         "cause",
         6,
         7,
-        "复核 TC-017 失败归因",
+        "复核基础模式用例失败原因",
         testSystem,
         "TSE 已核对用例与基线，确认为产品问题，等待提单。",
         ["b12"],
@@ -5182,9 +5136,9 @@
         "dts",
         6,
         9,
-        "登记产品问题 DTS-001",
+        "登记问题单 DTS2025060100101",
         "DTS",
-        "关联 Fur-002、B1 失败报告与 TC-017，指派 SWE 修复。",
+        "关联首轮失败报告与基础模式用例，指派 SWE 修复。",
         ["cause"],
         1,
       );
@@ -5192,9 +5146,9 @@
         "fix",
         6,
         8,
-        "修复 DTS-001 并交付修复版本",
+        "修复 DTS2025060100101 并交付修复版本",
         "代码仓 / 流水线",
-        "修复 MR !238 已合入 B2。单测覆盖历史值和空值，等待 TE 回归。",
+        "修复变更已合入，进入次轮验证。单测覆盖基础模式的提示信息，等待 TE 回归。",
         ["dts"],
         1,
         "AgentSpace 负责执行与观测，修复结果以代码仓为准",
@@ -5203,9 +5157,9 @@
         "reg",
         6,
         9,
-        "执行 B2 · Fur-002 修复回归",
+        "执行次轮 · 基础模式修复回归",
         testSystem,
-        "TC-017 回归通过，关联 DTS-001 与修复版本 B2。",
+        "基础模式用例回归通过，关联 DTS2025060100101 与次轮验证记录。",
         ["fix"],
         1,
       );
@@ -5213,9 +5167,9 @@
         "close",
         6,
         9,
-        "确认 DTS-001 已关闭",
+        "确认 DTS2025060100101 已关闭",
         "DTS",
-        "B1 失败、修复版本和 B2 回归证据已关联。",
+        "已关联首轮失败记录、修复版本和次轮回归结果。",
         ["reg"],
         1,
       );
@@ -5223,9 +5177,9 @@
         "b23",
         6,
         9,
-        "执行 B2 · Fur-003 首测",
+        "执行次轮 · 提示信息验证",
         testSystem,
-        "B2 新增首测通过，结果同步与异常重试符合预期。",
+        "次轮新增首测通过，客户端提示信息符合预期。",
         ["take2"],
         2,
       );
@@ -5250,7 +5204,7 @@
             qaLabel(n) + " 活动签收",
             testSystem,
             i === 1
-              ? "测试设计、执行、缺陷验证与 B2 回归均已核对。"
+              ? "测试设计、执行、缺陷验证与次轮回归均已核对。"
               : "测试设计和执行结果已核对，无遗留缺陷。",
             [passed[i]],
             i,
@@ -5274,35 +5228,35 @@
         "b3",
         7,
         6,
-        "核对 B3 遗留与 发布评审 质量视图",
+        "核对末轮遗留问题单和发布评审材料",
         "版本质量",
-        "B1 与 B2 证据完整，DTS 遗留清零，B3 / 发布评审 就绪。",
+        "首轮与次轮测试记录完整，遗留问题单已清零，可以进行发布评审。",
         ["b11", "close", "b23"],
       );
       eventDef(
         "ir",
         7,
         5,
-        "汇总 3 项验收并回填 IR-001",
+        "汇总 3 项验收并回填 US20250101000101",
         "需求平台",
-        "3 个 Fur 均已通过，IR-001 可交付。",
+        "3 个 功能单元 均已通过，US20250101000101 可交付。",
         ["accept0", "accept1", "accept2", "b3"],
       );
       eventDef(
         "version",
         7,
         5,
-        "核对版本中的 IR 交付回填",
+        "核对版本中的 US 交付回填",
         "版本计划",
-        "R27A 版本已收到 IR-001 交付结论。此结论只覆盖本需求。",
+        "Orbit NetManager V100R025C00 版本已收到 US20250101000101 交付结论。此结论只覆盖本需求。",
         ["ir"],
       );
       const byKey = (k) => flow.find((e) => e.key === k);
       const scenes = [
         "版本启动",
         "转测前",
-        "B1 发现问题",
-        "B2 并行验证",
+        "首轮发现问题",
+        "次轮并行验证",
         "双层签收",
         "交付回填",
       ];
@@ -5350,13 +5304,13 @@
           return has("reg")
             ? "回归通过，待关单"
             : has("fix")
-              ? "B2 待回归"
+              ? "次轮待回归"
               : has("dts")
-                ? "DTS-001 待修复"
+                ? "DTS2025060100101 待修复"
                 : has("cause")
                   ? "待登记缺陷"
-                  : "B1 失败待归因";
-        if (has("take" + i)) return (i === 2 ? "B2" : "B1") + " 待首测";
+                  : "首轮失败待归因";
+        if (has("take" + i)) return (i === 2 ? "次轮" : "首轮") + " 待首测";
         if (has("pack" + i)) return "转测包待接收";
         return can(byKey("pack" + i))
           ? "齐套待转测"
@@ -5379,11 +5333,11 @@
       }
       function phase() {
         if (has("version")) return "已回填版本";
-        if (has("ir")) return "IR 可交付，待回填版本";
+        if (has("ir")) return "US 可交付，待回填版本";
         if (has("close") && has("b23") && has("b11")) return "签收与验收";
-        if (has("fix")) return "B2 回归与首测";
+        if (has("fix")) return "次轮回归与首测";
         if (has("b12") && !has("close"))
-          return has("cause") ? "B1 产品问题" : "B1 用例失败";
+          return has("cause") ? "首轮产品问题" : "首轮用例失败";
         if (has("take0") || has("take1")) return "滚动测试";
         if (has("cases")) return "开发与转测";
         return "计划与基线";
@@ -5483,9 +5437,9 @@
         if (e.key === "cause" || e.key === "b12" || e.key === "reg") {
           if (!has("b12")) return "";
           return (
-            '<div class="soft space"><b>TC-017 · 旧版规则导入</b><p>预期 CRITICAL　/　B1 实际 null' +
-            (has("reg") ? "　/　B2 实际 CRITICAL" : "") +
-            "</p><small>产品缺陷须经 TSE 归因确认，不能仅凭失败用例创建缺陷。</small></div>"
+            '<div class="soft space"><b>客户端用户管理 · 基础模式用例</b><p>预期与实际操作一致　/　首轮描述不符' +
+            (has("reg") ? "　/　次轮描述一致" : "") +
+            "</p><small>演示中由 TSE 确认失败原因后再登记问题单。</small></div>"
           );
         }
         if (e.key.startsWith("accept")) {
@@ -5526,7 +5480,7 @@
                 );
         modal(
           e.name,
-          `<div class="row">${tag(stagesIR[e.stage])}${tag(e.unit < 0 ? "IR-001" : units[e.unit].id, "grey")}</div>
+          `<div class="row">${tag(stagesIR[e.stage])}${tag(e.unit < 0 ? "US20250101000101" : units[e.unit].id, "grey")}</div>
  ${fieldsFor(e)}<h3>责任人　${roles[e.owner]} · ${people[e.owner]}</h3><p>${e.origin}${e.assistant ? "　/　" + e.assistant : ""}</p>
  ${deps.length ? "<h3>前置依据</h3>" + deps.map(eventButton).join("") : ""}
  <h3>${record ? "已回传结果" : "预期交付物"}</h3><p>${e.output}</p>${action}
@@ -5552,7 +5506,7 @@
           routeFilter = "all";
           routeOwner = -1;
         }
-        audit("IR-001 · " + e.name + " · 收到回执");
+        audit("US20250101000101 · " + e.name + " · 收到回执");
         render();
         const added = nextEvents().filter((x) => !previous.includes(x.key));
         const same = nextEvents().filter(
@@ -5560,36 +5514,36 @@
         );
         modal(
           "交接结果 · 来源平台样例",
-          `<div class="donebar"><b>✓　${e.name}</b><p>${e.output}</p></div><h3>${added.length ? "新到达的待办" : has("version") ? "IR-001 已完成版本回填" : "等待其他并行活动"}</h3>${added.map(eventButton).join("")}${same.length ? "<h3>同一对象的其他待办</h3>" + same.map(eventButton).join("") : ""}<div class="flex space">${focusKey() ? btn("查看下一步", "inspectEvent('" + focusKey() + "')", "ghost") : ""}${btn("交付全景", "openDelivery()", "primary")}${btn("新对话", "enter()", "outline")}</div>`,
+          `<div class="donebar"><b>✓　${e.name}</b><p>${e.output}</p></div><h3>${added.length ? "新到达的待办" : has("version") ? "US20250101000101 已完成版本回填" : "等待其他并行活动"}</h3>${added.map(eventButton).join("")}${same.length ? "<h3>同一对象的其他待办</h3>" + same.map(eventButton).join("") : ""}<div class="flex space">${focusKey() ? btn("查看下一步", "inspectEvent('" + focusKey() + "')", "ghost") : ""}${btn("交付全景", "openDelivery()", "primary")}${btn("新对话", "enter()", "outline")}</div>`,
         );
       }
       function testRows() {
         return [
-          ["B1", "Fur-001", "首测", has("b11") ? "通过" : "待执行", "b11"],
+          ["首轮", "密码设置", "首测", has("b11") ? "通过" : "待执行", "b11"],
           [
-            "B1",
-            "Fur-002",
+            "首轮",
+            "基础模式",
             "首测",
-            has("b12") ? "失败 · TC-017" : "待执行",
+            has("b12") ? "失败 · 基础模式用例" : "待执行",
             "b12",
           ],
           [
-            "B2",
-            "Fur-002",
+            "次轮",
+            "基础模式",
             "修复回归",
             has("reg") ? "通过" : has("fix") ? "待验证" : "待修复版本",
             "reg",
           ],
           [
-            "B2",
-            "Fur-003",
+            "次轮",
+            "提示信息",
             "首测",
             has("b23") ? "通过" : has("take2") ? "待执行" : "待整体转测",
             "b23",
           ],
           [
-            "B3 / 发布评审",
-            "IR-001",
+            "末轮 / 发布评审",
+            "US20250101000101",
             "质量收敛",
             has("b3") ? "就绪" : "待收敛",
             "b3",
@@ -5600,13 +5554,13 @@
         keys.map((k) => eventButton(byKey(k))).join("");
       const defectState = () =>
         has("close")
-          ? "DTS-001 已闭环"
+          ? "DTS2025060100101 已闭环"
           : has("reg")
             ? "回归通过，等待 DTS 关闭"
             : has("fix")
-              ? "DTS-001 待 B2 回归"
+              ? "DTS2025060100101 待次轮回归"
               : has("dts")
-                ? "DTS-001 待修复"
+                ? "DTS2025060100101 待修复"
                 : has("cause")
                   ? "已确认产品问题，待登记"
                   : has("b12")
@@ -5614,10 +5568,10 @@
                     : "暂无失败记录";
       function defects() {
         modal(
-          "Fur-002 · 缺陷追溯",
+          "基础模式 · 缺陷追溯",
           '<div class="soft"><b>' +
             defectState() +
-            "</b><p>B1 原始报告保留，修复、回归、关单分别取证。</p></div>" +
+            "</b><p>首轮原始报告保留，修复、回归、关单分别取证。</p></div>" +
             buttonsFor(["b12", "cause", "dts", "fix", "reg", "close"]),
         );
       }
@@ -5625,7 +5579,7 @@
         const u = units[i];
         modal(
           u.id + " · " + u.label,
-          `<div class="spread"><b>IR-001　/　${u.batch}</b>${tag(outcome(i))}</div>
+          `<div class="spread"><b>US20250101000101　/　${u.batch}</b>${tag(outcome(i))}</div>
  <div class="soft space"><b>开发齐套　${completeD(u)} / 2</b><p>${
    completeD(u) < 2
      ? "尚缺 " +
@@ -5641,7 +5595,7 @@
    testRows()
      .filter((r) => r[1] === u.id)
      .map((r) => r[4]),
- )}${i === 1 ? btn("查看 DTS-001 证据链", "defects()", "blue") : ""}
+ )}${i === 1 ? btn("查看 DTS2025060100101 证据链", "defects()", "blue") : ""}
  <h3>开发活动签收 · ${signedD(u)}/2</h3>${buttonsFor(u.dev.map((n) => "signD" + n))}
  <h3>测试活动签收 · ${signedT(u)}/${u.test.length}</h3>${buttonsFor(u.test.map((n) => "signT" + n))}
  <h3>功能验收</h3>${buttonsFor(["accept" + i])}${btn("发起个人跟进", `prepare(${i})`, "blue")}`,
@@ -5653,21 +5607,21 @@
         ) || nextEvents()[0]?.key;
       function overview() {
         const e = byKey(focusKey());
-        if (!e) return "3 个 Fur 已验收，需求与版本平台均已回传交付结果。";
+        if (!e) return "3 个 功能单元 已验收，需求与版本平台均已回传交付结果。";
         return (
           roles[e.owner] +
           " · " +
           e.name +
           "。" +
           (has("fix") && !has("b23") && has("take2") && !has("reg")
-            ? "Fur-003 可在 B2 独立首测，无需等待 Fur-002 的回归。"
+            ? "提示信息可在次轮单独测试，无需等待基础模式回归。"
             : "")
         );
       }
       function deliveryAdvice() {
         const personal = nextEvents().filter((e) => e.owner === db.role);
         return `<div class="spread">${tag(roles[db.role], "grey")}${canVisit(1) ? btn("交付全景", "openDelivery()", "blue") : ""}</div>
- <div class="irHome"><div class="spread"><div class="row">${tag(phase(), "statusDot " + (has("version") ? "ok" : has("b12") && !has("close") ? "warn" : ""))}${tag("已验收 " + totals()[2] + "/3", "grey")}<b>${irCode} · 告警配置增强</b></div>${btn("切换时点" + icon("next"), "sceneMenu()", "blue")}</div>
+ <div class="irHome"><div class="spread"><div class="row">${tag(phase(), "statusDot " + (has("version") ? "ok" : has("b12") && !has("close") ? "warn" : ""))}${tag("已验收 " + totals()[2] + "/3", "grey")}<b>${irCode} · 客户端用户管理</b></div>${btn("切换时点" + icon("next"), "sceneMenu()", "blue")}</div>
  ${personal.length ? `<div class="prior">${personal.slice(0, 2).map(eventButton).join("")}</div>` : `<p>${mine().length ? "另有 " + mine().length + " 项个人跟进。" : "本岗位暂无待办。"}${overview()}</p>`}
  <div class="line"></div><b>✦　白小泽 · 工作建议</b><p>${overview()}</p>${units.map((u, i) => btn(u.id + "　" + outcome(i) + "　›", `unitPanel(${i})`, "blue")).join("")}<div class="soft">${defectState()}　·　开发活动签收 ${totals()[0]}/6　·　测试活动签收 ${totals()[1]}/7</div>${btn("查看全部待办", "go(1)", "blue")}${canVisit(0) ? btn("测试团队", "openTeam(0)", "blue") : ""}</div>`;
       }
@@ -5761,7 +5715,7 @@
         const own = flow.filter((e) => e.owner === n);
         modal(
           roles[n] + " · " + people[n],
-          `<div class="soft">${["版本计划、IR 与版本交付确认", "制定测试节奏、接收转测包、验收 Fur 与 发布评审 收敛", "风险策略、AI 辅助设计评审、归因与测试活动签收", "Fur 设计与多 AR 分解", "开发自验证、整体打包、修复缺陷与开发签收", "版本测试执行、缺陷登记、验证与回归"][participants.indexOf(n)]}</div><div class="space">${btn("进入该角色", `changeRole(${n});go(1)`, "primary")}</div>${[...own.filter(can), ...own.filter((e) => !can(e))].map(eventButton).join("")}`,
+          `<div class="soft">${["版本计划、US 交付与版本确认", "制定测试节奏、接收转测包、功能单元验收和发布评审", "风险策略、AI 辅助设计评审、归因与测试活动签收", "功能单元设计与活动分解", "开发自验证、整体打包、修复缺陷与开发签收", "版本测试执行、缺陷登记、验证与回归"][participants.indexOf(n)]}</div><div class="space">${btn("进入该角色", `changeRole(${n});go(1)`, "primary")}</div>${[...own.filter(can), ...own.filter((e) => !can(e))].map(eventButton).join("")}`,
         );
       }
       function batchTable() {
@@ -5795,7 +5749,7 @@
           (t) => !t.event && (t.owner === db.role || t.by === db.role),
         );
         const key = focusKey();
-        const hdr = `<div class="spread"><div><small>${irCode}　/　${scenes[db.scene]} 起点</small><h1>告警配置增强　${tag(phase(), has("version") ? "ok" : "")}</h1></div><div class="flex">${btn("切换时点", "sceneMenu()", "outline")}${btn("交付轨迹", "receipts()", "outline")}${btn("生成看板", "launch(0)", "primary")}</div></div>
+        const hdr = `<div class="spread"><div><small>${irCode}　/　${scenes[db.scene]} 起点</small><h1>客户端用户管理　${tag(phase(), has("version") ? "ok" : "")}</h1></div><div class="flex">${btn("切换时点", "sceneMenu()", "outline")}${btn("交付轨迹", "receipts()", "outline")}${btn("生成看板", "launch(0)", "primary")}</div></div>
  <div class="signal spread"><div class="grow"><b>${defectState()}</b><div>${overview()}</div></div>${key ? btn("查看下一步", `inspectEvent('${key}')`, "outline") : btn("查看回填结果", "inspectEvent('version')", "outline")}</div>`;
         const section = (s, body, link = "") =>
           `<div class="spread groupTitle"><h2>${s}</h2>${link}</div>${body}`;
@@ -5818,7 +5772,7 @@
           btn("缺陷追溯 ›", "defects()", "blue"),
         );
         const result = section(
-          "IR-001 · 功能单元",
+          "US20250101000101 · 功能单元",
           traceTable(),
           btn(
             "开发签收 " +
@@ -5906,9 +5860,9 @@
           at: stamp(),
           who: scope(),
           metrics: [
-            ["开发 AR 签收", total[0] + "/6"],
-            ["测试 AR 签收", total[1] + "/7"],
-            ["Fur 验收", total[2] + "/3"],
+            ["开发活动签收", total[0] + "/6"],
+            ["测试活动签收", total[1] + "/7"],
+            ["功能单元验收", total[2] + "/3"],
             ["版本回填", has("version") ? "已完成" : "未完成"],
           ],
           data,
@@ -5923,8 +5877,7 @@
         };
       }
       function askIR(q) {
-        const u = q.match(/Fur[- ]?0*([123])/i),
-          i = u ? +u[1] - 1 : -1;
+        const i = units.findIndex(unit=>q.includes(unit.id));
         const e = byKey(focusKey());
         let text = overview();
         if (i >= 0) {
@@ -5943,7 +5896,7 @@
             f.test.length +
             "。" +
             (i === 1 && has("b12") && !has("close")
-              ? "B1 原始失败不能由修复提交直接消除，验收还需 B2 回归通过和缺陷关闭记录。"
+              ? "验收还需次轮回归通过及问题单关闭记录。"
               : "") +
             (completeD(f) < 2
               ? "待补齐 " +
@@ -5954,7 +5907,7 @@
                 "。"
               : "") +
             businessNext(i);
-        } else if (/DTS|缺陷|回归|B1|B2/i.test(q))
+        } else if (/DTS|缺陷|回归|首轮|次轮/i.test(q))
           text =
             defectState() +
             "。" +
@@ -5968,7 +5921,7 @@
             "。" +
             (has("version")
               ? "已回填版本。"
-              : "不能把单个 AR 的完成当作整项交付。") +
+              : "整项交付需完成全部活动。") +
             overview();
         playReply({ kind: "ir", q, text, i, focus: e?.key, scene: db.scene });
       }
@@ -5976,18 +5929,14 @@
         return `<div class="flex">${m.i >= 0 ? btn("查看当前单元", `unitPanel(${m.i})`, "ghost") : btn("交付全景", "openDelivery()", "ghost")}${btn("缺陷追溯", "defects()", "blue")}${btn("刷新回答", `askIR(db.thread[${db.thread.indexOf(m)}].q)`, "blue")}</div>`;
       }
       function irAnswer(m) {
-        return `<div class="me break">${esc(m.q)}</div><div class="reply"><b class="blue">✦ 白小泽　</b><small>IR-001 · ${scenes[m.scene]} 起点 · 查询快照</small><p>${esc(m.text)}</p>${irActions(m)}</div>`;
+        return `<div class="me break">${esc(m.q)}</div><div class="reply"><b class="blue">✦ 白小泽　</b><small>US20250101000101 · ${scenes[m.scene]} 起点 · 查询快照</small><p>${esc(m.text)}</p>${irActions(m)}</div>`;
       }
 
-      const catalog = [
-        ["云管平台", "R27C10", "回归与发布", 18],
-        ["云管平台", "R27C20", "集成验证", 24],
-        ["数据服务", "V3.2", "版本验收", 22],
-        ["数据服务", "V3.3", "方案与开发", 29],
-        ["示例产品", "R27A", "需求交付", 20],
-      ];
-      const scopeKey = (i) => catalog[i][0] + " · " + catalog[i][1];
-      const storageKey = "xingyun.workspace.7";
+      // Role-specific activity models share one observed C version.
+      const currentRelease = ["Orbit NetManager","V100R025C00","项目里程碑",20];
+      const catalog = {0:currentRelease,4:currentRelease};
+      const scopeKey = i => catalog[i][0] + " " + catalog[i][1];
+      const storageKey = "xingyun.snapshot.orbit.20261217.1";
       const blank = () => ({
         spaces: {},
         index: 4,
@@ -6023,111 +5972,7 @@
         }
       }
       function seedSpace(i) {
-        if (i === 4) return startSpace();
-        const d = fresh();
-        if (i) {
-          const values = [
-            null,
-            ["网元凭证轮换", "设备批量注册", "拓扑刷新", "告警归档"],
-            ["增量订阅", "分区限流", "快照恢复", "数据校验"],
-            ["租户隔离", "查询并发控制", "冷热迁移", "历史数据归档"],
-          ][i];
-          const gates = ["基线未确认", "验证缺口", "性能未达标", "待归档"];
-          const ref = (j) => "SR-" + (100 * i + j + 1);
-          const target = [30, 12, 60, 45][i],
-            actual = target + 2 * i;
-          const counts = [
-            [0, 0, 0, 0],
-            [9, 12, 6, 15],
-            [14, 10, 8, 12],
-            [16, 8, 10, 12],
-          ][i];
-          d.blueprint = values.map((name, j) => {
-            const check = [
-              "旧版配置字段缺失",
-              "跨租户并发场景未执行",
-              actual + " 秒，超出上限 " + (actual - target) + " 秒",
-              "重试回归通过",
-            ][j];
-            const action = [
-              "明确旧版字段缺省规则，更新接口基线。",
-              "补测两个租户同时提交请求时的资源隔离。",
-              "对比批次大小及存储耗时，按原条件复测。",
-              "整理验证记录，提交验收材料。",
-            ][j];
-            const goal = [
-              "兼容上一版本的配置。",
-              "不同租户的资源配额独立计算。",
-              "单次操作耗时不得超过 " + target + " 秒。",
-              "重复运行不产生多余记录。",
-            ][j];
-            return {
-              name,
-              ref: ref(j),
-              ir: "IR-" + (i * 1000 + j),
-              lead: [1, 2, 2, 3][j],
-              dependencies: j ? [] : ["US-" + (200 * i + 1)],
-              plan: ["接口基线确认", "并发验证", "性能复测", "验收归档"][j],
-              due: catalog[i][3] - 3 + j,
-              rate: [[0], [54, 60, 71, 91], [66, 84, 86, 95], [26, 32, 41, 77]][
-                i
-              ][j],
-              gate: gates[j],
-              facts: [
-                ["需求 / " + ref(j), name + " · " + goal],
-                ["专项 / " + name, action],
-                ["验证 / TC-" + (i * 100 + j), check],
-              ],
-              next: action,
-              ...(j === 2 ? { actual, target } : {}),
-            };
-          });
-          d.checks = values.map((n, j) => [
-            n,
-            counts[j] - (j === 3 ? 0 : 1),
-            counts[j],
-            d.blueprint[j].facts[2][1],
-          ]);
-          d.builds = values.map((n, j) => [
-            "#" + (i * 3100 + 50 - j),
-            n,
-            ["基线检查", "构建", "性能验证", "回归"][j],
-            ["等待", "通过", "失败", "通过"][j],
-            j ? i + j + "m 20s" : "—",
-          ]);
-          d.tasks = d.tasks
-            .filter((t, k) => k < 14 - i)
-            .map((t, k) => {
-              const j = ["SR-021", "SR-024", "SR-025", "SR-026"].indexOf(t.ref);
-              return {
-                ...t,
-                id: "W-" + (i * 1000 + k + 1),
-                ref: ref(j),
-                title:
-                  [
-                    "协调契约确认",
-                    "补齐字段映射",
-                    "补测旧版配置",
-                    "检查配额实现",
-                    "补充并发用例",
-                    "安排复测环境",
-                    "记录分段耗时",
-                    "检查验收偏差",
-                    "归档设计",
-                    "复核异常回归",
-                    "整理验收材料",
-                    "确定租户规则",
-                    "核查兼容影响",
-                    "归档性能基线",
-                  ][k] +
-                  " · " +
-                  values[j],
-                due: "2026-12-" + (Number(t.due.slice(-2)) + i),
-              };
-            });
-          d.seq = i * 1000 + 100;
-        }
-        return d;
+        return i===deliveryIndex ? startSpace() : fresh();
       }
       function bind(i) {
         idx = i;
@@ -6167,7 +6012,7 @@
       }
       function changeSpace(i, personal = false, nextTab = 0) {
         if (i === idx) return;
-        if (page === 2 && !rolesHere(i).includes(root.role)) return;
+        if (!catalog[i] || (page === 2 && !rolesHere(i).includes(root.role))) return;
         parkConversation();
         if (!personal || root.role !== db.role) resetPc();
         resetRoute();
@@ -6183,41 +6028,9 @@
         notify("已切换至 " + scopeKey(i));
       }
       function selectors() {
-        return `<select class="select" aria-label="选择产品" onchange="changeSpace(+this.value)">${[4, 0, 2].filter(i => page !== 2 || rolesHere(i).includes(db.role)).map((i) => `<option value="${i}" ${catalog[i][0] === product() ? "selected" : ""}>${catalog[i][0]}</option>`).join("")}</select><span class="dim">/</span><select class="select" aria-label="选择版本" onchange="changeSpace(+this.value)">${catalog.map(([p, v], i) => (p === product() ? `<option value="${i}" ${idx === i ? "selected" : ""}>${v}</option>` : "")).join("")}</select>`;
+        return `<button type="button" class="scopeName" onclick="go(3)" title="查看版本计划及追溯记录">${product()} <b>${version()}</b></button>`;
       }
       function roleAdvice() {
-        const actions = [
-          [
-            "请设计负责人明确字段兼容口径，基线确认后再判断开发能否启动。",
-            "请评审人把并发验证纳入合入条件。",
-            "先把复测环境和责任人确定下来，再等测试方回传结果。",
-            "安排验收材料归档，核对是否还有缺失记录。",
-          ],
-          [
-            "在接口契约中写清历史值、未知值和空值的处理规则。",
-            "把并发边界写成可复核的验收条件。",
-            "明确输入样本、计时起点和耗时上限。",
-            "核对异常场景与设计说明是否一致。",
-          ],
-          [
-            "先向设计人确认兼容范围，避免重复修改。",
-            "核对共享计数实现，并给评审人提供并发验证记录。",
-            "同环境分别采集校验与写入耗时，保留原始记录。",
-            "核对失败重试场景的执行记录。",
-          ],
-          [
-            "补充旧版输入样例，把预期与实际差异交给设计人。",
-            "补齐并发验证，记录每个实例的实际接受量。",
-            "使用同一份样本复测，比较目标值和实测值。",
-            "归档用例、结果和异常路径。",
-          ],
-          [
-            "确认存量配置的影响范围及验证责任人。",
-            "检查并发用例的覆盖范围。",
-            "确认复测是否采用相同环境；只有达标后才能解除质量风险。",
-            "验收材料归档前检查遗留风险。",
-          ],
-        ];
         const top = mine().sort((a, b) => a.due.localeCompare(b.due))[0];
         if (!top) return "个人跟进均已完成，仍需关注下方未解除的版本风险。";
         const i = work.indexOf(find(top.ref));
@@ -6225,7 +6038,7 @@
           .filter((t) => t.owner !== db.role && t.state < 2)
           .sort((a, b) => a.due.localeCompare(b.due))[0];
         return (
-          actions[db.role][i] +
+          work[i].next +
           (waiting
             ? " 可与" +
               people[waiting.owner] +
@@ -6290,7 +6103,7 @@
           return `<div class="topic row"><div class="grow"><b>${w.name}　${tag(w.gate, "warn")}</b><p>${sentence.replace(/。$/, "")}。 ${w.next}</p><small>${w.ref} · ${open.length} 项待跟进 · ${[...new Set(open.map((t) => people[t.owner]))].join("、") || "待外部确认"}</small></div>${btn("查看依据", `evidence(${i})`, "blue")}</div>`;
         });
         return `<article class="panel inset space"><div class="spread"><b class="blue">✦　白小泽 · 工作建议</b><small>本地摘要 · ${scopeKey(idx)}　${stamp()}</small></div>
- <p class="space">距离版本冻结还有 ${days} 天。${overdue.length ? "你有 " + overdue.length + " 项逾期。" : ""}${top ? "建议先处理「" + esc(top.title) + "」。" : ""}</p>
+ <p class="space">演示排期剩余 ${days} 天。${overdue.length ? "你有 " + overdue.length + " 项逾期。" : ""}${top ? "建议先处理「" + esc(top.title) + "」。" : ""}</p>
  <div class="soft space"><b>给${roles[db.role]}的建议</b><p>${roleAdvice()}</p>${btn(icon("clock") + "定时生成工作建议", "scheduleForm(4)", "blue")}</div><h3>优先顺序与协作</h3>${[...first, ...mine().filter((t) => !first.includes(t))].map(taskLine).join("")}
  <div class="line"></div><h3>版本风险与行动建议</h3>${signals.join("")}
  <div class="soft space">${allowed(2) ? "验证通过 " + tests.reduce((a, x) => a + x[1], 0) + " / " + tests.reduce((a, x) => a + x[2], 0) : "测试平台未连接"}　·　${allowed(3) ? "流水线失败 " + pipelines.filter((p) => p[3] === "失败").length + " 次" : "流水线未连接"}　${btn("管理连接", "go(CONNECTORS)", "blue")}</div>
@@ -6844,7 +6657,7 @@
         const templates = own => list.filter(t => own ? t.owner === db.role : t.public)
           .map(t => tplRow(t, own)).join("") || `<p class="dim topic">暂无${own ? "个人" : "公共"}模板</p>`;
         const workflows = labels.map((l, k) => appBtn(l,
-          ["按需求汇总交付风险", "里程碑与计划节点", "用例通过与验证缺口", "构建与部署状态追踪"][k],
+          ["按需求汇总交付风险", "版本计划与阶段点", "用例通过与验证缺口", "构建与部署状态追踪"][k],
           ["cube", "schedule", "flask", "pipeline"][k], `launch(${k})`)).join("");
         settingsView("运行常用工作流，管理个人模板和本机共享的应用。",
           `<div class="spread"><h2>常用工作流</h2>${btn(icon("lightbulb") + "工作建议", "workAdvice()", "blue")}</div>
@@ -6911,9 +6724,9 @@
           const fav = favorite();
           const suggestions = [
             ["route",fav ? fav.text + " · " + queries[fav.k] : "帮我查看当前需求交付进展",`suggest(queries[${fav?.k ?? 0}])`],
-            idx === 4 ? ["risk","Fur-002 为什么还不能验收？","quick('Fur-002 为什么还不能验收？')"]
+            idx === 4 ? ["risk","基础模式为什么还不能验收？","quick('基础模式为什么还不能验收？')"]
               : ["flask","帮我查看测试进展","suggest(queries[2])"],
-            idx === 4 ? ["version","B1 到 B2 有哪些变化？","quick('B1 到 B2 有哪些变化？')"]
+            idx === 4 ? ["version","首轮到次轮有哪些变化？","quick('首轮到次轮有哪些变化？')"]
               : ["pipeline","查看流水线执行情况","suggest(queries[3])"],
           ];
           $("main").innerHTML = `<div class="welcome"><span class="spark"><svg class="stars" viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="starFill" x2=".9" y2=".55"><stop stop-color="#52a3ff"/><stop offset=".55" stop-color="#577ce8"/><stop offset="1" stop-color="#a066f5"/></linearGradient></defs><g fill="url(#starFill)"><path id="star" d="M23 12Q25 9 27 13C30 25 31 26 42 29Q47 31 42 33C31 36 30 36 27 48Q25 54 23 48C20 36 19 36 8 33Q3 31 8 29C19 26 20 25 23 12Z"/><use href="#star" transform="translate(30 -4) scale(.46)"/><use href="#star" transform="translate(-1 5) scale(.35)"/></g></svg></span><h1>${people[db.role]}，想先处理什么？</h1></div>
@@ -6931,34 +6744,12 @@
 
       function snapshot(k) {
         if (k === 1) {
-          const r = release(),
-            records = metricsRows();
+          const ga = checkpoints.find(([name])=>name==="GA")[1];
           return {
-            who: scope(),
-            at: stamp(),
-            metrics: [
-              ["版本节点", r.nodes.length],
-              ["测试计划", allPlans().length],
-              ["需求数", records.length],
-              [
-                "测试执行",
-                records.filter((row) => row[2] === "测试执行").length,
-              ],
-            ],
-            data: [
-              ["测试计划", "开始", "结束", "负责人", "状态"],
-              allPlans().map((t) => [
-                t.label,
-                t.start,
-                t.end,
-                people[t.person],
-                t.draft ? "本地草稿" : "计划内",
-              ]),
-            ],
-            extraRows: records,
-            summary: r.nodes
-              .map((n) => n.name + " " + n.date + (n.draft ? "（草稿）" : ""))
-              .join("　·　"),
+            who:scope(),at:stamp(),
+            metrics:[["阶段点",checkpoints.length],["PI",piNames.length],["需求样本",requirements.length],["问题单样本",issues.length]],
+            data:[["阶段点","计划日期","C版本"],checkpoints.map(([name,date])=>[name,date,scopeKey(idx)])],
+            summary:"演示快照 · GA "+ga+"。"+piNames.join("、")+"。"
           };
         }
 
@@ -6992,7 +6783,7 @@
         const metrics = [
           [
             ["版本需求", rows.length],
-            ["基线受阻", work.flatMap((w) => w.dependencies).length + " US"],
+            ["基线受阻", work.flatMap((w) => w.dependencies).length + " 项"],
             ["未完事项", openTasks().length],
             ["逾期", openTasks().filter((t) => t.due < day).length],
           ],
@@ -7000,7 +6791,7 @@
             ["节点", work.length],
             ["当日计划", work.filter((w) => w.due === 17).length],
             ["明日计划", work.filter((w) => w.due === 18).length],
-            ["冻结日", "12/" + catalog[idx][3]],
+            ["GA", "2025-09-30"],
           ],
           [
             ["用例", total],
@@ -7020,29 +6811,14 @@
           who: scope(),
           data: datasets[k],
           metrics: metrics[k],
-          summary: idx
-            ? [
-                work[0].name + "等待接口基线确认，" + work[2].name + "需复测。",
-                "冻结前核对 " +
-                  work[0].name +
-                  " 的契约及 " +
-                  work[2].name +
-                  " 的实测结果。",
-                "仍有 " + (total - passed) + " 项未通过或待验证。",
-                pipelines[2][0] + " " + work[2].name + " 未通过性能验证。",
-              ][k]
-            : [
-                "SR-021 尚未确认接口基线，关联 US-101、US-102。SR-025 实测超时 4.2 秒，建议在冻结前复测。",
-                "冻结日前需完成限流代码评审及性能复测。",
-                "旧模板映射与性能验证未通过，双实例限流尚未验证。",
-                "导入服务 #2182 未通过性能验证。告警配置 #2184 等待基线。",
-              ][k],
+          summary: ["光纤路由优化等待评审，进程启停需复测。","核对光纤路由评审和进程启停复测计划。",
+            "仍有 " + (total-passed) + " 项未通过或待验证。","进程启停未通过性能验证。"][k],
         };
       }
       function documentHTML(m) {
         const s = m.snapshot,
           [cols, rows] = s.data;
-        return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${scheduleNames[m.k]}</title><style>*{box-sizing:border-box}body{margin:0;padding:17px;font:14px/1.55 sans-serif;color:#1a3050;background:#f7faff}strong{font-size:18px}small{color:#687891}article{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;gap:9px}div{background:white;padding:12px;border-radius:9px}b{display:block;font:600 23px/1.4 Arial;color:#2757d0}table{font-size:13px;width:100%;border-collapse:collapse;text-align:left;background:white}th,td{padding:10px;border-bottom:1px solid #e9eef7}th{background:#eaf1fe}progress{width:60px;height:10px;accent-color:#456ee6}p{margin:12px 0 0;color:#46587b}@media(max-width:560px){body{padding:7px}article{grid-template-columns:1fr 1fr}td,th{padding:5px}progress{display:none}}table{white-space:nowrap}body{overflow:auto}</style><strong>${scopeKey(idx)} · ${scheduleNames[m.k]}</strong>　<small>${s.who}　${s.at} 快照</small><article>${s.metrics.map(([l, v]) => `<div>${l}<b>${v}</b></div>`).join("")}</article><table><tr>${cols.map((c) => "<th>" + c + "</th>").join("")}</tr>${rows.map((row) => "<tr>" + row.map((c) => "<td>" + (/%$/.test(c) ? `<progress max="100" value="${parseInt(c)}"></progress>　` : "") + esc(c) + "</td>").join("") + "</tr>").join("")}</table><p>${esc(s.summary)}</p>${s.extraRows ? "<h3>版本需求</h3><table><tr>" + metricCols.map((c) => "<th>" + esc(c) + "</th>").join("") + "</tr>" + s.extraRows.map((row) => "<tr>" + row.map((c) => "<td>" + esc(c) + "</td>").join("") + "</tr>").join("") + "</table>" : ""}</html>`;
+        return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${scheduleNames[m.k]}</title><style>*{box-sizing:border-box}body{margin:0;padding:17px;font:14px/1.55 sans-serif;color:#1a3050;background:#f7faff}strong{font-size:18px}small{color:#687891}article{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;gap:9px}div{background:white;padding:12px;border-radius:9px}b{display:block;font:600 23px/1.4 Arial;color:#2757d0}table{font-size:13px;width:100%;border-collapse:collapse;text-align:left;background:white}th,td{padding:10px;border-bottom:1px solid #e9eef7}th{background:#eaf1fe}progress{width:60px;height:10px;accent-color:#456ee6}p{margin:12px 0 0;color:#46587b}@media(max-width:560px){body{padding:7px}article{grid-template-columns:1fr 1fr}td,th{padding:5px}progress{display:none}}table{white-space:nowrap}body{overflow:auto}</style><strong>${scopeKey(idx)} · ${scheduleNames[m.k]}</strong>　<small>${s.who}　${s.at} ${m.k===1?"演示快照":"离线模拟"}</small><article>${s.metrics.map(([l, v]) => `<div>${l}<b>${v}</b></div>`).join("")}</article><table><tr>${cols.map((c) => "<th>" + c + "</th>").join("")}</tr>${rows.map((row) => "<tr>" + row.map((c) => "<td>" + (/%$/.test(c) ? `<progress max="100" value="${parseInt(c)}"></progress>　` : "") + esc(c) + "</td>").join("") + "</tr>").join("")}</table><p>${esc(s.summary)}</p>${s.extraRows ? "<h3>需求验证进度</h3><table><tr>" + metricCols.map((c) => "<th>" + esc(c) + "</th>").join("") + "</tr>" + s.extraRows.map((row) => "<tr>" + row.map((c) => "<td>" + esc(c) + "</td>").join("") + "</tr>").join("") + "</table>" : ""}</html>`;
       }
       function mount(m) {
         const f = $("frame" + m.id);
@@ -7152,19 +6928,24 @@
       function narration(m) {
         const here = scopeKey(idx);
         switch (m.kind) {
+          case "record": {
+            const [id,title,a,b,c] = sourceRow(m.table,m.index);
+            return ["行云演示 · "+here+" · 只读快照",id+" · "+title,
+              m.table ? "严重程度为"+a+"，当前状态为“"+b+"”，当前责任人为 "+c+"。" : "PI 为 "+a+"，"+(b==="—"?"快照未记录迭代":b)+"。"];
+          }
           case "ir": {
             if (m.i < 0) {
-              const batches = /DTS|缺陷|回归|B1|B2/i.test(m.q);
+              const batches = /DTS|缺陷|回归|首轮|次轮/i.test(m.q);
               return batches
-                ? ["我来对照 B1 首测记录和 B2 的验证结果。",
-                  has("b12") ? "B1 的 TC-017 失败。" + (has("reg") ? "B2 已回归通过。" : "目前还没有 B2 回归通过的记录。")
-                    : "Fur-002 暂无 B1 首测回执。", defectState()+"。"+nextDelivery()]
+                ? ["我来对照首轮测试记录和次轮的验证结果。",
+                  has("b12") ? "首轮基础模式用例失败。" + (has("reg") ? "次轮已回归通过。" : "目前还没有次轮回归通过的记录。")
+                    : "基础模式暂无首轮测试回执。", defectState()+"。"+nextDelivery()]
                 : ["我先核对开发、测试和验收记录。", deliverySummary(), nextDelivery()];
             }
             const i = m.i, u = units[i];
             const evidence = `开发自验证完成 ${completeD(u)}/2，开发签收 ${signedD(u)}/2，测试签收 ${signedT(u)}/${u.test.length}。`;
             const issue = i === 1 && has("b12") && !has("close")
-              ? "B1 首测中，TC-017 导入旧版规则时返回了空值。" + (has("reg") ? "B2 回归已通过，仍需关闭缺陷。" : "目前还缺 B2 回归通过和缺陷关闭的记录。") : "";
+              ? "首轮测试中，基础模式用例未通过，提示信息与实际操作不符。" + (has("reg") ? "次轮回归已通过，仍需关闭缺陷。" : "目前还缺次轮回归通过和缺陷关闭的记录。") : "";
             const next = businessNext(i).replace(" · "," 先");
             const conclusion = has("accept"+i) ? next : can(byKey("accept"+i))
               ? `${u.id} 已具备验收条件，请 ${next}` : `${u.id} 暂时不能验收。请 ${next}`;
@@ -7173,15 +6954,14 @@
           case "dash": {
             const s = m.snapshot;
             const intro = `我来汇总 ${here} 的${labels[m.k]}。`;
-            if (m.k===1) return [intro, `共找到 ${s.metrics[0][1]} 个版本节点、${s.metrics[1][1]} 项测试计划和 ${s.metrics[2][1]} 条需求。`,
-              `当前有 ${s.metrics[3][1]} 条需求进入测试执行。可在看板中核对排期和负责人。`];
+            if (m.k===1) return [intro,`版本计划包含 ${s.metrics[0][1]} 个阶段点和 ${s.metrics[1][1]} 个 PI。`,s.summary];
             if (idx===deliveryIndex) {
               if (m.k===3) {
                 const ready = flow.filter(e=>e.key.startsWith("dev") && has(e.key)).length;
                 return [intro, `6 个开发活动中有 ${ready} 个已回传构建和自验证结果。`,
                   ready===6 ? "自验证结果已齐套。转测状态还需核对转测平台回执。" : `还有 ${6-ready} 个开发活动未回传结果，请先核对对应流水线。`];
               }
-              return [intro,m.k===2 ? `本次覆盖 B1 和 B2 测试记录。${defectState()}。` : deliverySummary(),nextDelivery()];
+              return [intro,m.k===2 ? `本次覆盖首轮和次轮测试记录。${defectState()}。` : deliverySummary(),nextDelivery()];
             }
             return [intro, s.metrics.map(([name,value])=>name+" "+value).join("，")+"。", s.summary];
           }
@@ -7325,6 +7105,7 @@
           case "schedule": return btn("核对定时设置",`prepareSchedule(${m.k},db.thread[${index}].q)`,"outline");
           case "permission": return allowed(m.k) ? btn("重新查询",`queryDash(${m.k},db.thread[${index}].q)`,"outline")
             : btn("连接并授权",`grantForm(${m.k},true)`,"outline");
+          case "record": return btn("查看快照明细","showRecord("+m.table+","+m.index+")","blue");
           case "ir": return more("查看交付依据",`<p>${esc(m.text)}</p>`)+irActions(m);
           case "dash": return dashboardResult(m);
           case "mine": return more("查看当前待办明细",reply(m,true)) + btn("进入个人待办","go(1)","blue");
@@ -7389,6 +7170,12 @@
         menuItems = [];
         draft = "";
         if (!/^\/(跟进|附件)/.test(q) && !/(创建|发起|请.*确认)/.test(q)) {
+          const code=q.match(/(?:IR|SR|US|DTS)\d+/i)?.[0]?.toUpperCase();
+          if (code) {
+            const table=code.startsWith("IR")?0:1;
+            const index=sourceTables[table].rows.findIndex(r=>r[0]===code || (code===irCode && r[1].includes(code)));
+            return playReply(index>=0?{q,kind:"record",table,index}:{q,kind:"badRef"});
+          }
           const k = [
             /需求.*(进展|交付|看板)|交付进度/,
             /版本计划|里程碑/,
@@ -7406,7 +7193,7 @@
         if (
           idx === 4 &&
           !/跟进|创建|附件/.test(q) &&
-          /Fur|DTS|B1|B2|阻塞|回归|缺陷|转测|签收|验收|交付|下一步|风险|IR-001/i.test(
+          /密码设置|基础模式|提示信息|DTS|首轮|次轮|阻塞|回归|缺陷|转测|签收|验收|交付|下一步|风险|US20250101000101/i.test(
             q,
           )
         )
@@ -7421,10 +7208,7 @@
           todo =
             lines.find((s) => /^(待办|TODO|[-*] \[ \])/i.test(s)) || lines[0];
         const source = readFile ? todo || "" : q,
-          ref = source
-            .match(/(?:SR|Fur)-\d+/i)?.[0]
-            .toUpperCase()
-            .replace("FUR", "Fur"),
+          ref = work.find(w => source.includes(w.ref))?.ref || source.match(/(?:IR|US|SR)\d+/i)?.[0]?.toUpperCase(),
           w = find(ref);
         let m = { q, kind: "help" };
         if (readFile && !todo) {
@@ -7446,7 +7230,7 @@
                 /^(\/跟进|发起跟进|创建(一条)?(任务|跟进)|待办[:：]?\s*|TODO[:：]?|[-*] \[ \])/i,
                 "",
               )
-              .replace(/(?:SR|Fur)-\d+/i, "")
+              .replace(ref || "", "")
               .trim()
               .replace(/^请/, "")
               .replace(people[owner] || "", "")
@@ -7793,7 +7577,7 @@
                 ["已完成", all().filter((t) => t.state === 2).length],
               ]
             : [
-                ["版本冻结", "12 / " + catalog[idx][3]],
+                ["GA", "2025-09-30"],
                 ["需求数", work.length],
                 ["受阻开发项", work.flatMap((w) => w.dependencies).length],
                 ["关联未完成事项", openTasks().length],
