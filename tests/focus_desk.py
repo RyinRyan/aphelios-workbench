@@ -38,11 +38,22 @@ def check(page):
             });
         }""")
 
-    for width, height in ((1440, 960), (1280, 720), (1024, 768)):
+    composer = main.locator(".composer")
+    prompt = main.locator("#prompt")
+    expect(main.locator(".suggestions button")).to_have_count(3)
+    for width, height in ((2040, 986), (1440, 960), (1280, 720), (1024, 768)):
         page.set_viewport_size({"width": width, "height": height})
         initial = bounds()
         assert initial[0][0:2] == [0, 0] and initial[0][3] == height
         assert initial[1] == [initial[0][2], 0, width - initial[0][2], height]
+        assert initial[0][2] <= 248 and initial[2][3] == 56
+        expect(side.locator("button.primary")).to_have_css("font-size", "14px")
+        box = composer.bounding_box()
+        assert box["width"] <= 680 and 56 <= box["height"] <= 64, box
+        prompt.fill("第一行\n第二行\n第三行")
+        assert composer.bounding_box()["height"] > box["height"]
+        prompt.fill("")
+        assert composer.bounding_box()["height"] == box["height"]
         for name in ["个人待办", "团队空间", "版本空间", *settings, "新对话"]:
             navigate(name)
             expect(dialog).to_be_hidden()
@@ -52,7 +63,11 @@ def check(page):
                 expect(main.locator("h1")).to_have_text(name)
                 expect(side.locator('[aria-current="page"]')).to_have_text(name)
 
-    page.set_viewport_size({"width": 390, "height": 844})
+    for width in (320, 390):
+        page.set_viewport_size({"width": width, "height": 844})
+        for control in (".attach", "#prompt", ".command", ".scope", ".send"):
+            expect(composer.locator(control)).to_be_in_viewport(ratio=1)
+        assert composer.evaluate("el => el.scrollWidth <= el.clientWidth")
     for name in settings:
         page.get_by_label("展开或收起导航").click()
         expect(side).to_be_visible()
@@ -292,9 +307,11 @@ def check_continuity(page):
     prompt.fill(draft)
     menu = page.locator(".toolbox button").filter(has_text="命令")
     menu.click()
+    expect(menu).to_have_attribute("aria-expanded", "true")
     expect(page.locator("#commands button")).to_have_count(7)
     expect(prompt).to_have_value(draft)
     page.keyboard.press("Escape")
+    expect(menu).to_have_attribute("aria-expanded", "false")
     expect(page.locator("#commands button")).to_have_count(0)
     expect(prompt).to_have_value(draft)
     menu.click()
