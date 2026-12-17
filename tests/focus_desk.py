@@ -103,13 +103,20 @@ def check(page):
     expect(main.locator(".mapTitle .groupSize")).to_have_text("8 项")
     expect(main.locator(".routeSection").first.locator(".routeRow")).to_have_count(6)
     expect(main.locator(".routeRow").filter(has_text="IR-009")).to_contain_text("30/55")
+    total = main.locator(".prerequisites h3 span")
+    expect(total).to_have_text("10")
     expect(main.locator(".prerequisites .routeLink")).to_have_count(5)
     main.locator(".moreGaps summary").click()
     expect(main.locator(".moreGaps .routeLink:visible")).to_have_count(5)
+    expect(total).to_have_text("10")
     main.locator(".prerequisites .routeLink").filter(has_text="TC-017").click()
     expect(main.locator('.mapNode[data-key="cause"]')).to_have_attribute("aria-pressed", "true")
     page.keyboard.press("Escape")
-    page.get_by_label("按团队成员筛选").select_option("7")
+    main.locator(".teamProgress .routeLink").filter(has_text="陆宁").click()
+    member = page.get_by_label("按团队成员筛选")
+    expect(member).to_have_value("7")
+    expect(member).to_be_focused()
+    expect(member).to_be_in_viewport(ratio=1)
     expect(main.locator(".routeSelect .workName small").first).to_contain_text("陆宁")
     main.locator(".workTabs button").filter(has_text="执行中").click()
     expect(main.locator(".noitems")).to_be_visible()
@@ -267,6 +274,101 @@ def check(page):
     assert not errors, errors
 
 
+def check_continuity(page):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(4000)
+    page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri())
+    side = page.locator("#side")
+    modal = page.locator("#modal")
+    prompt = page.locator("#prompt")
+
+    def navigate(name):
+        side.locator("button").filter(has_text=name).first.click()
+        expect(page).to_have_title("行云 Next · " + name)
+
+    expect(prompt).to_be_focused()
+    draft = '核对 <TC-017> & "回归"'
+    prompt.fill(draft)
+    menu = page.locator(".toolbox button").filter(has_text="命令")
+    menu.click()
+    expect(page.locator("#commands button")).to_have_count(7)
+    expect(prompt).to_have_value(draft)
+    page.keyboard.press("Escape")
+    expect(page.locator("#commands button")).to_have_count(0)
+    expect(prompt).to_have_value(draft)
+    menu.click()
+    page.locator("#commands button").filter(has_text="/风险").click()
+    expect(prompt).to_have_value("/风险 " + draft)
+    page.locator("#upload").set_input_files(
+        {"name": "note.txt", "mimeType": "text/plain", "buffer": b"draft"}
+    )
+    expect(page.locator("#attached")).to_contain_text("note.txt")
+    navigate("个人待办")
+    navigate("新对话")
+    expect(prompt).to_be_focused()
+    expect(prompt).to_have_value("/风险 " + draft)
+    expect(page.locator("#attached")).to_contain_text("note.txt")
+
+    examples = side.locator(".examples button")
+    examples.filter(has_text="/待办").click()
+    expect(examples).to_have_count(4)
+    expect(side.get_by_text("最近对话", exact=True)).to_be_visible()
+    expect(page.locator("#attached")).to_be_empty()
+    prompt.fill("\n历史对话的草稿")
+    navigate("新对话")
+    expect(prompt).to_have_value("/风险 " + draft)
+    expect(page.locator("#attached")).to_contain_text("note.txt")
+    side.locator(".navList > button").filter(has_text="/待办").click()
+    expect(prompt).to_have_value("\n历史对话的草稿")
+
+    navigate("个人待办")
+    steps = page.locator(".taskSteps:visible").first
+    steps.get_by_text("查看当前作业", exact=True).click()
+    modal.locator("#handover").fill(draft)
+    modal.locator("button").filter(has_text="执行 B1").first.click()
+    expect(modal.locator("#handover")).to_have_count(0)
+    modal.locator("button").filter(has_text="复核 TC-017").click()
+    expect(modal.locator("#handover")).to_have_value(draft)
+    page.keyboard.press("Escape")
+    search = page.get_by_label("搜索待办或编号")
+    search.fill("IR-cause")
+    expect(page.locator(".personalRow")).to_have_count(1)
+    expect(page.locator(".personalRow")).to_contain_text("TC-017")
+    page.locator(".workTabs button").filter(has_text="我参与的").click()
+    steps.get_by_text("查看团队线路", exact=True).click()
+    navigate("个人待办")
+    expect(search).to_have_value("IR-cause")
+    expect(page.locator(".workTabs .on")).to_contain_text("我参与的")
+    expect(page.locator(".personalRow")).to_have_count(1)
+
+    navigate("新对话")
+    page.get_by_role("button", name="搜索工作区", exact=True).click()
+    modal.locator("#s").fill("IR-cause")
+    for action in ("返回搜索结果", "关闭", "Escape"):
+        modal.locator("#hits button").filter(has_text="查看").click()
+        expect(modal.locator("#caption")).to_contain_text("TC-017")
+        if action == "Escape":
+            page.keyboard.press(action)
+        else:
+            modal.locator("button").filter(has_text=action).click()
+        expect(modal.locator("#s")).to_have_value("IR-cause")
+        expect(modal.locator("#hits")).to_contain_text("TC-017")
+    page.keyboard.press("Escape")
+    expect(modal).to_be_hidden()
+
+    navigate("版本空间")
+    assert page.url.endswith("#/release")
+    page.reload()
+    expect(page.locator(".versionPage")).to_be_visible()
+    navigate("应用中心")
+    page.go_back()
+    expect(page).to_have_title("行云 Next · 版本空间")
+    page.go_forward()
+    expect(page).to_have_title("行云 Next · 应用中心")
+    assert not errors, errors
+
+
 def check_dialogue(page):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -318,8 +420,10 @@ def check_dialogue(page):
 
     send("/跟进 Fur-002 请陈清明天前确认回归范围")
     expect(page.locator("#titleInput")).to_have_count(0)
+    thread_url = page.url
     page.reload()
-    page.locator("#side button").filter(has_text=first).click()
+    expect(page).to_have_url(thread_url)
+    expect(page).to_have_title("行云 Next · 对话")
     finish()
     expect(page.locator("#titleInput")).to_have_value("确认回归范围")
     expect(last).to_contain_text("当前尚未下发")
@@ -333,6 +437,7 @@ if __name__ == "__main__":
         browser = playwright.chromium.launch(channel="chrome", headless=True)
         try:
             check(browser.new_page(viewport={"width": 1440, "height": 960}))
+            check_continuity(browser.new_page(viewport={"width": 1280, "height": 800}))
             check_dialogue(browser.new_page(viewport={"width": 1280, "height": 800}))
         finally:
             browser.close()

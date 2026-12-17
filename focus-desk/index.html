@@ -440,7 +440,8 @@
         border-radius: 13px;
         background: white;
         box-shadow: 0 15px 36px #152e5621;
-        max-height: 320px;
+        max-height: min(320px, 36dvh);
+        z-index: 2;
         overflow: auto;
       }
       #commands:not(:empty) {
@@ -1188,6 +1189,10 @@
         background:linear-gradient(160deg,#ffffffc9,#f1f6ffac); border-right:var(--line-soft);
         scrollbar-width:thin; overscroll-behavior:contain;
       }
+      .desk #side .examples { margin-top:.6em; border-top:var(--line-soft); }
+      .desk #side .examples summary { cursor:pointer; color:#556176; padding:.7em; font-size:.9em; }
+      .desk #side .examples summary:hover { color:var(--blue); }
+      .desk #side .examples button { font-size:.88em; }
       .desk #side .navList { min-height:8em; flex:1; overflow:auto; scrollbar-width:thin; }
       .desk #side .brand {
         font-size:1.34em; gap:.44em; margin:0 0 1.28em; padding:0 .5em; letter-spacing:-.025em;
@@ -1749,7 +1754,7 @@
       .teamTabs button { min-width:6.34em; font-size:.99em; color:#374158; line-height:1.4; padding:.28em .56em; border-radius:.48em; }
       .teamTabs button.on { background:linear-gradient(#fff,#ffffffcc); color:#131c2a; box-shadow:0 .18em .39em #38405a31; }
       .routeTools,.routeTools .workTabs { display:flex; align-items:center; gap:1.1em; flex-wrap:wrap; }
-      .routeTools { margin-bottom:1.9em; }
+      .routeTools { margin-bottom:1.9em; scroll-margin-top:1em; }
       .routeTools .workTabs { gap:.6em; border-left:var(--line-soft); padding-left:1.1em; }
       .routeTools :is(.workTabs button,.select) {
         display:inline-flex; gap:.32em; align-items:center; background:#ffffff45; font-size:.98em;
@@ -2318,7 +2323,7 @@
     <dialog id="modal">
       <div class="head spread">
         <h2 id="caption"></h2>
-        <button onclick="closeModal()">关闭　×</button>
+        <button onclick="dismissModal()">关闭　×</button>
       </div>
       <div id="detail"></div>
     </dialog>
@@ -2577,15 +2582,33 @@
         clearTimeout(timer);
         timer = setTimeout(() => ($("toast").textContent = ""), 3400);
       }
+      let searchReturn = null;
+      function searchPosition() {
+        return $("modal").open && $("s") ? {query: $("s").value, scroll: $("modal").scrollTop} : null;
+      }
       function modal(title, html) {
+        searchReturn ??= searchPosition();
         $("caption").textContent = title;
-        $("detail").innerHTML = html;
+        $("detail").innerHTML = (searchReturn
+          ? btn("‹ 返回搜索结果", "dismissModal()", "blue") : "") + html;
         if (!$("modal").open) $("modal").showModal();
         $("modal").scrollTop = 0;
       }
       function closeModal() {
+        searchReturn = null;
         $("modal").close();
       }
+      function dismissModal() {
+        if (!searchReturn) return closeModal();
+        const {query, scroll} = searchReturn;
+        searchReturn = null;
+        searchPanel(query);
+        $("modal").scrollTop = scroll;
+      }
+      $("modal").addEventListener("cancel", e => {
+        e.preventDefault();
+        dismissModal();
+      });
       function audit(text, id = "") {
         db.events.unshift({
           text,
@@ -2596,6 +2619,24 @@
         });
         save();
       }
+      const chatDrafts = new Map();
+      const chatKey = () => [idx, db.role, sid].join(":");
+      function parkConversation() {
+        if (proposal && sid) db.pins[sid] = proposal;
+        if (draft || files.length) chatDrafts.set(chatKey(), {draft, files});
+        else chatDrafts.delete(chatKey());
+        serial++;
+        reading = false;
+        menuItems = [];
+      }
+      function resumeConversation(id = "") {
+        sid = id;
+        proposal = db.pins[id] || null;
+        const saved = chatDrafts.get(chatKey());
+        draft = saved?.draft ?? "";
+        files = saved?.files ?? [];
+        chatDrafts.delete(chatKey());
+      }
       function changeRole(i) {
         if (i === db.role) return;
         if (!rolesHere().includes(i)) {
@@ -2603,32 +2644,68 @@
           root.role = i;
           return changeSpace(spacesFor(i)[0], true);
         }
-        if (proposal && sid) db.pins[sid] = proposal;
-        sid = "";
+        parkConversation();
         const stay = [1, 2, 3].includes(page) || settingsPages.has(page) ? page : 0;
         resetRoute();
         memberFilter = -1;
         workView = "全部";
         resetPc();
         root.role = db.role = i;
-        proposal = null;
-        draft = "";
-        files = [];
-        serial++;
-        reading = false;
+        resumeConversation();
         db.muted = [];
         save();
         go(stay);
       }
+      const pagePaths = ["chat","inbox","team","release","quality","plan","schedules","connectors","apps"];
+      let restoringRoute = false;
+      function currentRoute() {
+        const suffix = page === 0 && sid ? `/${idx}/${sid}`
+          : page === 1 && tab ? "/" + tab
+          : page === 2 && teamPanel ? "/details" : "";
+        return "#/" + pagePaths[page] + suffix;
+      }
+      function syncRoute() {
+        const hash = currentRoute();
+        if (location.hash === hash) return;
+        // Some browsers restrict History API writes on local files.
+        if (location.protocol === "file:") {
+          if (restoringRoute) location.replace(hash);
+          else location.hash = hash;
+          return;
+        }
+        if (restoringRoute) history.replaceState(null, "", hash);
+        else history.pushState(null, "", hash);
+      }
+      function restoreRoute() {
+        const [path, sub, id] = location.hash.replace(/^#\//, "").split("/");
+        const n = pagePaths.indexOf(path);
+        restoringRoute = true;
+        try {
+          if (n <= 0 || ([4,5].includes(n) && !db.apps.includes(n))) {
+            const existing = n === 0 && sub === String(idx) && historyRows().some(h => h.sid === id);
+            return enter(existing ? id : "");
+          }
+          if (n === 2) {
+            resetRoute();
+            teamPanel = sub === "details" ? 1 : 0;
+          }
+          go(n, n === 1 && progressTabs.includes(+sub) ? +sub : 0);
+        } finally {
+          restoringRoute = false;
+        }
+      }
       function go(n, newTab = 0, q = "") {
-        if (n !== 1) pc.inboxQuery = "";
+        if (n === 1) pc.inboxTab = newTab;
+        menuItems = [];
         closeModal();
         page = n;
         tab = newTab;
         filter = q;
         $("side").classList.remove("visible");
+        syncRoute();
         render();
         $("surface").scrollTop = 0;
+        if (!page && !sid) $("prompt")?.focus({preventScroll:true});
       }
       // Test work and release projections. IR-001 continues to use the delivery receipts.
       const laneNames = ["测试策略", "测试设计", "测试执行"];
@@ -2641,6 +2718,7 @@
         closed: new Map(),
         rows: new Map(),
         inboxQuery: "",
+        inboxTab: 0,
         milestone: 3,
         move: 0,
         zoom: 1,
@@ -2654,6 +2732,7 @@
           closed: new Map(),
           rows: new Map(),
           inboxQuery: "",
+          inboxTab: 0,
           milestone: 3,
           move: 0,
           zoom: 1,
@@ -3019,6 +3098,7 @@
         if (idx !== deliveryIndex || j.done || j.l !== 2 || j.step !== 2) return null;
         return ({ "IR-006": "AS-27006", "IR-009": "AS-27009" })[j.id] || null;
       }
+      const eventTaskId = e => "IR-" + e.key;
       function progressRows() {
         const rows = [];
         if (idx === deliveryIndex) {
@@ -3075,7 +3155,7 @@
         }
         for (const r of rows) {
           r.space = idx;
-          r.info = [r.ref, r.task?.id, r.origin, personLabel(r.owner)].filter(Boolean).join(" · ");
+          r.info = [r.ref, r.event ? eventTaskId(r.event) : r.task?.id, r.origin, personLabel(r.owner)].filter(Boolean).join(" · ");
           r.badge = statusTag(r);
         }
         return rows;
@@ -3144,10 +3224,13 @@
           <div class="taskSteps" id="steps-${key}" ${open ? "" : "hidden"}>${jobFlow(r,source)}${metrics}</div>
         </article>`;
       }
+      function matchesInbox(row, query) {
+        return [row.title, row.info, scopeKey(row.space), row.workflow.steps[row.workflow.cursor].label]
+          .join(" ").toLowerCase().includes(query);
+      }
       function personalView(lists) {
         const query = pc.inboxQuery.trim().toLowerCase();
-        if (query) lists = lists.map(list => list.filter(r =>
-          [r.title, r.info, scopeKey(r.space), r.workflow.steps[r.workflow.cursor].label].join(" ").toLowerCase().includes(query)));
+        if (query) lists = lists.map(list => list.filter(r => matchesInbox(r, query)));
         const controls = progressTabs.map(n =>
           `<button type="button" class="${tab===n?"on":""}" aria-pressed="${tab===n}" onclick="go(1,${n})">${personalFilters[n]} <span>${lists[n].length}</span></button>`
         ).join("");
@@ -3519,7 +3602,7 @@
       function teamTabs(t) {
         const label = t.id===0 ? "计划与质量" : t.id===1 ? "需求交付" : "专项分工";
         return `<div class="tabs teamTabs">${["任务流转",label].map((s,i) =>
-          btn(s,"teamPanel="+i+";tab=0;render()",teamPanel===i?"on":"")).join("")}</div>`;
+          btn(s,"teamPanel="+i+";go(2)",teamPanel===i?"on":"")).join("")}</div>`;
       }
       function showMembers() {
         const t = activeTeam();
@@ -4047,6 +4130,15 @@
             </div>${badge}`, `focusWork('${r.key}')`, "routeSelect")}
           ${pcBtn("详情"+icon("next"),r.action)}</div>`;
       }
+      function filterTeamMember(owner) {
+        routeOwner = routeOwner === owner ? -1 : owner;
+        routeFilter = "all";
+        routeKey = "";
+        render();
+        const controls = document.querySelector(".routeTools");
+        controls.scrollIntoView({block:"start"});
+        controls.querySelector("select").focus({preventScroll:true});
+      }
       function routeBoard(t) {
         const rows = progressRows().filter(r => belongsTo(r,t));
         const scoped = rows.filter(r => routeOwner<0 || r.owner===routeOwner);
@@ -4097,7 +4189,7 @@
         const assigned = t.members.map(i => {
           const jobs = rows.filter(r=>r.owner===i);
           return btn(`<span>${portrait(i)} ${personLabel(i)}</span><small>${jobs.filter(r=>r.state==="done").length}/${jobs.length} 完成</small>`,
-            `routeOwner=${routeOwner===i?-1:i};routeFilter='all';routeKey='';render()`,"routeLink");
+            `filterTeamMember(${i})`,"routeLink");
         }).join("");
         const more = coordination.length>5 ? `<details class="moreGaps"><summary>其余 ${coordination.length-5} 项</summary>${coordination.slice(5).join("")}</details>` : "";
         return `<div class="routeTools">${teamTabs(t)}<div class="tabs workTabs" aria-label="任务状态">${buttons}</div>
@@ -4107,7 +4199,7 @@
             ${focus ? mapPanel(focus, rows, visible.filter(r=>r.event && r.event.unit===focus.event?.unit).length) : ""}
             <div class="routeList">${sections||'<p class="noitems">当前筛选下没有任务</p>'}</div>
             <div class="workRail">
-              ${coordination.length ? `<section class="pblock prerequisites"><h3>待协调的前置事项 <span title="共 ${coordination.length} 项">${Math.min(5,coordination.length)}</span></h3>${coordination.slice(0,5).join("")}</section>${more}` : ""}
+              ${coordination.length ? `<section class="pblock prerequisites"><h3>待协调的前置事项 <span>${coordination.length}</span></h3>${coordination.slice(0,5).join("")}</section>${more}` : ""}
               <section class="pblock teamProgress"><h3>团队成员进展</h3>${assigned}</section>
             </div>
           </div>`;
@@ -4210,9 +4302,10 @@
       function chrome(count = personalWork()[0].length) {
         document.body.classList.toggle("glass",page!==1);
         document.body.classList.toggle("personal",page===1);
-        document.body.dataset.view = ["chat","inbox","team","release","quality","plan","schedules","connectors","apps"][page];
+        document.body.dataset.view = pagePaths[page];
         document.title = "行云 Next · " + (!page && sid ? "对话" : names[page]);
-        const examples = !historyRows().length;
+        const hasHistory = historyRows().length > 0;
+        const showExamples = document.querySelector("#side .examples")?.open ?? !hasHistory;
         const navScroll = document.querySelector("#side .navList")?.scrollTop || 0;
         const nav = (i) =>
           btn(
@@ -4221,16 +4314,19 @@
               (i === 1 && count
                 ? `<span class="navCount">${count}</span>`
                 : ""),
-            (i === 2 ? "resetRoute();" : "") + "go(" + i + ")",
+            i === 1 ? "go(1,pc.inboxTab)" : (i === 2 ? "resetRoute();" : "") + "go(" + i + ")",
             page === i ? "on" : "",
           );
         $("side").innerHTML =
           `<div class="brand row"><svg viewBox="0 0 36 36"><defs><linearGradient id="logo" x2=".9" y2="1"><stop stop-color="#55c7ff"/><stop offset="1" stop-color="#3851ed"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#logo)"/><path d="M10 26a6.7 6.7 0 0 1-.3-13.4 8.9 8.9 0 0 1 17 .7A6.6 6.6 0 0 1 25 26Z" fill="white"/><path fill="url(#logo)" opacity=".6" d="M9 24q6 1 10-6t11-2a6.3 6.3 0 0 1-5 10H10Z"/></svg>行云 <i>Next</i></div>
           ${btn(icon("plus") + "新对话", "enter()", "primary")}
           <div class="navList"><label>工作台</label>${[1,2,3,...db.apps].map(nav).join("")}
-          <label>${examples?"示例对话":"最近对话"}</label>${examples
-            ? [queries[0],"/待办","定时 · 需求交付进展",queries[1]].map(q=>btn(`<span class="clip">${q}</span>`,`enter();quick('${q}')`)).join("")
-            : historyNav()}${btn("全部历史 ›", "historyPanel()", "blue")}</div>
+          ${hasHistory ? `<label>最近对话</label>${historyNav()}` : ""}
+          ${btn("全部历史 ›", "historyPanel()", "blue")}
+          <details class="examples" ${showExamples ? "open" : ""}><summary>示例对话</summary>
+            ${[queries[0],"/待办","定时 · 需求交付进展",queries[1]]
+              .map(q=>btn(`<span class="clip">${esc(q)}</span>`,`runPreset(${JSON.stringify(q)})`)).join("")}
+          </details></div>
           <div class="bottom"><label>个人配置</label>${[...settingsPages.keys()].map(nav).join("")}
           <div class="utilities">${btn(icon("lightbulb") + "工作记忆", "memory()")}${btn(icon("clock") + "操作记录", "records()")}${btn(icon("lock") + "数据与授权", "permissions()")}</div></div>`;
         document.querySelector("#side .navList").scrollTop = navScroll;
@@ -4382,7 +4478,7 @@
  ${w.facts.map(([a, b]) => `<h3>${a}</h3><p>${b}</p>`).join("")}
  ${w.dependencies.length ? "<h3>明确依赖</h3>" + w.dependencies.map((t) => tag(t + " · 等待基线")).join(" ") : ""}
  <div class="line"></div><h3>关联事项</h3>${related(w).map(taskLine).join("")}
- <div class="soft space"><b>建议</b><p>${w.next}</p></div><div class="flex">${btn("发起跟进", `prepare(${i})`, "primary")}${btn("带到对话", `fill('/依据 ${w.ref}')`, "outline")}</div>`,
+ <div class="soft space"><b>建议</b><p>${w.next}</p></div><div class="flex">${btn("发起跟进", `prepare(${i})`, "primary")}${btn("带到对话", `suggest('/依据 ${w.ref}')`, "outline")}</div>`,
         );
       }
       function taskLine(t) {
@@ -4442,6 +4538,8 @@
         );
       }
       function resetAll() {
+        chatDrafts.clear();
+        handovers.clear();
         resetPc();
         root = blank();
         bind(0);
@@ -4455,20 +4553,21 @@
         draft = "";
         go(0);
       }
-      function searchPanel() {
+      function searchPanel(query = "") {
         modal(
           page === 1 ? "搜索我的事项" : "搜索工作区",
           '<input class="search" id="s" placeholder="输入事项编号、关键词、责任人" oninput="doSearch()"><div id="hits"></div>',
         );
+        $("s").value = query;
         doSearch();
-        $("s").focus();
+        $("s").focus({preventScroll:true});
       }
       function doSearch() {
         const q = $("s").value.trim().toLowerCase();
         if (page === 1) {
           const items = new Set(personalWork().flat());
           $("hits").innerHTML = [...items]
-            .filter(t => [t.title, t.info, scopeKey(t.space)].join(" ").toLowerCase().includes(q))
+            .filter(t => matchesInbox(t, q))
             .map(t => btn(`<span class="grow break">${esc(t.title)}<small>${esc(t.info)} · ${scopeKey(t.space)}</small></span>${t.badge}`,
               `useSource(${t.space});${t.action}`, "ev wide"))
             .join("") || "没有匹配事项";
@@ -4508,7 +4607,14 @@
         "/跟进 SR-026 请林澈明天前归档重试验证结果",
       ];
       function prepare(i) {
-        fill(samples[i]);
+        suggest(samples[i]);
+      }
+      function suggest(text) {
+        if (!draft) return fill(text);
+        if (page) go(0);
+        closeModal();
+        $("prompt")?.focus();
+        notify("已保留原草稿，请先发送或清空后再填入建议");
       }
       function fill(s) {
         if (proposal && pending()) return notify("当前对话正在生成回复");
@@ -4527,6 +4633,19 @@
         $("prompt").focus();
         $("commands").innerHTML = "";
         $("prompt").scrollIntoView({ block: "center" });
+      }
+      function hideCommands() {
+        menuItems = [];
+        showMenu();
+        $("prompt")?.focus({preventScroll:true});
+      }
+      function openCommands() {
+        const input = $("prompt");
+        if (!input) return;
+        input.focus();
+        menuIndex = 0;
+        menuItems = commandDefs;
+        showMenu();
       }
       function commands() {
         const q = draft.trimStart();
@@ -4550,7 +4669,14 @@
       }
       function choose(k) {
         const c = menuItems[k][0];
+        // Replace only an unfinished slash token. Keep prose and command arguments intact.
+        const token = draft.match(/^\s*(\/\S*)/);
+        const text = token && commandDefs.some(([name]) => name.startsWith(token[1]))
+          ? draft.slice(token[0].length).trimStart() : draft;
+        if (text && c.length + 1 + text.length > $("prompt").maxLength)
+          return notify("内容过长，请缩短后再添加命令");
         menuItems = [];
+        if (text) return fill(c + " " + text);
         fill(
           c === "/跟进"
             ? samples[0]
@@ -4561,9 +4687,9 @@
       }
       function keyDown(e) {
         if (e.isComposing) return;
-        if (e.key === "Escape") {
-          menuItems = [];
-          showMenu();
+        if (e.key === "Escape" && menuItems.length) {
+          e.preventDefault();
+          hideCommands();
         }
         if (menuItems.length && ["ArrowDown", "ArrowUp"].includes(e.key)) {
           e.preventDefault();
@@ -4571,6 +4697,7 @@
             (menuIndex + (e.key === "ArrowUp" ? -1 : 1) + menuItems.length) %
             menuItems.length;
           showMenu();
+          $("commands").querySelector(".on")?.scrollIntoView({block:"nearest"});
         }
         if (e.key === "Enter" && !e.shiftKey) {
           e.preventDefault();
@@ -4581,8 +4708,8 @@
       }
       function composer() {
         return `<div class="composer"><div class="inner"><div class="files flex" id="attached">${filePills()}</div>
-<textarea id="prompt" rows="2" maxlength="650" onkeydown="keyDown(event)" oninput="draft=this.value;commands()" placeholder="问问白小泽，或输入 / 快速查待办、看风险、发起跟进…">${esc(draft)}</textarea>
-<div class="toolbox row">${btn(icon("paper") + "附件", "$('upload').click()")}<input hidden type="file" id="upload" multiple accept=".txt,.md,.csv,.png,.jpg,.jpeg,.pdf" onchange="attach(this)">${btn("/　命令", "fill('/');commands()")}${btn(icon("lock") + "本团队 · " + version(), "permissions()", "dim")}<span class="push dim desktop">Enter 发送</span><button class="send" aria-label="发送" ${pending()?"disabled":""} onclick="send()">${icon("up")}</button></div></div><div id="commands"></div></div>
+<textarea id="prompt" rows="2" maxlength="650" onkeydown="keyDown(event)" oninput="draft=this.value;commands()" placeholder="问问白小泽，或输入 / 快速查待办、看风险、发起跟进…">\n${esc(draft)}</textarea>
+<div class="toolbox row">${btn(icon("paper") + "附件", "$('upload').click()")}<input hidden type="file" id="upload" multiple accept=".txt,.md,.csv,.png,.jpg,.jpeg,.pdf" onchange="attach(this)">${btn("/　命令", "openCommands()")}${btn(icon("lock") + "本团队 · " + version(), "permissions()", "dim")}<span class="push dim desktop">Enter 发送</span><button class="send" aria-label="发送" ${pending()?"disabled":""} onclick="send()">${icon("up")}</button></div></div><div id="commands"></div></div>
 `;
       }
       function filePills() {
@@ -5096,7 +5223,7 @@
             flow
               .filter((e) => can(e) || has(e.key))
               .map((e) => ({
-                id: "IR-" + e.key,
+                id: eventTaskId(e),
                 ref: units[Math.max(0, e.unit)].id,
                 title: e.name,
                 type: e.origin,
@@ -5138,12 +5265,19 @@
           `<p>不同起点独立保存本机推演记录。切换不会覆盖其他时点。</p>${scenes.map((label, p) => btn(`<b>0${p + 1}　${label}</b><span class="push dim">${db.scene === p ? "当前" : db.paths[p] ? "继续" : "打开"} ›</span>`, `selectScene(${p})`, "wide space outline")).join("")}${btn("还原当前时点的模拟回执", "resetSceneAsk()", "dim")}`,
         );
       }
+      function resetScene() {
+        for (const e of flow) handovers.delete([idx, e.owner, db.scene, e.key].join(":"));
+        db.paths[db.scene] = initialState(db.scene);
+        refreshProjection();
+        save();
+        openDelivery();
+      }
       function resetSceneAsk() {
         modal(
           "还原当前时点",
           btn(
             "确认还原",
-            "db.paths[db.scene]=initialState(db.scene);refreshProjection();save();openDelivery()",
+            "resetScene()",
             "outline",
           ),
         );
@@ -5181,6 +5315,8 @@
         }
         return "";
       }
+      const handovers = new Map();
+      const handoverKey = k => [idx, db.role, db.scene, k].join(":");
       function inspectEvent(k) {
         const e = byKey(k),
           record = session().rows[k],
@@ -5192,7 +5328,7 @@
           : !can(e)
             ? `<p class="hold">尚缺 ${missing(e).length} 项前置结果，不能继续。</p>`
             : own
-              ? `<div class="soft space"><label class="field">补充交接信息（可选）<textarea id="handover" rows="2" maxlength="300"></textarea></label><p class="dim">本机模拟来自${e.origin}的回执。正式操作仍由该平台完成。</p>${btn("模拟收到回执", `applyEvent('${k}')`, "primary")}</div>`
+              ? `<div class="soft space"><label class="field">补充交接信息（可选）<textarea id="handover" rows="2" maxlength="300" oninput="handovers.set(handoverKey('${k}'),this.value)">\n${esc(handovers.get(handoverKey(k)))}</textarea></label><p class="dim">本机模拟来自${e.origin}的回执。正式操作仍由该平台完成。</p>${btn("模拟收到回执", `applyEvent('${k}')`, "primary")}</div>`
               : btn(
                   "切换为" + roles[e.owner] + "查看",
                   `changeRole(${e.owner});inspectEvent('${k}')`,
@@ -5216,6 +5352,7 @@
           note: $("handover")?.value.trim() || "",
           time: stamp(),
         };
+        handovers.delete(handoverKey(k));
         session().trail.unshift(k);
         refreshProjection();
         if (page === 2 && !teamPanel) {
@@ -5834,25 +5971,21 @@
       }
       function useSource(i) {
         if (i === idx) return;
+        const position = searchPosition();
         changeSpace(i, true, tab);
+        searchReturn = position;
       }
       function changeSpace(i, personal = false, nextTab = 0) {
         if (i === idx) return;
         if (page === 2 && !rolesHere(i).includes(root.role)) return;
-        if (proposal && sid) db.pins[sid] = proposal;
-        proposal = null;
-        sid = "";
-        files = [];
-        draft = "";
-        serial++;
-        reading = false;
-        menuItems = [];
+        parkConversation();
         if (!personal || root.role !== db.role) resetPc();
         resetRoute();
         memberFilter = -1;
         workView = "全部";
         root.index = i;
         bind(i);
+        resumeConversation();
         root.role = db.role;
         save();
         go([4, 5].includes(page) ? 0 : page, nextTab);
@@ -6381,6 +6514,7 @@
       function start(q) {
         if (!sid) {
           sid = "s" + ++db.n;
+          syncRoute();
           db.history.unshift({
             sid,
             q,
@@ -6391,17 +6525,22 @@
         }
       }
       function enter(id = "") {
-        if (proposal && sid) db.pins[sid] = proposal;
-        sid = id;
-        proposal = db.pins[id] || null;
-        draft = "";
-        files = [];
-        reading = false;
-        serial++;
-        menuItems = [];
+        parkConversation();
+        resumeConversation(id);
         save();
         go(0);
         if (id) $("surface").scrollTop = $("surface").scrollHeight;
+      }
+      // Running a preset starts a separate conversation, without sending an existing draft.
+      function runPreset(q) {
+        parkConversation();
+        sid = "";
+        proposal = null;
+        draft = q;
+        files = [];
+        start(q);
+        go(0);
+        send();
       }
       function historyNav() {
         return historyRows()
@@ -6508,10 +6647,7 @@
         );
       }
       function launch(k) {
-        closeModal();
-        if (page || sid) enter();
-        draft = queries[k];
-        send();
+        runPreset(queries[k]);
       }
       function applications() {
         const list = mineTpl();
@@ -6523,7 +6659,7 @@
         settingsView("运行常用工作流，管理个人模板和本机共享的应用。",
           `<div class="spread"><h2>常用工作流</h2>${btn(icon("lightbulb") + "工作建议", "workAdvice()", "blue")}</div>
           <div class="appGrid">${workflows}
-            ${appBtn("团队周报", "自动汇总本周进展", "calendar", "enter();quick('/周报')")}
+            ${appBtn("团队周报", "自动汇总本周进展", "calendar", "runPreset('/周报')")}
             ${appBtn("发起跟进", "跨团队协同与催办", "messages", "enter();prepare(0)")}
           </div>
           <h2 class="space">个人应用</h2><div class="tile">${templates(true)}</div>
@@ -6584,7 +6720,7 @@
         if (!sid) {
           const fav = favorite();
           $("main").innerHTML = `<div class="welcome"><span class="spark"><svg class="stars" viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="starFill" x2=".9" y2=".55"><stop stop-color="#52a3ff"/><stop offset=".55" stop-color="#577ce8"/><stop offset="1" stop-color="#a066f5"/></linearGradient></defs><g fill="url(#starFill)"><path id="star" d="M23 12Q25 9 27 13C30 25 31 26 42 29Q47 31 42 33C31 36 30 36 27 48Q25 54 23 48C20 36 19 36 8 33Q3 31 8 29C19 26 20 25 23 12Z"/><use href="#star" transform="translate(30 -4) scale(.46)"/><use href="#star" transform="translate(-1 5) scale(.35)"/></g></svg></span><h1>${people[db.role]}，想先处理什么？</h1></div>
- ${composer()}<div class="flex space suggestions">${btn(icon("diagonal") + esc(fav ? fav.text + " · " + queries[fav.k] : "帮我查看当前需求交付进展"), `fill(queries[${fav?.k ?? 0}])`, "ghost")}${idx === 4 ? btn("Fur-002 为什么还不能验收？", "quick('Fur-002 为什么还不能验收？')", "outline") : btn("帮我查看测试进展", "fill(queries[2])", "outline")}${idx === 4 ? btn("B1 到 B2 有哪些变化？", "quick('B1 到 B2 有哪些变化？')", "outline") : btn("查看流水线执行情况", "fill(queries[3])", "outline")}</div>
+ ${composer()}<div class="flex space suggestions">${btn(icon("diagonal") + esc(fav ? fav.text + " · " + queries[fav.k] : "帮我查看当前需求交付进展"), `suggest(queries[${fav?.k ?? 0}])`, "ghost")}${idx === 4 ? btn("Fur-002 为什么还不能验收？", "quick('Fur-002 为什么还不能验收？')", "outline") : btn("帮我查看测试进展", "suggest(queries[2])", "outline")}${idx === 4 ? btn("B1 到 B2 有哪些变化？", "quick('B1 到 B2 有哪些变化？')", "outline") : btn("查看流水线执行情况", "suggest(queries[3])", "outline")}</div>
           `;
           return;
         }
@@ -7002,11 +7138,7 @@
       }
       function quick(s) {
         if (pending()) return notify("当前对话正在生成回复");
-        if (proposal) return fill(s);
-        if (files.length || draft) {
-          fill(s);
-          return;
-        }
+        if (proposal || draft || files.length) return suggest(s);
         draft = s;
         send();
       }
@@ -7602,6 +7734,7 @@
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           $("side").classList.remove("visible");
+          if (menuItems.length && $("commands") && !$("modal").open) hideCommands();
           hideWorkflow();
         }
         if (
@@ -7612,8 +7745,7 @@
           !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
         ) {
           e.preventDefault();
-          fill("/");
-          commands();
+          openCommands();
         }
       });
       tick();
@@ -7621,7 +7753,10 @@
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) tick();
       });
-      render();
+      window.addEventListener("popstate", () => {
+        if (location.hash !== currentRoute()) restoreRoute();
+      });
+      restoreRoute();
       for (const [space, records] of Object.entries(root.spaces)) {
         for (const m of [...(records.thread || []), ...Object.values(records.pins || {})]) {
           if (m.playAt) animateReply(m,+space);
