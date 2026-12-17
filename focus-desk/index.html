@@ -1469,12 +1469,117 @@
           min-width: 650px;
         }
       }
-    .teamStrip{margin:0 0 20px;border-bottom:1px solid #dce4f1;padding-bottom:12px;gap:10px;flex-wrap:wrap}
-.teamStrip .tabs{flex-wrap:wrap;min-width:0}.teamStrip button{overflow-wrap:anywhere;white-space:normal}
-.groupGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:12px 0}
-.groupGrid label{padding:10px;background:#f4f7fc;border-radius:8px;cursor:pointer;font-size:14px}
-.groupGrid input{width:auto;height:auto;accent-color:#315cf5}
-</style>
+      .teamSub {
+        margin: -1px 0 7px 20px;
+        border-left: 1px solid #e1e6f1;
+        padding-left: 8px;
+      }
+      aside .teamSub button {
+        padding: 6px 9px;
+        margin-bottom: 2px;
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      .pickedTeam {
+        color: #234fcb;
+        background: #f0f5ff;
+        font-weight: 600;
+      }
+      .teamHead {
+        border-bottom: 1px solid #dee5f0;
+        padding-bottom: 10px;
+        margin-bottom: 12px;
+      }
+      .teamHead .row {
+        min-width: 0;
+      }
+      .teamHead select {
+        font:
+          600 20px/1.65 "Microsoft YaHei",
+          "Noto Sans CJK SC",
+          sans-serif;
+        border: none;
+        padding: 2px 7px;
+        background: transparent;
+        max-width: 280px;
+        color: #192742;
+        cursor: pointer;
+      }
+      .teamHead option {
+        font-size: 14px;
+      }
+      .teamLine {
+        margin-top: 6px;
+      }
+      .teamNote {
+        overflow-wrap: anywhere;
+        max-width: 500px;
+      }
+      .teamCustom .metrics {
+        margin: 13px 0;
+      }
+      .teamCustom .roster button {
+        background: white;
+      }
+      .teamCustom td:first-child {
+        white-space: normal;
+        max-width: 330px;
+      }
+      .choices {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .choices label {
+        border: 1px solid #e2e9f4;
+        padding: 10px 8px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      .choices label:has(:checked) {
+        background: #f0f5ff;
+        border-color: #b7ccfc;
+      }
+      input[type="checkbox"] {
+        accent-color: #3062ea;
+      }
+      .choices input {
+        vertical-align: middle;
+        margin-right: 7px;
+      }
+      .choices b {
+        margin-right: 6px;
+      }
+      #teamErr {
+        color: #b43a29;
+      }
+      #teamForm .field {
+        font-size: 14px;
+      }
+      .teamCustom small,
+      .teamHead small {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 800px) {
+        .teamHead select {
+          max-width: 220px;
+          font-size: 17px;
+        }
+        .choices {
+          grid-template-columns: 1fr;
+        }
+        .teamHead .flex {
+          flex-wrap: wrap;
+        }
+        .teamHead .spread {
+          gap: 8px;
+        }
+        .teamLine .slash {
+          display: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <aside id="side"></aside>
@@ -1526,12 +1631,12 @@
       const names = [
           "今日",
           "个人待办",
-          "研发团队",
           "团队空间",
+          "版本空间",
           "质量分析",
           "专项工作",
         ],
-        symbols = ["today", "me", "team", "team", "quality", "plan"];
+        symbols = ["today", "me", "team", "version", "quality", "plan"];
       const roles = [
         "PL",
         "SE",
@@ -1746,7 +1851,9 @@
         if (i === db.role || !rolesHere().includes(i)) return;
         if (proposal && sid) db.pins[sid] = proposal;
         sid = "";
-        const stay = page === 1 || page === 3 ? page : 0;
+        const stay = [1, 2, 3].includes(page) ? page : 0;
+        memberFilter = -1;
+        workView = "全部";
         resetPc();
         root.role = db.role = i;
         expanded = false;
@@ -1759,8 +1866,7 @@
         save();
         go(stay);
       }
-      function go(n, newTab = 0, q = "", group=-1) {
-        activeGroup=group;
+      function go(n, newTab = 0, q = "") {
         closeModal();
         page = n;
         tab = newTab;
@@ -2012,7 +2118,7 @@
         render();
         modal(
           "处理回执",
-          `<div class="donebar"><b>${j.title} · ${j.done ? "已完成" : "已推进至" + laneStep(j)}</b><p>${esc(note)}</p></div><p>测试团队的阶段和指标已更新。</p><div class="flex">${j.done ? btn("我已处理", "go(1,2)", "primary") : btn("继续处理", `openJob('${id}')`, "primary")}${btn("查看测试团队", `locate('${id}')`, "outline")}</div>`,
+          `<div class="donebar"><b>${j.title} · ${j.done ? "已完成" : "已推进至" + laneStep(j)}</b><p>${esc(note)}</p></div><p>测试团队的需求阶段和指标已更新。</p><div class="flex">${j.done ? btn("我已处理", "go(1,2)", "primary") : btn("继续处理", `openJob('${id}')`, "primary")}${btn("查看测试团队", `locate('${id}')`, "outline")}</div>`,
         );
       }
       function jobFlow(j) {
@@ -2105,7 +2211,7 @@
                 (links.map(eventButton).join("") || "暂无等待项") +
                 "</div>"
               : (existing.length
-                  ? `<section class="pblock"><div class="spread blockhead">${btn((pc.closed.has(3) !== isTest() ? "▸ " : "▾ ") + "IR-001 · 交付协作　" + existing.length, "collapse(3)", "blockTitle")}${pcBtn("交付全景 ›", "go(2)")}</div>${pc.closed.has(3) !== isTest() ? "" : '<div class="px">' + existing.map((t) => eventButton(byKey(t.event))).join("") + "</div>"}</section>`
+                  ? `<section class="pblock"><div class="spread blockhead">${btn((pc.closed.has(3) !== isTest() ? "▸ " : "▾ ") + "IR-001 · 交付协作　" + existing.length, "collapse(3)", "blockTitle")}${pcBtn("交付全景 ›", "openDelivery()")}</div>${pc.closed.has(3) !== isTest() ? "" : '<div class="px">' + existing.map((t) => eventButton(byKey(t.event))).join("") + "</div>"}</section>`
                   : "") +
                 (isTest()
                   ? laneNames
@@ -2437,14 +2543,14 @@
       function locate(id) {
         pc.q = id;
         pc.stage = "全部阶段";
-        go(3);
+        openTeam(0);
         $("qualityRows").scrollIntoView({ block: "center" });
       }
       function reqDetail(id) {
         if (id === "IR-001") {
           modal(
             "IR-001 · 商用功能增强",
-            `<p>${overview()}</p><div class="soft">已验证功能单元 ${count(["b11", "b12", "b23"])} / 3，按最新验证结果通过 ${count(["b11", "reg", "b23"])} 项。测试点及完整用例总数尚未回传。</div>${batchTable()}${btn("交付全景", "go(2)", "blue")}${btn("缺陷追溯", "defects()", "blue")}`,
+            `<p>${overview()}</p><div class="soft">已验证功能单元 ${count(["b11", "b12", "b23"])} / 3，按最新验证结果通过 ${count(["b11", "reg", "b23"])} 项。测试点及完整用例总数尚未回传。</div>${batchTable()}${btn("交付全景", "openDelivery()", "blue")}${btn("缺陷追溯", "defects()", "blue")}`,
           );
           return;
         }
@@ -2459,7 +2565,7 @@
           )}
  ${j.l === 2 ? `<div class="soft space">执行 ${ratio(j.tests[0], j.tests[1])}　通过 ${ratio(j.tests[6], j.tests[0])}<br>失败分析 ${ratio(j.tests[2], j.tests[3])}　回归 ${ratio(j.tests[4], j.tests[5])}</div>` : ""}
  ${j.trail.map((v) => '<p class="break">' + esc(v.note) + "</p>").join("")}
- <div class="flex space">${btn("查看作业", `openJob('${id}')`, "primary")}${btn("版本中定位", `locate('${id}')`, "blue")}</div>`,
+ <div class="flex space">${btn("查看作业", `openJob('${id}')`, "primary")}${btn("团队中定位", `locate('${id}')`, "blue")}</div>`,
         );
       }
       function showMetrics() {
@@ -2491,14 +2597,13 @@
         render();
         notify("版本需求已同步 · " + metricsRows().length + " 项");
       }
-      function versionV8() {
+      function testingSpace() {
         const stages = [
           ...new Set(["全部阶段", ...metricsRows().map((r) => r[2])]),
         ];
         if (!stages.includes(pc.stage)) pc.stage = "全部阶段";
         $("main").innerHTML =
-          `<div class="spread"><h2>测试团队　${tag(scopeKey(idx))}</h2><div>${idx === 4 ? btn("IR-001 交付全景", "go(2)", "blue") : ""}${btn("生成看板", "launch(1)", "outline")}</div></div>
- <section class="pblock"><div class="spread blockhead"><h3>版本计划　<small>${catalog[idx][2]}</small></h3><div class="flex">${btn("＋ 添加活动 / 节点", "addPlan(true)", "blue")}${btn("变更记录", "plLog()")}</div></div>${timeline()}
+          `<section class="pblock"><div class="spread blockhead"><h3>版本计划　<small>${catalog[idx][2]}</small></h3><div class="flex">${btn("＋ 添加活动 / 节点", "addPlan(true)", "blue")}${btn("变更记录", "plLog()")}</div></div>${timeline()}
  <div class="spread blockhead border"><select class="select" aria-label="计划视图" onchange="pc.kind=+this.value;render()">${["测试计划", "未结束计划", "计划草稿"].map((n, i) => `<option value="${i}" ${i === pc.kind ? "selected" : ""}>${n}</option>`).join("")}</select>
  <div class="flex">${btn("导出", "planCSV(false)")}${btn("导入", "$('planInput').click()")}<input id="planInput" hidden type="file" accept=".csv" onchange="importPlan(this)">${btn("下载模板", "planCSV(true)")}${btn("＋ 创建测试计划", "addPlan()", "ghost")}</div></div>${planChart()}</section>
  <section class="pblock"><div class="spread blockhead"><h3>版本需求　<span id="qualityCount"></span></h3>
@@ -2507,7 +2612,7 @@
  <select class="select" aria-label="当前阶段" onchange="pc.stage=this.value;showMetrics()">${stages.map((n) => `<option ${n === pc.stage ? "selected" : ""}>${n}</option>`).join("")}</select>
  ${btn("同步版本需求", "syncQuality()", "primary")}</div></div>
  <div id="qualityRows"></div><div class="spread subtle"><small>— 暂无有效数据　·　通过率按已执行用例计算</small>${btn("指标口径", "metricHelp()", "blue")}</div></section>
- ${idx === 4 ? '<div class="spread space"><h3>IR-001 · 批次与验收</h3>' + btn("查看验收与回填", "go(2)", "blue") + "</div>" + batchTable() + traceTable() : ""}`;
+ ${idx === 4 ? '<div class="spread space"><h3>IR-001 · 批次与验收</h3>' + btn("查看验收与回填", "openDelivery()", "blue") + "</div>" + batchTable() + traceTable() : ""}`;
         showMetrics();
       }
       function metricHelp() {
@@ -2515,6 +2620,339 @@
           "版本指标口径",
           "<p>策略闭环率来自设计与执行策略的完成记录。单条策略未完成时显示进行中。</p><p>用例执行率 = 已执行数 / 计划用例数。用例通过率 = 通过数 / 已执行数。</p><p>缺陷闭环率 = 已关闭缺陷 / 已登记缺陷。回归验证完成与缺陷关闭分别统计。</p><p>没有有效分母时显示 —，不推算为 0% 或 100%。</p>",
         );
+      }
+
+      // A team is a saved member and work filter in the selected product/version.
+      function teamList() {
+        const list = (db.customTeams ??= []);
+        for (const [i, t] of list.entries()) {
+          t.id ??= 2 + i;
+          t.owner ??= t.members[0];
+          t.summary ??= "";
+          t.refs ??= work.map((w) => w.ref);
+        }
+        return list;
+      }
+      function builtins() {
+        const isIR = idx === 4;
+        return [
+          {
+            id: 0,
+            name: "测试团队",
+            members: isIR ? [6, 7, 9] : [0, 3],
+            owner: isIR ? 6 : 3,
+            summary: "版本计划、测试排期与需求质量",
+          },
+          {
+            id: 1,
+            name: "研发团队",
+            members: rolesHere(),
+            owner: isIR ? 5 : 0,
+            summary: "跨角色交付全景与协作依赖",
+          },
+        ];
+      }
+      const listTeams = () => [...builtins(), ...teamList()];
+      const activeTeam = () =>
+        listTeams().find((t) => t.id === db.teamId) || builtins()[0];
+      let memberFilter = -1,
+        workView = "全部";
+      function openTeam(id = 0, query = "") {
+        if (!listTeams().some((t) => t.id === id)) id = 0;
+        memberFilter = -1;
+        workView = "全部";
+        db.teamId = id;
+        save();
+        go(2, 0, query);
+      }
+      function openDelivery() {
+        openTeam(1);
+      }
+      function teamSubnav() {
+        if (page !== 2) return "";
+        return (
+          '<div class="teamSub">' +
+          listTeams()
+            .map((t) =>
+              btn(
+                '<span class="clip">' + esc(t.name) + "</span>",
+                `openTeam(${t.id})`,
+                activeTeam().id === t.id ? "pickedTeam" : "",
+              ),
+            )
+            .join("") +
+          btn("＋ 新建团队", "teamEditor()", "blue") +
+          "</div>"
+        );
+      }
+      function teamHeader(t) {
+        return `<section class="teamHead">
+ <div class="spread"><div class="row"><span class="sym">${icon(t.id === 0 ? "quality" : "team")}</span>
+ <select aria-label="切换团队" id="teamChoice" onchange="openTeam(+this.value)">${listTeams()
+   .map(
+     (a) =>
+       `<option value="${a.id}" ${a.id === t.id ? "selected" : ""}>${esc(a.name)}</option>`,
+   )
+   .join("")}</select>
+ <span class="desktop dim">${scopeKey(idx)}</span></div>
+ <div class="flex">${t.id === 0 ? btn("生成看板", "launch(1)", "outline") : ""}${t.id >= 2 ? btn("编辑团队", "teamEditor(true)", "outline") : ""}${btn("＋ 新建团队", "teamEditor()", "primary")}</div></div>
+ <div class="spread teamLine"><div class="flex">${btn(icon("team") + t.members.length + " 位成员", "showMembers()", "tiny blue")}<small>负责人　${people[t.owner]}</small><span class="slash">/</span><small class="teamNote">${esc(t.summary || "自定义团队")}</small></div>${t.id === 0 && idx === 4 ? btn("IR-001 交付全景 ›", "openDelivery()", "tiny blue") : ""}</div>
+ </section>`;
+      }
+      function showMembers() {
+        const t = activeTeam();
+        const tasks = t.id >= 2 ? scopedTasks(t) : all();
+        const byMember = (i) => tasks.filter((r) => r.owner === i);
+        const counts = (i) =>
+          [0, 1, 2].map(
+            (st) => byMember(i).filter((r) => r.state === st).length,
+          );
+        if (t.id >= 2) {
+          modal(
+            t.name + " · 成员分工",
+            table(
+              ["成员", "角色", "待处理", "进行中", "已完成", ""],
+              t.members.map((i) => [
+                people[i] + (i === t.owner ? " · 负责人" : ""),
+                roles[i],
+                ...counts(i),
+                btn(
+                  "查看分工",
+                  `memberFilter=${i};workView="全部";closeModal();render()`,
+                  "blue",
+                ),
+              ]),
+            ) +
+              '<div class="flex space">' +
+              btn("编辑团队", "teamEditor(true)", "outline") +
+              "</div>",
+          );
+          return;
+        }
+        modal(
+          t.name + " · 成员",
+          t.members
+            .map(
+              (i) =>
+                `<div class="topic row"><span class="avatar">${people[i][0]}</span><b>${people[i]}</b>${tag(roles[i])}${t.owner === i ? tag("团队负责人", "ok") : ""}</div>`,
+            )
+            .join(""),
+        );
+      }
+      function teamEditor(edit = false) {
+        const t = edit
+          ? activeTeam()
+          : {
+              name: "",
+              members: [db.role],
+              owner: db.role,
+              summary: "",
+              refs: work.map((w) => w.ref),
+            };
+        if (edit && t.id < 2) return;
+        const memberChoices = rolesHere()
+          .map(
+            (i) =>
+              `<label><input type="checkbox" value="${i}" name="members" ${t.members.includes(i) ? "checked" : ""} onchange="leaders()"><b>${people[i]}</b> <small>${roles[i]}</small></label>`,
+          )
+          .join("");
+        modal(
+          edit ? "编辑团队" : "新建团队",
+          `<form id="teamForm" class="stack" oninput="$('teamErr').textContent=''" onsubmit="saveTeam(event,${edit ? t.id : -1})">
+ <div class="soft"><b>${scopeKey(idx)}</b><div class="dim">团队只在当前产品版本下可见。选取成员不会修改平台权限。</div></div>
+ <label class="field">团队名称<input id="teamName" required maxlength="28" value="${esc(t.name)}" placeholder="例如：性能攻关组"></label>
+ <label class="field">团队目标（选填）<input id="teamSummary" maxlength="80" value="${esc(t.summary)}" placeholder="例如：在 B2 关闭遗留性能问题"></label>
+ <div class="spread"><b>选择成员</b>${btn("全选", "allMembers()", "tiny blue")}</div><div class="choices">${memberChoices}</div>
+ <label class="field">团队负责人<select required id="teamOwner"></select></label>
+ <b>关注范围</b><div class="choices">${work.map((w) => `<label><input name="refs" type="checkbox" value="${w.ref}" ${t.refs.includes(w.ref) ? "checked" : ""}>${w.ref} · ${esc(w.name)}</label>`).join("")}</div>
+ <div id="teamErr" role="alert"></div><div class="flex"><button class="primary">${edit ? "保存修改" : "创建并进入团队"}</button>${btn("取消", "closeModal()", "outline")}</div>
+ </form>`,
+        );
+        leaders();
+        $("teamOwner").value = t.owner;
+        $("teamName").focus();
+      }
+      function pickedValues(name) {
+        return [
+          ...$("teamForm").querySelectorAll(
+            'input[name="' + name + '"]:checked',
+          ),
+        ].map((x) => x.value);
+      }
+      function allMembers() {
+        for (const el of $("teamForm").querySelectorAll("[name=members]"))
+          el.checked = true;
+        leaders();
+      }
+      function leaders() {
+        const old = $("teamOwner").value,
+          options = pickedValues("members");
+        $("teamOwner").innerHTML = options
+          .map(
+            (i) =>
+              `<option value="${i}" ${old === i ? "selected" : ""}>${people[i]} · ${roles[i]}</option>`,
+          )
+          .join("");
+      }
+      function saveTeam(e, id) {
+        e.preventDefault();
+        const name = $("teamName").value.trim(),
+          summary = $("teamSummary").value.trim(),
+          members = pickedValues("members").map(Number),
+          refs = pickedValues("refs"),
+          owner = +$("teamOwner").value;
+        const bad = (s) => ($("teamErr").textContent = s);
+        if (!name) return bad("请填写团队名称");
+        if (
+          listTeams().some(
+            (t) =>
+              t.id !== id &&
+              t.name.toLocaleLowerCase() === name.toLocaleLowerCase(),
+          )
+        )
+          return bad("当前版本已存在同名团队");
+        if (!members.length || !members.includes(owner))
+          return bad("请至少选择一位成员并指定负责人");
+        if (!refs.length) return bad("请至少选择一项关注范围");
+        const entry = {
+          id: id < 0 ? 2 + teamList().length : id,
+          name,
+          summary,
+          members,
+          refs,
+          owner,
+        };
+        if (
+          id >= 2 &&
+          openTasks().some(
+            (t) =>
+              t.teamId === id &&
+              (!members.includes(t.owner) || !refs.includes(t.ref)),
+          )
+        )
+          return bad(
+            "移除的成员或需求仍有未完成的团队跟进，请先处理相关事项。",
+          );
+        if (id < 0) teamList().push(entry);
+        else
+          Object.assign(
+            teamList().find((t) => t.id === id),
+            entry,
+          );
+        audit((id < 0 ? "创建团队 · " : "修改团队 · ") + name);
+        openTeam(entry.id);
+        notify(
+          durable
+            ? (id < 0 ? "已创建 · " : "已更新 · ") + name
+            : "浏览器存储不可用，团队仅在本次会话有效",
+        );
+      }
+      function scopedTasks(team) {
+        return all().filter((t) => {
+          if (t.teamId != null) return t.teamId === team.id;
+          if (!team.members.includes(t.owner)) return false;
+          if (t.event && byKey(t.event).unit < 0) return true;
+          return team.refs.includes(t.ref);
+        });
+      }
+      function customSpace(t) {
+        const rows = scopedTasks(t);
+        const group = rows.filter(
+          (r) =>
+            (memberFilter === -1 || r.owner === memberFilter) &&
+            (workView === "全部" ||
+              (workView === "已完成" ? r.state === 2 : r.state < 2)),
+        );
+        const late = rows.filter((r) => r.due < day && r.state < 2);
+        return `<div class="teamCustom">${metrics([
+          ["成员", t.members.length],
+          ["待处理", rows.filter((x) => x.state === 0).length],
+          ["进行中", rows.filter((x) => x.state === 1).length],
+          ["已完成", rows.filter((x) => x.state === 2).length],
+        ])}
+ <div class="spread space"><h3>关注范围</h3>${btn("＋ 新建团队跟进", "createInTeam()", "ghost")}</div>
+ <div class="roster">${t.refs
+   .map((ref) => {
+     const w = find(ref);
+     return btn(
+       `<div class="spread"><b>${w.ref}</b>${tag(w.gate)}</div><span>${w.name}</span><small>${rows.filter((a) => a.ref === w.ref && a.state < 2).length} 项待跟进　›</small>`,
+       `evidence(${work.indexOf(w)})`,
+     );
+   })
+   .join("")}</div>
+ <section class="pblock"><div class="spread blockhead"><div class="tabs">${["全部", "未完成", "已完成"].map((l) => btn(l, `workView='${l}';render()`, workView === l ? "on" : "")).join("")}</div>
+ <div class="flex"><small>${late.length} 项逾期</small><select class="select" aria-label="按团队成员筛选" onchange="memberFilter=+this.value;render()"><option value="-1">全部成员</option>${t.members.map((i) => `<option value="${i}" ${memberFilter === i ? "selected" : ""}>${people[i]} · ${roles[i]}</option>`).join("")}</select></div></div>
+ ${table(
+   ["事项", "关联对象", "责任人", "来源", "状态", "操作"],
+   group.map((r) => [
+     '<span class="break">' + esc(r.title) + "</span>",
+     r.event && byKey(r.event).unit < 0 ? "IR-001" : r.ref,
+     people[r.owner],
+     r.teamId != null ? "团队跟进" : r.type,
+     stateBadge(r),
+     btn("查看 ›", `detail('${r.id}')`, "blue"),
+   ]),
+ )}</section></div>`;
+      }
+      function createInTeam() {
+        const t = activeTeam();
+        if (t.id < 2) return;
+        modal(
+          "新建团队跟进",
+          `<div class="soft">${esc(t.name)} · ${scopeKey(idx)}</div><form onsubmit="commitTask(event,false,${t.id})">${fields({ owner: t.owner, due: day })}<p id="error"></p><button class="primary">创建跟进</button></form>`,
+        );
+        for (const o of [...$("owner").options])
+          if (!t.members.includes(+o.value) || !o.value) o.remove();
+        for (const o of [...$("reference").options])
+          if (!t.refs.includes(o.value)) o.remove();
+      }
+      function teamsView() {
+        const t = activeTeam();
+        $("main").className = "testApp";
+        if (t.id === 0) testingSpace();
+        else if (t.id === 1) {
+          if (idx === 4) irBoards();
+          else boards();
+        } else $("main").innerHTML = customSpace(t);
+        $("main").insertAdjacentHTML("afterbegin", teamHeader(t));
+      }
+      function versionSummary() {
+        const done = all().filter((t) => t.state === 2).length,
+          blocked = work.filter((w) => w.dependencies.length > 0);
+        $("main").innerHTML =
+          `<div class="spread"><h1>版本空间　${tag(scopeKey(idx))}</h1><div class="flex">${btn("研发团队", "openDelivery()", "outline")}${btn("进入测试团队 →", "openTeam(0)", "primary")}</div></div>
+ ${metrics([
+   ["版本冻结", "12 / " + catalog[idx][3]],
+   [idx === 4 ? "功能单元" : "需求", work.length],
+   ["已完成事项", done + " / " + all().length],
+   ["未完成事项", openTasks().length],
+ ])}
+ <div class="soft space"><b>${catalog[idx][2]}</b><p>${idx === 4 ? overview() : blocked.length + " 项需求存在上游依赖，查看负责人及交付记录。"}</p></div>
+ <div class="spread space"><h2>交付状态</h2>${btn("生成交付看板", "launch(0)", "blue")}</div>
+ ${
+   idx === 4
+     ? traceTable()
+     : table(
+         ["需求", "名称", "负责人", "状态", "进度", ""],
+         work.map((w, i) => [
+           w.ref,
+           w.name,
+           people[w.lead],
+           tag(w.gate),
+           w.rate + "%",
+           btn("查看依据", `evidence(${i})`, "blue"),
+         ]),
+       )
+ }
+ <div class="spread space"><h2>参与团队</h2></div><div class="roster">${listTeams()
+   .map((t) =>
+     btn(
+       `<b class="break">${esc(t.name)}</b><small>${people[t.owner]} · ${t.members.length} 位成员　›</small>`,
+       `openTeam(${t.id})`,
+     ),
+   )
+   .join("")}</div>
+ ${idx === 4 ? '<h2 class="space">验收与版本回填</h2><div class="panel inset">' + buttonsFor(["b3", "ir", "version"]) + "</div>" : ""}`;
       }
 
       function chrome() {
@@ -2526,80 +2964,28 @@
                 ? `<span class="navCount">${mine().length + groupCount()}</span>`
                 : ""),
             "go(" + i + ")",
-            page === i || (i===3 && page===2) ? "on" : "",
+            page === i ? "on" : "",
           );
         $("side").innerHTML =
           `<div class="brand row"><svg viewBox="0 0 36 36"><defs><linearGradient id="logo" x2=".9" y2="1"><stop stop-color="#55c7ff"/><stop offset="1" stop-color="#3851ed"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#logo)"/><path d="M8 24l9-15h6l-9 15zm9 2 8-13h5l-8 13z" fill="white"/></svg>行云 <i>Next</i></div>
- ${btn(icon("plus") + "新对话", "enter()", "primary")}${btn(icon("today") + "今日", "enter()", !sid && !page ? "on" : "")}${btn(icon("clock") + "定时任务", "schedules()")}${btn(icon("lock") + "连接器", "connectors()")}${btn(icon("box") + "应用中心", "appsPanel()")}<label>工作台</label>${[1, 3, ...db.apps].map(nav).join("")}<label>最近对话</label>${historyNav()}${btn("全部历史 ›", "historyPanel()", "blue")}<div class="bottom">${btn(icon("today") + "工作记忆", "memory()")}${btn(icon("clock") + "操作记录", "records()")}${btn(icon("lock") + "数据与授权", "permissions()")}<div class="account row"><span class="avatar">${people[db.role][0]}</span><div><strong>${people[db.role]}</strong><br><small>${product()}研发组</small></div></div></div>`;
+ ${btn(icon("plus") + "新对话", "enter()", "primary")}${btn(icon("today") + "今日", "enter()", !sid && !page ? "on" : "")}${btn(icon("clock") + "定时任务", "schedules()")}${btn(icon("lock") + "连接器", "connectors()")}${btn(icon("box") + "应用中心", "appsPanel()")}<label>工作台</label>${nav(1)}${nav(2)}${teamSubnav()}${[3, ...db.apps].map(nav).join("")}<label>最近对话</label>${historyNav()}${btn("全部历史 ›", "historyPanel()", "blue")}<div class="bottom">${btn(icon("today") + "工作记忆", "memory()")}${btn(icon("clock") + "操作记录", "records()")}${btn(icon("lock") + "数据与授权", "permissions()")}<div class="account row"><span class="avatar">${people[db.role][0]}</span><div><strong>${people[db.role]}</strong><br><small>${product()}研发组</small></div></div></div>`;
         $("head").innerHTML =
           btn(icon("menu"), "$('side').classList.toggle('visible')", "mobile") +
-          `${selectors()}<b class="desktop">${!page && sid ? "对话" : page===2?"团队空间":names[page]}</b><div class="push"></div>${btn(icon("search") + "搜索", "searchPanel()")}<select aria-label="切换角色" class="select" onchange="changeRole(+this.value)">${rolesHere()
+          `${selectors()}<b class="desktop">${!page && sid ? "对话" : names[page]}</b><div class="push"></div>${btn(icon("search") + "搜索", "searchPanel()")}<select aria-label="切换角色" class="select" onchange="changeRole(+this.value)">${rolesHere()
             .map(
               (i) =>
                 `<option value="${i}" ${i === db.role ? "selected" : ""}>${roles[i]} · ${people[i]}</option>`,
             )
             .join("")}</select>`;
       }
-      const groupsHere = () => db.customTeams || [];
-      let activeGroup = -1;
-      function pickGroup(i) {
-        if(i === -2) return go(2);
-        go(3,0,"",i);
-      }
-      function teamSpace() {
-        const group = groupsHere()[activeGroup];
-        if(page === 2) {
-          if(idx===4) irBoards(); else boards();
-        } else if(!group) {
-          $("main").className="testApp";
-          versionV8();
-        } else {
-          const items = all().filter(t=>group.members.includes(t.owner));
-          $("main").innerHTML = `<div class="spread"><h2 class="break">${esc(group.name)}</h2>${btn("＋ 新建跟进","groupTask()","primary")}</div>
-          <section class="panel inset"><div class="spread"><h3>成员分工 · ${group.members.length} 人</h3>${btn("编辑团队","groupForm(activeGroup)","blue")}</div>
-          ${table(["成员","角色","待处理","进行中","已完成"],group.members.map(i=>[people[i],roles[i],...[0,1,2].map(s=>items.filter(t=>t.owner===i && t.state===s).length)]))}</section>
-          <h3 class="space">成员跟进 · ${items.length}</h3><p>汇总当前版本中由团队成员负责的事项</p><section class="panel">${items.map(taskLine).join("")||'<p class="empty">暂无跟进事项，可新建跟进并指定团队成员。</p>'}</section>`;
-        }
-        $("main").insertAdjacentHTML("afterbegin",`<div class="spread teamStrip"><div class="tabs" aria-label="团队切换">${["测试团队","研发团队",...groupsHere().map(g=>g.name)].map((n,k)=>{
-          const i=k<2?-k-1:k-2;
-          return btn(esc(n),"pickGroup("+i+")",(page===2?-2:group?activeGroup:-1)===i?"on":"")
-        }).join("")}</div>${btn("＋ 新建团队","groupForm()","outline")}</div>`);
-      }
-      function groupTask(){
-        manually();
-        const ids=groupsHere()[activeGroup].members;
-        for(const opt of [...$("owner").options]) if(opt.value && !ids.includes(+opt.value)) opt.remove();
-        $("owner").value=ids[0];
-      }
-      function groupForm(i=-1){
-        const g=groupsHere()[i];
-        modal(g?"编辑团队":"新建自定义团队",`<form onsubmit="storeGroup(event,${i})"><label class="field">团队名称<input id="groupTitle" maxlength="24" placeholder="例如，性能专项组" required value="${esc(g?.name)}"></label>
-        <h3>选择成员</h3><div class="groupGrid">${rolesHere().map(j=>`<label><input type="checkbox" name="groupMember" value="${j}" ${(g?g.members:[db.role]).includes(j)?"checked":""}> ${people[j]} · ${roles[j]}</label>`).join("")}</div>
-        <p>团队保存在本浏览器的当前版本中。</p><p role="alert" id="groupError" style="color:#bd422e"></p><div class="flex"><button type="submit" class="primary">${g?"保存修改":"创建团队"}</button><button type="button" onclick="closeModal()">取消</button></div></form>`);
-        $("groupTitle").focus();
-      }
-      function storeGroup(e,i){
-        e.preventDefault();
-        const name=$("groupTitle").value.trim(), members=new FormData(e.target).getAll("groupMember").map(Number);
-        const list=db.customTeams??=[];
-        const used=["研发团队","测试团队",...list.filter((_,k)=>k!==i).map(g=>g.name)];
-        if(!name || !members.length || used.some(n=>n.toLowerCase()===name.toLowerCase())){
-          $("groupError").textContent=!name?"请填写团队名称":!members.length?"请至少选择一位成员":"团队名称已存在";
-          return;
-        }
-        if(i<0)i=list.length;
-        list[i]={name,members};
-        save(); pickGroup(i);
-        notify(durable?"团队已保存":"浏览器存储不可用，仅本次有效");
-      }
       function render() {
         chrome();
         $("main").className = page === 0 ? "home" : "";
-        if(page===2 || page===3) return teamSpace();
-        if (page === 1) {
+        if (page === 3 || page === 1) {
           $("main").className = "testApp";
-          return personalV8();
+          return page === 1 ? personalV8() : versionSummary();
         }
+        if (page === 2) return teamsView();
         if (!page) today();
         else if (idx === 4) irBoards();
         else boards();
@@ -2736,7 +3122,7 @@
       function storePanel() {
         modal(
           "安装应用",
-          `<h3>已固定</h3>${[1, 3].map((i) => btn(icon(symbols[i]) + names[i], `go(${i})`, "ghost")).join(" ")}<div class="line"></div>${[4, 5].map((i) => `<div class="topic row"><span class="sym">${icon(symbols[i])}</span><div class="grow"><b>${names[i]}</b><p class="dim">${i === 4 ? "对照本版验证结果、验收条件和未覆盖场景。" : "追踪专项进度，查看负责人和到期节点。"}</p></div>${btn(db.apps.includes(i) ? "移除" : "安装", `toggleApp(${i})`, db.apps.includes(i) ? "outline" : "primary")}</div>`).join("")}<small>仅调整侧栏入口，不变更数据权限。</small>`,
+          `<h3>已固定</h3>${[1, 2, 3].map((i) => btn(icon(symbols[i]) + names[i], `go(${i})`, "ghost")).join(" ")}<div class="line"></div>${[4, 5].map((i) => `<div class="topic row"><span class="sym">${icon(symbols[i])}</span><div class="grow"><b>${names[i]}</b><p class="dim">${i === 4 ? "对照本版验证结果、验收条件和未覆盖场景。" : "追踪专项进度，查看负责人和到期节点。"}</p></div>${btn(db.apps.includes(i) ? "移除" : "安装", `toggleApp(${i})`, db.apps.includes(i) ? "outline" : "primary")}</div>`).join("")}<small>仅调整侧栏入口，不变更数据权限。</small>`,
         );
       }
       function toggleApp(i) {
@@ -3455,7 +3841,7 @@
         refreshProjection();
         const defaultOwner = [5, 8, 7, 9, 7, 5][p];
         if (db.role !== defaultOwner) changeRole(defaultOwner);
-        go(2);
+        openDelivery();
         save();
       }
       function sceneMenu() {
@@ -3469,7 +3855,7 @@
           "还原当前时点",
           btn(
             "确认还原",
-            "db.paths[db.scene]=initialState(db.scene);refreshProjection();save();go(2)",
+            "db.paths[db.scene]=initialState(db.scene);refreshProjection();save();openDelivery()",
             "outline",
           ),
         );
@@ -3531,7 +3917,7 @@
  ${deps.length ? "<h3>前置依据</h3>" + deps.map(eventButton).join("") : ""}
  <h3>${record ? "已回传结果" : "预期交付物"}</h3><p>${e.output}</p>${action}
  ${out.length ? "<h3>下游接收方</h3>" + out.map(eventButton).join("") : ""}
- ${btn("返回交付全景", "go(2)", "blue")}`,
+ ${btn("返回交付全景", "openDelivery()", "blue")}`,
         );
       }
       function applyEvent(k) {
@@ -3552,7 +3938,7 @@
         );
         modal(
           "交接结果",
-          `<div class="donebar"><b>✓　${e.name}</b><p>${e.output}</p></div><h3>${added.length ? "新到达的待办" : has("version") ? "IR-001 已完成版本回填" : "等待其他并行活动"}</h3>${added.map(eventButton).join("")}${same.length ? "<h3>同一对象的其他待办</h3>" + same.map(eventButton).join("") : ""}<div class="flex space">${focusKey() ? btn("查看下一步", "inspectEvent('" + focusKey() + "')", "ghost") : ""}${btn("交付全景", "go(2)", "primary")}${btn("回到今日", "enter()", "outline")}</div>`,
+          `<div class="donebar"><b>✓　${e.name}</b><p>${e.output}</p></div><h3>${added.length ? "新到达的待办" : has("version") ? "IR-001 已完成版本回填" : "等待其他并行活动"}</h3>${added.map(eventButton).join("")}${same.length ? "<h3>同一对象的其他待办</h3>" + same.map(eventButton).join("") : ""}<div class="flex space">${focusKey() ? btn("查看下一步", "inspectEvent('" + focusKey() + "')", "ghost") : ""}${btn("交付全景", "openDelivery()", "primary")}${btn("回到今日", "enter()", "outline")}</div>`,
         );
       }
       function testRows() {
@@ -3658,10 +4044,10 @@
       }
       function dailyIR() {
         const personal = nextEvents().filter((e) => e.owner === db.role);
-        return `<div class="spread"><h3>每日工作　${tag(roles[db.role])}</h3><div>${btn("交付全景", "go(2)", "blue")}${btn(expanded ? "收起建议" : "展开工作建议", "expanded=!expanded;render()", "outline")}</div></div>
+        return `<div class="spread"><h3>每日工作　${tag(roles[db.role])}</h3><div>${btn("交付全景", "openDelivery()", "blue")}${btn(expanded ? "收起建议" : "展开工作建议", "expanded=!expanded;render()", "outline")}</div></div>
  <div class="irHome"><div class="spread"><div><small>${irCode}　 ·　 告警配置增强</small><h2>${phase()}　${tag("已验收 " + totals()[2] + "/3", "grey")}</h2></div>${btn("切换时点", "sceneMenu()", "blue")}</div>
  ${personal.length ? personal.slice(0, 2).map(eventButton).join("") : `<p>${mine().length ? "另有 " + mine().length + " 项个人跟进。" : "本岗位暂无待办。"}${overview()}</p>`}
- ${expanded ? `<div class="line"></div><b>✦　白小泽 · 工作建议</b><p>${overview()}</p>${units.map((u, i) => btn(u.id + "　" + outcome(i) + "　›", `unitPanel(${i})`, "blue")).join("")}<div class="soft">${defectState()}　·　开发活动签收 ${totals()[0]}/6　·　测试活动签收 ${totals()[1]}/7</div>${btn("查看全部待办", "go(1)", "blue")}${btn("版本与测试", "go(3)", "blue")}` : ""}</div>`;
+ ${expanded ? `<div class="line"></div><b>✦　白小泽 · 工作建议</b><p>${overview()}</p>${units.map((u, i) => btn(u.id + "　" + outcome(i) + "　›", `unitPanel(${i})`, "blue")).join("")}<div class="soft">${defectState()}　·　开发活动签收 ${totals()[0]}/6　·　测试活动签收 ${totals()[1]}/7</div>${btn("查看全部待办", "go(1)", "blue")}${btn("测试团队", "openTeam(0)", "blue")}` : ""}</div>`;
       }
       function stepsView() {
         return (
@@ -3965,7 +4351,7 @@
         chatEnd();
       }
       function irAnswer(m) {
-        return `<div class="me break">${esc(m.q)}</div><div class="reply"><b class="blue">✦ 白小泽　</b><small>IR-001 · ${scenes[m.scene]} 起点 · 查询快照</small><p>${esc(m.text)}</p><div class="flex">${m.i >= 0 ? btn("查看当前单元", `unitPanel(${m.i})`, "ghost") : btn("交付全景", "go(2)", "ghost")}${btn("缺陷追溯", "defects()", "blue")}${btn("刷新回答", `askIR(db.thread[${db.thread.indexOf(m)}].q)`, "blue")}</div></div>`;
+        return `<div class="me break">${esc(m.q)}</div><div class="reply"><b class="blue">✦ 白小泽　</b><small>IR-001 · ${scenes[m.scene]} 起点 · 查询快照</small><p>${esc(m.text)}</p><div class="flex">${m.i >= 0 ? btn("查看当前单元", `unitPanel(${m.i})`, "ghost") : btn("交付全景", "openDelivery()", "ghost")}${btn("缺陷追溯", "defects()", "blue")}${btn("刷新回答", `askIR(db.thread[${db.thread.indexOf(m)}].q)`, "blue")}</div></div>`;
       }
 
       const catalog = [
@@ -4161,6 +4547,8 @@
         reading = false;
         menuItems = [];
         resetPc();
+        memberFilter = -1;
+        workView = "全部";
         root.index = i;
         bind(i);
         root.role = db.role;
@@ -4320,7 +4708,7 @@
           id + "　/　" + t.type,
           `<h2 class="break">${esc(t.title)}</h2><p>${stateBadge(t)}　${t.ref} · ${w.name}</p>
  <div class="soft space">发起人　${people[t.by]}　　责任人　${people[t.owner]}<br>到期日　${t.due}　　来源　${t.source === "agent" ? "今日对话" : t.source ? "手动创建" : t.type}</div>
- ${t.note ? '<p class="break">' + esc(t.note) + "</p>" : ""}${attachments(t.files || [])}
+ ${t.teamId != null ? "<p>所属团队　" + esc(listTeams().find((a) => a.id === t.teamId)?.name) + "</p>" : ""}${t.note ? '<p class="break">' + esc(t.note) + "</p>" : ""}${attachments(t.files || [])}
  ${t.outcome ? '<div class="donebar break"><b>✓　跟进完成 · ' + t.closedOn + "</b><p>" + esc(t.outcome) + "</p></div>" : ""}
  <h3>关联工作　${tag(w.gate, "warn")}</h3><p>${w.next}</p>
  ${btn("查看需求与验证依据", `evidence(${work.indexOf(w)})`, "blue")}
@@ -5061,7 +5449,7 @@
           "流水线 · 构建结果",
           "个人待办 · 团队分工 · 版本记录",
         ][m.k];
-        return `<div class="me break">${esc(m.q)}</div><div class="reply"><div class="spread"><b class="blue">✦　白小泽</b><small>本机工作区 · 只读</small></div><div id="progress${m.id}">${m.snapshot ? `<details><summary>已完成 4 步　·　${sources}</summary>${stages.map((s) => "<p>✓ " + s + "</p>").join("")}</details><div class="spread"><b>${scopeKey(idx)}-${scheduleNames[m.k]}.html</b>${btn("下载 HTML", `download(${m.id})`, "blue")}</div><iframe title="看板预览" sandbox="" id="frame${m.id}"></iframe><div class="flex">${m.k === 4 ? "" : btn("保存为执行模板", `saveTemplate(${m.k})`, "primary")}${btn(icon("clock") + "定时执行", `scheduleForm(${m.k})`, "outline")}${m.k === 4 ? btn("回到每日工作", "enter();expanded=true;render()", "ghost") : btn("刷新数据", `draft=queries[${m.k}];send()`, "outline")}${btn(idx === 4 ? "查看交付全景" : "查看关联需求", idx === 4 ? "go(2)" : "go(3)", "blue")}</div>` : `<div class="soft space">${stages.map((s, i) => `<p class="${i === m.step ? "blue" : "dim"}">${i < m.step ? "✓" : i === m.step ? "◉" : "○"}　${s} ${i === 1 ? " · " + sources : ""}</p>`).join("")}</div>`}</div></div>`;
+        return `<div class="me break">${esc(m.q)}</div><div class="reply"><div class="spread"><b class="blue">✦　白小泽</b><small>本机工作区 · 只读</small></div><div id="progress${m.id}">${m.snapshot ? `<details><summary>已完成 4 步　·　${sources}</summary>${stages.map((s) => "<p>✓ " + s + "</p>").join("")}</details><div class="spread"><b>${scopeKey(idx)}-${scheduleNames[m.k]}.html</b>${btn("下载 HTML", `download(${m.id})`, "blue")}</div><iframe title="看板预览" sandbox="" id="frame${m.id}"></iframe><div class="flex">${m.k === 4 ? "" : btn("保存为执行模板", `saveTemplate(${m.k})`, "primary")}${btn(icon("clock") + "定时执行", `scheduleForm(${m.k})`, "outline")}${m.k === 4 ? btn("回到每日工作", "enter();expanded=true;render()", "ghost") : btn("刷新数据", `draft=queries[${m.k}];send()`, "outline")}${btn(idx === 4 ? "查看交付全景" : "查看关联需求", idx === 4 ? "openDelivery()" : "go(3)", "blue")}</div>` : `<div class="soft space">${stages.map((s, i) => `<p class="${i === m.step ? "blue" : "dim"}">${i < m.step ? "✓" : i === m.step ? "◉" : "○"}　${s} ${i === 1 ? " · " + sources : ""}</p>`).join("")}</div>`}</div></div>`;
       }
       function run(m, space = idx) {
         if (space !== idx) return withSpace(space, () => run(m, space));
@@ -5401,7 +5789,7 @@
             html =
               "<b>版本计划 · 交付依赖与质量风险</b>" +
               [0, 1, 2].map((i) => topic(i, true)).join("") +
-              btn("测试团队 ›", "go(3)", "blue");
+              btn("版本空间 ›", "go(3)", "blue");
             break;
           case "report":
             html =
@@ -5423,7 +5811,7 @@
             break;
           case "created":
             html = `<h2>${t.state === 3 ? "跟进已撤回" : "已创建跟进 " + t.id}</h2><p class="break">${esc(t.title)}</p><div class="soft"><b class="tick">✓　已读取 ${t.ref} 的需求与版本信息</b><br>✓　已使用一次授权 · ${t.id} · 责任人 ${people[t.owner]} · ${t.due} 到期<br>✓　个人发起记录、团队分工及版本关联已更新</div>
- <div class="flex">${stateBadge(t)}${btn("查看回执", `detail('${t.id}')`, "blue")}${t.state === 3 ? "" : btn("我发起的", "go(1,1)", "ghost") + btn("团队分工", `go(2,0,'${t.id}')`, "ghost") + btn("版本关联", `go(3,0,'${t.ref}')`, "ghost")}${t.state === 0 ? btn("撤回", `undo('${t.id}')`, "dim") : ""}</div>`;
+ <div class="flex">${stateBadge(t)}${btn("查看回执", `detail('${t.id}')`, "blue")}${t.state === 3 ? "" : btn("我发起的", "go(1,1)", "ghost") + btn("团队分工", `openTeam(1,'${t.id}')`, "ghost") + btn("版本关联", `evidence(${work.findIndex((w) => w.ref === t.ref)})`, "ghost")}${t.state === 0 ? btn("撤回", `undo('${t.id}')`, "dim") : ""}</div>`;
             break;
           case "cancel":
             html = "已取消本次授权，未创建任务。";
@@ -5496,7 +5884,7 @@
           `<form onsubmit="commitTask(event,false)">${fields({ owner: db.role, due: "2026-12-17" })}<p id="error" class="blue"></p><button class="primary">创建跟进</button></form>`,
         );
       }
-      function commitTask(e, agent) {
+      function commitTask(e, agent, group = null) {
         e.preventDefault();
         if (agent && (!proposal || proposal.role !== db.role)) return;
         const title = $("titleInput").value.trim(),
@@ -5504,6 +5892,17 @@
           owner = +$("owner").value,
           due = $("due").value,
           note = $("note").value;
+        if (group != null) {
+          const team = activeTeam();
+          if (
+            team.id !== group ||
+            !team.members.includes(owner) ||
+            !team.refs.includes(ref)
+          ) {
+            $("error").textContent = "请核对团队成员及范围";
+            return;
+          }
+        }
         if (!title || !find(ref) || !rolesHere().includes(owner) || due < day) {
           $("error").textContent = "请核对事项名称、需求、负责人和日期。";
           return;
@@ -5530,6 +5929,7 @@
             state: 0,
             by: db.role,
           };
+        if (group != null) t.teamId = group;
         db.tasks.unshift(t);
         if (JSON.stringify(db).length > 3600000) {
           db.tasks.shift();
@@ -5548,7 +5948,10 @@
           id,
         );
         if (agent) chatEnd();
-        else go(1, 1);
+        else if (group != null) {
+          openTeam(group);
+          notify("已创建 " + id + "，同步至责任人待办");
+        } else go(1, 1);
         if (!durable) notify("已保存在当前会话，浏览器存储不可用或空间不足");
       }
 
