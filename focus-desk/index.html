@@ -963,6 +963,66 @@
           height: 34px;
         }
       }
+      .donebar {
+        margin: 12px 0;
+        padding: 11px 15px;
+        border-radius: 10px;
+        background: #e3f8f1;
+        color: #106650;
+      }
+      .donebar p {
+        margin: 7px 0;
+      }
+      article.inset p {
+        margin: 8px 0;
+      }
+      #head .select {
+        max-width: 165px;
+        min-width: 0;
+      }
+      #head {
+        gap: 9px;
+      }
+      .appBtn > .clip b {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #side label {
+        margin-top: 8px;
+      }
+      #side button {
+        margin-bottom: 2px;
+      }
+      .welcome {
+        margin-top: 34px;
+      }
+      #err,
+      #grantError {
+        color: #b45309;
+      }
+      @media (max-width: 800px) {
+        #head {
+          gap: 3px;
+          height: auto;
+          min-height: 55px;
+          flex-wrap: wrap;
+        }
+        #head .select {
+          max-width: 29%;
+          padding: 5px;
+          font-size: 12px;
+        }
+        #head button {
+          padding: 4px;
+        }
+        #head button.push {
+          display: none;
+        }
+        #head .avatar {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1023,7 +1083,7 @@
         symbols = ["today", "me", "team", "version", "quality", "plan"];
       const roles = ["PL", "SE", "开发工程师", "QA", "CMC"];
       const people = ["林澈", "许宁", "秦川", "陈露", "周远"];
-      const day = "2026-12-16",
+      const day = "2026-12-17",
         freeze = "2026-12-18";
       const seed = [
         ["W-101", "SR-021", "协调告警接口基线确认", "版本计划", 0, 4, 16, 0],
@@ -1059,7 +1119,7 @@
         ["W-113", "SR-021", "复核旧模板影响范围", "质量专题", 4, 1, 17, 1],
         ["W-114", "SR-025", "归档前次压测结果", "性能专项", 2, 0, 14, 2],
       ];
-      const status = ["待处理", "进行中", "已完成"];
+      const status = ["待处理", "进行中", "已完成", "已撤回"];
       function fresh() {
         return {
           tasks: seed.map(([id, ref, title, type, owner, by, d, state]) => ({
@@ -1080,21 +1140,7 @@
           thread: [],
         };
       }
-      let db = fresh(),
-        durable = true;
-      try {
-        db = JSON.parse(localStorage.getItem("workbench.app.5")) || fresh();
-      } catch {
-        durable = false;
-      }
-      function save() {
-        try {
-          localStorage.setItem("workbench.app.5", JSON.stringify(db));
-        } catch {
-          durable = false;
-        }
-      }
-      const work = [
+      const baseWork = [
         {
           ref: "SR-021",
           name: "告警配置升级",
@@ -1218,6 +1264,7 @@
           text,
           id,
           role: db.role,
+          date: day,
           time: new Date().toLocaleTimeString("zh-CN", { hour12: false }),
         });
         save();
@@ -1226,7 +1273,8 @@
         if (i === db.role) return;
         if (proposal && sid) db.pins[sid] = proposal;
         sid = "";
-        db.role = i;
+        root.role = db.role = i;
+        expanded = false;
         proposal = null;
         draft = "";
         files = [];
@@ -1258,10 +1306,10 @@
           );
         $("side").innerHTML =
           `<div class="brand row"><svg viewBox="0 0 36 36"><defs><linearGradient id="logo" x2=".9" y2="1"><stop stop-color="#55c7ff"/><stop offset="1" stop-color="#3851ed"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#logo)"/><path d="M8 24l9-15h6l-9 15zm9 2 8-13h5l-8 13z" fill="white"/></svg>行云 <i>Next</i></div>
- ${btn(icon("plus") + "新对话", "enter()", "primary")}${btn(icon("today") + "今日", "enter()", !sid && !page ? "on" : "")}${btn(icon("clock") + "每日工作", "daily()")}${btn(icon("box") + "应用中心", "appsPanel()")}<label>工作台</label>${[1, 2, 3, ...db.apps].map(nav).join("")}<label>最近对话</label>${historyNav()}${btn("全部历史 ›", "historyPanel()", "blue")}<div class="bottom">${btn(icon("today") + "工作记忆", "memory()")}${btn(icon("clock") + "操作记录", "records()")}${btn(icon("lock") + "数据与授权", "permissions()")}<div class="account row"><span class="avatar">${people[db.role][0]}</span><div><strong>${people[db.role]}</strong><br><small>云管平台研发组</small></div></div></div>`;
+ ${btn(icon("plus") + "新对话", "enter()", "primary")}${btn(icon("today") + "今日", "enter()", !sid && !page ? "on" : "")}${btn(icon("clock") + "定时任务", "schedules()")}${btn(icon("lock") + "连接器", "connectors()")}${btn(icon("box") + "应用中心", "appsPanel()")}<label>工作台</label>${[1, 2, 3, ...db.apps].map(nav).join("")}<label>最近对话</label>${historyNav()}${btn("全部历史 ›", "historyPanel()", "blue")}<div class="bottom">${btn(icon("today") + "工作记忆", "memory()")}${btn(icon("clock") + "操作记录", "records()")}${btn(icon("lock") + "数据与授权", "permissions()")}<div class="account row"><span class="avatar">${people[db.role][0]}</span><div><strong>${people[db.role]}</strong><br><small>${product()}研发组</small></div></div></div>`;
         $("head").innerHTML =
           btn(icon("menu"), "$('side').classList.toggle('visible')", "mobile") +
-          `<span class="desktop dim">云管平台研发组　 /　 R27C10　 /　</span><b>${!page && sid ? "对话" : names[page]}</b><div class="push"></div>${btn(icon("search") + "搜索", "searchPanel()")}<select aria-label="切换角色" class="select" onchange="changeRole(+this.value)">${roles.map((r, i) => `<option value="${i}" ${i === db.role ? "selected" : ""}>${r} · ${people[i]}</option>`).join("")}</select>`;
+          `${selectors()}<b class="desktop">${!page && sid ? "对话" : names[page]}</b><div class="push"></div>${btn(icon("search") + "搜索", "searchPanel()")}<select aria-label="切换角色" class="select" onchange="changeRole(+this.value)">${roles.map((r, i) => `<option value="${i}" ${i === db.role ? "selected" : ""}>${r} · ${people[i]}</option>`).join("")}</select>`;
       }
       function render() {
         chrome();
@@ -1277,7 +1325,7 @@
         [0, 1, 2, 3],
         [2, 0, 1, 3],
       ];
-      const headlines = [
+      const baseHeadlines = [
         [
           "两个开发项在等接口基线",
           "并发验证还差一项",
@@ -1310,12 +1358,13 @@
         ],
       ];
       function insight(i) {
+        if (idx) return work[i].next;
         const w = work[i],
           late = related(w).find((t) => t.due < day && t.state < 2);
         if (!i && db.role === 0)
           return (
             (late
-              ? people[late.owner] + "负责的映射规则已逾期 1 天。"
+              ? people[late.owner] + "负责的关联事项已逾期。"
               : "映射跟进已处理，基线状态仍待确认。") +
             "需求关联 " +
             w.dependencies.join("、") +
@@ -1380,26 +1429,6 @@
           ? tag("已逾期", "warn")
           : tag(status[t.state], ["grey", "", "ok", "grey"][t.state]);
       }
-      function detail(id) {
-        const t = task(id);
-        modal(
-          id + "　/　" + t.type,
-          `<h2 class="break">${esc(t.title)}</h2><p>${stateBadge(t)}　${t.ref} · ${find(t.ref).name}</p>
- <div class="soft space">发起人　${people[t.by]}　　责任人　${people[t.owner]}<br>到期日　${t.due}　　来源　${t.source === "agent" ? "今日对话" : t.source ? "手动创建" : t.type}</div>
- ${t.note ? '<p class="break">' + esc(t.note) + "</p>" : ""}${attachments(t.files || [])}
- ${btn("查看需求与验证依据", `evidence(${work.indexOf(find(t.ref))})`, "blue")}
- <div class="line"></div><div class="flex">${t.owner === db.role && t.state < 2 ? btn(t.state ? "完成跟进" : "开始处理", `advance('${id}')`, "primary") : ""}${t.source && t.by === db.role && t.state === 0 ? btn("撤回跟进", `undo('${id}')`, "outline") : ""}</div>`,
-        );
-      }
-      function advance(id) {
-        const t = task(id);
-        if (t.owner !== db.role || t.state >= 2) return;
-        t.state++;
-        audit(id + " · " + status[t.state], id);
-        closeModal();
-        render();
-        notify("已更新 · " + status[t.state]);
-      }
       function undo(id) {
         const t = task(id);
         if (!t.source || t.by !== db.role || t.state) return;
@@ -1437,19 +1466,21 @@
       function permissions() {
         modal(
           "数据与授权",
-          `<h3>当前身份　${scope()}</h3><p>云管平台研发组　/　R27C10</p>
+          `<h3>当前身份　${scope()}</h3><p>${scopeKey(idx)}</p>
  <div class="soft space"><b>可读取</b><p>本人待办与发起记录、团队共享事项、版本计划、需求基线、关联验证记录。</p><b>需要本次授权</b><p>创建一条团队跟进，包含你选择的附件。不可代为审批、合入、改变版本或需求状态。</p></div>
- <h3>数据连接</h3><p>本机工作区 · ${durable ? "保存在当前浏览器" : "仅当前会话"}。未连接企业数据源与 AgentSpace。</p><p>常用命令由本地规则执行，不发送模型请求。切换角色会清除未提交的授权。</p>${btn("查看操作记录", "records()", "blue")}${btn("重置本机工作区", "resetAsk()", "outline")}`,
+ <h3>数据连接</h3><p>本机工作区 · ${durable ? "保存在当前浏览器" : "仅当前会话"}。未连接企业数据源与 AgentSpace。</p><p>常用命令由本地规则执行，不发送模型请求。切换角色会清除未提交的授权。</p>${btn("管理连接器", "connectors()", "blue") + btn("查看操作记录", "records()", "blue")}${btn("重置所有本机工作区", "resetAsk()", "outline")}`,
         );
       }
       function resetAsk() {
         modal(
-          "重置本机工作区",
+          "重置所有本机工作区",
           btn("确认清空本机新增事项、附件与记录", "resetAll()", "outline"),
         );
       }
       function resetAll() {
-        db = fresh();
+        root = blank();
+        bind(0);
+        expanded = false;
         initChat();
         sid = "";
         save();
@@ -1489,6 +1520,7 @@
               .join("") || "没有匹配事项";
       }
       const commandDefs = [
+        ["/定时", "设置定时任务"],
         ["/待办", "查询我的待办与逾期事项"],
         ["/风险", "核对版本风险和依据"],
         ["/跟进", "创建一条跟进并关联需求"],
@@ -1496,7 +1528,7 @@
         ["/附件", "从附件提取待办并起草跟进"],
         ["/周报", "汇总团队进展，导出报告"],
       ];
-      const samples = [
+      const baseSamples = [
         "/跟进 SR-021 请许宁明天前确认旧模板映射并同步开发与测试",
         "/跟进 SR-024 请陈露明天前补充双实例共享额度验证",
         "/跟进 SR-025 请秦川明天前对比校验与写入耗时",
@@ -1545,7 +1577,13 @@
       function choose(k) {
         const c = menuItems[k][0];
         menuItems = [];
-        fill(c === "/跟进" ? samples[0] : c === "/依据" ? "/依据 SR-021" : c);
+        fill(
+          c === "/跟进"
+            ? samples[0]
+            : c === "/依据"
+              ? "/依据 " + work[0].ref
+              : c,
+        );
       }
       function keyDown(e) {
         if (e.isComposing) return;
@@ -1570,7 +1608,7 @@
       function composer() {
         return `<div class="composer"><div class="inner"><div class="files flex" id="attached">${filePills()}</div>
 <textarea id="prompt" rows="2" maxlength="650" onkeydown="keyDown(event)" oninput="draft=this.value;commands()" placeholder="问问白小泽，或输入 / 快速查待办、看风险、发起跟进…">${esc(draft)}</textarea>
-<div class="toolbox row">${btn(icon("paper") + "附件", "$('upload').click()")}<input hidden type="file" id="upload" multiple accept=".txt,.md,.csv,.png,.jpg,.jpeg,.pdf" onchange="attach(this)">${btn("/　命令", "fill('/');commands()")}${btn(icon("lock") + "本团队 · R27C10", "permissions()", "dim")}<span class="push dim desktop">Enter 发送</span><button class="send" aria-label="发送" onclick="send()">${icon("up")}</button></div></div><div id="commands"></div></div>
+<div class="toolbox row">${btn(icon("paper") + "附件", "$('upload').click()")}<input hidden type="file" id="upload" multiple accept=".txt,.md,.csv,.png,.jpg,.jpeg,.pdf" onchange="attach(this)">${btn("/　命令", "fill('/');commands()")}${btn(icon("lock") + "本团队 · " + version(), "permissions()", "dim")}<span class="push dim desktop">Enter 发送</span><button class="send" aria-label="发送" onclick="send()">${icon("up")}</button></div></div><div id="commands"></div></div>
 `;
       }
       function filePills() {
@@ -1645,13 +1683,13 @@
         "查看流水线执行情况",
       ];
       const labels = ["需求交付进展", "版本计划", "测试进展", "流水线执行情况"];
-      const pipelines = [
+      const basePipelines = [
         ["#2184", "告警配置", "基线检查", "等待", "—"],
         ["#2183", "北向接口", "单元测试", "通过", "3m 20s"],
         ["#2182", "导入服务", "性能验证", "失败", "7m 12s"],
         ["#2181", "同步服务", "集成验证", "通过", "4m 02s"],
       ];
-      const tests = [
+      const baseTests = [
         ["旧模板导入", 6, 7, "历史级别返回空值"],
         ["多租户限流", 2, 3, "缺双实例并发用例"],
         ["批量导入", 0, 1, "34.2 秒，超限 4.2 秒"],
@@ -1671,7 +1709,691 @@
         db.history ??= [];
         db.thread ??= [];
       }
-      initChat();
+      // Workspaces isolate business records and conversations. Templates and preferences follow the user.
+      const catalog = [
+        ["云管平台", "R27C10", "回归与发布", 18],
+        ["云管平台", "R27C20", "集成验证", 24],
+        ["数据服务", "V3.2", "版本验收", 22],
+        ["数据服务", "V3.3", "方案与开发", 29],
+      ];
+      const scopeKey = (i) => catalog[i][0] + " · " + catalog[i][1];
+      const storageKey = "xingyun.workspace.6";
+      const blank = () => ({
+        spaces: {},
+        index: 0,
+        role: 0,
+        tpl: [],
+        pref: {},
+        auth: {},
+        timers: [],
+        seq: 0,
+      });
+      let root = blank(),
+        durable = true;
+      try {
+        root = JSON.parse(localStorage.getItem(storageKey)) || blank();
+      } catch {
+        durable = false;
+      }
+      let idx = root.index,
+        db,
+        work,
+        tests,
+        pipelines,
+        samples,
+        headlines,
+        expanded = false;
+      const version = () => catalog[idx][1];
+      const product = () => catalog[idx][0];
+      function save() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(root));
+          durable = true;
+        } catch {
+          durable = false;
+        }
+      }
+      function seedSpace(i) {
+        const d = fresh();
+        if (i) {
+          const values = [
+            null,
+            ["网元凭证轮换", "设备批量注册", "拓扑刷新", "告警归档"],
+            ["增量订阅", "分区限流", "快照恢复", "数据校验"],
+            ["租户隔离", "查询并发控制", "冷热迁移", "历史数据归档"],
+          ][i];
+          const gates = ["基线未确认", "验证缺口", "性能未达标", "待归档"];
+          const ref = (j) => "SR-" + (100 * i + j + 1);
+          const target = [30, 12, 60, 45][i],
+            actual = target + 2 * i;
+          const counts = [
+            [0, 0, 0, 0],
+            [9, 12, 6, 15],
+            [14, 10, 8, 12],
+            [16, 8, 10, 12],
+          ][i];
+          d.blueprint = values.map((name, j) => {
+            const check = [
+              "旧版配置字段缺失",
+              "跨租户并发场景未执行",
+              actual + " 秒，超出上限 " + (actual - target) + " 秒",
+              "重试回归通过",
+            ][j];
+            const action = [
+              "明确旧版字段缺省规则，更新接口基线。",
+              "补测两个租户同时提交请求时的资源隔离。",
+              "对比批次大小及存储耗时，按原条件复测。",
+              "整理验证记录，提交验收材料。",
+            ][j];
+            const goal = [
+              "兼容上一版本的配置。",
+              "不同租户的资源配额独立计算。",
+              "单次操作耗时不得超过 " + target + " 秒。",
+              "重复运行不产生多余记录。",
+            ][j];
+            return {
+              name,
+              ref: ref(j),
+              ir: "IR-" + (i * 1000 + j),
+              lead: [1, 2, 2, 3][j],
+              dependencies: j ? [] : ["US-" + (200 * i + 1)],
+              plan: ["接口基线确认", "并发验证", "性能复测", "验收归档"][j],
+              due: catalog[i][3] - 3 + j,
+              rate: [[0], [54, 60, 71, 91], [66, 84, 86, 95], [26, 32, 41, 77]][
+                i
+              ][j],
+              gate: gates[j],
+              facts: [
+                ["需求 / " + ref(j), name + " · " + goal],
+                ["专项 / " + name, action],
+                ["验证 / TC-" + (i * 100 + j), check],
+              ],
+              next: action,
+              ...(j === 2 ? { actual, target } : {}),
+            };
+          });
+          d.checks = values.map((n, j) => [
+            n,
+            counts[j] - (j === 3 ? 0 : 1),
+            counts[j],
+            d.blueprint[j].facts[2][1],
+          ]);
+          d.builds = values.map((n, j) => [
+            "#" + (i * 3100 + 50 - j),
+            n,
+            ["基线检查", "构建", "性能验证", "回归"][j],
+            ["等待", "通过", "失败", "通过"][j],
+            j ? i + j + "m 20s" : "—",
+          ]);
+          d.tasks = d.tasks
+            .filter((t, k) => k < 14 - i)
+            .map((t, k) => {
+              const j = ["SR-021", "SR-024", "SR-025", "SR-026"].indexOf(t.ref);
+              return {
+                ...t,
+                id: "W-" + (i * 1000 + k + 1),
+                ref: ref(j),
+                title:
+                  [
+                    "协调契约确认",
+                    "补齐字段映射",
+                    "补测旧版配置",
+                    "检查配额实现",
+                    "补充并发用例",
+                    "安排复测环境",
+                    "记录分段耗时",
+                    "检查验收偏差",
+                    "归档设计",
+                    "复核异常回归",
+                    "整理验收材料",
+                    "确定租户规则",
+                    "核查兼容影响",
+                    "归档性能基线",
+                  ][k] +
+                  " · " +
+                  values[j],
+                due: "2026-12-" + (Number(t.due.slice(-2)) + i),
+              };
+            });
+          d.seq = i * 1000 + 100;
+        }
+        return d;
+      }
+      function bind(i) {
+        idx = i;
+        db = root.spaces[i] ??= seedSpace(i);
+        work = db.blueprint || baseWork;
+        tests = db.checks || baseTests;
+        pipelines = db.builds || basePipelines;
+        samples = i
+          ? work.map(
+              (w) =>
+                "/跟进 " + w.ref + " 请" + people[w.lead] + "明天前" + w.next,
+            )
+          : baseSamples;
+        headlines = i
+          ? roles.map(() => work.map((w) => w.name + " · " + w.gate))
+          : baseHeadlines;
+        db.role = root.role;
+        db.pref = root.pref;
+        db.tpl = root.tpl;
+        initChat();
+      }
+      function withSpace(i, action) {
+        const prev = idx;
+        try {
+          bind(i);
+          return action();
+        } finally {
+          bind(prev);
+        }
+      }
+      function changeSpace(i) {
+        if (i === idx) return;
+        if (proposal && sid) db.pins[sid] = proposal;
+        expanded = false;
+        proposal = null;
+        sid = "";
+        files = [];
+        draft = "";
+        serial++;
+        reading = false;
+        menuItems = [];
+        root.index = i;
+        bind(i);
+        save();
+        go(page > 3 ? 0 : page);
+        notify("已切换至 " + scopeKey(i));
+      }
+      function selectors() {
+        return `<select class="select" aria-label="选择产品" onchange="changeSpace(+this.value)">${[0, 2].map((i) => `<option value="${i}" ${catalog[i][0] === product() ? "selected" : ""}>${catalog[i][0]}</option>`).join("")}</select><span class="desktop dim">/</span><select class="select" aria-label="选择版本" onchange="changeSpace(+this.value)">${catalog.map(([p, v], i) => (p === product() ? `<option value="${i}" ${idx === i ? "selected" : ""}>${v}</option>` : "")).join("")}</select>`;
+      }
+      function roleAdvice() {
+        const actions = [
+          [
+            "请设计负责人明确字段兼容口径，基线确认后再判断开发能否启动。",
+            "请评审人把并发验证纳入合入条件。",
+            "先把复测环境和责任人确定下来，再等测试方回传结果。",
+            "安排验收材料归档，核对是否还有缺失记录。",
+          ],
+          [
+            "在接口契约中写清历史值、未知值和空值的处理规则。",
+            "把并发边界写成可复核的验收条件。",
+            "明确输入样本、计时起点和耗时上限。",
+            "核对异常场景与设计说明是否一致。",
+          ],
+          [
+            "先向设计人确认兼容范围，避免重复修改。",
+            "核对共享计数实现，并给评审人提供并发验证记录。",
+            "同环境分别采集校验与写入耗时，保留原始记录。",
+            "核对失败重试场景的执行记录。",
+          ],
+          [
+            "补充旧版输入样例，把预期与实际差异交给设计人。",
+            "补齐并发验证，记录每个实例的实际接受量。",
+            "使用同一份样本复测，比较目标值和实测值。",
+            "归档用例、结果和异常路径。",
+          ],
+          [
+            "确认存量配置的影响范围及验证责任人。",
+            "检查并发用例的覆盖范围。",
+            "确认复测是否采用相同环境；只有达标后才能解除质量风险。",
+            "验收材料归档前检查遗留风险。",
+          ],
+        ];
+        const top = mine().sort((a, b) => a.due.localeCompare(b.due))[0];
+        if (!top) return "个人跟进均已完成，仍需关注下方未解除的版本风险。";
+        const i = work.indexOf(find(top.ref));
+        const waiting = related(work[i])
+          .filter((t) => t.owner !== db.role && t.state < 2)
+          .sort((a, b) => a.due.localeCompare(b.due))[0];
+        return (
+          actions[db.role][i] +
+          (waiting
+            ? " 可与" +
+              people[waiting.owner] +
+              "同步「" +
+              esc(waiting.title) +
+              "」的处理进展。"
+            : "")
+        );
+      }
+      const scheduleNames = [...labels, "每日工作建议"];
+      function briefingSnapshot(s) {
+        const previous = db.role;
+        try {
+          db.role = s.role;
+          const rows = mine()
+            .sort((a, b) => a.due.localeCompare(b.due))
+            .map((t) => [
+              t.id,
+              t.title,
+              status[t.state],
+              t.due,
+              find(t.ref).gate,
+            ]);
+          return {
+            at: stamp(),
+            who: scope(),
+            data: [["编号", "本人跟进", "状态", "到期日", "关联风险"], rows],
+            metrics: [
+              ["本人待办", rows.length],
+              ["逾期", mine().filter((t) => t.due < day).length],
+              ["版本需求", work.length],
+              ["团队未完成", openTasks().length],
+            ],
+            summary: roleAdvice(),
+          };
+        } finally {
+          db.role = previous;
+        }
+      }
+
+      function dailyPanel(first) {
+        const done = all().filter(
+          (t) => t.owner === db.role && t.closedOn === day && t.state === 2,
+        );
+        const recent = done.sort((a, b) => b.closedAt - a.closedAt)[0];
+        const head = `<div class="spread"><div class="row"><h2>每日工作</h2>${tag("12 月 17 日", "grey")}<small>${mine().length} 待办 · ${done.length} 今日完成</small></div><div>${btn("全部待办", "go(1)", "dim")}${btn(icon("today") + (expanded ? "收起报告　⌃" : "展开工作建议　⌄"), "expanded=!expanded;render()", "ghost")}</div></div>`;
+        const banner = recent
+          ? `<div class="donebar spread"><span>✓　已完成　${esc(recent.title)}</span>${btn("查看结果 ›", `detail('${recent.id}')`, "blue")}</div>`
+          : "";
+        const cards = `<div class="prior">${first.map((t) => btn(`<span class="sym ${t.due > day ? "purple" : "warn"}">${icon(t.due > day ? "clock" : "risk")}</span><div class="grow clip"><b>${esc(t.title)}</b><small>${t.ref} · ${t.due < day ? "已逾期" : t.due === day ? "今天到期" : t.due.slice(5) + " 到期"} · ${status[t.state]}　›</small></div>`, `detail('${t.id}')`, "appBtn")).join("") || "<p>当前待办已处理完毕。</p>"}</div>`;
+        return head + banner + cards + (expanded ? brief(first) : "");
+      }
+      // Local extractive briefing: rank linked evidence above unrelated signals.
+      function brief(first) {
+        const overdue = mine().filter((t) => t.due < day);
+        const days = catalog[idx][3] - 17;
+        const top = first[0];
+        const risk = priorities().filter((i) => work[i].gate !== "待归档");
+        const signals = risk.map((i) => {
+          const w = work[i],
+            open = related(w).filter((t) => t.state < 2);
+          const sentence = [
+            w.dependencies.length + " 项开发依赖基线确认",
+            w.facts[2][1],
+            "超出验收上限 " + (w.actual - w.target).toFixed(1) + " 秒",
+          ][i];
+          return `<div class="topic row"><div class="grow"><b>${w.name}　${tag(w.gate, "warn")}</b><p>${sentence.replace(/。$/, "")}。 ${w.next}</p><small>${w.ref} · ${open.length} 项待跟进 · ${[...new Set(open.map((t) => people[t.owner]))].join("、") || "待外部确认"}</small></div>${btn("查看依据", `evidence(${i})`, "blue")}</div>`;
+        });
+        return `<article class="panel inset space"><div class="spread"><b class="blue">✦　白小泽 · 今日工作建议</b><small>本地摘要 · ${scopeKey(idx)}　${stamp()}</small></div>
+ <p class="space">距离版本冻结还有 ${days} 天。${overdue.length ? "你有 " + overdue.length + " 项逾期。" : ""}${top ? "建议先处理「" + esc(top.title) + "」。" : ""}</p>
+ <div class="soft space"><b>给${roles[db.role]}的建议</b><p>${roleAdvice()}</p>${btn(icon("clock") + "定时生成工作建议", "scheduleForm(4)", "blue")}</div><h3>优先顺序与协作</h3>${[...first, ...mine().filter((t) => !first.includes(t))].map(taskLine).join("")}
+ <div class="line"></div><h3>版本风险与行动建议</h3>${signals.join("")}
+ <div class="soft space">${allowed(2) ? "验证通过 " + tests.reduce((a, x) => a + x[1], 0) + " / " + tests.reduce((a, x) => a + x[2], 0) : "测试平台未连接"}　·　${allowed(3) ? "流水线失败 " + pipelines.filter((p) => p[3] === "失败").length + " 次" : "流水线未连接"}　${btn("管理连接", "connectors()", "blue")}</div>
+ <div class="spread"><h3>今日工作记录</h3>${btn("筛选依据", "reasons()", "blue")}</div>
+ ${
+   db.events
+     .filter((e) => e.role === db.role && e.date === day)
+     .slice(0, 5)
+     .map((e) => '<p class="dim">' + e.time + "　" + esc(e.text) + "</p>")
+     .join("") || '<p class="dim">今天还没有操作记录。</p>'
+ }
+ ${historyRows()
+   .filter((h) => h.date === day)
+   .slice(0, 4)
+   .map((h) => btn(esc(h.time + "　" + h.q), `enter('${h.sid}')`, "blue"))
+   .join("")}
+ </article>`;
+      }
+      function detail(id) {
+        const t = task(id),
+          own = t.owner === db.role,
+          w = find(t.ref);
+        const buttons =
+          own && t.state < 2
+            ? btn(
+                t.state ? "完成跟进" : "开始处理",
+                `advance('${id}')`,
+                "primary",
+              )
+            : "";
+        modal(
+          id + "　/　" + t.type,
+          `<h2 class="break">${esc(t.title)}</h2><p>${stateBadge(t)}　${t.ref} · ${w.name}</p>
+ <div class="soft space">发起人　${people[t.by]}　　责任人　${people[t.owner]}<br>到期日　${t.due}　　来源　${t.source === "agent" ? "今日对话" : t.source ? "手动创建" : t.type}</div>
+ ${t.note ? '<p class="break">' + esc(t.note) + "</p>" : ""}${attachments(t.files || [])}
+ ${t.outcome ? '<div class="donebar break"><b>✓　跟进完成 · ' + t.closedOn + "</b><p>" + esc(t.outcome) + "</p></div>" : ""}
+ <h3>关联工作　${tag(w.gate, "warn")}</h3><p>${w.next}</p>
+ ${btn("查看需求与验证依据", `evidence(${work.indexOf(w)})`, "blue")}
+ <div class="line"></div>
+ ${own && t.state === 1 ? `<label class="field">处理结论（选填）<textarea id="outcome" rows="3" maxlength="300" placeholder="记录已协调的事项和仍需确认的结果"></textarea></label><p class="dim">仅完成本人跟进，不变更需求、审批和验证结果。</p>` : ""}
+ <div class="flex">${buttons}${t.source && t.by === db.role && t.state === 0 ? btn("撤回跟进", `undo('${id}')`, "outline") : ""}${own && t.closedOn && t.state === 2 ? btn("撤销完成", `reopen('${id}')`, "outline") : ""}${btn(icon("clock") + "定时查看进展", `scheduleForm(0,0,'${id}')`, "outline")}</div>`,
+        );
+      }
+      function advance(id) {
+        const t = task(id);
+        if (t.owner !== db.role || t.state >= 2) return;
+        const before = mine().length;
+        if (!t.state) {
+          t.state = 1;
+          audit(id + " · 开始处理", id);
+          render();
+          detail(id);
+          return;
+        }
+        t.outcome =
+          $("outcome").value.trim() ||
+          "本人跟进已处理，关联结果以业务平台为准。";
+        t.state = 2;
+        t.closedAt = Date.now();
+        t.closedOn = day;
+        audit(id + " · 已完成跟进", id);
+        render();
+        const w = find(t.ref),
+          rest = related(w).filter((x) => x.state < 2);
+        modal(
+          "跟进回执",
+          `<div class="donebar"><h2>✓ 跟进已完成</h2><p class="break">${esc(t.title)}</p><b>待我处理　${before} → ${mine().length}　 ·　 已移至「我已完成」</b></div><h3>处理结论</h3><p class="break">${esc(t.outcome)}</p><div class="line"></div>
+ <h3>${w.ref}　${w.name}　${tag(w.gate, "warn")}</h3><p>关联业务状态未变。${w.next}</p>${rest.map(taskLine).join("") || "<small>暂无其他未完成跟进</small>"}
+ <div class="flex space">${btn("查看我已完成", "go(1,2)", "primary")}${btn("返回今日", "enter()", "outline")}${btn("撤销完成", `reopen('${id}')`, "blue")}</div>`,
+        );
+      }
+      function reopen(id) {
+        const t = task(id);
+        if (t.owner !== db.role || !t.closedOn || t.state !== 2) return;
+        t.state = 1;
+        delete t.closedOn;
+        delete t.outcome;
+        audit(id + " · 已恢复进行中", id);
+        render();
+        detail(id);
+      }
+
+      const providers = [
+        [
+          "行云基础服务",
+          "企业 SSO",
+          "个人待办、需求交付、版本计划与团队共享记录",
+          "me",
+        ],
+        ["跟进服务", "逐次确认", "本人跟进及团队跟进创建、撤回", "check"],
+        ["测试管理", "OAuth 2.0", "测试用例汇总及验证报告", "quality"],
+        ["流水线", "企业 SSO", "构建结果、阶段与执行耗时", "version"],
+        ["代码托管", "应用安装授权", "所选产品的合并请求摘要", "file"],
+      ];
+      function connection(k, role = db.role, space = idx) {
+        const key = role + "-" + catalog[space][0] + "-" + k;
+        return (root.auth[key] ??= { installed: k < 3, granted: k < 3 });
+      }
+      function allowed(k, role = db.role, space = idx) {
+        return k < 2 || connection(k, role, space).granted;
+      }
+      function connectors() {
+        modal(
+          "行云连接器",
+          `<p>${scope()}　/　${product()}</p><small>行云统一提供 · 授权范围为当前账户和产品下的可访问版本。此处使用演示身份，不收集账号凭据。</small>
+ ${providers
+   .map(([n, mode, perm, ic], k) => {
+     const c = connection(k);
+     return `<div class="topic row"><div class="sym">${icon(ic)}</div><div class="grow"><b>${n}</b>　${tag(k < 2 ? "内置" : c.granted ? "已连接" : c.installed ? "待授权" : "未安装", c.granted ? "ok" : "grey")}<p class="dim">${mode} · ${perm}</p><div class="flex">${k < 2 ? "" : c.granted ? btn("查看数据", `openSource(${k})`, "blue") + btn("断开", `detach(${k})`, "dim") : c.installed ? btn("连接", `grantForm(${k})`, "ghost") + btn("卸载", `uninstall(${k})`, "dim") : btn("安装", `install(${k})`, "primary")}</div></div></div>`;
+   })
+   .join("")}`,
+        );
+      }
+      function openSource(k) {
+        if (!allowed(k)) return grantForm(k);
+        if (k === 4)
+          return modal(
+            "代码托管 · " + scopeKey(idx),
+            work
+              .map(
+                (w, i) =>
+                  `<div class="topic row"><div class="grow"><b>!${240 + idx * 30 + i * 8}　${w.name}</b><p>${w.ref} · ${people[w.lead]} · ${["待修改", "待评审", "验证中", "已合入"][i]}</p></div>${btn("查看关联", `evidence(${i})`, "blue")}</div>`,
+              )
+              .join(""),
+          );
+        launch(k);
+      }
+      function install(k, resume = false) {
+        connection(k).installed = true;
+        audit("安装连接器 · " + providers[k][0]);
+        grantForm(k, resume);
+      }
+      function uninstall(k) {
+        if (!connection(k).granted) {
+          connection(k).installed = false;
+          save();
+          connectors();
+        }
+      }
+      function detach(k) {
+        modal(
+          "断开" + providers[k][0],
+          "<p>新的查询与定时任务将无法读取该平台。已生成的历史快照保留。</p>" +
+            btn("确认断开", `disconnect(${k})`, "primary") +
+            btn("取消", "connectors()"),
+        );
+      }
+      function disconnect(k) {
+        connection(k).granted = false;
+        audit("断开 · " + providers[k][0]);
+        render();
+        connectors();
+      }
+      function grantForm(k, resume = false) {
+        const [n, method, perm] = providers[k],
+          c = connection(k);
+        if (!c.installed)
+          return modal(
+            "需要连接" + n,
+            `<p>当前没有安装${n}连接器。安装后需单独授权。</p>${btn("安装连接器", `install(${k},${resume})`, "primary")}${btn("取消", "closeModal()")}`,
+          );
+        const extra =
+          k === 2
+            ? '<p>OAuth 2.0 · 仅请求读取权限</p><label><input type="checkbox" id="consent"> 同意行云读取测试汇总及报告</label>'
+            : k === 3
+              ? "<p>使用已登录的企业身份进行单点登录。</p>"
+              : '<label class="field">仓库范围<select><option>' +
+                product() +
+                " · 当前产品代码仓</option></select></label>";
+        modal(
+          "授权连接 · " + n,
+          `<div class="soft"><b>${method} · 模拟授权</b><p>${scope()}　/　${product()}</p><p>读取：${perm}。不允许写入或代审批。</p></div>${extra}<div class="space">${btn(["", "", "同意并连接", "使用企业身份连接", "批准安装"][k], `grant(${k},${resume})`, "primary")}${btn("取消", "closeModal()")}</div><p id="grantError" role="alert"></p>`,
+        );
+      }
+      function grant(k, resume) {
+        if (k === 2 && !$("consent").checked) {
+          $("grantError").textContent = "请确认所申请的只读权限。";
+          return;
+        }
+        connection(k).granted = true;
+        audit("授权连接 · " + providers[k][0]);
+        closeModal();
+        render();
+        if (resume) queryDash(k, queries[k]);
+        else connectors();
+      }
+      const freq = ["仅一次", "每天", "工作日（周一至周五）", "每周"];
+      const timeFmt = (ms) =>
+        new Date(ms).toLocaleString("zh-CN", {
+          hour12: false,
+          month: "numeric",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      const isoLocal = (d) =>
+        new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+          .toISOString()
+          .slice(0, 16);
+      function nextRun(s, now) {
+        const d = new Date(s.start);
+        if (!s.freq) return +d > now ? +d : null;
+        if (+d <= now) {
+          const t = new Date(now);
+          t.setHours(d.getHours(), d.getMinutes(), 0, 0);
+          if (s.freq === 3)
+            t.setDate(t.getDate() + ((7 + d.getDay() - t.getDay()) % 7));
+          if (+t <= now) t.setDate(t.getDate() + (s.freq === 3 ? 7 : 1));
+          d.setTime(+t);
+        }
+        while (s.freq === 2 && [0, 6].includes(d.getDay()))
+          d.setDate(d.getDate() + 1);
+        return +d;
+      }
+      function mySchedule(id) {
+        return root.timers.find((x) => x.id === id && x.role === db.role);
+      }
+      function scheduleForm(k = 0, id = 0, taskId = "") {
+        const s = mySchedule(id),
+          i = s?.space ?? idx,
+          t = s?.taskId || taskId,
+          when = s
+            ? isoLocal(new Date(s.start))
+            : isoLocal(new Date(Date.now() + 120000));
+        modal(
+          id ? "编辑定时任务" : "设置定时执行",
+          `<div class="soft"><b>${scopeKey(i)}</b>　·　${scope()}${t ? "<p>关联跟进 " + t + " · " + esc(withSpace(i, () => task(t).title)) + "</p>" : ""}<p>按此范围重新读取并生成报告，不修改业务状态。</p></div>
+ <form class="stack space" onsubmit="saveSchedule(event,${id},'${t}')">
+ <label class="field">执行内容<select id="kind">${scheduleNames.map((l, n) => `<option value="${n}" ${n === (s?.k ?? k) ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+ <label class="field">开始时间 · ${Intl.DateTimeFormat().resolvedOptions().timeZone}<input id="startAt" type="datetime-local" value="${when}" required></label>
+ <label class="field">重复<select id="freq">${freq.map((l, n) => `<option value="${n}" ${n === (s?.freq ?? 1) ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+ <small>本机定时器，页面打开时运行。关闭期间错过的任务在重新打开后补跑最近一次。结果保存在对应产品与版本的历史对话。</small>
+ <p id="err" role="alert"></p><div class="flex"><button class="primary">保存定时任务</button>${btn("取消", "closeModal()")}</div></form>`,
+        );
+      }
+      function saveSchedule(e, id, t) {
+        e.preventDefault();
+        const existing = mySchedule(id),
+          s = {
+            id: id || ++root.seq,
+            role: db.role,
+            space: existing?.space ?? idx,
+            k: +$("kind").value,
+            freq: +$("freq").value,
+            start: +new Date($("startAt").value),
+            taskId: t,
+            paused: false,
+          };
+        s.next = nextRun(s, Date.now());
+        if (!s.next) {
+          $("err").textContent = "请选择未来时间。";
+          return;
+        }
+        if (existing) {
+          if (existing.k !== s.k) {
+            delete existing.sid;
+            delete existing.last;
+          }
+          Object.assign(existing, s);
+        } else root.timers.unshift(s);
+        save();
+        render();
+        schedules();
+      }
+      function schedules() {
+        const tasks = root.timers.filter((s) => s.role === db.role);
+        modal(
+          "定时任务",
+          `<div class="spread"><b>我的计划 · ${tasks.length}</b>${btn("＋ 新建定时任务", "scheduleForm()", "primary")}</div><p class="dim">本机浏览器 · ${Intl.DateTimeFormat().resolvedOptions().timeZone}</p>
+ ${
+   tasks
+     .map(
+       (
+         s,
+       ) => `<div class="soft space"><div class="spread"><b>${scheduleNames[s.k]}</b>${tag(s.paused ? "已暂停" : s.k !== 4 && !allowed(s.k, s.role, s.space) ? "需授权" : s.next ? "已启用" : "已结束")}</div>
+ <p>${scopeKey(s.space)}　${s.taskId || ""} · ${freq[s.freq]}</p><p>${!s.paused && s.next ? "下次 " + timeFmt(s.next) : ""}</p>
+ ${s.last ? "<p>最近执行 " + timeFmt(s.last) + " · " + s.message + "</p>" : ""}
+ <div class="flex">${s.sid ? btn("查看结果", `openResult(${s.id})`, "blue") : ""}${btn("立即执行", `fire(${s.id})`, "outline")}${btn("编辑", `scheduleForm(0,${s.id})`, "blue")}${s.next ? btn(s.paused ? "恢复" : "暂停", `toggleTimer(${s.id})`) : ""}${btn("删除", `deleteTimer(${s.id})`)}</div></div>`,
+     )
+     .join("") || "<p>还没有定时任务。</p>"
+ }`,
+        );
+      }
+      function toggleTimer(id) {
+        const s = mySchedule(id);
+        s.paused = !s.paused;
+        if (!s.paused) s.next = nextRun(s, Date.now());
+        save();
+        schedules();
+      }
+      function deleteTimer(id) {
+        root.timers = root.timers.filter((x) => x !== mySchedule(id));
+        save();
+        schedules();
+      }
+      function openResult(id) {
+        const s = mySchedule(id);
+        changeSpace(s.space);
+        enter(s.sid);
+      }
+      function executeSchedule(s) {
+        s.last = Date.now();
+        if (s.k !== 4 && !allowed(s.k, s.role, s.space)) {
+          s.message = "平台未授权，未读取数据";
+          delete s.sid;
+          return;
+        }
+        withSpace(s.space, () => {
+          const h = {
+            sid: "s" + ++db.n,
+            role: s.role,
+            q:
+              "定时 · " +
+              scheduleNames[s.k] +
+              (s.taskId ? " · " + s.taskId : ""),
+            date: new Date().toLocaleDateString("sv-SE"),
+            time: stamp(),
+          };
+          const data = s.k === 4 ? briefingSnapshot(s) : snapshot(s.k);
+          data.who = roles[s.role] + " · " + people[s.role];
+          if (s.taskId) {
+            const t = task(s.taskId);
+            data.summary =
+              t.id +
+              " " +
+              (t.state === 3 ? "已撤回" : status[t.state]) +
+              " · " +
+              data.summary;
+          }
+          db.history.unshift(h);
+          db.thread.push({
+            ...h,
+            id: ++db.n,
+            kind: "dash",
+            k: s.k,
+            step: 4,
+            snapshot: data,
+          });
+          s.sid = h.sid;
+          s.message = "报告已生成";
+        });
+      }
+      function fire(id) {
+        const s = mySchedule(id);
+        if (s.k !== 4 && !allowed(s.k, s.role, s.space)) {
+          changeSpace(s.space);
+          return grantForm(s.k);
+        }
+        executeSchedule(s);
+        save();
+        openResult(id);
+      }
+      function tick() {
+        let changed = false,
+          visible = false;
+        for (const s of root.timers) {
+          if (!s.paused && s.next && s.next <= Date.now()) {
+            s.next = nextRun(s, Date.now());
+            executeSchedule(s);
+            changed = true;
+            if (s.role === root.role) {
+              visible = true;
+              notify(scheduleNames[s.k] + " · " + s.message);
+            }
+          }
+        }
+        if (changed) save();
+        if (visible) {
+          chrome();
+          if ($("modal").open && $("caption").textContent === "定时任务")
+            schedules();
+        }
+      }
+
+      bind(root.index);
       const prefs = () => (db.pref[db.role] ??= { enabled: true, usage: [] });
       const mineTpl = () =>
         db.tpl.filter((t) => t.owner === db.role || t.public);
@@ -1699,6 +2421,7 @@
         }
       }
       function enter(id = "") {
+        expanded = false;
         if (proposal && sid) db.pins[sid] = proposal;
         sid = id;
         proposal = db.pins[id] || null;
@@ -1808,34 +2531,6 @@
         render();
         memory();
       }
-      function daily() {
-        const days = [...new Set(historyRows().map((h) => h.date))];
-        modal(
-          "每日工作",
-          `<h3>已完成 · ${all().filter((t) => t.owner === db.role && t.state === 2).length}</h3>${all()
-            .filter((t) => t.owner === db.role && t.state === 2)
-            .map(taskLine)
-            .join(
-              "",
-            )}<h3>当前待处理 · ${mine().length}</h3>${mine().map(taskLine).join("")}<div class="line"></div>${days
-            .map(
-              (d) =>
-                `<h3>${d}</h3>${historyRows()
-                  .filter((h) => h.date === d)
-                  .map((h) =>
-                    btn(
-                      esc(h.time + "　" + h.q),
-                      `enter('${h.sid}')`,
-                      "wide clip",
-                    ),
-                  )
-                  .join("")}`,
-            )
-            .join(
-              "",
-            )}<div class="line"></div>${btn("查看所有操作", "records()", "link")}`,
-        );
-      }
       function appBtn(title, sub, ic, act) {
         return btn(
           `<span class="sym">${icon(ic)}</span><span class="grow clip"><b>${esc(title)}</b><br><small>${esc(sub)}</small></span>`,
@@ -1876,12 +2571,12 @@
         );
       }
       function tplRow(t, own) {
-        return `<div class="topic row"><div class="grow break"><strong>${esc(t.name)}</strong><p class="dim">${queries[t.k]} · ${people[t.owner]}</p></div>${btn("执行", `launch(${t.k})`, "primary")}${own ? btn(t.public ? "取消发布" : "发布为公共应用", `publish(${t.id})`, "blue") : ""}</div>`;
+        return `<div class="topic row"><div class="grow break"><strong>${esc(t.name)}</strong><p class="dim">${queries[t.k]} · ${people[t.owner]}</p></div>${btn("执行", `launch(${t.k})`, "primary")}${btn("定时执行", `scheduleForm(${t.k})`, "blue")}${own ? btn(t.public ? "取消发布" : "发布为公共应用", `publish(${t.id})`, "blue") : ""}</div>`;
       }
       function saveTemplate(k) {
         const t = {
           k,
-          id: ++db.n,
+          id: ++root.seq,
           name: labels[k] + " · " + roles[db.role],
           owner: db.role,
           public: false,
@@ -1934,8 +2629,7 @@
               .sort((a, b) => score(b) - score(a))
               .slice(0, 2),
             fav = favorite();
-          $("main").innerHTML =
-            `<div class="spread"><h3>优先待办　${tag(roles[db.role])}</h3><div>${btn("筛选依据", "reasons()", "dim")}${btn("我的待办 " + mine().length + " ›", "go(1)", "blue")}</div></div><div class="prior">${first.map((t) => btn(`<span class="sym ${t.due > day ? "purple" : "warn"}">${icon(t.due > day ? "clock" : "risk")}</span><div class="grow clip"><b>${esc(t.title)}</b><small>${t.ref} · ${t.due < day ? "已逾期" : t.due === day ? "今天到期" : t.due.slice(5) + " 到期"} · ${find(t.ref).gate}　›</small></div>`, `detail('${t.id}')`, "appBtn")).join("") || "<small>暂无待处理事项</small>"}</div>
+          $("main").innerHTML = `${dailyPanel(first)}
  <div class="welcome"><span class="spark">${icon("today")}</span><h1>${people[db.role]}，今天想做些什么？</h1></div>
  ${composer()}<div class="flex space">${btn(esc(fav ? fav.text + " · " + queries[fav.k] : "帮我查看当前需求交付进展") + " ↗", `fill(queries[${fav?.k ?? 0}])`, "ghost")}${btn("帮我查看测试进展", "fill(queries[2])", "outline")}${btn("查看流水线执行情况", "fill(queries[3])", "outline")}</div>${libraryApps()}`;
           return;
@@ -1953,6 +2647,8 @@
       }
 
       function snapshot(k) {
+        const total = tests.reduce((a, t) => a + t[2], 0),
+          passed = tests.reduce((a, t) => a + t[1], 0);
         const rows = work.map((w, i) => [
           w.ref + " " + w.name,
           people[w.lead],
@@ -1986,15 +2682,15 @@
           ],
           [
             ["节点", work.length],
-            ["今日计划", 1],
-            ["明日计划", 2],
-            ["冻结日", "12/18"],
+            ["今日计划", work.filter((w) => w.due === 17).length],
+            ["明日计划", work.filter((w) => w.due === 18).length],
+            ["冻结日", "12/" + catalog[idx][3]],
           ],
           [
-            ["用例", 13],
-            ["已通过", 10],
-            ["未通过或待验", 3],
-            ["通过率", "77%"],
+            ["用例", total],
+            ["已通过", passed],
+            ["未通过或待验", total - passed],
+            ["通过率", Math.round((passed * 100) / total) + "%"],
           ],
           [
             ["构建", 4],
@@ -2008,21 +2704,32 @@
           who: scope(),
           data: datasets[k],
           metrics: metrics[k],
-          summary: [
-            "SR-021 尚未确认接口基线，关联 US-101、US-102。SR-025 实测超时 4.2 秒，建议在冻结前复测。",
-            "冻结日前需完成限流代码评审及性能复测。",
-            "旧模板映射与性能验证未通过，双实例限流尚未验证。",
-            "导入服务 #2182 未通过性能验证。告警配置 #2184 等待基线。",
-          ][k],
+          summary: idx
+            ? [
+                work[0].name + "等待接口基线确认，" + work[2].name + "需复测。",
+                "冻结前核对 " +
+                  work[0].name +
+                  " 的契约及 " +
+                  work[2].name +
+                  " 的实测结果。",
+                "仍有 " + (total - passed) + " 项未通过或待验证。",
+                pipelines[2][0] + " " + work[2].name + " 未通过性能验证。",
+              ][k]
+            : [
+                "SR-021 尚未确认接口基线，关联 US-101、US-102。SR-025 实测超时 4.2 秒，建议在冻结前复测。",
+                "冻结日前需完成限流代码评审及性能复测。",
+                "旧模板映射与性能验证未通过，双实例限流尚未验证。",
+                "导入服务 #2182 未通过性能验证。告警配置 #2184 等待基线。",
+              ][k],
         };
       }
       function documentHTML(m) {
         const s = m.snapshot,
           [cols, rows] = s.data;
-        return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${labels[m.k]}</title><style>*{box-sizing:border-box}body{margin:0;padding:17px;font:14px/1.55 sans-serif;color:#1a3050;background:#f7faff}strong{font-size:18px}small{color:#687891}article{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;gap:9px}div{background:white;padding:12px;border-radius:9px}b{display:block;font:600 23px/1.4 Arial;color:#2757d0}table{font-size:13px;width:100%;border-collapse:collapse;text-align:left;background:white}th,td{padding:10px;border-bottom:1px solid #e9eef7}th{background:#eaf1fe}progress{width:60px;height:10px;accent-color:#456ee6}p{margin:12px 0 0;color:#46587b}@media(max-width:560px){body{padding:7px}article{grid-template-columns:1fr 1fr}td,th{padding:5px}progress{display:none}}aside{width:234px}aside button{padding:8px 11px;font-size:13px}aside label{margin:14px 10px 6px}.brand{margin-bottom:16px}#surface{margin-left:234px;background:radial-gradient(ellipse at 40% 33%,#ebf3ff,transparent 56%),linear-gradient(125deg,#fafbff,#f6f6ff 65%,#f9fbff)}.home{max-width:930px!important}.prior,.appGrid{display:grid;gap:11px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}.appGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.appBtn{text-align:left;padding:15px;justify-content:flex-start;background:#ffffffcc;border:1px solid #e2e8f4;border-radius:14px;gap:13px;min-width:0;box-shadow:0 3px 8px #4560aa04}.appBtn:hover{background:white;border-color:#a5baff;box-shadow:0 5px 14px #3757b50c}.appBtn small{display:block;margin-top:3px}.welcome{display:flex;align-items:center;justify-content:center;gap:14px;margin:48px 0 23px}.inner textarea{min-height:91px}.appGrid button:nth-child(3n) .sym{background:#f0ebff;color:#744bd8}.appGrid button:nth-child(3n+2) .sym{background:#e3f7f5;color:#038971}.appBtn br{display:none}.groupTitle{margin-top:30px}iframe{width:100%;height:410px;border:1px solid #e1e8f4;border-radius:12px;margin:10px 0}.chat .reply{overflow:hidden}.chat:not(:empty)+.composer{position:sticky;bottom:10px}.chat:not(:empty)+.composer textarea{min-height:40px}.chat:not(:empty)+.composer #commands{bottom:102%;top:auto}.chat{padding-bottom:10px}.bottom{padding-top:12px}#side .clip{text-align:left}#side .bottom button{padding:5px 11px}.prior .appBtn{background:#ffffff99}.appGrid .appBtn{font-size:14px}
+        return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${scheduleNames[m.k]}</title><style>*{box-sizing:border-box}body{margin:0;padding:17px;font:14px/1.55 sans-serif;color:#1a3050;background:#f7faff}strong{font-size:18px}small{color:#687891}article{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;gap:9px}div{background:white;padding:12px;border-radius:9px}b{display:block;font:600 23px/1.4 Arial;color:#2757d0}table{font-size:13px;width:100%;border-collapse:collapse;text-align:left;background:white}th,td{padding:10px;border-bottom:1px solid #e9eef7}th{background:#eaf1fe}progress{width:60px;height:10px;accent-color:#456ee6}p{margin:12px 0 0;color:#46587b}@media(max-width:560px){body{padding:7px}article{grid-template-columns:1fr 1fr}td,th{padding:5px}progress{display:none}}aside{width:234px}aside button{padding:8px 11px;font-size:13px}aside label{margin:14px 10px 6px}.brand{margin-bottom:16px}#surface{margin-left:234px;background:radial-gradient(ellipse at 40% 33%,#ebf3ff,transparent 56%),linear-gradient(125deg,#fafbff,#f6f6ff 65%,#f9fbff)}.home{max-width:930px!important}.prior,.appGrid{display:grid;gap:11px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}.appGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.appBtn{text-align:left;padding:15px;justify-content:flex-start;background:#ffffffcc;border:1px solid #e2e8f4;border-radius:14px;gap:13px;min-width:0;box-shadow:0 3px 8px #4560aa04}.appBtn:hover{background:white;border-color:#a5baff;box-shadow:0 5px 14px #3757b50c}.appBtn small{display:block;margin-top:3px}.welcome{display:flex;align-items:center;justify-content:center;gap:14px;margin:48px 0 23px}.inner textarea{min-height:91px}.appGrid button:nth-child(3n) .sym{background:#f0ebff;color:#744bd8}.appGrid button:nth-child(3n+2) .sym{background:#e3f7f5;color:#038971}.appBtn br{display:none}.groupTitle{margin-top:30px}iframe{width:100%;height:410px;border:1px solid #e1e8f4;border-radius:12px;margin:10px 0}.chat .reply{overflow:hidden}.chat:not(:empty)+.composer{position:sticky;bottom:10px}.chat:not(:empty)+.composer textarea{min-height:40px}.chat:not(:empty)+.composer #commands{bottom:102%;top:auto}.chat{padding-bottom:10px}.bottom{padding-top:12px}#side .clip{text-align:left}#side .bottom button{padding:5px 11px}.prior .appBtn{background:#ffffff99}.appGrid .appBtn{font-size:14px}
 @media(max-width:1050px){.appGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.appBtn{padding:11px}.welcome h1{font-size:22px}}
 @media(max-width:800px){#surface{margin:0}.prior,.appGrid{grid-template-columns:1fr}.welcome{margin:22px 0 15px}.welcome h1{font-size:18px}.appBtn{padding:9px}.chat iframe{height:535px}.welcome .spark{width:34px;height:34px}}
-</style><strong>R27C10 · ${labels[m.k]}</strong>　<small>${s.who}　${s.at} 快照</small><article>${s.metrics.map(([l, v]) => `<div>${l}<b>${v}</b></div>`).join("")}</article><table><tr>${cols.map((c) => "<th>" + c + "</th>").join("")}</tr>${rows.map((row) => "<tr>" + row.map((c) => "<td>" + (/%$/.test(c) ? `<progress max="100" value="${parseInt(c)}"></progress>　` : "") + esc(c) + "</td>").join("") + "</tr>").join("")}</table><p>${s.summary}</p></html>`;
+</style><strong>${scopeKey(idx)} · ${scheduleNames[m.k]}</strong>　<small>${s.who}　${s.at} 快照</small><article>${s.metrics.map(([l, v]) => `<div>${l}<b>${v}</b></div>`).join("")}</article><table><tr>${cols.map((c) => "<th>" + c + "</th>").join("")}</tr>${rows.map((row) => "<tr>" + row.map((c) => "<td>" + (/%$/.test(c) ? `<progress max="100" value="${parseInt(c)}"></progress>　` : "") + esc(c) + "</td>").join("") + "</tr>").join("")}</table><p>${s.summary}</p></html>`;
       }
       function mount(m) {
         const f = $("frame" + m.id);
@@ -2032,7 +2739,7 @@
         const m = active().find((x) => x.id === id && x.snapshot);
         if (!m) return;
         const a = document.createElement("a");
-        a.download = "R27C10-" + labels[m.k] + ".html";
+        a.download = scopeKey(idx) + "-" + scheduleNames[m.k] + ".html";
         a.href = URL.createObjectURL(
           new Blob([documentHTML(m)], { type: "text/html;charset=utf-8" }),
         );
@@ -2045,11 +2752,20 @@
           "版本计划 · 需求基线",
           "测试记录 · 验收条件",
           "流水线 · 构建结果",
+          "个人待办 · 团队分工 · 版本记录",
         ][m.k];
-        return `<div class="me break">${esc(m.q)}</div><div class="reply"><div class="spread"><b class="blue">✦　白小泽</b><small>本机工作区 · 只读</small></div><div id="progress${m.id}">${m.snapshot ? `<details><summary>已完成 4 步　·　${sources}</summary>${stages.map((s) => "<p>✓ " + s + "</p>").join("")}</details><div class="spread"><b>R27C10-${labels[m.k]}.html</b>${btn("下载 HTML", `download(${m.id})`, "blue")}</div><iframe title="看板预览" sandbox="" id="frame${m.id}"></iframe><div class="flex">${btn("保存为执行模板", `saveTemplate(${m.k})`, "primary")}${btn("刷新数据", `draft=queries[${m.k}];send()`, "outline")}${btn("查看关联需求", "go(3)", "blue")}</div>` : `<div class="soft space">${stages.map((s, i) => `<p class="${i === m.step ? "blue" : "dim"}">${i < m.step ? "✓" : i === m.step ? "◉" : "○"}　${s} ${i === 1 ? " · " + sources : ""}</p>`).join("")}</div>`}</div></div>`;
+        return `<div class="me break">${esc(m.q)}</div><div class="reply"><div class="spread"><b class="blue">✦　白小泽</b><small>本机工作区 · 只读</small></div><div id="progress${m.id}">${m.snapshot ? `<details><summary>已完成 4 步　·　${sources}</summary>${stages.map((s) => "<p>✓ " + s + "</p>").join("")}</details><div class="spread"><b>${scopeKey(idx)}-${scheduleNames[m.k]}.html</b>${btn("下载 HTML", `download(${m.id})`, "blue")}</div><iframe title="看板预览" sandbox="" id="frame${m.id}"></iframe><div class="flex">${m.k === 4 ? "" : btn("保存为执行模板", `saveTemplate(${m.k})`, "primary")}${btn(icon("clock") + "定时执行", `scheduleForm(${m.k})`, "outline")}${m.k === 4 ? btn("回到每日工作", "enter();expanded=true;render()", "ghost") : btn("刷新数据", `draft=queries[${m.k}];send()`, "outline")}${btn("查看关联需求", "go(3)", "blue")}</div>` : `<div class="soft space">${stages.map((s, i) => `<p class="${i === m.step ? "blue" : "dim"}">${i < m.step ? "✓" : i === m.step ? "◉" : "○"}　${s} ${i === 1 ? " · " + sources : ""}</p>`).join("")}</div>`}</div></div>`;
       }
-      function run(m) {
+      function run(m, space = idx) {
+        if (space !== idx) return withSpace(space, () => run(m, space));
         if (!db.thread.includes(m) || m.snapshot) return;
+        if (!allowed(m.k, m.role)) {
+          m.kind = "blocked";
+          delete m.data;
+          save();
+          if (idx === root.index && sid === m.sid) render();
+          return;
+        }
         if (m.step === 2)
           m.data = {
             ...snapshot(m.k),
@@ -2060,7 +2776,12 @@
           delete m.data;
           save();
         }
-        if (!page && sid === m.sid && $("progress" + m.id)) {
+        if (
+          idx === root.index &&
+          !page &&
+          sid === m.sid &&
+          $("progress" + m.id)
+        ) {
           const tmp = document.createElement("div");
           tmp.innerHTML = block(m);
           $("progress" + m.id).innerHTML = tmp.querySelector(
@@ -2068,16 +2789,21 @@
           ).innerHTML;
           if (m.snapshot) mount(m);
         }
-        chrome();
+        if (idx === root.index) chrome();
         if (!m.snapshot)
           setTimeout(() => {
             m.step++;
-            run(m);
+            run(m, space);
           }, 650);
-        else if (sid !== m.sid && db.role === m.role)
-          notify(labels[m.k] + " 已生成，可在历史对话查看");
+        else if ((idx !== root.index || sid !== m.sid) && db.role === m.role)
+          notify(scheduleNames[m.k] + " 已生成，可在历史对话查看");
       }
       function queryDash(k, q) {
+        if (!allowed(k)) {
+          render();
+          grantForm(k, true);
+          return;
+        }
         start(q);
         remember(k);
         logMessage({ q, k, kind: "dash", step: 0, id: ++db.n });
@@ -2173,6 +2899,35 @@
             /测试(进展|进度|结果)|用例通过/,
             /流水线/,
           ].findIndex((rule) => rule.test(q));
+          if (
+            (k >= 0 || /每日工作|工作建议|^\/定时/.test(q)) &&
+            /定时|每天|每周|工作日|每日/.test(q)
+          ) {
+            scheduleForm(k < 0 ? 4 : k);
+            const tm = q.match(/(\d{1,2})[:：点](\d{1,2})?/);
+            if (tm && +tm[1] < 24 && +(tm[2] || 0) < 60) {
+              const t = new Date();
+              t.setHours(
+                +tm[1] + (/下午|晚上/.test(q) && +tm[1] < 12 ? 12 : 0),
+                +(tm[2] || 0),
+                0,
+                0,
+              );
+              const wd = q.match(/每周([日一二三四五六天])/);
+              if (wd) {
+                const target = "日一二三四五六天".indexOf(wd[1]) % 7;
+                t.setDate(t.getDate() + ((target - t.getDay() + 7) % 7));
+              }
+              if (+t < Date.now()) t.setDate(t.getDate() + (wd ? 7 : 1));
+              $("startAt").value = isoLocal(t);
+            }
+            $("freq").value = q.includes("工作日")
+              ? 2
+              : q.includes("每周")
+                ? 3
+                : 1;
+            return;
+          }
           if (k >= 0) return queryDash(k, q);
         }
         const readFile = q.startsWith("/附件"),
@@ -2218,10 +2973,10 @@
               title: text.slice(0, 100),
               owner,
               due: source.includes("后天")
-                ? freeze
+                ? "2026-12-19"
                 : source.includes("今天")
                   ? day
-                  : "2026-12-17",
+                  : "2026-12-18",
               files: files.slice(),
               role: db.role,
               note: w ? w.next : "",
@@ -2248,7 +3003,7 @@
       }
       function report() {
         return [
-          "云管平台研发组　R27C10　截至 12 月 16 日",
+          scopeKey(idx) + "　截至 12 月 17 日",
           "本版事项 " +
             all().length +
             " 项，已完成 " +
@@ -2281,7 +3036,7 @@
         a.href = URL.createObjectURL(
           new Blob([db.thread[k].text], { type: "text/plain;charset=utf-8" }),
         );
-        a.download = "R27C10-团队周报.txt";
+        a.download = scopeKey(idx) + "-团队周报.txt";
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       }
@@ -2327,6 +3082,9 @@
             break;
           case "cancel":
             html = "已取消本次授权，未创建任务。";
+            break;
+          case "blocked":
+            html = "连接已断开，请重新连接后查询。";
             break;
           case "badRef":
             html = "未找到可访问的需求编号。请先确认版本与编号。";
@@ -2496,7 +3254,7 @@
                 ["已完成", all().filter((t) => t.state === 2).length],
               ]
             : [
-                ["版本冻结", "12 / 18"],
+                ["版本冻结", "12 / " + catalog[idx][3]],
                 ["需求数", work.length],
                 ["受阻开发项", work.flatMap((w) => w.dependencies).length],
                 ["关联未完成事项", openTasks().length],
@@ -2504,10 +3262,10 @@
         const sub = [
           "",
           "本人负责及发起的事项",
-          "云管平台研发组 · 5 人",
-          "R27C10 · 迭代 4 · 回归与发布",
-          "R27C10 · 验收条件与测试结果",
-          "R27C10 · 专项工作进展",
+          "" + product() + "研发组 · 5 人",
+          version() + " · " + catalog[idx][2],
+          version() + " · 验收条件与测试结果",
+          version() + " · 专项工作进展",
         ][page];
         $("main").innerHTML =
           `<div class="spread"><div><h1>${!page && sid ? "对话" : names[page]}</h1><p class="dim">${sub}</p></div>${page < 3 ? btn("＋ 新建跟进", "manually()", "primary") : page === 3 ? btn("查看风险", "go(0);quick('/风险')", "primary") : btn("管理应用", "storePanel()", "outline")}</div>
@@ -2576,7 +3334,9 @@
                 [w.ref, w.name, w.plan, people[w.lead], w.ir].join(" "),
               ) || list.some((t) => t.ref === w.ref),
           );
-          if (page === 4)
+          if (page === 4 && !allowed(2))
+            result = btn("连接测试管理", "grantForm(2)", "primary");
+          else if (page === 4)
             result =
               '<div class="panel">' +
               ws
@@ -2644,13 +3404,22 @@
           commands();
         }
       });
+      tick();
+      setInterval(tick, 1000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) tick();
+      });
       render();
-      db.thread
-        .filter((m) => m.kind === "dash" && !m.snapshot)
-        .forEach((m) => {
-          m.step = 0;
-          run(m);
-        });
+      Object.keys(root.spaces).forEach((i) =>
+        withSpace(+i, () =>
+          db.thread
+            .filter((m) => m.kind === "dash" && !m.snapshot)
+            .forEach((m) => {
+              m.step = 0;
+              run(m);
+            }),
+        ),
+      );
     </script>
   </body>
 </html>
