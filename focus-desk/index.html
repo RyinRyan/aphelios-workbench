@@ -1115,7 +1115,6 @@
       }
       .inboxHeading { display:flex; align-items:center; gap:.72em; margin-right:auto; white-space:nowrap; }
       .inboxHeading h1 { font-size:1.4em; line-height:1.25; font-weight:650; letter-spacing:0; }
-      .inboxHeading small { font-size:12px; color:#647084; }
       .inboxSearch, .inboxRole, .inboxCreate { display:flex; align-items:center; position:relative; }
       .inboxSearch, .inboxRole, .personal #head .outline {
         border-radius:.58em; background:#ffffff5e; border:1px solid #8998b677; height:2.45em;
@@ -1277,7 +1276,6 @@
       .inbox .wfControls .outline:hover,.inbox .wfBack:hover { background:white; color:#455bc4; }
       .wfMetrics { color:#556481; font-size:.86em; padding-top:.68em; }
       @media(min-width:801px) and (max-width:1160px) {
-        .inboxHeading small { display:none; }
         .inbox .workTabs { gap:.12em; }
         .inbox .workTabs button { font-size:.86em; padding-inline:.6em; }
       }
@@ -1293,7 +1291,6 @@
         .inbox .workTabs { border-radius:1.05em; gap:.25em; justify-content:center; }
         .inbox .workTabs button { font-size:.9em; padding-inline:.65em; }
         .personal #head { flex-wrap:wrap; min-height:5em; height:auto; padding-block:.85em; gap:.6em; }
-        .inboxHeading small { display:none; }
         .inboxSearch { width:11.4em; }
         .wfFooter { align-items:stretch; flex-direction:column; gap:.67em; }
         .wfFooter .wfControls { flex-wrap:wrap; gap:.55em; }
@@ -1769,10 +1766,6 @@
       .mapNode[aria-current] .wfBall, .mapNode.related .wfBall { box-shadow:0 0 0 4px #d8e5ff; }
       .mapNode[aria-current] .wfBall, .mapNode[aria-pressed="true"] .wfBall { outline:2px solid #3871f2; outline-offset:3px; }
       .mapNode[aria-current] .wfBall + span, .mapNode.related { color:#245dcc; }
-      .mapHelp {
-        font-size:12px; color:#526c95; background:#f5f8ff; padding:8px 16px; display:flex;
-        justify-content:space-between; gap:8px; flex-wrap:wrap;
-      }
       .flowMap .handoff { margin:0; border-radius:0; padding:10px 18px; gap:44px; background:white; }
       .flowMap .hop.now { padding:9px 14px; }
       .flowMap .hop.now .workMeter { margin:4px 0; }
@@ -1796,7 +1789,6 @@
         .mapTitle { gap:6px; }
         .mapLegend { width:100%; }
         .flowMap .handoff { padding:10px; gap:24px; }
-        .mapHelp span:first-child { display:none; }
       }
       .workMeter { font-size: 12px; color: #45597a; }
       .workMeter small { margin: 0; font-variant-numeric: tabular-nums; }
@@ -2246,7 +2238,6 @@
         .planGrid { grid-template-columns:minmax(0,1fr); gap:0; }
         .planSummary { display:grid; grid-template-columns:1fr 1fr; gap:9px 18px; align-items:center; }
         .planSummary strong { margin:0; }
-        .planSummary .planHint { grid-column:1/-1; }
       }
       @media(max-width:700px) {
         .planGrid .gantt { --offset:117px; }
@@ -2276,7 +2267,6 @@
       .pivals{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:12px;color:#536783;margin:0 0 12px;border-bottom:1px solid #e6ebf3;padding-bottom:12px}
       .sourcePanel .road{padding-bottom:6px}
       .sourcePanel .dot{align-items:center}
-      .sourceHint{color:#576887;font-size:11px;line-height:1.55;padding:5px 10px}
       .sourcePanel .recordTools .flex{flex-wrap:wrap}
       .scopeName{color:#344973;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;font-size:inherit;padding:0}
       .scopeName:hover{color:var(--blue)}
@@ -2297,12 +2287,11 @@
       #sourceResults td button{padding:0;font-variant-numeric:tabular-nums}
       .recordDetails{display:grid;grid-template-columns:85px minmax(0,1fr);gap:12px;line-height:1.6;overflow-wrap:anywhere}
       .recordDetails small{padding-top:3px}
-      .simHeading{gap:8px;flex-wrap:wrap}
       .versionPage .versionMetrics{margin-top:10px}
       .teamHead .flex{flex-wrap:wrap}
       .routeSelect,.routeHeading,.mapTitle,.personalRow,.ev,.sourcePanel,.testApp .break{overflow-wrap:anywhere}
       .testApp #qualityRows .reqName{display:block;min-width:230px;max-width:330px;white-space:normal;overflow-wrap:anywhere}
-      @media(max-width:760px){.sourceHint{display:none}.versionPage .sourcePanel{padding:12px}.recordTools input{width:100%}.sourceTab{font-size:12px;padding:6px}.sourcePanel .spread{flex-wrap:wrap}.scopeName{max-width:35vw}}
+      @media(max-width:760px){.versionPage .sourcePanel{padding:12px}.recordTools input{width:100%}.sourceTab{font-size:12px;padding:6px}.sourcePanel .spread{flex-wrap:wrap}.scopeName{max-width:35vw}}
 
       .versionPage .sourcePanel{overflow:hidden}
       .sourcePanel .recordTools .select{min-width:190px}
@@ -2499,7 +2488,7 @@
         const next = ["确认光纤路由优化范围并完成设计评审。","补测 终端区域校验场景。","在相同环境复测进程启停耗时。","整理补丁升级验收记录。"][i];
         return {ref,name,ir:pi,lead:[1,2,2,3][i],dependencies:i?[]:["路由设计评审","验证范围确认"],
           plan,due:16+i,rate:[50,67,80,90][i],gate,next,
-          facts:[["需求E2E追溯 / "+ref,name],["PI",pi],["演示 · "+plan,baseCheck(i)]],
+          facts:[["需求E2E追溯 / "+ref,name],["PI",pi],[plan,baseCheck(i)]],
           ...(i===2?{actual:11.2,target:10}:{})};
       });
       function baseCheck(i) {
@@ -2793,15 +2782,15 @@
  ${j.l === 2 ? `<p>已执行 ${ratio(...j.tests.slice(0, 2))}　回归 ${ratio(...j.tests.slice(4, 6))}</p>` : ""}
  ${j.spec ? "<p>" + esc(j.spec) + "</p>" : ""}
  ${entries.map((v) => "<p>" + esc(v.time) + " · " + esc(v.note) + "</p>").join("")}</div>
- <p class="dim">来源 · ${testSystem}　${scopeKey(idx)}　${id}（离线样例）</p>
- ${complete ? "<p>已收到测试管理平台回执。</p>" : !ready ? "<p>尚未到达该阶段。当前阶段为「" + laneStep(j) + "」。</p>" : !canEdit ? "<p>等待 " + people[role] + " 在来源平台处理。</p>" : btn("模拟接收测试平台回执", `receiveTestReceipt('${id}',${n})`, "outline")}
+ <p class="dim">来源 · ${testSystem}　${scopeKey(idx)}　${id}</p>
+ ${complete ? "<p>已收到测试管理平台回执。</p>" : !ready ? "<p>尚未到达该阶段。当前阶段为「" + laneStep(j) + "」。</p>" : !canEdit ? "<p>等待 " + people[role] + " 在来源平台处理。</p>" : btn("接收测试平台回执", `receiveTestReceipt('${id}',${n})`, "outline")}
  <div class="line"></div>${btn("查看需求质量", `reqDetail('${id}')`, "blue")}`,
         );
       }
       function receiveTestReceipt(id, n) {
         const j = jobFor(id);
         if (validAssignee(j) !== db.role || j.done || j.step !== n || n >= stepNames[j.l].length) return;
-        const note = "测试管理平台 · 样例回执";
+        const note = "已收到测试平台回执";
         j.trail.push({ step: n, note, time: stamp() });
         if (j.l === 0) {
           j.l = 1;
@@ -2845,7 +2834,7 @@
         render();
         modal(
           "处理回执",
-          `<div class="donebar"><b>${j.title} · ${j.done ? "已完成" : "已推进至" + laneStep(j)}</b><p>${esc(note)}</p></div><p>已按测试管理平台样例回执刷新个人与团队视图。</p><div class="flex">${j.done ? btn("我已处理", "go(1,2)", "primary") : btn("继续处理", `openJob('${id}')`, "primary")}${btn("查看测试团队", `locate('${id}')`, "outline")}</div>`,
+          `<div class="donebar"><b>${j.title} · ${j.done ? "已完成" : "已推进至" + laneStep(j)}</b><p>${esc(note)}</p></div><div class="flex">${j.done ? btn("我已处理", "go(1,2)", "primary") : btn("继续处理", `openJob('${id}')`, "primary")}${btn("查看测试团队", `locate('${id}')`, "outline")}</div>`,
         );
       }
       // Display-only workflow snapshots. Only the source receipt handlers can advance a task.
@@ -3262,7 +3251,7 @@
         const o = release().nodes[i];
         modal(
           o.name,
-          `<p>${scopeKey(idx)}　·　计划日期 ${o.date}</p><p>${o.date <= day ? "已到计划日期" : "尚未到计划日期"}　${o.draft ? "本地草稿" : "版本计划"}</p>`,
+          `<p>${scopeKey(idx)}　·　计划日期 ${o.date}</p><p>${o.date <= day ? "已到计划日期" : "尚未到计划日期"}　${o.draft ? "草稿" : "版本计划"}</p>`,
         );
       }
       const dayMs = 86400000;
@@ -3373,7 +3362,7 @@
           <div class="axis">${ticks}</div></div>
           <div class="lanes">${lines || '<div class="noitems">本迭代没有匹配的计划</div>'}
             <div class="ruler" style="--tick:${200/w}%">${now>=0 && now<100 ? `<i style="left:${now}%" title="今天">⚑</i>` : ""}</div></div>
-          <div class="row zoom"><small>${md(start)} 至 ${md(dateAdd(start,w-1))}　·　点击时间条选择计划</small>
+          <div class="row zoom"><small>${md(start)} 至 ${md(dateAdd(start,w-1))}</small>
             ${btn("−","pc.zoom=Math.max(0,pc.zoom-1);render()","push tiny")}${btn("＋","pc.zoom=Math.min(2,pc.zoom+1);render()","tiny")}</div></div>`;
       }
       function panPlan(dir) {
@@ -3392,9 +3381,6 @@
         if (!p) return '<div class="noitems">切换计划视图查看其他批次</div>';
         const tasks = inPlan(p), done = tasks.filter(t=>t.state===2).length;
         const members = testers();
-        const hint = p.draft ? "草稿仅供查看" : !members.length ? "请先添加测试成员"
-          : !canIssue(p) ? "可先勾选需求，再切换为"+roles[p.person]+"下发。"
-          : "勾选下方需求，点击「下发测试任务」指定测试人员。";
         return `<div class="planSummary">
           <div class="spread"><h3>${icon("spark")} 测试助手</h3>${pcBtn("计划详情 ›","planInfo()")}</div>
           <strong>${esc(p.label)}</strong>
@@ -3402,7 +3388,7 @@
           <div class="spread"><b>已下发 ${tasks.length} 项</b><small>已反馈 ${done} 项</small></div>
           <progress value="${done}" max="${tasks.length||1}" aria-label="测试任务反馈进度"></progress>
           ${members.map(n=>`<div class="row">${portrait(n)}${personLabel(n)}<small class="push">本计划待处理 ${tasks.filter(t=>t.owner===n && t.state!==2).length} 项</small></div>`).join("")}
-          <div class="planHint">${hint}</div></div>`;
+          </div>`;
       }
       function updatePicks() {
         const {plan} = planContext();
@@ -3443,7 +3429,7 @@
         const switchRole = !canIssue(p);
         modal("下发测试任务",`<form data-plan="${esc(p.key)}" onsubmit="confirmTestScope(event)">
           <h3>${esc(p.label)}</h3><p>${scopeKey(idx)}　·　${p.start} 至 ${p.end}</p>
-          ${switchRole ? `<p class="planHint">当前为 ${scope()}。继续后将切换为 ${personLabel(p.person)}，确认分配后才会下发。</p>` : ""}
+          ${switchRole ? `<p class="planHint">下发人　${personLabel(p.person)}</p>` : ""}
           <fieldset class="dispatchScope"><legend>选择本计划的需求</legend>
             ${rows.map(([id,name])=>`<label><input type="checkbox" name="requirement" value="${esc(id)}"
               ${selected.has(id)?"checked":""}> ${esc(id)} · ${esc(name)}</label>`).join("")}
@@ -3483,11 +3469,11 @@
         const rows = planRows(p).filter(([id])=>picks(p).has(id));
         modal("下发测试任务",`<form onsubmit="issueTestsToTeam(event)" data-plan="${esc(p.key)}">
           <h3>${esc(p.label)}</h3><p>${scopeKey(idx)}　·　${p.start} 至 ${p.end}</p>
-          ${p.end<day ? '<p class="planHint">该计划已结束，模拟下发的任务将沿用原截止日期。</p>' : ""}
+          ${p.end<day ? '<p class="planHint">计划已结束，任务仍按原截止日期下发。</p>' : ""}
           ${rows.length>1 ? `<label>统一指定　<select class="select" onchange="for(const s of this.form.querySelectorAll('[data-ref]')) s.value=this.value">${options}</select></label>` : ""}
           ${rows.map(([id,name])=>`<label class="topic flex"><span class="grow break">${esc(id)} · ${esc(name)}</span>
             <select required class="select" aria-label="${esc(id)} 测试人员" data-ref="${esc(id)}">${options}</select></label>`).join("")}
-          <p class="dim">共 ${rows.length} 项，分别进入指定人员的个人待办。仅在本浏览器模拟。</p>
+          <p class="dim">共 ${rows.length} 项</p>
           <div class="flex"><button type="submit" class="primary">确认下发</button>${btn("取消","closeModal()","outline")}</div></form>`);
       }
       function issueTestsToTeam(e) {
@@ -3525,7 +3511,7 @@
           <p>${scopeKey(idx)}　·　${esc(t.plan)}</p><p>${t.start} 至 ${t.due}</p>
           <p>${personLabel(t.by)} 下发给 ${personLabel(t.owner)}　${stateBadge(t)}</p>
           ${t.outcome ? '<p>测试结果　'+esc(t.outcome)+'</p>':action}
-          <p class="dim">本机模拟，反馈仅更新本次任务。</p>${pcBtn("查看需求",`reqDetail('${t.ref}')`)}`);
+          ${pcBtn("查看需求",`reqDetail('${t.ref}')`)}`);
       }
       function advanceTest(id,state) {
         const t = testTasks().find(t=>t.id===id);
@@ -3538,7 +3524,7 @@
         notify(t.outcome ? "已向 "+people[t.by]+" 反馈测试结果" : "已开始测试");
       }
       function planCSV() {
-        const lines = ["演示测试计划,开始日期,结束日期,模拟责任人"];
+        const lines = ["测试计划,开始日期,结束日期,责任人"];
         allPlans().forEach((x) =>
           lines.push([x.label, x.start, x.end, people[x.person]].join(",")),
         );
@@ -3548,7 +3534,7 @@
             type: "text/csv;charset=utf-8",
           }),
         );
-        a.download = version() + "-演示测试计划.csv";
+        a.download = version() + "-测试计划.csv";
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       }
@@ -3696,14 +3682,14 @@
         $("main").innerHTML = `
           <div class="planGrid">
             <section class="pblock">
-              <div class="spread blockhead"><h3>版本计划　<small>${scopeKey(idx)} · 模拟排期</small></h3>
+              <div class="spread blockhead"><h3>版本计划　<small>${scopeKey(idx)}</small></h3>
                 ${pcBtn("版本里程碑 ›","showMilestones()")}</div>
               ${iterationRail(context)}
               <div class="spread blockhead border">
                 <div class="row"><select class="select" aria-label="计划视图" onchange="changeTestScope({kind:+this.value,planKey:''})">
                   ${["测试计划","未结束计划","计划草稿"].map((n,i)=>`<option value="${i}" ${i===pc.kind?"selected":""}>${n}</option>`).join("")}</select>
                   <small>迭代 ${context.cycle.number} · ${context.shown.length} 个计划</small></div>
-                ${pcBtn("导出快照","planCSV()")}</div>
+                ${pcBtn("导出计划","planCSV()")}</div>
               ${planChart(context)}
             </section>
             <section class="pblock">${planSummary(p)}</section>
@@ -3755,14 +3741,14 @@
             name: "测试团队",
             members: isIR ? [6, 7, 9] : [0, 3],
             owner: isIR ? 6 : 3,
-            summary: "版本计划、需求验证进度 · 模拟分工",
+            summary: "版本计划、需求验证进度",
           },
           {
             id: 1,
             name: "研发团队",
             members: rolesHere(),
             owner: isIR ? 5 : 0,
-            summary: "交付进展与协作依赖 · 模拟分工",
+            summary: "交付进展与协作依赖",
           },
         ].map(t => ({ ...t, ...db.teamSettings?.[t.id] }));
       }
@@ -3805,7 +3791,7 @@
             </div>
           </div>
           <div class="flex">
-            ${btn("演示快照","go(3)","outline")}
+            ${btn("版本空间","go(3)","outline")}
             ${t.id===0 && idx===deliveryIndex && canVisit(1) ? btn("交付全景"+icon("next"),"openDelivery()","outline") : ""}
             ${t.id===0 ? btn("生成看板","launch(1)","outline") : ""}${manage}
             ${btn(icon("plus")+"新建团队","teamEditor()",t.id===0?"outline":"primary")}
@@ -4195,7 +4181,6 @@
               <svg aria-hidden="true"></svg>${nodes.map(point).join("")}
             </div>
           </div></div>
-          <div class="mapHelp"><span>悬停预览工作流，点击固定详情</span><span>连线表示前置依赖 · 含跨团队交接</span></div>
           ${handoffPanel(r,rows)}
         </details>`;
       }
@@ -4473,28 +4458,25 @@
         modal(model.title+" · "+fields[0], `<div class="recordDetails">${model.cols.map((name,j)=>
           `<small>${name}</small><div>${esc(fields[j])}</div>`).join("")}
           <small>C版本</small><div>${scopeKey(idx)}</div></div>
-          <p class="dim">行云演示 · 样例数据 只读快照</p>
-          ${t===1 && i===0 ? '<p>简要描述中提及 '+irCode+'，交付流程和回执仅用于演示。</p>':""}
-          ${!t && jobFor(fields[0]) ? btn("查看演示任务","openJob('"+fields[0]+"')","outline"):""}`);
+          ${!t && jobFor(fields[0]) ? btn("查看测试任务","openJob('"+fields[0]+"')","outline"):""}`);
       }
       function snapshotMatches(q) {
         if(!q) return "";
         return sourceTables.map(({rows,title},t)=>rows.map((row,i)=>
           sourceRow(t,i).join(" ").toLowerCase().includes(q) ?
-            btn(`<span class="grow break">${esc(row[0])} · ${esc(row[1])}<small>演示快照 / ${title}</small></span>`,"showRecord("+t+","+i+")","ev wide"):""
+            btn(`<span class="grow break">${esc(row[0])} · ${esc(row[1])}<small>${title}</small></span>`,"showRecord("+t+","+i+")","ev wide"):""
         ).join("")).join("");
       }
       function snapshotPanel() {
-        return `<section class="sourcePanel tile"><div class="spread"><h2>版本计划</h2>
-          <small>行云演示 · 样例数据 快照 · 部分记录</small></div>
+        return `<section class="sourcePanel tile"><h2>版本计划</h2>
           ${timeline(true)}
           <div class="pivals"><b>PI</b>${piNames.map(s=>`<span>${s}</span>`).join("")}</div>
           <div class="spread recordTools"><div class="flex">${sourceTables.map((t,i)=>
              btn(t.title+"　"+t.rows.length,"selectRecords("+i+")","sourceTab")).join("")}</div>
-             <input type="search" class="select" aria-label="搜索演示快照" placeholder="编号、名称、PI 或责任人" value="${esc(recordFilter)}"
+             <input type="search" class="select" aria-label="搜索需求和问题单" placeholder="编号、名称、PI 或责任人" value="${esc(recordFilter)}"
               oninput="recordFilter=this.value;recordPage=0;drawRecords()"></div>
           <div id="sourceResults"></div></section>
-          <div class="spread simHeading"><h2>交付演示</h2><small>以下角色分配、排期、进度及回执均为模拟</small></div>`;
+          <h2>交付概览</h2>`;
       }
       function selectRecords(t) {
         recordTab=t;recordPage=0;recordFilter="";
@@ -4541,10 +4523,10 @@
             ${versionMetric("未完成事项",pending,null,"pending","",pending/(tasks.length||1))}
           </section>
           <section class="tile releaseFocus spread ${urgent?"attention":""}">
-            <div><span class="tag">${urgent?"演示阻塞项":"交付进展"}</span><b>${catalog[idx][2]}　${headline}</b></div>
+            <div><span class="tag">${urgent?"阻塞项":"交付进展"}</span><b>${catalog[idx][2]}　${headline}</b></div>
             ${btn((key==="cause" ? "去复核" : "查看详情")+icon("next"),action,"outline")}
           </section>
-          <section class="releaseTable"><div class="spread"><h2>交付状态 · 演示</h2>${btn("生成交付看板","launch(0)","outline")}</div>${delivery}</section>
+          <section class="releaseTable"><div class="spread"><h2>交付状态</h2>${btn("生成交付看板","launch(0)","outline")}</div>${delivery}</section>
           <div class="releaseFoot"><section><h2>我参与的团队</h2><div class="teamShortcuts">${teams||"<small>暂无可访问的团队</small>"}</div></section>
           ${ir ? `<section><h2>验收与版本回填</h2>
             ${btn(`<span>${tag(has("version")?"已回填":can(byKey("version"))?"待回填":"待核验",has("version")?"ok":"warn")}</span>
@@ -4605,11 +4587,11 @@
           <div class="navList"><label>工作台</label>${[1,2,3,...db.apps].map(nav).join("")}
           ${hasHistory ? `<label>最近对话</label>${historyNav()}` : ""}
           ${btn("全部历史 ›", "historyPanel()", "blue")}
-          <details class="examples" ${showExamples ? "open" : ""}><summary>示例对话</summary>
+          <details class="examples" ${showExamples ? "open" : ""}><summary>快捷提问</summary>
             ${[queries[0],"/待办","定时 · 需求交付进展",queries[1]]
               .map(q=>btn(`<span class="clip">${esc(q)}</span>`,`runPreset(${JSON.stringify(q)})`)).join("")}
           </details></div>
-          <div class="bottom"><div class="sourceHint">演示快照 · 离线演示<br>角色分配、任务及回执为模拟</div><label>个人配置</label>${[...settingsPages.keys()].map(nav).join("")}
+          <div class="bottom"><label>个人配置</label>${[...settingsPages.keys()].map(nav).join("")}
           <div class="utilities">${btn(icon("lightbulb") + "工作记忆", "memory()")}${btn(icon("clock") + "操作记录", "records()")}${btn(icon("lock") + "数据与授权", "permissions()")}</div></div>`;
         document.querySelector("#side .navList").scrollTop = navScroll;
         const activeNav = !page && !sid ? "#side .primary" : "#side .on";
@@ -4620,7 +4602,7 @@
         const rolePicker = `<select aria-label="切换角色" class="select" onchange="changeRole(+this.value)">${roleOptions}</select>`;
         const account = `<label class="inboxRole" style="--name-width:${/^[A-Z]+$/.test(roles[db.role]) ? 5.2 : roles[db.role].length+3.5}em">${portrait(db.role)}${rolePicker}</label>`;
         if (page === 1) {
-          $("head").innerHTML = `<div class="inboxHeading">${menu}<h1>个人待办</h1><small>角色分配与回执为演示</small></div>
+          $("head").innerHTML = `<div class="inboxHeading">${menu}<h1>个人待办</h1></div>
             <label class="inboxSearch">${icon("search")}<input id="inboxSearch" type="search" aria-label="搜索待办或编号"
               value="${esc(pc.inboxQuery)}" placeholder="搜索待办或编号…" oninput="searchInbox(this.value)"></label>
             ${account}
@@ -4758,8 +4740,8 @@
         modal(
           "数据与授权",
           `<h3>当前身份　${scope()}</h3><p>${scopeKey(idx)}</p>
- <div class="soft space"><b>可读取</b><p>本人待办与发起记录、团队共享事项、版本计划、需求基线、关联验证记录。</p><b>需要本次授权</b><p>创建团队跟进或由测试计划负责人下发本机测试任务。不可代为审批、合入、改变版本或需求状态。</p></div>
- <h3>数据连接</h3><p>本机工作区 · ${durable ? "保存在当前浏览器" : "仅当前会话"}。未连接企业数据源与 AgentSpace。</p><p>常用命令由本地规则执行，不发送模型请求。切换角色会清除未提交的授权。</p>${btn("管理连接器", "go(CONNECTORS)", "blue") + btn("查看操作记录", "records()", "blue")}${btn("重置所有本机工作区", "resetAsk()", "outline")}`,
+ <div class="soft space"><b>可读取</b><p>本人待办与发起记录、团队共享事项、版本计划、需求基线、关联验证记录。</p><b>需要本次授权</b><p>创建团队跟进或由测试计划负责人下发测试任务。不可代为审批、合入、改变版本或需求状态。</p></div>
+ <h3>数据连接</h3>${durable ? "" : "<p>浏览器存储不可用，数据仅在当前会话有效。</p>"}${btn("管理连接器", "go(CONNECTORS)", "blue") + btn("查看操作记录", "records()", "blue")}${btn("重置所有本机工作区", "resetAsk()", "outline")}`,
         );
       }
       function resetAsk() {
@@ -5115,7 +5097,7 @@
         5,
         "确认版本迭代计划",
         "版本计划",
-        "演示按首测、回归、收敛三个批次安排 US20250101000101 的测试。",
+        "US20250101000101 分首测、回归、收敛三个批次测试。",
       );
       eventDef(
         "cadence",
@@ -5498,7 +5480,7 @@
       function sceneMenu() {
         modal(
           "交付时点",
-          `<p>不同起点独立保存本机推演记录。切换不会覆盖其他时点。</p>${scenes.map((label, p) => btn(`<b>0${p + 1}　${label}</b><span class="push dim">${db.scene === p ? "当前" : db.paths[p] ? "继续" : "打开"} ›</span>`, `selectScene(${p})`, "wide space outline")).join("")}${btn("还原当前时点的模拟回执", "resetSceneAsk()", "dim")}`,
+          `${scenes.map((label, p) => btn(`<b>0${p + 1}　${label}</b><span class="push dim">${db.scene === p ? "当前" : db.paths[p] ? "继续" : "打开"} ›</span>`, `selectScene(${p})`, "wide space outline")).join("")}${btn("还原当前时点的回执", "resetSceneAsk()", "dim")}`,
         );
       }
       function resetScene() {
@@ -5531,7 +5513,7 @@
           return (
             '<div class="soft space"><b>客户端用户管理 · 基础模式用例</b><p>预期与实际操作一致　/　首轮描述不符' +
             (has("reg") ? "　/　次轮描述一致" : "") +
-            "</p><small>演示中由 TSE 确认失败原因后再登记问题单。</small></div>"
+            "</p></div>"
           );
         }
         if (e.key.startsWith("accept")) {
@@ -5564,7 +5546,7 @@
           : !can(e)
             ? `<p class="hold">尚缺 ${missing(e).length} 项前置结果，不能继续。</p>`
             : own
-              ? `<div class="soft space"><label class="field">补充交接信息（可选）<textarea id="handover" rows="2" maxlength="300" oninput="handovers.set(handoverKey('${k}'),this.value)">\n${esc(handovers.get(handoverKey(k)))}</textarea></label><p class="dim">本机模拟来自${e.origin}的回执。正式操作仍由该平台完成。</p>${btn("模拟收到回执", `applyEvent('${k}')`, "primary")}</div>`
+              ? `<div class="soft space"><label class="field">补充交接信息（可选）<textarea id="handover" rows="2" maxlength="300" oninput="handovers.set(handoverKey('${k}'),this.value)">\n${esc(handovers.get(handoverKey(k)))}</textarea></label>${btn("确认收到回执", `applyEvent('${k}')`, "primary")}</div>`
               : btn(
                   "切换为" + roles[e.owner] + "查看",
                   `changeRole(${e.owner});inspectEvent('${k}')`,
@@ -5605,7 +5587,7 @@
           (x) => x.unit === e.unit && !added.includes(x),
         );
         modal(
-          "交接结果 · 来源平台样例",
+          "交接结果",
           `<div class="donebar"><b>✓　${e.name}</b><p>${e.output}</p></div><h3>${added.length ? "新到达的待办" : has("version") ? "US20250101000101 已完成版本回填" : "等待其他并行活动"}</h3>${added.map(eventButton).join("")}${same.length ? "<h3>同一对象的其他待办</h3>" + same.map(eventButton).join("") : ""}<div class="flex space">${focusKey() ? btn("查看下一步", "inspectEvent('" + focusKey() + "')", "ghost") : ""}${btn("交付全景", "openDelivery()", "primary")}${btn("新对话", "enter()", "outline")}</div>`,
         );
       }
@@ -6021,7 +6003,7 @@
         return `<div class="flex">${m.i >= 0 ? btn("查看当前单元", `unitPanel(${m.i})`, "ghost") : btn("交付全景", "openDelivery()", "ghost")}${btn("缺陷追溯", "defects()", "blue")}${btn("刷新回答", `askIR(db.thread[${db.thread.indexOf(m)}].q)`, "blue")}</div>`;
       }
       function irAnswer(m) {
-        return `<div class="me break">${esc(m.q)}</div><div class="reply"><b class="blue">✦ 白小泽　</b><small>US20250101000101 · ${scenes[m.scene]} 起点 · 查询快照</small><p>${esc(m.text)}</p>${irActions(m)}</div>`;
+        return `<div class="me break">${esc(m.q)}</div><div class="reply"><b class="blue">✦ 白小泽　</b><small>US20250101000101 · ${scenes[m.scene]}</small><p>${esc(m.text)}</p>${irActions(m)}</div>`;
       }
 
       // Role-specific activity models share one observed C version.
@@ -6194,8 +6176,8 @@
           ][i];
           return `<div class="topic row"><div class="grow"><b>${w.name}　${tag(w.gate, "warn")}</b><p>${sentence.replace(/。$/, "")}。 ${w.next}</p><small>${w.ref} · ${open.length} 项待跟进 · ${[...new Set(open.map((t) => people[t.owner]))].join("、") || "待外部确认"}</small></div>${btn("查看依据", `evidence(${i})`, "blue")}</div>`;
         });
-        return `<article class="panel inset space"><div class="spread"><b class="blue">✦　白小泽 · 工作建议</b><small>本地摘要 · ${scopeKey(idx)}　${stamp()}</small></div>
- <p class="space">演示排期剩余 ${days} 天。${overdue.length ? "你有 " + overdue.length + " 项逾期。" : ""}${top ? "建议先处理「" + esc(top.title) + "」。" : ""}</p>
+        return `<article class="panel inset space"><div class="spread"><b class="blue">✦　白小泽 · 工作建议</b><small>${scopeKey(idx)}　${stamp()}</small></div>
+ <p class="space">排期剩余 ${days} 天。${overdue.length ? "你有 " + overdue.length + " 项逾期。" : ""}${top ? "建议先处理「" + esc(top.title) + "」。" : ""}</p>
  <div class="soft space"><b>给${roles[db.role]}的建议</b><p>${roleAdvice()}</p>${btn(icon("clock") + "定时生成工作建议", "scheduleForm(4)", "blue")}</div><h3>优先顺序与协作</h3>${[...first, ...mine().filter((t) => !first.includes(t))].map(taskLine).join("")}
  <div class="line"></div><h3>版本风险与行动建议</h3>${signals.join("")}
  <div class="soft space">${allowed(2) ? "验证通过 " + tests.reduce((a, x) => a + x[1], 0) + " / " + tests.reduce((a, x) => a + x[2], 0) : "测试平台未连接"}　·　${allowed(3) ? "流水线失败 " + pipelines.filter((p) => p[3] === "失败").length + " 次" : "流水线未连接"}　${btn("管理连接", "go(CONNECTORS)", "blue")}</div>
@@ -6238,7 +6220,7 @@
  ${btn("查看需求与验证依据", `evidence(${work.indexOf(w)})`, "blue")}
  <div class="line"></div>
  ${own && t.state === 1 ? `<label class="field">处理结论（选填）<textarea id="outcome" rows="3" maxlength="300" placeholder="记录已协调的事项和仍需确认的结果"></textarea></label><p class="dim">仅完成本人跟进，不变更需求、审批和验证结果。</p>` : ""}
- <p class="dim">${esc(t.type)} · 模拟跟进回执，仅更新协作状态。</p><div class="flex">${buttons}${t.source && t.by === db.role && t.state === 0 ? btn("撤回跟进", `undo('${id}')`, "outline") : ""}${own && t.closedOn && t.state === 2 ? btn("撤销完成", `reopen('${id}')`, "outline") : ""}${btn(icon("clock") + "定时查看进展", `scheduleForm(0,0,'${id}')`, "outline")}</div>`,
+ <p class="dim">${esc(t.type)}</p><div class="flex">${buttons}${t.source && t.by === db.role && t.state === 0 ? btn("撤回跟进", `undo('${id}')`, "outline") : ""}${own && t.closedOn && t.state === 2 ? btn("撤销完成", `reopen('${id}')`, "outline") : ""}${btn(icon("clock") + "定时查看进展", `scheduleForm(0,0,'${id}')`, "outline")}</div>`,
         );
       }
       function advance(id) {
@@ -6302,7 +6284,7 @@
       }
       function settingsView(description, content, actions = "") {
         $("main").innerHTML = `<div class="spread settingsHeading">
-          <div><h1>${names[page]}</h1><p class="dim">${description}</p></div>${actions}
+          <div><h1>${names[page]}</h1>${description ? `<p class="dim">${description}</p>` : ""}</div>${actions}
         </div>${content}`;
       }
       function connectors() {
@@ -6319,7 +6301,7 @@
             <p class="dim">${mode} · ${perm}</p></div><div class="flex">${actions}</div></div>`;
         }).join("");
         settingsView(`${scope()} · ${product()}，授权适用于当前产品下可访问的版本。`,
-          `<div class="tile">${rows}</div><p class="dim space">演示身份仅用于模拟授权，不收集账号凭据。</p>`);
+          `<div class="tile">${rows}</div>`);
       }
       function openSource(k) {
         if (idx === 4 && k === 4 && allowed(k))
@@ -6359,7 +6341,7 @@
       function detach(k) {
         modal(
           "断开" + providers[k][0],
-          "<p>新的查询与定时任务将无法读取该平台。已生成的历史快照保留。</p>" +
+          "<p>新的查询与定时任务将无法读取该平台。将保留历史记录。</p>" +
             btn("确认断开", `disconnect(${k})`, "primary") +
             btn("取消", "closeModal()"),
         );
@@ -6388,7 +6370,7 @@
                 " · 当前产品代码仓</option></select></label>";
         modal(
           "授权连接 · " + n,
-          `<div class="soft"><b>${method} · 模拟授权</b><p>${scope()}　/　${product()}</p><p>读取：${perm}。不允许写入或代审批。</p></div>${extra}<div class="space">${btn(["", "", "同意并连接", "使用企业身份连接", "批准安装"][k], `grant(${k},${resume})`, "primary")}${btn("取消", "closeModal()")}</div><p id="grantError" role="alert"></p>`,
+          `<div class="soft"><b>${method}</b><p>${scope()}　/　${product()}</p><p>读取：${perm}。不允许写入或代审批。</p></div>${extra}<div class="space">${btn(["", "", "同意并连接", "使用企业身份连接", "批准安装"][k], `grant(${k},${resume})`, "primary")}${btn("取消", "closeModal()")}</div><p id="grantError" role="alert"></p>`,
         );
       }
       function grant(k, resume) {
@@ -6448,7 +6430,7 @@
  <label class="field">执行内容<select id="kind">${scheduleNames.map((l, n) => `<option value="${n}" ${n === (s?.k ?? k) ? "selected" : ""}>${l}</option>`).join("")}</select></label>
  <label class="field">开始时间 · ${Intl.DateTimeFormat().resolvedOptions().timeZone}<input id="startAt" type="datetime-local" value="${when}" required></label>
  <label class="field">重复<select id="freq">${freq.map((l, n) => `<option value="${n}" ${n === (s?.freq ?? 1) ? "selected" : ""}>${l}</option>`).join("")}</select></label>
- <small>本机定时器，页面打开时运行。关闭期间错过的任务在重新打开后补跑最近一次。结果保存在对应产品与版本的历史对话。</small>
+ <small>仅在页面打开时执行，重新打开后补跑最近一次。</small>
  <p id="err" role="alert"></p><div class="flex"><button class="primary">保存定时任务</button>${btn("取消", "closeModal()")}</div></form>`,
         );
       }
@@ -6497,8 +6479,7 @@
         }).join("");
         settingsView(`我的计划 · ${tasks.length} 项　${Intl.DateTimeFormat().resolvedOptions().timeZone}`,
           `<div class="tile">${rows || `<div class="emptyPlan">${icon("clock")}<h2>还没有定时任务</h2>
-            <p class="dim">创建计划，定时生成交付、测试或版本报告。</p></div>`}</div>
-            <p class="dim space">任务在本机页面打开时运行。重新打开后会补跑最近一次，结果保存在历史对话中。</p>`,
+            <p class="dim">创建计划，定时生成交付、测试或版本报告。</p></div>`}</div>`,
           btn(icon("plus") + "新建定时任务", "scheduleForm()", "primary"));
       }
       function toggleTimer(id) {
@@ -6751,14 +6732,14 @@
         const workflows = labels.map((l, k) => appBtn(l,
           ["按需求汇总交付风险", "版本计划与阶段点", "用例通过与验证缺口", "构建与部署状态追踪"][k],
           ["cube", "schedule", "flask", "pipeline"][k], `launch(${k})`)).join("");
-        settingsView("运行常用工作流，管理个人模板和本机共享的应用。",
+        settingsView("",
           `<div class="spread"><h2>常用工作流</h2>${btn(icon("lightbulb") + "工作建议", "workAdvice()", "blue")}</div>
           <div class="appGrid">${workflows}
             ${appBtn("团队周报", "自动汇总本周进展", "calendar", "runPreset('/周报')")}
             ${appBtn("发起跟进", "跨团队协同与催办", "messages", "enter();prepare(0)")}
           </div>
           <h2 class="space">个人应用</h2><div class="tile">${templates(true)}</div>
-          <h2 class="space">公共应用 · 本机工作区</h2><div class="tile">${templates(false)}</div>`,
+          <h2 class="space">公共应用</h2><div class="tile">${templates(false)}</div>`,
           btn(icon("plus") + "安装专业应用", "storePanel()", "outline"));
       }
       function tplRow(t, own) {
@@ -6839,9 +6820,9 @@
           const ga = checkpoints.find(([name])=>name==="GA")[1];
           return {
             who:scope(),at:stamp(),
-            metrics:[["阶段点",checkpoints.length],["PI",piNames.length],["需求样本",requirements.length],["问题单样本",issues.length]],
+            metrics:[["阶段点",checkpoints.length],["PI",piNames.length],["需求数",requirements.length],["问题单数",issues.length]],
             data:[["阶段点","计划日期","C版本"],checkpoints.map(([name,date])=>[name,date,scopeKey(idx)])],
-            summary:"演示快照 · GA "+ga+"。"+piNames.join("、")+"。"
+            summary:"GA "+ga+"。"+piNames.join("、")+"。"
           };
         }
 
@@ -6910,7 +6891,7 @@
       function documentHTML(m) {
         const s = m.snapshot,
           [cols, rows] = s.data;
-        return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${scheduleNames[m.k]}</title><style>*{box-sizing:border-box}body{margin:0;padding:17px;font:14px/1.55 sans-serif;color:#1a3050;background:#f7faff}strong{font-size:18px}small{color:#687891}article{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;gap:9px}div{background:white;padding:12px;border-radius:9px}b{display:block;font:600 23px/1.4 Arial;color:#2757d0}table{font-size:13px;width:100%;border-collapse:collapse;text-align:left;background:white}th,td{padding:10px;border-bottom:1px solid #e9eef7}th{background:#eaf1fe}progress{width:60px;height:10px;accent-color:#456ee6}p{margin:12px 0 0;color:#46587b}@media(max-width:560px){body{padding:7px}article{grid-template-columns:1fr 1fr}td,th{padding:5px}progress{display:none}}table{white-space:nowrap}body{overflow:auto}</style><strong>${scopeKey(idx)} · ${scheduleNames[m.k]}</strong>　<small>${s.who}　${s.at} ${m.k===1?"演示快照":"离线模拟"}</small><article>${s.metrics.map(([l, v]) => `<div>${l}<b>${v}</b></div>`).join("")}</article><table><tr>${cols.map((c) => "<th>" + c + "</th>").join("")}</tr>${rows.map((row) => "<tr>" + row.map((c) => "<td>" + (/%$/.test(c) ? `<progress max="100" value="${parseInt(c)}"></progress>　` : "") + esc(c) + "</td>").join("") + "</tr>").join("")}</table><p>${esc(s.summary)}</p>${s.extraRows ? "<h3>需求验证进度</h3><table><tr>" + metricCols.map((c) => "<th>" + esc(c) + "</th>").join("") + "</tr>" + s.extraRows.map((row) => "<tr>" + row.map((c) => "<td>" + esc(c) + "</td>").join("") + "</tr>").join("") + "</table>" : ""}</html>`;
+        return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${scheduleNames[m.k]}</title><style>*{box-sizing:border-box}body{margin:0;padding:17px;font:14px/1.55 sans-serif;color:#1a3050;background:#f7faff}strong{font-size:18px}small{color:#687891}article{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;gap:9px}div{background:white;padding:12px;border-radius:9px}b{display:block;font:600 23px/1.4 Arial;color:#2757d0}table{font-size:13px;width:100%;border-collapse:collapse;text-align:left;background:white}th,td{padding:10px;border-bottom:1px solid #e9eef7}th{background:#eaf1fe}progress{width:60px;height:10px;accent-color:#456ee6}p{margin:12px 0 0;color:#46587b}@media(max-width:560px){body{padding:7px}article{grid-template-columns:1fr 1fr}td,th{padding:5px}progress{display:none}}table{white-space:nowrap}body{overflow:auto}</style><strong>${scopeKey(idx)} · ${scheduleNames[m.k]}</strong>　<small>${s.who}　${s.at}</small><article>${s.metrics.map(([l, v]) => `<div>${l}<b>${v}</b></div>`).join("")}</article><table><tr>${cols.map((c) => "<th>" + c + "</th>").join("")}</tr>${rows.map((row) => "<tr>" + row.map((c) => "<td>" + (/%$/.test(c) ? `<progress max="100" value="${parseInt(c)}"></progress>　` : "") + esc(c) + "</td>").join("") + "</tr>").join("")}</table><p>${esc(s.summary)}</p>${s.extraRows ? "<h3>需求验证进度</h3><table><tr>" + metricCols.map((c) => "<th>" + esc(c) + "</th>").join("") + "</tr>" + s.extraRows.map((row) => "<tr>" + row.map((c) => "<td>" + esc(c) + "</td>").join("") + "</tr>").join("") + "</table>" : ""}</html>`;
       }
       function mount(m) {
         const f = $("frame" + m.id);
@@ -6941,7 +6922,7 @@
       }
       function block(m) {
         return `<div class="me break">${esc(m.q)}</div><div class="reply response">
-          <b>白小泽</b>　<small>本机工作区 · 只读</small>
+          <b>白小泽</b>
           <p>${esc(m.snapshot?.summary || "上次生成已中断，请重新查询。")}</p>${m.snapshot ? dashboardResult(m) : ""}</div>`;
       }
       function queryDash(k, q) {
@@ -7003,7 +6984,7 @@
                 priority(i).reason +
                 "</p>",
             )
-            .join("")}<small>本地规则 · 不调用大模型</small>`,
+            .join("")}`,
         );
       }
       // Offline conversation playback. Capture the facts once in the initiating workspace.
@@ -7022,8 +7003,8 @@
         switch (m.kind) {
           case "record": {
             const [id,title,a,b,c] = sourceRow(m.table,m.index);
-            return ["行云演示 · "+here+" · 只读快照",id+" · "+title,
-              m.table ? "严重程度为"+a+"，当前状态为“"+b+"”，当前责任人为 "+c+"。" : "PI 为 "+a+"，"+(b==="—"?"快照未记录迭代":b)+"。"];
+            return [here,id+" · "+title,
+              m.table ? "严重程度为"+a+"，当前状态为“"+b+"”，当前责任人为 "+c+"。" : "PI 为 "+a+"，"+(b==="—"?"未记录迭代":b)+"。"];
           }
           case "ir": {
             if (m.i < 0) {
@@ -7092,7 +7073,7 @@
           default:
             return /^(你好|您好|hi|hello|嗨)[！!。\s]*$/i.test(m.q)
               ? [`你好，${people[db.role]}。`, `你目前在 ${here}，我可以帮你核对任务、测试和交付进展。`, "可以从「我的待办」开始，也可以直接告诉我想查的需求编号。"]
-              : ["我先核对这个工作区能处理的请求。", "当前演示支持查看待办、查询交付进展、整理周报和起草跟进。", "这条请求超出了离线演示范围，需要接入 AgentSpace 才能处理。"];
+              : ["暂时无法处理这条请求。", "我可以查询待办和交付进展、整理周报或起草跟进。", "请提供需求编号或具体事项。"];
         }
       }
       function pending(id = sid) {
@@ -7178,7 +7159,7 @@
       }
       function answerBubble(m) {
         const playing = !!m.playAt;
-        const header = `<div class="responseTitle"><b>白小泽</b><small>本地模拟${playing?" · 正在生成":""}</small>
+        const header = `<div class="responseTitle"><b>白小泽</b>${playing?"<small>正在生成</small>":""}
           ${playing?btn('<i></i>停止生成',"stopReply()","stopReply"):""}</div>`;
         return `<div class="reply response" ${playing?'id="liveReply" aria-busy="true"':""}>${header}
           <div class="prose" ${playing?'id="liveText"':""}>${prose(visibleLines(m))}</div>
@@ -7197,7 +7178,7 @@
           case "schedule": return btn("核对定时设置",`prepareSchedule(${m.k},db.thread[${index}].q)`,"outline");
           case "permission": return allowed(m.k) ? btn("重新查询",`queryDash(${m.k},db.thread[${index}].q)`,"outline")
             : btn("连接并授权",`grantForm(${m.k},true)`,"outline");
-          case "record": return btn("查看快照明细","showRecord("+m.table+","+m.index+")","blue");
+          case "record": return btn("查看明细","showRecord("+m.table+","+m.index+")","blue");
           case "ir": return more("查看交付依据",`<p>${esc(m.text)}</p>`)+irActions(m);
           case "dash": return dashboardResult(m);
           case "mine": return more("查看当前待办明细",reply(m,true)) + btn("进入个人待办","go(1)","blue");
@@ -7466,10 +7447,10 @@
               "这条请求需要接入 AgentSpace 后才能处理。当前可直接查询待办、版本风险和需求依据，或创建跟进、提取附件待办、生成周报。";
         }
         if (bodyOnly) return html;
-        return `<div class="me break">${esc(m.q)}</div><div class="reply"><b class="blue">✦　白小泽</b>　<small>行云 · ${["created", "cancel"].includes(m.kind) ? "操作回执" : "本地能力"}</small><div style="margin-top:9px">${html}</div></div>`;
+        return `<div class="me break">${esc(m.q)}</div><div class="reply"><b class="blue">✦　白小泽</b>${["created","cancel"].includes(m.kind) ? "<small>操作回执</small>" : ""}<div style="margin-top:9px">${html}</div></div>`;
       }
       function fields(p) {
-        return `<div class="stack space"><label class="field">跟进事项（weTask 模拟请求）<input id="titleInput" required maxlength="100" placeholder="填写要跟进的事项" value="${esc(p.title)}"></label>
+        return `<div class="stack space"><label class="field">跟进事项（weTask）<input id="titleInput" required maxlength="100" placeholder="填写要跟进的事项" value="${esc(p.title)}"></label>
  <div class="flex"><label class="field">关联需求<select id="reference" required><option value="">选择需求</option>${work.map((w) => `<option ${p.ref === w.ref ? "selected" : ""} value="${w.ref}">${w.ref} · ${w.name}</option>`).join("")}</select></label>
  <label class="field">责任人<select id="owner" required><option value="">请选择</option>${rolesHere()
    .map(

@@ -1,8 +1,14 @@
 """行云 Next 离线原型的浏览器回归检查。每次使用新的本地样例。"""
 
+import re
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
+
+
+def check_workspace_copy(page):
+    for area in ("#side", "#head", "#main", "#modal[open]"):
+        expect(page.locator(area).get_by_text(re.compile(r"离线演示|演示|模拟|样例数据|只读快照|本地规则"))).to_have_count(0)
 
 
 def check(page):
@@ -24,6 +30,7 @@ def check(page):
     # 打开即新对话。页面切换不改变工作台边界或个人配置入口的位置。
     side = page.locator("#side")
     expect(main.locator("#prompt")).to_have_value("")
+    check_workspace_copy(page)
     expect(side.get_by_text("今日", exact=True)).to_have_count(0)
     expect(main.locator(".daily, .appGrid")).to_have_count(0)
     settings = ["定时任务", "连接器", "应用中心"]
@@ -107,11 +114,12 @@ def check(page):
     main.get_by_role("button", name="下一页", exact=True).click()
     expect(records).to_contain_text("IR20250105000105")
     main.locator(".sourceTab").filter(has_text="缺陷跟踪").click()
-    main.get_by_label("搜索演示快照").fill("US20250101000101")
+    main.get_by_label("搜索需求和问题单").fill("US20250101000101")
     expect(records.locator("tbody tr")).to_have_count(1)
     records.get_by_text("DTS2025060100101", exact=True).click()
     expect(dialog).to_contain_text("开发人员实施修改")
     expect(dialog).to_contain_text("林溪")
+    check_workspace_copy(page)
     page.keyboard.press("Escape")
     main.locator(".sourceTab").filter(has_text="需求E2E追溯").click()
     expect(records).to_contain_text("IR20250101000101")
@@ -129,10 +137,11 @@ def check(page):
     expect(main.locator(".teamTabs, .routeTools")).to_have_count(0)
     expect(main.locator(".gantt")).to_be_visible()
     expect(main.locator("#issueTests")).to_be_enabled()
+    check_workspace_copy(page)
     main.locator("#qualityRows").get_by_text("IR20250105000105", exact=True).click()
     dialog.get_by_text("查看作业", exact=True).click()
     expect(dialog).to_contain_text("AS-27006")
-    expect(dialog.get_by_text("模拟接收测试平台回执")).to_have_count(0)
+    expect(dialog.get_by_text("接收测试平台回执")).to_have_count(0)
     page.keyboard.press("Escape")
 
     # 研发团队仍保留任务流转、前置事项与成员筛选。
@@ -179,6 +188,7 @@ def check(page):
     expect(main.locator(".workTabs button span")).to_have_text(["19", "10", "0", "2", "5", "2", "1"])
     expect(main.locator(".blockTitle span")).to_have_text(["3", "1", "3", "3"])
     expect(main.locator(".personalRow")).to_have_count(10)
+    check_workspace_copy(page)
     expect(main.locator(".itemStatus")).to_have_text(["待处理"] * 10)
     expect(current.locator("progress")).to_have_attribute("value", "6")
     expect(current.locator("progress")).to_have_attribute("max", "17")
@@ -248,7 +258,7 @@ def check(page):
     cause.click()
     expect(tip).to_be_hidden()
     click("查看作业依据")
-    dialog.get_by_text("模拟收到回执", exact=True).click()
+    dialog.get_by_text("确认收到回执", exact=True).click()
     page.keyboard.press("Escape")
     expect(main.locator(".hop.now")).to_contain_text("登记问题单 DTS2025060100101")
     navigate("版本空间")
@@ -272,7 +282,7 @@ def check(page):
     expect(panel.locator(".wfNote:visible")).to_contain_text("55/100")
     click("查看 AgentSpace 摘要")
     expect(dialog).to_contain_text("AS-27006")
-    dialog.get_by_text("模拟接收测试平台回执", exact=True).click()
+    dialog.get_by_text("接收测试平台回执", exact=True).click()
     page.keyboard.press("Escape")
     role.select_option("7")
     navigate("团队空间")
@@ -299,7 +309,7 @@ def check(page):
     page.keyboard.press("Escape")
     main.locator(".hop").first.get_by_text("开发活动 004 开发自验证").click()
     click("查看作业依据")
-    dialog.get_by_text("模拟收到回执", exact=True).click()
+    dialog.get_by_text("确认收到回执", exact=True).click()
     page.keyboard.press("Escape")
     expect(main.locator(".hop.now")).to_contain_text("汇总 基础模式")
     expect(main.locator(".hop.now")).to_contain_text("待处理")
@@ -368,6 +378,7 @@ def check_test_dispatch(page):
     dialog.get_by_text("切换为测试经理并继续", exact=True).click()
     expect(role).to_have_value("6")
     expect(dialog.locator("select[data-ref]")).to_have_count(2)
+    check_workspace_copy(page)
     dialog.get_by_text("取消", exact=True).click()
     expect(main.locator("#pickCount")).to_contain_text("已选 2 项")
     issue.click()
@@ -556,6 +567,8 @@ def check_dialogue(page):
     expect(prompt).to_have_value("尚未发送的下一条问题")
     last.locator("summary").click()
     expect(last.locator("iframe")).to_be_visible()
+    check_workspace_copy(page)
+    expect(last.frame_locator("iframe").locator("body")).not_to_contain_text(re.compile("演示|模拟|离线"))
     send("每天9点查看测试进展")
     expect(page.locator("#modal")).to_be_hidden()
     finish()
