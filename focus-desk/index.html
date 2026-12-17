@@ -1469,7 +1469,12 @@
           min-width: 650px;
         }
       }
-    </style>
+    .teamStrip{margin:0 0 20px;border-bottom:1px solid #dce4f1;padding-bottom:12px;gap:10px;flex-wrap:wrap}
+.teamStrip .tabs{flex-wrap:wrap;min-width:0}.teamStrip button{overflow-wrap:anywhere;white-space:normal}
+.groupGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:12px 0}
+.groupGrid label{padding:10px;background:#f4f7fc;border-radius:8px;cursor:pointer;font-size:14px}
+.groupGrid input{width:auto;height:auto;accent-color:#315cf5}
+</style>
   </head>
   <body>
     <aside id="side"></aside>
@@ -1521,12 +1526,12 @@
       const names = [
           "今日",
           "个人待办",
-          "团队看板",
-          "版本空间",
+          "研发团队",
+          "团队空间",
           "质量分析",
           "专项工作",
         ],
-        symbols = ["today", "me", "team", "version", "quality", "plan"];
+        symbols = ["today", "me", "team", "team", "quality", "plan"];
       const roles = [
         "PL",
         "SE",
@@ -1754,7 +1759,8 @@
         save();
         go(stay);
       }
-      function go(n, newTab = 0, q = "") {
+      function go(n, newTab = 0, q = "", group=-1) {
+        activeGroup=group;
         closeModal();
         page = n;
         tab = newTab;
@@ -2006,7 +2012,7 @@
         render();
         modal(
           "处理回执",
-          `<div class="donebar"><b>${j.title} · ${j.done ? "已完成" : "已推进至" + laneStep(j)}</b><p>${esc(note)}</p></div><p>版本空间的阶段和指标已更新。</p><div class="flex">${j.done ? btn("我已处理", "go(1,2)", "primary") : btn("继续处理", `openJob('${id}')`, "primary")}${btn("查看版本空间", `locate('${id}')`, "outline")}</div>`,
+          `<div class="donebar"><b>${j.title} · ${j.done ? "已完成" : "已推进至" + laneStep(j)}</b><p>${esc(note)}</p></div><p>测试团队的阶段和指标已更新。</p><div class="flex">${j.done ? btn("我已处理", "go(1,2)", "primary") : btn("继续处理", `openJob('${id}')`, "primary")}${btn("查看测试团队", `locate('${id}')`, "outline")}</div>`,
         );
       }
       function jobFlow(j) {
@@ -2491,7 +2497,7 @@
         ];
         if (!stages.includes(pc.stage)) pc.stage = "全部阶段";
         $("main").innerHTML =
-          `<div class="spread"><h2>版本空间　${tag(scopeKey(idx))}</h2><div>${idx === 4 ? btn("IR-001 交付全景", "go(2)", "blue") : ""}${btn("生成看板", "launch(1)", "outline")}</div></div>
+          `<div class="spread"><h2>测试团队　${tag(scopeKey(idx))}</h2><div>${idx === 4 ? btn("IR-001 交付全景", "go(2)", "blue") : ""}${btn("生成看板", "launch(1)", "outline")}</div></div>
  <section class="pblock"><div class="spread blockhead"><h3>版本计划　<small>${catalog[idx][2]}</small></h3><div class="flex">${btn("＋ 添加活动 / 节点", "addPlan(true)", "blue")}${btn("变更记录", "plLog()")}</div></div>${timeline()}
  <div class="spread blockhead border"><select class="select" aria-label="计划视图" onchange="pc.kind=+this.value;render()">${["测试计划", "未结束计划", "计划草稿"].map((n, i) => `<option value="${i}" ${i === pc.kind ? "selected" : ""}>${n}</option>`).join("")}</select>
  <div class="flex">${btn("导出", "planCSV(false)")}${btn("导入", "$('planInput').click()")}<input id="planInput" hidden type="file" accept=".csv" onchange="importPlan(this)">${btn("下载模板", "planCSV(true)")}${btn("＋ 创建测试计划", "addPlan()", "ghost")}</div></div>${planChart()}</section>
@@ -2520,26 +2526,79 @@
                 ? `<span class="navCount">${mine().length + groupCount()}</span>`
                 : ""),
             "go(" + i + ")",
-            page === i ? "on" : "",
+            page === i || (i===3 && page===2) ? "on" : "",
           );
         $("side").innerHTML =
           `<div class="brand row"><svg viewBox="0 0 36 36"><defs><linearGradient id="logo" x2=".9" y2="1"><stop stop-color="#55c7ff"/><stop offset="1" stop-color="#3851ed"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#logo)"/><path d="M8 24l9-15h6l-9 15zm9 2 8-13h5l-8 13z" fill="white"/></svg>行云 <i>Next</i></div>
- ${btn(icon("plus") + "新对话", "enter()", "primary")}${btn(icon("today") + "今日", "enter()", !sid && !page ? "on" : "")}${btn(icon("clock") + "定时任务", "schedules()")}${btn(icon("lock") + "连接器", "connectors()")}${btn(icon("box") + "应用中心", "appsPanel()")}<label>工作台</label>${[1, 2, 3, ...db.apps].map(nav).join("")}<label>最近对话</label>${historyNav()}${btn("全部历史 ›", "historyPanel()", "blue")}<div class="bottom">${btn(icon("today") + "工作记忆", "memory()")}${btn(icon("clock") + "操作记录", "records()")}${btn(icon("lock") + "数据与授权", "permissions()")}<div class="account row"><span class="avatar">${people[db.role][0]}</span><div><strong>${people[db.role]}</strong><br><small>${product()}研发组</small></div></div></div>`;
+ ${btn(icon("plus") + "新对话", "enter()", "primary")}${btn(icon("today") + "今日", "enter()", !sid && !page ? "on" : "")}${btn(icon("clock") + "定时任务", "schedules()")}${btn(icon("lock") + "连接器", "connectors()")}${btn(icon("box") + "应用中心", "appsPanel()")}<label>工作台</label>${[1, 3, ...db.apps].map(nav).join("")}<label>最近对话</label>${historyNav()}${btn("全部历史 ›", "historyPanel()", "blue")}<div class="bottom">${btn(icon("today") + "工作记忆", "memory()")}${btn(icon("clock") + "操作记录", "records()")}${btn(icon("lock") + "数据与授权", "permissions()")}<div class="account row"><span class="avatar">${people[db.role][0]}</span><div><strong>${people[db.role]}</strong><br><small>${product()}研发组</small></div></div></div>`;
         $("head").innerHTML =
           btn(icon("menu"), "$('side').classList.toggle('visible')", "mobile") +
-          `${selectors()}<b class="desktop">${!page && sid ? "对话" : names[page]}</b><div class="push"></div>${btn(icon("search") + "搜索", "searchPanel()")}<select aria-label="切换角色" class="select" onchange="changeRole(+this.value)">${rolesHere()
+          `${selectors()}<b class="desktop">${!page && sid ? "对话" : page===2?"团队空间":names[page]}</b><div class="push"></div>${btn(icon("search") + "搜索", "searchPanel()")}<select aria-label="切换角色" class="select" onchange="changeRole(+this.value)">${rolesHere()
             .map(
               (i) =>
                 `<option value="${i}" ${i === db.role ? "selected" : ""}>${roles[i]} · ${people[i]}</option>`,
             )
             .join("")}</select>`;
       }
+      const groupsHere = () => db.customTeams || [];
+      let activeGroup = -1;
+      function pickGroup(i) {
+        if(i === -2) return go(2);
+        go(3,0,"",i);
+      }
+      function teamSpace() {
+        const group = groupsHere()[activeGroup];
+        if(page === 2) {
+          if(idx===4) irBoards(); else boards();
+        } else if(!group) {
+          $("main").className="testApp";
+          versionV8();
+        } else {
+          const items = all().filter(t=>group.members.includes(t.owner));
+          $("main").innerHTML = `<div class="spread"><h2 class="break">${esc(group.name)}</h2>${btn("＋ 新建跟进","groupTask()","primary")}</div>
+          <section class="panel inset"><div class="spread"><h3>成员分工 · ${group.members.length} 人</h3>${btn("编辑团队","groupForm(activeGroup)","blue")}</div>
+          ${table(["成员","角色","待处理","进行中","已完成"],group.members.map(i=>[people[i],roles[i],...[0,1,2].map(s=>items.filter(t=>t.owner===i && t.state===s).length)]))}</section>
+          <h3 class="space">成员跟进 · ${items.length}</h3><p>汇总当前版本中由团队成员负责的事项</p><section class="panel">${items.map(taskLine).join("")||'<p class="empty">暂无跟进事项，可新建跟进并指定团队成员。</p>'}</section>`;
+        }
+        $("main").insertAdjacentHTML("afterbegin",`<div class="spread teamStrip"><div class="tabs" aria-label="团队切换">${["测试团队","研发团队",...groupsHere().map(g=>g.name)].map((n,k)=>{
+          const i=k<2?-k-1:k-2;
+          return btn(esc(n),"pickGroup("+i+")",(page===2?-2:group?activeGroup:-1)===i?"on":"")
+        }).join("")}</div>${btn("＋ 新建团队","groupForm()","outline")}</div>`);
+      }
+      function groupTask(){
+        manually();
+        const ids=groupsHere()[activeGroup].members;
+        for(const opt of [...$("owner").options]) if(opt.value && !ids.includes(+opt.value)) opt.remove();
+        $("owner").value=ids[0];
+      }
+      function groupForm(i=-1){
+        const g=groupsHere()[i];
+        modal(g?"编辑团队":"新建自定义团队",`<form onsubmit="storeGroup(event,${i})"><label class="field">团队名称<input id="groupTitle" maxlength="24" placeholder="例如，性能专项组" required value="${esc(g?.name)}"></label>
+        <h3>选择成员</h3><div class="groupGrid">${rolesHere().map(j=>`<label><input type="checkbox" name="groupMember" value="${j}" ${(g?g.members:[db.role]).includes(j)?"checked":""}> ${people[j]} · ${roles[j]}</label>`).join("")}</div>
+        <p>团队保存在本浏览器的当前版本中。</p><p role="alert" id="groupError" style="color:#bd422e"></p><div class="flex"><button type="submit" class="primary">${g?"保存修改":"创建团队"}</button><button type="button" onclick="closeModal()">取消</button></div></form>`);
+        $("groupTitle").focus();
+      }
+      function storeGroup(e,i){
+        e.preventDefault();
+        const name=$("groupTitle").value.trim(), members=new FormData(e.target).getAll("groupMember").map(Number);
+        const list=db.customTeams??=[];
+        const used=["研发团队","测试团队",...list.filter((_,k)=>k!==i).map(g=>g.name)];
+        if(!name || !members.length || used.some(n=>n.toLowerCase()===name.toLowerCase())){
+          $("groupError").textContent=!name?"请填写团队名称":!members.length?"请至少选择一位成员":"团队名称已存在";
+          return;
+        }
+        if(i<0)i=list.length;
+        list[i]={name,members};
+        save(); pickGroup(i);
+        notify(durable?"团队已保存":"浏览器存储不可用，仅本次有效");
+      }
       function render() {
         chrome();
         $("main").className = page === 0 ? "home" : "";
-        if (page === 3 || page === 1) {
+        if(page===2 || page===3) return teamSpace();
+        if (page === 1) {
           $("main").className = "testApp";
-          return page === 1 ? personalV8() : versionV8();
+          return personalV8();
         }
         if (!page) today();
         else if (idx === 4) irBoards();
@@ -2677,7 +2736,7 @@
       function storePanel() {
         modal(
           "安装应用",
-          `<h3>已固定</h3>${[1, 2, 3].map((i) => btn(icon(symbols[i]) + names[i], `go(${i})`, "ghost")).join(" ")}<div class="line"></div>${[4, 5].map((i) => `<div class="topic row"><span class="sym">${icon(symbols[i])}</span><div class="grow"><b>${names[i]}</b><p class="dim">${i === 4 ? "对照本版验证结果、验收条件和未覆盖场景。" : "追踪专项进度，查看负责人和到期节点。"}</p></div>${btn(db.apps.includes(i) ? "移除" : "安装", `toggleApp(${i})`, db.apps.includes(i) ? "outline" : "primary")}</div>`).join("")}<small>仅调整侧栏入口，不变更数据权限。</small>`,
+          `<h3>已固定</h3>${[1, 3].map((i) => btn(icon(symbols[i]) + names[i], `go(${i})`, "ghost")).join(" ")}<div class="line"></div>${[4, 5].map((i) => `<div class="topic row"><span class="sym">${icon(symbols[i])}</span><div class="grow"><b>${names[i]}</b><p class="dim">${i === 4 ? "对照本版验证结果、验收条件和未覆盖场景。" : "追踪专项进度，查看负责人和到期节点。"}</p></div>${btn(db.apps.includes(i) ? "移除" : "安装", `toggleApp(${i})`, db.apps.includes(i) ? "outline" : "primary")}</div>`).join("")}<small>仅调整侧栏入口，不变更数据权限。</small>`,
         );
       }
       function toggleApp(i) {
@@ -5342,7 +5401,7 @@
             html =
               "<b>版本计划 · 交付依赖与质量风险</b>" +
               [0, 1, 2].map((i) => topic(i, true)).join("") +
-              btn("版本空间 ›", "go(3)", "blue");
+              btn("测试团队 ›", "go(3)", "blue");
             break;
           case "report":
             html =
