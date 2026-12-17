@@ -21,15 +21,88 @@ def check(page):
     def click(name):
         main.get_by_text(name, exact=True).click()
 
+    # 三个总览使用同一组样例回执，版本冻结日期和完成率分别展示。
+    expect(main.locator(".daily")).to_contain_text("复核 TC-017")
+    expect(main.locator(".appGrid .appBtn")).to_have_count(6)
+    main.get_by_text("展开工作建议", exact=False).click()
+    expect(main.locator(".daily")).to_contain_text("查看全部待办")
+    navigate("版本空间")
+    expect(main.locator(".versionMetric strong")).to_have_text(["12", "3", "19", "11"])
+    expect(main.locator(".releaseTable tbody tr")).to_have_count(3)
+    expect(main.locator(".releaseFocus")).to_contain_text("复核 TC-017")
+    click("去复核")
+    expect(dialog).to_contain_text("TC-017")
+    page.keyboard.press("Escape")
+    main.locator(".receiptLink").click()
+    expect(dialog.locator(".ev")).to_have_count(3)
+    page.keyboard.press("Escape")
+    click("进入测试团队")
+    expect(team).to_have_value("0")
+    expect(main.locator(".routeTools .workTabs span")).to_have_text(["31", "1", "16", "14", "8", "39"])
+    expect(main.locator(".flowMap .mapMini")).to_be_visible()
+    expect(main.locator(".flowMap .mapMini span")).to_have_count(5)
+    expect(main.locator(".mapTitle .groupSize")).to_have_text("8 项")
+    expect(main.locator(".routeSection").first.locator(".routeRow")).to_have_count(6)
+    expect(main.locator(".routeRow").filter(has_text="IR-009")).to_contain_text("30/55")
+    expect(main.locator(".prerequisites .routeLink")).to_have_count(5)
+    main.locator(".moreGaps summary").click()
+    expect(main.locator(".moreGaps .routeLink:visible")).to_have_count(5)
+    main.locator(".prerequisites .routeLink").filter(has_text="TC-017").click()
+    expect(main.locator('.mapNode[data-key="cause"]')).to_have_attribute("aria-pressed", "true")
+    page.keyboard.press("Escape")
+    page.get_by_label("按团队成员筛选").select_option("7")
+    expect(main.locator(".routeSelect .workName small").first).to_contain_text("陆宁")
+    main.locator(".workTabs button").filter(has_text="执行中").click()
+    expect(main.locator(".noitems")).to_be_visible()
+    page.get_by_label("按团队成员筛选").select_option("-1")
+    expect(main.locator(".routeRow")).to_have_count(1)
+    main.locator(".routeRow .tiny").click()
+    expect(dialog).to_contain_text("AS-27006")
+    expect(dialog.get_by_text("模拟接收测试平台回执")).to_have_count(0)
+    page.keyboard.press("Escape")
+    for title in ("今日", "团队空间", "版本空间"):
+        navigate(title)
+        for width in (1360, 1024, 390, 320):
+            page.set_viewport_size({"width": width, "height": 765})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (title, width)
+            assert page.evaluate("surface.scrollWidth <= surface.clientWidth"), (title, width)
+        page.set_viewport_size({"width": 1440, "height": 960})
+
     navigate("个人待办")
     expect(page.get_by_label("选择版本")).to_have_count(0)
     current = main.locator(".personalRow").filter(has_text="复核 TC-017")
     panel = main.locator(".taskSteps:visible").first
-    assert current.bounding_box()["height"] <= 44
-    assert panel.bounding_box()["height"] < 210
-    assert main.locator(".trackItem").first.bounding_box()["height"] <= 72
-    assert main.locator(".personalRow").last.bounding_box()["y"] < 860
+    expect(main.locator(".workRail")).to_have_count(0)
+    expect(page.locator("#side .navCount")).to_have_text("10")
+    expect(main.locator(".workTabs button span")).to_have_text(["19", "10", "0", "2", "5", "2", "1"])
+    expect(main.locator(".blockTitle span")).to_have_text(["3", "1", "3", "3"])
+    expect(main.locator(".personalRow")).to_have_count(10)
+    expect(main.locator(".itemStatus")).to_have_text(["待处理"] * 10)
+    expect(current.locator("progress")).to_have_attribute("value", "6")
+    expect(current.locator("progress")).to_have_attribute("max", "17")
+    expect(panel.locator(".wfCaption span")).to_have_text(
+        ["TC-017", "缺陷追溯", "Fur-002", "测试管理平台", "TSE · 陆宁", "示例产品 · R27A"]
+    )
+    group = main.locator(".blockTitle").filter(has_text="测试执行")
+    expect(group).to_have_attribute("aria-expanded", "false")
+    group.click()
+    expect(main.locator(".personalRow:visible")).to_have_count(10)
+    group.click()
+    search = page.get_by_label("搜索待办或编号")
+    search.fill("IR-009")
+    expect(main.locator(".personalRow:visible")).to_have_count(1)
+    expect(main.locator(".workTabs .on span")).to_have_text("1")
+    search.fill("")
+    for width, height in ((390, 844), (820, 900), (1280, 720), (1360, 765), (1440, 900)):
+        page.set_viewport_size({"width": width, "height": height})
+        if width >= 1280:
+            assert group.evaluate("el => el.getBoundingClientRect().bottom <= innerHeight"), width
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+        assert page.evaluate("""() => ![...document.querySelectorAll('#side, #main, #main *')].some(el =>
+            (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) ||
+            (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)))"""), width
     expect(current).to_have_attribute("aria-expanded", "true")
+    expect(panel.locator('[aria-current="step"]')).to_contain_text("失败归因")
     expect(panel.locator(".wfPoint")).to_have_count(6)
     expect(panel.locator(".wfNote:visible")).to_contain_text("CRITICAL")
     panel.locator(".wfPoint").first.click()
@@ -44,7 +117,7 @@ def check(page):
     current.click()
     expect(current).to_have_attribute("aria-expanded", "false")
     current.click()
-    main.locator(".trackItem").filter(has_text="复核 TC-017").click()
+    panel.get_by_text("查看团队线路", exact=True).click()
     expect(main.locator(".hop.now")).to_contain_text("复核 TC-017")
     tip = page.locator("#workflowTip")
     diagram = main.locator(".flowMap")
@@ -76,22 +149,31 @@ def check(page):
     dialog.get_by_text("模拟收到回执", exact=True).click()
     page.keyboard.press("Escape")
     expect(main.locator(".hop.now")).to_contain_text("登记产品问题 DTS-001")
+    navigate("版本空间")
+    expect(main.locator(".releaseFocus")).to_contain_text("登记产品问题 DTS-001")
+    expect(main.locator(".releaseTable")).to_contain_text("待登记缺陷")
+    navigate("今日")
+    expect(main.locator(".daily")).not_to_contain_text("复核 TC-017")
     navigate("个人待办")
+    expect(main.locator(".workTabs .on span")).to_have_text("9")
+    expect(page.locator("#side .navCount")).to_have_text("9")
+    expect(main.locator(".blockTitle span")).to_have_text(["2", "1", "3", "3"])
     main.locator(".workTabs button").filter(has_text="他人处理").click()
     expect(main.locator(".personalRow").filter(has_text="登记产品问题")).to_have_count(1)
     role.select_option("9")
     expect(main.locator(".personalRow").filter(has_text="登记产品问题")).to_have_count(1)
 
-    # 执行中只查看 AgentSpace 摘要。收到测试平台回执后才推进到失败分析。
-    role.select_option("7")
+    # TE 通过 AgentSpace 摘要查看 IR-006，收到来源回执后进入失败分析。
     main.locator(".workTabs button").filter(has_text="Agent 执行中").click()
     expect(panel.locator(".wfNote:visible")).to_contain_text("55/100")
     click("查看 AgentSpace 摘要")
-    expect(dialog).to_contain_text("AS-27009")
+    expect(dialog).to_contain_text("AS-27006")
     dialog.get_by_text("模拟接收测试平台回执", exact=True).click()
     page.keyboard.press("Escape")
+    role.select_option("7")
     navigate("团队空间")
-    expect(main.locator(".routeRow").filter(has_text="IR-009")).to_contain_text("失败用例分析")
+    for ref in ("IR-006", "IR-009"):
+        expect(main.locator(".routeRow").filter(has_text=ref)).to_contain_text("失败用例分析")
     click("计划与质量")
     expect(main.locator(".gantt")).to_be_visible()
     expect(main.get_by_text("创建测试计划")).to_have_count(0)
