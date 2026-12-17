@@ -21,11 +21,70 @@ def check(page):
     def click(name):
         main.get_by_text(name, exact=True).click()
 
-    # 三个总览使用同一组样例回执，版本冻结日期和完成率分别展示。
-    expect(main.locator(".daily")).to_contain_text("复核 TC-017")
+    # 打开即新对话。页面切换不改变工作台边界或个人配置入口的位置。
+    side = page.locator("#side")
+    expect(main.locator("#prompt")).to_have_value("")
+    expect(side.get_by_text("今日", exact=True)).to_have_count(0)
+    expect(main.locator(".daily, .appGrid")).to_have_count(0)
+    settings = ["定时任务", "连接器", "应用中心"]
+    expect(side.locator(".bottom > button")).to_have_text(settings)
+
+    def bounds():
+        return page.evaluate("""() => {
+            const selectors = ['#side', '#surface', '#head', '#side .bottom', '#side .brand'];
+            return selectors.map(selector => {
+                const {x, y, width, height} = document.querySelector(selector).getBoundingClientRect();
+                return [x, y, width, height];
+            });
+        }""")
+
+    for width, height in ((1440, 960), (1280, 720), (1024, 768)):
+        page.set_viewport_size({"width": width, "height": height})
+        initial = bounds()
+        assert initial[0][0:2] == [0, 0] and initial[0][3] == height
+        assert initial[1] == [initial[0][2], 0, width - initial[0][2], height]
+        for name in ["个人待办", "团队空间", "版本空间", *settings, "新对话"]:
+            navigate(name)
+            expect(dialog).to_be_hidden()
+            assert bounds() == initial, (name, width, bounds(), initial)
+            assert page.evaluate("surface.scrollWidth <= surface.clientWidth")
+            if name in settings:
+                expect(main.locator("h1")).to_have_text(name)
+                expect(side.locator('[aria-current="page"]')).to_have_text(name)
+
+    page.set_viewport_size({"width": 390, "height": 844})
+    for name in settings:
+        page.get_by_label("展开或收起导航").click()
+        expect(side).to_be_visible()
+        navigate(name)
+        expect(side).to_be_hidden()
+        expect(dialog).to_be_hidden()
+        expect(main.locator("h1")).to_have_text(name)
+        assert page.evaluate("surface.scrollWidth <= surface.clientWidth")
+    page.set_viewport_size({"width": 1440, "height": 960})
     expect(main.locator(".appGrid .appBtn")).to_have_count(6)
-    main.get_by_text("展开工作建议", exact=False).click()
-    expect(main.locator(".daily")).to_contain_text("查看全部待办")
+    click("工作建议")
+    expect(dialog).to_contain_text("复核 TC-017")
+    page.keyboard.press("Escape")
+    navigate("定时任务")
+    click("新建定时任务")
+    dialog.get_by_text("保存定时任务", exact=True).click()
+    expect(dialog).to_be_hidden()
+    expect(main).to_contain_text("已启用")
+    click("暂停")
+    expect(main).to_contain_text("已暂停")
+    click("恢复")
+    click("删除")
+    expect(main).to_contain_text("还没有定时任务")
+    navigate("连接器")
+    pipeline = main.locator(".topic").filter(has_text="流水线")
+    pipeline.get_by_text("安装", exact=True).click()
+    page.keyboard.press("Escape")
+    expect(pipeline).to_contain_text("待授权")
+    pipeline.get_by_text("卸载", exact=True).click()
+    expect(pipeline).to_contain_text("未安装")
+
+    # 团队与版本使用同一组样例回执，版本冻结日期和完成率分别展示。
     navigate("版本空间")
     expect(main.locator(".versionMetric strong")).to_have_text(["12", "3", "19", "11"])
     expect(main.locator(".releaseTable tbody tr")).to_have_count(3)
@@ -60,7 +119,7 @@ def check(page):
     expect(dialog).to_contain_text("AS-27006")
     expect(dialog.get_by_text("模拟接收测试平台回执")).to_have_count(0)
     page.keyboard.press("Escape")
-    for title in ("今日", "团队空间", "版本空间"):
+    for title in ("新对话", "团队空间", "版本空间", *settings):
         navigate(title)
         for width in (1360, 1024, 390, 320):
             page.set_viewport_size({"width": width, "height": 765})
@@ -152,8 +211,10 @@ def check(page):
     navigate("版本空间")
     expect(main.locator(".releaseFocus")).to_contain_text("登记产品问题 DTS-001")
     expect(main.locator(".releaseTable")).to_contain_text("待登记缺陷")
-    navigate("今日")
-    expect(main.locator(".daily")).not_to_contain_text("复核 TC-017")
+    navigate("应用中心")
+    click("工作建议")
+    expect(dialog).not_to_contain_text("复核 TC-017")
+    page.keyboard.press("Escape")
     navigate("个人待办")
     expect(main.locator(".workTabs .on span")).to_have_text("9")
     expect(page.locator("#side .navCount")).to_have_text("9")
