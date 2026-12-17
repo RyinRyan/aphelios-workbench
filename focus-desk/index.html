@@ -2264,6 +2264,13 @@
       .qualityPanel .blockhead { flex-wrap:wrap; }
       .qualityPanel .blockhead .flex { gap:6px; }
       .qualityPanel input[type=search] { max-width:100%; }
+      #issueSelected[hidden] { display:none; }
+      .dispatchScope { display:grid; gap:3px; min-width:0; margin:14px 0; padding:10px; border:1px solid var(--line); border-radius:10px; }
+      .dispatchScope label { display:flex; align-items:center; gap:9px; padding:8px; border-radius:6px; cursor:pointer; overflow-wrap:anywhere; }
+      .dispatchScope label:hover,.dispatchScope label:has(:checked) { background:#f1f4ff; }
+      .dispatchScope input { flex:none; accent-color:#5857df; width:16px; height:16px; }
+      .dispatchError { color:#bc382c; }
+      .dispatchError:empty { display:none; }
       #qualityRows tr:has(input[data-ref]) { cursor:pointer; }
       #qualityRows tr:has(input[data-ref]):hover { background:#eef2ff; }
     </style>
@@ -2601,16 +2608,13 @@
         }
         parkConversation();
         const stay = [1, 2, 3].includes(page) || settingsPages.has(page) ? page : 0;
-        const inPlans = page===2 && teamPanel===1 && activeTeam()?.id===0 && builtins()[0].members.includes(i);
+        const inPlans = page===2 && activeTeam()?.id===0 && builtins()[0].members.includes(i);
         const previousPlan = inPlans && {cycle:pc.cycle, planKey:pc.planKey, kind:pc.kind, move:pc.move, zoom:pc.zoom};
         resetRoute();
         memberFilter = -1;
         workView = "全部";
         resetPc();
-        if (inPlans) {
-          teamPanel = 1;
-          Object.assign(pc, previousPlan);
-        }
+        if (inPlans) Object.assign(pc,previousPlan);
         root.role = db.role = i;
         resumeConversation();
         db.muted = [];
@@ -2648,7 +2652,7 @@
           }
           if (n === 2) {
             resetRoute();
-            teamPanel = sub === "details" ? 1 : 0;
+            teamPanel = activeTeam()?.id!==0 && sub==="details" ? 1 : 0;
           }
           go(n, n === 1 && progressTabs.includes(+sub) ? +sub : 0);
         } finally {
@@ -3041,7 +3045,8 @@
           <div class="wfFooter">
             <div aria-live="polite">${notes}</div>
             <div class="wfControls">${btn(action,source+r.action,"primary")}
-              ${r.team!=null ? btn("查看团队线路",source+`jumpWork(${r.team},'${r.key}')`,"outline") : ""}
+              ${r.team===0 && r.task?.planKey ? btn("查看测试计划",source+`locate('${r.ref}','${r.task.planKey}')`,"outline")
+                : r.team!=null ? btn("查看团队线路",source+`jumpWork(${r.team},'${r.key}')`,"outline") : ""}
               ${r.job ? pcBtn("查看质量依据",source+`reqDetail('${r.key}')`) : ""}</div>
             <button class="wfBack outline" hidden onclick="selectStep(this,${cursor})">回到当前步骤</button>
           </div>
@@ -3306,6 +3311,20 @@
       const dayMs = 86400000;
       const dateAdd = (origin, n) =>
         new Date(Date.parse(origin) + dayMs * n).toISOString().slice(0, 10);
+      // Sample requirement numbers for each iteration, grouped by B1, B2, B3.
+      // Overlap represents planned regression across batches and iterations.
+      const testScope = [
+        [[4,5,7,8],        [4,5,8],          [5,8]],
+        [[6,7,8,10,11],    [6,8,10,11],      [8,10,11]],
+        [[9,10,12,13,14,15],[9,10,12,14,15], [10,12,14,15]],
+        [[1,2,4,5,6,9,11,13],[1,2,3,6,9,10,15],[1,2,3,6,9]],
+      ];
+      function scopeForBatch(iteration,batch) {
+        const numbers = testScope[iteration]?.[batch] || [];
+        const refs = numbers.filter(n=>n!==1 || idx===deliveryIndex).map(n=>"IR-"+pad(n));
+        if (idx!==deliveryIndex && work[iteration]) refs.push(work[iteration].ref);
+        return refs;
+      }
       // The supplied B1–B3 dates describe the final monthly iteration. Earlier
       // sample iterations use the same cadence, without changing source records.
       function iterations() {
@@ -3323,7 +3342,8 @@
             if (shift && p.draft) return;
             const offset = p.draft ? 0 : shift;
             cycle.plans.push({...p, start:dateAdd(p.start,offset), end:dateAdd(p.end,offset),
-              cycle:i+1, key:end+"-"+k, label:"迭代 "+(i+1)+" · "+p.name});
+              cycle:i+1, key:end+"-"+k, label:"迭代 "+(i+1)+" · "+p.name,
+              refs:scopeForBatch(i,k)});
           });
           return cycle;
         });
@@ -3331,7 +3351,17 @@
       const allPlans = () => iterations().flatMap(c => c.plans);
       const testTasks = () => db.release?.assignments || [];
       const inPlan = p => testTasks().filter(t => t.planKey === p.key);
-      const canIssue = p => p && !p.draft && canVisit(0) && db.role === p.person;
+      // Keep previously dispatched work visible in its original batch on upgrade.
+      function planRefs(p) {
+        return new Set([...p.refs,...inPlan(p).map(t=>t.ref)]);
+      }
+      function planRows(p) {
+        if (!p) return [];
+        const refs = planRefs(p);
+        return metricsRows().filter(([id])=>refs.has(id));
+      }
+      const canSelectTests = p => !!p && !p.draft && canVisit(0);
+      const canIssue = p => canSelectTests(p) && db.role===p.person;
       const testers = () => builtins()[0].members.filter(n => idx===deliveryIndex ? [7,9].includes(n) : n===3);
       function planContext() {
         const cycles = iterations();
@@ -3346,14 +3376,17 @@
         if (!pc.picks.has(key)) pc.picks.set(key,new Set());
         return pc.picks.get(key);
       }
-      function chooseCycle(n) {
-        Object.assign(pc,{cycle:n,planKey:"",kind:0,move:0,zoom:1});
+      function changeTestScope(changes) {
+        resetRoute();
+        Object.assign(pc,{q:"",stage:"全部阶段"},changes);
         render();
+      }
+      function chooseCycle(n) {
+        changeTestScope({cycle:n,planKey:"",kind:0,move:0,zoom:1});
       }
       function choosePlan(i) {
         const p = planContext().shown[i];
-        pc.planKey = p.key;
-        render();
+        changeTestScope({planKey:p.key});
         if (p.draft) planInfo();
       }
       function iterationRail({cycles,cycle}) {
@@ -3402,8 +3435,9 @@
         if (!p) return '<div class="noitems">切换计划视图查看其他批次</div>';
         const tasks = inPlan(p), done = tasks.filter(t=>t.state===2).length;
         const members = testers();
-        const hint = p.draft ? "草稿仅供查看" : !canIssue(p) ? personLabel(p.person)+" 负责下发任务"
-          : !members.length ? "请先添加测试成员" : "在下方勾选需求，为每项需求指定测试人员。";
+        const hint = p.draft ? "草稿仅供查看" : !members.length ? "请先添加测试成员"
+          : !canIssue(p) ? "可先勾选需求，再切换为"+roles[p.person]+"下发。"
+          : "勾选下方需求，点击「下发测试任务」指定测试人员。";
         return `<div class="planSummary">
           <div class="spread"><h3>${icon("spark")} 测试助手</h3>${pcBtn("计划详情 ›","planInfo()")}</div>
           <strong>${esc(p.label)}</strong>
@@ -3411,13 +3445,11 @@
           <div class="spread"><b>已下发 ${tasks.length} 项</b><small>已反馈 ${done} 项</small></div>
           <progress value="${done}" max="${tasks.length||1}" aria-label="测试任务反馈进度"></progress>
           ${members.map(n=>`<div class="row">${portrait(n)}${personLabel(n)}<small class="push">本计划待处理 ${tasks.filter(t=>t.owner===n && t.state!==2).length} 项</small></div>`).join("")}
-          <div class="planHint">${hint}
-            ${!p.draft && !canIssue(p) && builtins()[0].members.includes(p.person)
-              ? pcBtn("切换为"+roles[p.person]+" ›", `changeRole(${p.person})`) : ""}</div></div>`;
+          <div class="planHint">${hint}</div></div>`;
       }
       function updatePicks() {
         const {plan} = planContext();
-        if (!canIssue(plan)) return;
+        if (!canSelectTests(plan)) return;
         const selected = picks(plan);
         const boxes = [...document.querySelectorAll("#qualityRows input[data-ref]")];
         for (const box of boxes) box.checked = selected.has(box.dataset.ref);
@@ -3428,25 +3460,70 @@
         all.indeterminate = count>0 && count<boxes.length;
         $("pickCount").textContent = "已选 "+selected.size+" 项"+(selected.size>count?"（含筛选外 "+(selected.size-count)+" 项）":"");
         $("clearPicks").disabled = !selected.size;
-        $("issueTests").disabled = !selected.size || !testers().length;
+        $("issueSelected").hidden = !selected.size;
+        $("issueSelected").textContent = "下发已选 "+selected.size+" 项";
       }
       function pickTests(box) {
         const {plan} = planContext();
-        if (!canIssue(plan)) return;
-        const selected = picks(plan);
+        if (!canSelectTests(plan)) return;
+        const selected = picks(plan), allowed = pendingRefs(plan);
         for (const item of box.dataset.ref ? [box] : document.querySelectorAll("#qualityRows input[data-ref]")) {
-          if (box.checked) selected.add(item.dataset.ref);
+          if (box.checked && allowed.has(item.dataset.ref)) selected.add(item.dataset.ref);
           else selected.delete(item.dataset.ref);
         }
         updatePicks();
       }
+      function pendingRefs(plan) {
+        const refs = new Set(planRows(plan).map(r=>r[0]));
+        for (const t of inPlan(plan)) refs.delete(t.ref);
+        return refs;
+      }
+      // The header action also works before any rows are checked. Only the
+      // explicit role switch below carries the user's selection across roles.
+      function prepareTests(p) {
+        const selected = picks(p), pending = pendingRefs(p);
+        const rows = planRows(p).filter(([id])=>pending.has(id));
+        const switchRole = !canIssue(p);
+        modal("下发测试任务",`<form data-plan="${esc(p.key)}" onsubmit="confirmTestScope(event)">
+          <h3>${esc(p.label)}</h3><p>${scopeKey(idx)}　·　${p.start} 至 ${p.end}</p>
+          ${switchRole ? `<p class="planHint">当前为 ${scope()}。继续后将切换为 ${personLabel(p.person)}，确认分配后才会下发。</p>` : ""}
+          <fieldset class="dispatchScope"><legend>选择本计划的需求</legend>
+            ${rows.map(([id,name])=>`<label><input type="checkbox" name="requirement" value="${esc(id)}"
+              ${selected.has(id)?"checked":""}> ${esc(id)} · ${esc(name)}</label>`).join("")}
+          </fieldset>
+          <p role="alert" class="dispatchError"></p>
+          <div class="flex"><button class="primary" type="submit">${switchRole?"切换为"+roles[p.person]+"并继续":"下一步，分配人员"}</button>
+            ${btn("取消","closeModal()","outline")}</div></form>`);
+      }
+      function confirmTestScope(e) {
+        e.preventDefault();
+        const form = e.currentTarget, {plan:p} = planContext();
+        if (!canSelectTests(p) || form.dataset.plan!==p.key) return closeModal();
+        const allowed = pendingRefs(p);
+        const refs = [...form.querySelectorAll("input:checked")].map(b=>b.value).filter(id=>allowed.has(id));
+        if (!refs.length) {
+          form.querySelector(".dispatchError").textContent = "请至少选择一条未下发的需求";
+          return;
+        }
+        if (!canIssue(p)) changeRole(p.person);
+        if (planContext().plan?.key!==p.key || !canIssue(p)) return notify("请由测试计划负责人下发");
+        const selected = picks(p);
+        selected.clear();
+        refs.forEach(id=>selected.add(id));
+        updatePicks();
+        reviewTests();
+      }
       function reviewTests() {
         const {plan:p} = planContext();
-        if (!canIssue(p) || !picks(p).size) return;
+        if (!canSelectTests(p)) return notify("请先选择可下发的测试计划");
+        if (!builtins()[0].members.includes(p.person)) return notify("请先将计划负责人加入测试团队");
         const members = testers();
+        if (!members.length) return notify("请先添加测试人员");
+        if (!pendingRefs(p).size) return notify("本计划暂无可下发的需求");
+        if (!canIssue(p) || !picks(p).size) return prepareTests(p);
         const options = '<option value="">选择测试人员</option>'+members.map(n=>
           `<option value="${n}">${personLabel(n)}</option>`).join("");
-        const rows = metricsRows().filter(([id])=>picks(p).has(id));
+        const rows = planRows(p).filter(([id])=>picks(p).has(id));
         modal("下发测试任务",`<form onsubmit="issueTestsToTeam(event)" data-plan="${esc(p.key)}">
           <h3>${esc(p.label)}</h3><p>${scopeKey(idx)}　·　${p.start} 至 ${p.end}</p>
           ${p.end<day ? '<p class="planHint">该计划已结束，模拟下发的任务将沿用原截止日期。</p>' : ""}
@@ -3459,7 +3536,7 @@
       function issueTestsToTeam(e) {
         e.preventDefault();
         const {plan:p} = planContext(), form = e.currentTarget;
-        const members = testers(), rows = new Map(metricsRows().map(([id,name])=>[id,name]));
+        const members = testers(), rows = new Map(planRows(p).map(([id,name])=>[id,name]));
         const items = [...form.querySelectorAll("[data-ref]")].map(s=>({ref:s.dataset.ref,owner:s.value===""?-1:+s.value}));
         if (!canIssue(p) || p.key!==form.dataset.plan || !items.length || items.length!==picks(p).size ||
             new Set(items.map(t=>t.ref)).size!==items.length || items.some(t=>!members.includes(t.owner) ||
@@ -3586,11 +3663,15 @@
           });
         return list;
       }
-      function locate(id) {
+      function locate(id,planKey="") {
         if (!canVisit(0)) return notify("你不是测试团队成员");
-        pc.q = id;
-        pc.stage = "全部阶段";
-        openTeam(0, "", 1);
+        const current = planContext().plan;
+        const p = planKey ? allPlans().find(p=>p.key===planKey)
+          : current && planRefs(current).has(id) ? current
+          : allPlans().reverse().find(p=>!p.draft && planRefs(p).has(id));
+        if (!p) return notify("该需求尚未纳入测试计划");
+        Object.assign(pc,{cycle:p.cycle,planKey:p.key,kind:0,move:0,zoom:1,q:id,stage:"全部阶段"});
+        openTeam(0);
         $("qualityRows").scrollIntoView({ block: "center" });
       }
       function reqDetail(id) {
@@ -3616,9 +3697,9 @@
         );
       }
       function showMetrics() {
-        const {plan:p} = planContext(), issue = canIssue(p);
+        const {plan:p} = planContext(), issue = canSelectTests(p);
         const assigned = new Map((p ? inPlan(p) : []).map(t=>[t.ref,t]));
-        const rows = metricsRows().filter(r =>
+        const rows = planRows(p).filter(r =>
           (pc.stage==="全部阶段" || r[2]===pc.stage) &&
           [...r.slice(0,4),people[assigned.get(r[0])?.owner]].join(" ").toLowerCase().includes(pc.q.trim().toLowerCase()));
         const head = issue ? ['<input type="checkbox" id="pickVisible" aria-label="全选当前筛选下未下发的需求" onchange="pickTests(this)">'] : [];
@@ -3648,12 +3729,12 @@
         pc.q = "";
         pc.stage = "全部阶段";
         render();
-        notify("已刷新样例 · " + metricsRows().length + " 项");
+        notify("本计划已刷新 · " + planRows(planContext().plan).length + " 项需求");
       }
       function testingSpace() {
-        const stages = [...new Set(["全部阶段", ...metricsRows().map(r=>r[2])])];
-        if (!stages.includes(pc.stage)) pc.stage = "全部阶段";
         const context = planContext(), p = context.plan;
+        const stages = [...new Set(["全部阶段", ...planRows(p).map(r=>r[2])])];
+        if (!stages.includes(pc.stage)) pc.stage = "全部阶段";
         $("main").innerHTML = `
           <div class="planGrid">
             <section class="pblock">
@@ -3661,7 +3742,7 @@
                 ${pcBtn("版本里程碑 ›","showMilestones()")}</div>
               ${iterationRail(context)}
               <div class="spread blockhead border">
-                <div class="row"><select class="select" aria-label="计划视图" onchange="pc.kind=+this.value;render()">
+                <div class="row"><select class="select" aria-label="计划视图" onchange="changeTestScope({kind:+this.value,planKey:''})">
                   ${["测试计划","未结束计划","计划草稿"].map((n,i)=>`<option value="${i}" ${i===pc.kind?"selected":""}>${n}</option>`).join("")}</select>
                   <small>迭代 ${context.cycle.number} · ${context.shown.length} 个计划</small></div>
                 ${pcBtn("导出快照","planCSV()")}</div>
@@ -3670,21 +3751,21 @@
             <section class="pblock">${planSummary(p)}</section>
           </div>
           <section class="pblock qualityPanel">
-            <div class="spread blockhead"><h3>版本需求　<span id="qualityCount"></span></h3>
+            <div class="spread blockhead"><h3>测试需求　<span id="qualityCount" aria-live="polite"></span></h3>
               <div class="flex"><small>${release().sync?"上次同步 "+release().sync:""}</small>
                 <input type="search" value="${esc(pc.q)}" class="select" placeholder="查编号、标题或责任人" oninput="pc.q=this.value;showMetrics()">
                 <select class="select" aria-label="当前阶段" onchange="pc.stage=this.value;showMetrics()">
                   ${stages.map(n=>`<option ${n===pc.stage?"selected":""}>${n}</option>`).join("")}</select>
                 ${btn("刷新样例数据","syncQuality()","blue tiny")}</div></div>
             ${p ? `<div class="spread issueBar"><b>${esc(p.label)}　<small>${md(p.start)} – ${md(p.end)}</small></b>
-              ${canIssue(p) ? `<div class="flex"><span id="pickCount" aria-live="polite"></span>
+              ${canSelectTests(p) ? `<div class="flex"><span id="pickCount" aria-live="polite"></span>
                 <button id="clearPicks" class="blue tiny" onclick="picks(planContext().plan).clear();updatePicks()">清空</button>
-                <button id="issueTests" class="primary" onclick="reviewTests()">下发测试任务</button></div>` :
-                `<small>${p.draft?"草稿只读":"由 "+personLabel(p.person)+" 下发测试任务"}</small>`}</div>` : ""}
+                <button id="issueSelected" class="primary" onclick="reviewTests()" hidden></button></div>` :
+                '<small>草稿只读</small>'}</div>` : ""}
             <div id="qualityRows"></div>
             <div class="spread subtle"><small>— 暂无有效数据　·　通过率按已执行用例计算</small>${btn("指标口径","metricHelp()","blue")}</div>
           </section>
-          ${idx===4 ? '<div class="spread space"><h3>IR-001 · 批次与验收</h3>'+btn("查看验收与回填","openDelivery()","blue")+"</div>"+batchTable()+traceTable() : ""}`;
+          ${idx===deliveryIndex && p && p.cycle===context.cycles.length && p.refs.includes("IR-001") ? '<div class="spread space"><h3>IR-001 · 批次与验收</h3>'+btn("查看验收与回填","openDelivery()","blue")+"</div>"+batchTable()+traceTable() : ""}`;
         const selected = document.querySelector('.iterationRail [aria-pressed="true"]');
         if (selected) selected.parentElement.scrollLeft = selected.offsetLeft - selected.parentElement.offsetLeft
           - (selected.parentElement.clientWidth - selected.offsetWidth)/2;
@@ -3741,7 +3822,7 @@
         resetRoute();
         memberFilter = -1;
         workView = "全部";
-        teamPanel = panel;
+        teamPanel = id===0 ? 0 : panel;
         db.teamId = id;
         save();
         go(2, 0, query);
@@ -3768,12 +3849,13 @@
           <div class="flex">
             ${t.id===0 && idx===deliveryIndex && canVisit(1) ? btn("IR-001 交付全景"+icon("next"),"openDelivery()","outline") : ""}
             ${t.id===0 ? btn("生成看板","launch(1)","outline") : ""}${manage}
-            ${btn(icon("plus")+"新建团队","teamEditor()","primary")}
+            ${btn(icon("plus")+"新建团队","teamEditor()",t.id===0?"outline":"primary")}
+            ${t.id===0 ? '<button class="primary" id="issueTests" onclick="reviewTests()">下发测试任务</button>' : ""}
           </div>
         </section>`;
       }
       function teamTabs(t) {
-        const label = t.id===0 ? "计划与质量" : t.id===1 ? "需求交付" : "专项分工";
+        const label = t.id===1 ? "需求交付" : "专项分工";
         return `<div class="tabs teamTabs">${["任务流转",label].map((s,i) =>
           btn(s,"teamPanel="+i+";go(2)",teamPanel===i?"on":"")).join("")}</div>`;
       }
@@ -4388,8 +4470,18 @@
           main.innerHTML = '<div class="empty">当前没有可访问的团队空间</div>' + btn("＋ 新建团队", "teamEditor()", "primary");
           return;
         }
+        if (t.id===0) {
+          testingSpace();
+          // A direct link from personal work may include one dependency diagram.
+          if (routeKey) {
+            const rows = progressRows().filter(r=>belongsTo(r,t));
+            const focus = rows.find(r=>r.key===routeKey);
+            if (focus) main.insertAdjacentHTML("afterbegin",mapPanel(focus,rows));
+          }
+          main.insertAdjacentHTML("afterbegin",teamHeader(t));
+          return;
+        }
         if (!teamPanel) main.innerHTML = routeBoard(t);
-        else if (t.id === 0) testingSpace();
         else if (t.id === 1) {
           if (idx === 4) irBoards();
           else boards();
@@ -5545,7 +5637,7 @@
         handovers.delete(handoverKey(k));
         session().trail.unshift(k);
         refreshProjection();
-        if (page === 2 && !teamPanel) {
+        if (page===2 && !teamPanel && (activeTeam()?.id!==0 || routeKey)) {
           const team = activeTeam();
           const next = progressRows().find(r => r.event?.needs.includes(k) && r.state === "ready" && team && belongsTo(r,team));
           routeKey = next?.key || k;
