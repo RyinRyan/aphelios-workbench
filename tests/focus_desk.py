@@ -1,5 +1,6 @@
 """行云 Next 离线原型的浏览器回归检查。每次使用新的本地样例。"""
 
+import os
 import re
 from pathlib import Path
 
@@ -15,7 +16,7 @@ def check(page):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(4000)
-    page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri())
+    page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri() + "#/chat")
     main = page.locator("#main")
     dialog = page.locator("#modal")
     role = page.get_by_label("切换角色", exact=True)
@@ -27,7 +28,7 @@ def check(page):
     def click(name):
         main.get_by_text(name, exact=True).click()
 
-    # 打开即新对话。页面切换不改变工作台边界或个人配置入口的位置。
+    # 访问原工作区的新对话。页面切换不改变工作台边界或个人配置入口的位置。
     side = page.locator("#side")
     expect(main.locator("#prompt")).to_have_value("")
     check_workspace_copy(page)
@@ -216,7 +217,7 @@ def check(page):
     expect(current).to_have_attribute("aria-expanded", "true")
     expect(panel.locator('[aria-current="step"]')).to_contain_text("失败归因")
     expect(panel.locator(".wfPoint")).to_have_count(6)
-    expect(panel.locator(".wfNote:visible")).to_contain_text("CRITICAL")
+    expect(panel.locator(".wfNote:visible")).to_contain_text("基础模式的提示信息与实际操作不符，请核对用例与需求基线。")
     panel.locator(".wfPoint").first.click()
     expect(panel.locator(".wfNote:visible")).to_contain_text("保留首轮原始结果")
     expect(panel.locator(".wfControls")).to_be_hidden()
@@ -432,7 +433,7 @@ def check_continuity(page):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(4000)
-    page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri())
+    page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri() + "#/chat")
     side = page.locator("#side")
     modal = page.locator("#modal")
     prompt = page.locator("#prompt")
@@ -530,7 +531,7 @@ def check_dialogue(page):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.clock.install()
     page.set_default_timeout(3000)
-    page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri())
+    page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri() + "#/chat")
     prompt = page.locator("#prompt")
     live = page.locator("#liveReply")
     last = page.locator(".chat > .reply").last
@@ -592,7 +593,8 @@ def check_dialogue(page):
 
 if __name__ == "__main__":
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(channel="chrome", headless=True)
+        chrome = os.getenv("CHROME_PATH")
+        browser = playwright.chromium.launch(**({"executable_path": chrome} if chrome else {"channel": "chrome"}))
         try:
             check(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_test_dispatch(browser.new_page(viewport={"width": 1440, "height": 960}))
