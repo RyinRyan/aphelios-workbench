@@ -2207,6 +2207,65 @@
       @media (max-width:430px) {
         .glass[data-view="team"] #head .breadcrumbs .select { max-width:6.5em; }
       }
+      .planGrid { display:grid; grid-template-columns:minmax(0,2.45fr) minmax(276px,1fr); gap:14px; }
+      .planGrid h3,.qualityPanel h3 { font-size:15px; margin:0; }
+      .planGrid small,.issueBar small { color:#65718b; font-size:12px; font-weight:400; }
+      .iterationRail { display:flex; overflow:auto; padding:0 14px 12px; }
+      .iterationRail button { flex:1; min-width:115px; flex-direction:column; gap:6px; padding:4px 0; font-size:13px; }
+      .iterationRail button[aria-pressed=true] { color:#5549d0; background:#f1f0ff; }
+      .iterationRail i { width:100%; height:2px; background:#aaa5ec; display:grid; place-content:center; }
+      .iterationRail i:after { content:""; width:9px; height:9px; border-radius:50%; background:#8579df; }
+      .iterationRail [aria-pressed=true] i { background:#6659d7; }
+      .iterationRail [aria-pressed=true] i:after { background:#6659d7; box-shadow:0 0 0 4px #dcd8ff; }
+      .planGrid .gantt { --offset:159px; padding:4px 14px 6px 8px; }
+      .planGrid .axis { display:block; height:18px; position:relative; font-variant-numeric:tabular-nums; }
+      .planGrid .axis span { position:absolute; }
+      .planGrid .ruler { background:repeating-linear-gradient(to right,#cbd2ea5e 0 1px,transparent 1px var(--tick)); z-index:0; }
+      .planGrid .period { z-index:1; }
+      .planGrid .bartext { padding:5px 6px; margin-right:4px; }
+      .planGrid .bartext[aria-pressed=true] { background:#e7e8ff; color:#433bc0; font-weight:600; }
+      .planGrid .period[aria-pressed=true] { background:#6056d5; color:white; border:0; box-shadow:0 2px 6px #6751d536; }
+      .planGrid .period:hover { outline:2px solid #9289ec; }
+      .planGrid .zoom { margin-top:5px; }
+      .planSummary { padding:15px 18px; display:flex; flex-direction:column; gap:10px; height:100%; }
+      .planSummary h3 { display:flex; align-items:center; gap:6px; }
+      .planSummary h3 svg { color:#675bec; }
+      .planSummary strong { font-size:15px; margin-top:7px; }
+      .planSummary progress { width:100%; height:6px; margin:0 0 5px; }
+      .planSummary .row,.planSummary b,.issueBar { font-size:13px; }
+      .planSummary .row { gap:6px; }
+      .planSummary .row > :first-child { width:26px; height:26px; flex:none; }
+      .planHint { background:#f2f5ff; border-radius:8px; padding:10px 12px; color:#465792; font-size:13px; line-height:1.65; margin-top:auto; }
+      .issueBar { background:#f7f8ff; padding:9px 16px; gap:8px; flex-wrap:wrap; }
+      #qualityRows input { accent-color:#5857df; width:16px; height:16px; cursor:pointer; vertical-align:middle; }
+      #qualityRows tr:has(input:checked) { background:#f1f4ff; }
+      #qualityRows td svg { color:#198b74; width:16px; height:16px; }
+      #qualityRows .tableWrap { max-height:57vh; }
+      #qualityRows th { position:sticky; top:0; z-index:1; }
+      @media(max-width:1120px) {
+        .planGrid { grid-template-columns:minmax(0,1fr); gap:0; }
+        .planSummary { display:grid; grid-template-columns:1fr 1fr; gap:9px 18px; align-items:center; }
+        .planSummary strong { margin:0; }
+        .planSummary .planHint { grid-column:1/-1; }
+      }
+      @media(max-width:700px) {
+        .planGrid .gantt { --offset:117px; }
+        .planGrid .axis span:nth-child(even) { display:none; }
+        .planGrid .period { font-size:0; }
+        .planSummary { display:flex; align-items:stretch; }
+        .planSummary .spread,.issueBar { align-items:center; flex-direction:row; }
+        .planGrid .zoom small { font-size:10px; }
+      }
+      .planGrid .track { container-type:inline-size; }
+      @container (width < 670px) { .planGrid .period { font-size:0; } }
+      .planGrid .axis { container-type:inline-size; }
+      @container (width < 420px) { .planGrid .axis span:nth-child(even) { display:none; } }
+      @container (width < 210px) { .planGrid .axis span:not(:nth-child(4n+1)) { display:none; } }
+      .qualityPanel .blockhead { flex-wrap:wrap; }
+      .qualityPanel .blockhead .flex { gap:6px; }
+      .qualityPanel input[type=search] { max-width:100%; }
+      #qualityRows tr:has(input[data-ref]) { cursor:pointer; }
+      #qualityRows tr:has(input[data-ref]):hover { background:#eef2ff; }
     </style>
   </head>
   <body class="desk">
@@ -2542,10 +2601,16 @@
         }
         parkConversation();
         const stay = [1, 2, 3].includes(page) || settingsPages.has(page) ? page : 0;
+        const inPlans = page===2 && teamPanel===1 && activeTeam()?.id===0 && builtins()[0].members.includes(i);
+        const previousPlan = inPlans && {cycle:pc.cycle, planKey:pc.planKey, kind:pc.kind, move:pc.move, zoom:pc.zoom};
         resetRoute();
         memberFilter = -1;
         workView = "全部";
         resetPc();
+        if (inPlans) {
+          teamPanel = 1;
+          Object.assign(pc, previousPlan);
+        }
         root.role = db.role = i;
         resumeConversation();
         db.muted = [];
@@ -2615,6 +2680,7 @@
         rows: new Map(),
         inboxQuery: "",
         inboxTab: 0,
+        cycle: 0, planKey: "", picks: new Map(),
         milestone: 3,
         move: 0,
         zoom: 1,
@@ -2629,6 +2695,7 @@
           rows: new Map(),
           inboxQuery: "",
           inboxTab: 0,
+          cycle: 0, planKey: "", picks: new Map(),
           milestone: 3,
           move: 0,
           zoom: 1,
@@ -2897,6 +2964,16 @@
         }
         if (r.task) {
           const t = r.task;
+          if (t.planKey) {
+            const steps = ["下发任务","开始测试","反馈结果"].map((label,i)=>({
+              label, stage:t.plan, gate:people[i?t.owner:t.by],
+              state:i<=t.state ? "done" : i===t.state+1 ? r.state : "waiting",
+              note:[people[t.by]+" 下发 · "+t.plan,
+                people[t.owner]+" · "+t.start+" 至 "+t.due,
+                t.outcome || "请测试完成后向 "+people[t.by]+" 反馈结果。截止 "+t.due][i],
+            }));
+            return {name:t.id,steps,cursor:Math.min(t.state+1,2)};
+          }
           const steps = ["发起跟进", "责任人处理", "反馈结果"].map((label, i) => ({
             label, stage: "协作跟进", gate: people[i ? t.owner : t.by],
             state: !i || t.state === 2 ? "done" : i === 1 ? r.state : "waiting",
@@ -2981,7 +3058,7 @@
         points[index].focus({preventScroll:true});
       }
       // These rows are read-only projections. No separate inbox, assignment or dependency store.
-      const taskGroups = ["交付协作", ...laneNames, "协作跟进"];
+      const taskGroups = ["交付协作", ...laneNames, "协作跟进", "测试任务"];
       const personalFilters = ["待我处理", "我发起的", "我已处理", "等待前置", "Agent 执行中", "他人处理", "我参与的"];
       const progressTabs = [6, 0, 4, 5, 3, 2, 1];
       const eventObject = e => e.unit < 0 ? "IR-001" : units[e.unit].id;
@@ -3038,6 +3115,16 @@
             total: measured ? j.tests[metric + 1] : steps.length,
             hint: done ? "已收到回执" : `第 ${j.step+1}/${steps.length} 步` + (agent ? " · AgentSpace" : ""),
             action: `openJob('${j.id}')`,
+          });
+        }
+        // A plan assignment is independent of the underlying requirement's source workflow.
+        for (const t of testTasks()) {
+          rows.push({
+            task:t, key:t.id, group:5, ref:t.ref, owner:t.owner,
+            title:t.plan+" · "+t.title, origin:testSystem, state:["ready","active","done"][t.state],
+            progress:["待接收","测试中",t.outcome][t.state], value:t.state+1, total:3,
+            hint:t.state===2 ? "已反馈 "+people[t.by] : md(t.due)+" 到期",
+            action:`openTestTask('${t.id}')`,
           });
         }
         for (const t of all().filter(t => !t.event)) {
@@ -3132,6 +3219,9 @@
         ).join("");
         const groups = taskGroups.map((name,n) => ({name, n, rows:lists[tab].filter(item=>item.group===n)}))
           .filter(g=>g.rows.length);
+        // Newly dispatched tests should be visible without expanding existing execution groups.
+        const assigned = groups.findIndex(g=>g.n===5);
+        if (assigned>0) groups.unshift(...groups.splice(assigned,1));
         const blocks = groups.map(({name,n,rows},i) => {
           const foldExecution = tab===0 && n===3 && groups.length>1;
           const closed = !query && (pc.closed.get(tab+"-"+n) ?? foldExecution);
@@ -3187,10 +3277,13 @@
         }
         return db.release;
       }
+      function showMilestones() {
+        modal("版本里程碑", timeline());
+      }
       function timeline() {
         const a = release().nodes,
           pos = Math.min(pc.milestone, Math.max(0, a.length - 5));
-        return `<div class="road">${btn("‹", "pc.milestone=Math.max(0,pc.milestone-1);render()", "arrow")}${a
+        return `<div class="road">${btn("‹", "pc.milestone=Math.max(0,pc.milestone-1);showMilestones()", "arrow")}${a
           .slice(pos, pos + 5)
           .map((o, j) =>
             btn(
@@ -3201,7 +3294,7 @@
           )
           .join(
             "",
-          )}${btn("›", `pc.milestone=Math.min(${Math.max(0, a.length - 5)},pc.milestone+1);render()`, "arrow")}</div>`;
+          )}${btn("›", `pc.milestone=Math.min(${Math.max(0, a.length - 5)},pc.milestone+1);showMilestones()`, "arrow")}</div>`;
       }
       function nodeInfo(i) {
         const o = release().nodes[i];
@@ -3213,51 +3306,207 @@
       const dayMs = 86400000;
       const dateAdd = (origin, n) =>
         new Date(Date.parse(origin) + dayMs * n).toISOString().slice(0, 10);
-      function planChart() {
-        const w = [24, 16, 9][pc.zoom],
-          start = dateAdd(day, pc.move - Math.floor(w * 0.5)),
-          pct = (d) => ((Date.parse(d) - Date.parse(start)) * 100) / dayMs / w;
-        const now = pct(day),
-          a = release().plans;
-        const bounds = (i) =>
-          pc.kind === 0 ||
-          (pc.kind === 1 && a[i].end >= day) ||
-          (pc.kind === 2 && a[i].draft);
-        let lines = "";
-        a.forEach((t, i) => {
-          const left = Math.max(0, pct(t.start)),
-            right = Math.min(100, pct(t.end) + 100 / w);
-          if (right <= left || !bounds(i)) return;
-          lines += `<div class="pbar"><button class="bartext" onclick="planInfo(${i})">${esc(t.name)} ${t.draft ? " · 草稿" : ""}</button><div class="track"><button class="period c${i % 3}" style="left:${left}%;width:${right - left}%" onclick="planInfo(${i})" title="${md(t.start)} – ${md(t.end)}">${md(t.start)} – ${md(t.end)}</button></div></div>`;
+      // The supplied B1–B3 dates describe the final monthly iteration. Earlier
+      // sample iterations use the same cadence, without changing source records.
+      function iterations() {
+        const {nodes, plans} = release();
+        const start = nodes[0].date, finish = nodes.find(n=>n.name==="TR5").date;
+        const first = new Date(start), last = new Date(finish);
+        const months = 12*(last.getUTCFullYear()-first.getUTCFullYear()) + last.getUTCMonth()-first.getUTCMonth()+1;
+        let next = start;
+        return Array.from({length:months}, (_,i) => {
+          const end = new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+i,last.getUTCDate())).toISOString().slice(0,10);
+          const shift = (Date.parse(end)-Date.parse(finish))/dayMs;
+          const cycle = {number:i+1, start:next, end, plans:[]};
+          next = dateAdd(end,1);
+          plans.forEach((p,k) => {
+            if (shift && p.draft) return;
+            const offset = p.draft ? 0 : shift;
+            cycle.plans.push({...p, start:dateAdd(p.start,offset), end:dateAdd(p.end,offset),
+              cycle:i+1, key:end+"-"+k, label:"迭代 "+(i+1)+" · "+p.name});
+          });
+          return cycle;
         });
-        return `<div class="gantt"><div class="pbar"><div class="row">${btn("‹", "panPlan(-1)", "arrow")}${btn("今天", "pc.move=0;render()", "tiny blue")}${btn("›", "panPlan(1)", "arrow")}</div><div class="axis">${Array.from({ length: 6 }, (_, i) => "<span>" + md(dateAdd(start, Math.floor((w * i) / 6))) + "</span>").join("")}</div></div>
- <div class="lanes">${lines || '<div class="noitems">该日期范围没有匹配的计划</div>'}<div class="ruler">${now >= 0 && now <= 100 ? `<i style="left:${now}%">⚑</i>` : ""}</div></div>
- <div class="row zoom"><small>时间范围　${md(start)} 至 ${md(dateAdd(start, w - 1))}</small>${btn("−", "pc.zoom=Math.max(0,pc.zoom-1);render()", "push tiny")}${btn("＋", "pc.zoom=Math.min(2,pc.zoom+1);render()", "tiny")}</div></div>`;
       }
-      function panPlan(dir) {
-        pc.move += dir * [12, 8, 4][pc.zoom];
+      const allPlans = () => iterations().flatMap(c => c.plans);
+      const testTasks = () => db.release?.assignments || [];
+      const inPlan = p => testTasks().filter(t => t.planKey === p.key);
+      const canIssue = p => p && !p.draft && canVisit(0) && db.role === p.person;
+      const testers = () => builtins()[0].members.filter(n => idx===deliveryIndex ? [7,9].includes(n) : n===3);
+      function planContext() {
+        const cycles = iterations();
+        const cycle = cycles.find(c => c.number === pc.cycle) || cycles.at(-1);
+        const shown = cycle.plans.filter(p => !pc.kind || (pc.kind===1 ? p.end>=day : p.draft));
+        const plan = shown.find(p => p.key===pc.planKey) || shown.find(p => p.start<=day && day<=p.end)
+          || shown.find(p => p.end>=day) || shown.at(-1);
+        return {cycles, cycle, shown, plan};
+      }
+      function picks(p) {
+        const key = idx + "/" + p.key;
+        if (!pc.picks.has(key)) pc.picks.set(key,new Set());
+        return pc.picks.get(key);
+      }
+      function chooseCycle(n) {
+        Object.assign(pc,{cycle:n,planKey:"",kind:0,move:0,zoom:1});
         render();
       }
-      function planInfo(i) {
-        const t = release().plans[i];
-        modal(
-          t.name,
-          `<p>${t.start} — ${t.end}</p><p>责任人　${people[t.person]} · ${roles[t.person]}</p>${
-            t.draft
-              ? "历史计划草稿 · 只读"
-              : idx === 4
-                ? testRows()
-                    .filter((row) => row[0].startsWith(t.name.slice(0, 2)))
-                    .map((row) => eventButton(byKey(row[4])))
-                    .join("")
-                : ""
-          }`,
-        );
+      function choosePlan(i) {
+        const p = planContext().shown[i];
+        pc.planKey = p.key;
+        render();
+        if (p.draft) planInfo();
+      }
+      function iterationRail({cycles,cycle}) {
+        return `<div class="iterationRail" aria-label="版本迭代">${cycles.map(c =>
+          `<button aria-pressed="${cycle.number===c.number}" onclick="chooseCycle(${c.number})">
+            <b>迭代 ${c.number}</b><i></i><small>${md(c.start)} – ${md(c.end)}</small></button>`).join("")}</div>`;
+      }
+      function planChart({cycle,shown,plan}) {
+        const w = [24,16,10][pc.zoom];
+        const start = dateAdd(cycle.end, pc.move - 9 - (w-10)/2);
+        const pct = d => (Date.parse(d)-Date.parse(start))*100/dayMs/w;
+        const now = pct(day);
+        const lines = shown.map((p,i) => {
+          const left = Math.max(0,pct(p.start)), right = Math.min(100,pct(p.end)+100/w);
+          const attrs = `aria-pressed="${p===plan}" onclick="choosePlan(${i})" title="${esc(p.label)} · ${md(p.start)} – ${md(p.end)}"`;
+          const dates = md(p.start)+" – "+md(p.end);
+          return `<div class="pbar"><button class="bartext" ${attrs}>${esc(p.name)}${p.draft?" · 草稿":""}</button>
+            <div class="track">${right>left ? `<button class="period c${i%3}" style="left:${left}%;width:${right-left}%"
+              aria-label="选择${esc(p.label)}，${dates}" ${attrs}>${dates}</button>` : ""}</div></div>`;
+        }).join("");
+        const ticks = Array.from({length:w/2},(_,i) =>
+          `<span style="left:${200*i/w}%">${md(dateAdd(start,2*i))}</span>`).join("");
+        return `<div class="gantt"><div class="pbar"><div class="row">
+          <button class="arrow" aria-label="向前平移" onclick="panPlan(-1)">‹</button>
+          ${btn("复位","pc.move=0;render()","tiny blue")}
+          <button class="arrow" aria-label="向后平移" onclick="panPlan(1)">›</button></div>
+          <div class="axis">${ticks}</div></div>
+          <div class="lanes">${lines || '<div class="noitems">本迭代没有匹配的计划</div>'}
+            <div class="ruler" style="--tick:${200/w}%">${now>=0 && now<100 ? `<i style="left:${now}%" title="今天">⚑</i>` : ""}</div></div>
+          <div class="row zoom"><small>${md(start)} 至 ${md(dateAdd(start,w-1))}　·　点击时间条选择计划</small>
+            ${btn("−","pc.zoom=Math.max(0,pc.zoom-1);render()","push tiny")}${btn("＋","pc.zoom=Math.min(2,pc.zoom+1);render()","tiny")}</div></div>`;
+      }
+      function panPlan(dir) {
+        pc.move += dir * [12,8,4][pc.zoom];
+        render();
+      }
+      function planInfo() {
+        const {plan:p,cycles} = planContext();
+        if (!p) return;
+        const links = idx===deliveryIndex && p.cycle===cycles.length && !p.draft
+          ? testRows().filter(row=>row[0].startsWith(p.name.slice(0,2))).map(row=>eventButton(byKey(row[4]))).join("") : "";
+        modal(p.label,`<p>${p.start} — ${p.end}　负责人 ${personLabel(p.person)}</p>${p.draft?"历史计划草稿 · 只读":links}
+          <h3>已下发任务</h3>${inPlan(p).map(t=>btn(esc(t.ref+" · "+t.title+" · "+people[t.owner]),"openTestTask('"+t.id+"')","wide")).join("") || "<p>暂无任务</p>"}`);
+      }
+      function planSummary(p) {
+        if (!p) return '<div class="noitems">切换计划视图查看其他批次</div>';
+        const tasks = inPlan(p), done = tasks.filter(t=>t.state===2).length;
+        const members = testers();
+        const hint = p.draft ? "草稿仅供查看" : !canIssue(p) ? personLabel(p.person)+" 负责下发任务"
+          : !members.length ? "请先添加测试成员" : "在下方勾选需求，为每项需求指定测试人员。";
+        return `<div class="planSummary">
+          <div class="spread"><h3>${icon("spark")} 测试助手</h3>${pcBtn("计划详情 ›","planInfo()")}</div>
+          <strong>${esc(p.label)}</strong>
+          <small>${md(p.start)} – ${md(p.end)}　·　${p.end<day?"已结束":p.start>day?"未开始":"进行中"}　·　${people[p.person]} 负责</small>
+          <div class="spread"><b>已下发 ${tasks.length} 项</b><small>已反馈 ${done} 项</small></div>
+          <progress value="${done}" max="${tasks.length||1}" aria-label="测试任务反馈进度"></progress>
+          ${members.map(n=>`<div class="row">${portrait(n)}${personLabel(n)}<small class="push">本计划待处理 ${tasks.filter(t=>t.owner===n && t.state!==2).length} 项</small></div>`).join("")}
+          <div class="planHint">${hint}
+            ${!p.draft && !canIssue(p) && builtins()[0].members.includes(p.person)
+              ? pcBtn("切换为"+roles[p.person]+" ›", `changeRole(${p.person})`) : ""}</div></div>`;
+      }
+      function updatePicks() {
+        const {plan} = planContext();
+        if (!canIssue(plan)) return;
+        const selected = picks(plan);
+        const boxes = [...document.querySelectorAll("#qualityRows input[data-ref]")];
+        for (const box of boxes) box.checked = selected.has(box.dataset.ref);
+        const count = boxes.filter(b=>b.checked).length;
+        const all = $("pickVisible");
+        all.disabled = !boxes.length;
+        all.checked = count>0 && count===boxes.length;
+        all.indeterminate = count>0 && count<boxes.length;
+        $("pickCount").textContent = "已选 "+selected.size+" 项"+(selected.size>count?"（含筛选外 "+(selected.size-count)+" 项）":"");
+        $("clearPicks").disabled = !selected.size;
+        $("issueTests").disabled = !selected.size || !testers().length;
+      }
+      function pickTests(box) {
+        const {plan} = planContext();
+        if (!canIssue(plan)) return;
+        const selected = picks(plan);
+        for (const item of box.dataset.ref ? [box] : document.querySelectorAll("#qualityRows input[data-ref]")) {
+          if (box.checked) selected.add(item.dataset.ref);
+          else selected.delete(item.dataset.ref);
+        }
+        updatePicks();
+      }
+      function reviewTests() {
+        const {plan:p} = planContext();
+        if (!canIssue(p) || !picks(p).size) return;
+        const members = testers();
+        const options = '<option value="">选择测试人员</option>'+members.map(n=>
+          `<option value="${n}">${personLabel(n)}</option>`).join("");
+        const rows = metricsRows().filter(([id])=>picks(p).has(id));
+        modal("下发测试任务",`<form onsubmit="issueTestsToTeam(event)" data-plan="${esc(p.key)}">
+          <h3>${esc(p.label)}</h3><p>${scopeKey(idx)}　·　${p.start} 至 ${p.end}</p>
+          ${p.end<day ? '<p class="planHint">该计划已结束，模拟下发的任务将沿用原截止日期。</p>' : ""}
+          ${rows.length>1 ? `<label>统一指定　<select class="select" onchange="for(const s of this.form.querySelectorAll('[data-ref]')) s.value=this.value">${options}</select></label>` : ""}
+          ${rows.map(([id,name])=>`<label class="topic flex"><span class="grow break">${esc(id)} · ${esc(name)}</span>
+            <select required class="select" aria-label="${esc(id)} 测试人员" data-ref="${esc(id)}">${options}</select></label>`).join("")}
+          <p class="dim">共 ${rows.length} 项，分别进入指定人员的个人待办。仅在本浏览器模拟。</p>
+          <div class="flex"><button type="submit" class="primary">确认下发</button>${btn("取消","closeModal()","outline")}</div></form>`);
+      }
+      function issueTestsToTeam(e) {
+        e.preventDefault();
+        const {plan:p} = planContext(), form = e.currentTarget;
+        const members = testers(), rows = new Map(metricsRows().map(([id,name])=>[id,name]));
+        const items = [...form.querySelectorAll("[data-ref]")].map(s=>({ref:s.dataset.ref,owner:s.value===""?-1:+s.value}));
+        if (!canIssue(p) || p.key!==form.dataset.plan || !items.length || items.length!==picks(p).size ||
+            new Set(items.map(t=>t.ref)).size!==items.length || items.some(t=>!members.includes(t.owner) ||
+              !rows.has(t.ref) || !picks(p).has(t.ref) || inPlan(p).some(a=>a.ref===t.ref))) {
+          closeModal();
+          render();
+          return notify("计划、需求或成员已变化，请重新核对");
+        }
+        const records = release().assignments ??= [];
+        for (const {ref,owner} of items) {
+          records.push({id:"TEST-"+idx+"-"+(records.length+1),teamId:0,planKey:p.key,plan:p.label,
+            by:db.role,owner,ref,title:rows.get(ref),start:p.start,due:p.end,state:0});
+        }
+        picks(p).clear();
+        audit(p.label+" 下发测试任务 "+items.length+" 项");
+        closeModal();
+        render();
+        notify("已下发 "+items.length+" 项测试任务至 "+[...new Set(items.map(t=>people[t.owner]))].join("、")+" 的个人待办"+(durable?"":"（仅本次会话）"));
+      }
+      function openTestTask(id) {
+        const t = testTasks().find(t=>t.id===id);
+        if (!t || !(canVisit(0) || [t.by,t.owner].includes(db.role))) return;
+        const action = t.owner!==db.role || t.state===2 ? "" : t.state===0 ?
+          btn("开始测试",`advanceTest('${id}',0)`,"primary") :
+          `<form onsubmit="event.preventDefault();advanceTest('${id}',1)">
+          <label>测试结果　<select id="testResult" class="select"><option>通过</option><option>未通过</option></select></label>
+          <button class="primary" type="submit">反馈结果</button></form>`;
+        modal(t.id+" · 测试任务",`<h3>${esc(t.ref)} · ${esc(t.title)}</h3>
+          <p>${scopeKey(idx)}　·　${esc(t.plan)}</p><p>${t.start} 至 ${t.due}</p>
+          <p>${personLabel(t.by)} 下发给 ${personLabel(t.owner)}　${stateBadge(t)}</p>
+          ${t.outcome ? '<p>测试结果　'+esc(t.outcome)+'</p>':action}
+          <p class="dim">本机模拟，反馈仅更新本次任务。</p>${pcBtn("查看需求",`reqDetail('${t.ref}')`)}`);
+      }
+      function advanceTest(id,state) {
+        const t = testTasks().find(t=>t.id===id);
+        if (!t || t.owner!==db.role || t.state!==state || state>1) return;
+        if (state===1) t.outcome = $("testResult").value;
+        t.state++;
+        audit(t.id+" · "+(t.outcome || "开始测试"));
+        closeModal();
+        render();
+        notify(t.outcome ? "已向 "+people[t.by]+" 反馈测试结果" : "已开始测试");
       }
       function planCSV() {
         const lines = ["测试计划,开始日期,结束日期,责任人"];
-        release().plans.forEach((x) =>
-          lines.push([x.name, x.start, x.end, people[x.person]].join(",")),
+        allPlans().forEach((x) =>
+          lines.push([x.label, x.start, x.end, people[x.person]].join(",")),
         );
         const a = document.createElement("a");
         a.href = URL.createObjectURL(
@@ -3367,25 +3616,31 @@
         );
       }
       function showMetrics() {
-        const rows = metricsRows().filter(
-          (r) =>
-            (pc.stage === "全部阶段" || r[2] === pc.stage) &&
-            r
-              .slice(0, 4)
-              .join(" ")
-              .toLowerCase()
-              .includes(pc.q.trim().toLowerCase()),
-        );
+        const {plan:p} = planContext(), issue = canIssue(p);
+        const assigned = new Map((p ? inPlan(p) : []).map(t=>[t.ref,t]));
+        const rows = metricsRows().filter(r =>
+          (pc.stage==="全部阶段" || r[2]===pc.stage) &&
+          [...r.slice(0,4),people[assigned.get(r[0])?.owner]].join(" ").toLowerCase().includes(pc.q.trim().toLowerCase()));
+        const head = issue ? ['<input type="checkbox" id="pickVisible" aria-label="全选当前筛选下未下发的需求" onchange="pickTests(this)">'] : [];
         $("qualityRows").innerHTML = table(
-          metricCols,
-          rows.map((r) => [
-            pcBtn(r[0], `reqDetail('${r[0]}')`),
-            r[1],
-            tag(r[2], r[2] === "已完成" ? "ok" : "grey"),
-            ...r.slice(3),
-          ]),
+          [...head,...metricCols.slice(0,2),"本计划测试任务",...metricCols.slice(2)],
+          rows.map(r=>{
+            const t = assigned.get(r[0]);
+            const pick = `<input type="checkbox" data-ref="${esc(r[0])}" aria-label="选择 ${esc(r[0])}" onchange="pickTests(this)">`;
+            return [
+              ...(issue ? [t ? icon("check") : pick] : []),
+              pcBtn(r[0], `reqDetail('${r[0]}')`), esc(r[1]),
+              t ? pcBtn(people[t.owner]+" · "+(t.outcome || ["已下发","进行中"][t.state]),`openTestTask('${t.id}')`)
+                : p ? '<small>未下发</small>' : "—",
+              tag(r[2],r[2]==="已完成"?"ok":"grey"), ...r.slice(3),
+            ];
+          }),
         );
+        if (issue) $("qualityRows").onclick = e => {
+          if (!e.target.closest("button,input")) e.target.closest("tr")?.querySelector("input[data-ref]")?.click();
+        };
         $("qualityCount").textContent = rows.length;
+        updatePicks();
       }
       function syncQuality() {
         release().sync = stamp();
@@ -3396,21 +3651,43 @@
         notify("已刷新样例 · " + metricsRows().length + " 项");
       }
       function testingSpace() {
-        const stages = [
-          ...new Set(["全部阶段", ...metricsRows().map((r) => r[2])]),
-        ];
+        const stages = [...new Set(["全部阶段", ...metricsRows().map(r=>r[2])])];
         if (!stages.includes(pc.stage)) pc.stage = "全部阶段";
-        $("main").innerHTML =
-          `<section class="pblock"><div class="spread blockhead"><h3>版本计划　<small>${catalog[idx][2]}</small></h3><div class="flex"><small>版本计划平台 · 只读</small></div></div>${timeline()}
- <div class="spread blockhead border"><select class="select" aria-label="计划视图" onchange="pc.kind=+this.value;render()">${["测试计划", "未结束计划", "计划草稿"].map((n, i) => `<option value="${i}" ${i === pc.kind ? "selected" : ""}>${n}</option>`).join("")}</select>
- <div class="flex"><small>测试管理平台 · 只读</small>${btn("导出快照", "planCSV()", "blue")}</div></div>${planChart()}</section>
- <section class="pblock"><div class="spread blockhead"><h3>版本需求　<span id="qualityCount"></span></h3>
- <div class="flex"><small>${release().sync ? "上次同步 " + release().sync : ""}</small>
- <input type="search" value="${esc(pc.q)}" class="select" placeholder="查编号、标题或责任人" oninput="pc.q=this.value;showMetrics()">
- <select class="select" aria-label="当前阶段" onchange="pc.stage=this.value;showMetrics()">${stages.map((n) => `<option ${n === pc.stage ? "selected" : ""}>${n}</option>`).join("")}</select>
- ${btn("刷新样例数据", "syncQuality()", "primary")}</div></div>
- <div id="qualityRows"></div><div class="spread subtle"><small>— 暂无有效数据　·　通过率按已执行用例计算</small>${btn("指标口径", "metricHelp()", "blue")}</div></section>
- ${idx === 4 ? '<div class="spread space"><h3>IR-001 · 批次与验收</h3>' + btn("查看验收与回填", "openDelivery()", "blue") + "</div>" + batchTable() + traceTable() : ""}`;
+        const context = planContext(), p = context.plan;
+        $("main").innerHTML = `
+          <div class="planGrid">
+            <section class="pblock">
+              <div class="spread blockhead"><h3>版本计划　<small>${scopeKey(idx)} · ${catalog[idx][2]}</small></h3>
+                ${pcBtn("版本里程碑 ›","showMilestones()")}</div>
+              ${iterationRail(context)}
+              <div class="spread blockhead border">
+                <div class="row"><select class="select" aria-label="计划视图" onchange="pc.kind=+this.value;render()">
+                  ${["测试计划","未结束计划","计划草稿"].map((n,i)=>`<option value="${i}" ${i===pc.kind?"selected":""}>${n}</option>`).join("")}</select>
+                  <small>迭代 ${context.cycle.number} · ${context.shown.length} 个计划</small></div>
+                ${pcBtn("导出快照","planCSV()")}</div>
+              ${planChart(context)}
+            </section>
+            <section class="pblock">${planSummary(p)}</section>
+          </div>
+          <section class="pblock qualityPanel">
+            <div class="spread blockhead"><h3>版本需求　<span id="qualityCount"></span></h3>
+              <div class="flex"><small>${release().sync?"上次同步 "+release().sync:""}</small>
+                <input type="search" value="${esc(pc.q)}" class="select" placeholder="查编号、标题或责任人" oninput="pc.q=this.value;showMetrics()">
+                <select class="select" aria-label="当前阶段" onchange="pc.stage=this.value;showMetrics()">
+                  ${stages.map(n=>`<option ${n===pc.stage?"selected":""}>${n}</option>`).join("")}</select>
+                ${btn("刷新样例数据","syncQuality()","blue tiny")}</div></div>
+            ${p ? `<div class="spread issueBar"><b>${esc(p.label)}　<small>${md(p.start)} – ${md(p.end)}</small></b>
+              ${canIssue(p) ? `<div class="flex"><span id="pickCount" aria-live="polite"></span>
+                <button id="clearPicks" class="blue tiny" onclick="picks(planContext().plan).clear();updatePicks()">清空</button>
+                <button id="issueTests" class="primary" onclick="reviewTests()">下发测试任务</button></div>` :
+                `<small>${p.draft?"草稿只读":"由 "+personLabel(p.person)+" 下发测试任务"}</small>`}</div>` : ""}
+            <div id="qualityRows"></div>
+            <div class="spread subtle"><small>— 暂无有效数据　·　通过率按已执行用例计算</small>${btn("指标口径","metricHelp()","blue")}</div>
+          </section>
+          ${idx===4 ? '<div class="spread space"><h3>IR-001 · 批次与验收</h3>'+btn("查看验收与回填","openDelivery()","blue")+"</div>"+batchTable()+traceTable() : ""}`;
+        const selected = document.querySelector('.iterationRail [aria-pressed="true"]');
+        if (selected) selected.parentElement.scrollLeft = selected.offsetLeft - selected.parentElement.offsetLeft
+          - (selected.parentElement.clientWidth - selected.offsetWidth)/2;
         showMetrics();
       }
       function metricHelp() {
@@ -3637,6 +3914,8 @@
           return bad(
             "移除的成员或需求仍有未完成的团队跟进，请先处理相关事项。",
           );
+        if (id===0 && testTasks().some(t=>t.state!==2 && !members.includes(t.owner)))
+          return bad("该成员仍有未完成的测试任务，请先处理任务。");
         if (id < 0) teamList().push(entry);
         else if (id < 2) {
           db.teamSettings ??= {};
@@ -4020,7 +4299,7 @@
         const caption = r.job && r.state!=="done" ? r.progress + " · " + r.hint : r.progress;
         const badge = `<span class="taskBadge">${r.agent?icon("spark"):""}${stateLabel[r.state]}</span>`;
         return `<div data-state="${r.state}" class="routeRow ${focus===r ? "chosen" : ""}">
-          ${btn(`<div class="workName"><b>${esc(r.title)}</b><small>${personLabel(r.owner)} · ${esc(r.origin)}${r.job ? " · "+r.ref : ""}</small></div>
+          ${btn(`<div class="workName"><b>${esc(r.title)}</b><small>${personLabel(r.owner)} · ${esc(r.origin)}${r.job || r.task?.planKey ? " · "+r.ref : ""}</small></div>
             <div class="routeProgress" title="${esc(r.hint)}"><span>${esc(caption)}</span>
               <div><progress value="${r.value}" max="${r.total}" aria-label="${esc(r.progress)}"></progress>${r.value}/${r.total}</div>
             </div>${badge}`, `focusWork('${r.key}')`, "routeSelect")}
@@ -4056,7 +4335,7 @@
           visible.find(r=>r.event && can(r.event) && following(r.event).length) || visible[0];
         const groups = new Map();
         for (const r of visible) {
-          const key = r.job ? laneNames[r.job.l] : r.task ? "协作跟进" : r.ref;
+          const key = r.job ? laneNames[r.job.l] : r.task ? taskGroups[r.group] : r.ref;
           if (!groups.has(key)) groups.set(key,[]);
           groups.get(key).push(r);
         }
@@ -4423,7 +4702,7 @@
         modal(
           "数据与授权",
           `<h3>当前身份　${scope()}</h3><p>${scopeKey(idx)}</p>
- <div class="soft space"><b>可读取</b><p>本人待办与发起记录、团队共享事项、版本计划、需求基线、关联验证记录。</p><b>需要本次授权</b><p>创建一条团队跟进，包含你选择的附件。不可代为审批、合入、改变版本或需求状态。</p></div>
+ <div class="soft space"><b>可读取</b><p>本人待办与发起记录、团队共享事项、版本计划、需求基线、关联验证记录。</p><b>需要本次授权</b><p>创建团队跟进或由测试计划负责人下发本机测试任务。不可代为审批、合入、改变版本或需求状态。</p></div>
  <h3>数据连接</h3><p>本机工作区 · ${durable ? "保存在当前浏览器" : "仅当前会话"}。未连接企业数据源与 AgentSpace。</p><p>常用命令由本地规则执行，不发送模型请求。切换角色会清除未提交的授权。</p>${btn("管理连接器", "go(CONNECTORS)", "blue") + btn("查看操作记录", "records()", "blue")}${btn("重置所有本机工作区", "resetAsk()", "outline")}`,
         );
       }
@@ -6659,7 +6938,7 @@
             at: stamp(),
             metrics: [
               ["版本节点", r.nodes.length],
-              ["测试计划", r.plans.length],
+              ["测试计划", allPlans().length],
               ["需求数", records.length],
               [
                 "测试执行",
@@ -6668,8 +6947,8 @@
             ],
             data: [
               ["测试计划", "开始", "结束", "负责人", "状态"],
-              r.plans.map((t) => [
-                t.name,
+              allPlans().map((t) => [
+                t.label,
                 t.start,
                 t.end,
                 people[t.person],

@@ -289,6 +289,80 @@ def check(page):
     assert not errors, errors
 
 
+def check_test_dispatch(page):
+    """在同一浏览器中切换经理、TSE、TE，核对计划范围与收件人。"""
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(4000)
+    page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri() + "#/team/details")
+    main = page.locator("#main")
+    role = page.get_by_label("切换角色", exact=True)
+    dialog = page.locator("#modal")
+    issue = main.get_by_role("button", name="下发测试任务", exact=True)
+    expect(issue).to_have_count(0)
+    role.select_option("6")
+    expect(main.locator(".iterationRail button")).to_have_count(4)
+    expect(main.locator(".period")).to_have_count(3)
+    expect(issue).to_be_disabled()
+    for width in (390, 820, 1280, 1440):
+        page.set_viewport_size({"width": width, "height": 960})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+        expect(main.locator(".period").nth(1)).to_be_visible()
+    main.locator(".period").nth(1).click()
+    first = main.get_by_label("选择 IR-002", exact=True)
+    first.check()
+    main.locator(".period").nth(2).click()
+    expect(first).not_to_be_checked()
+    main.locator(".iterationRail button").nth(2).click()
+    main.locator(".period").nth(1).click()
+    expect(first).not_to_be_checked()
+    main.locator(".iterationRail button").last.click()
+    expect(first).to_be_checked()
+    search = main.get_by_placeholder("查编号、标题或责任人")
+    search.fill("IR-003")
+    main.locator("#pickVisible").check()
+    expect(main.locator("#pickCount")).to_contain_text("含筛选外 1 项")
+    issue.click()
+    dialog.get_by_text("取消", exact=True).click()
+    expect(main.locator("#pickCount")).to_contain_text("已选 2 项")
+    issue.click()
+    dialog.get_by_label("IR-002 测试人员").select_option("7")
+    dialog.get_by_label("IR-003 测试人员").select_option("9")
+    dialog.get_by_text("确认下发", exact=True).click()
+    search.fill("")
+    expect(first).to_have_count(0)
+    expect(issue).to_be_disabled()
+    expect(main.locator(".planSummary")).to_contain_text("已下发 2 项")
+    main.locator(".period").nth(2).click()
+    expect(first).not_to_be_checked()
+    page.reload()
+    expect(main.locator(".planSummary")).to_contain_text("已下发 2 项")
+    main.get_by_text("任务流转", exact=True).click()
+    expect(main.locator(".routeRow").filter(has_text="迭代 4 · B2")).to_have_count(2)
+
+    page.locator("#side button").filter(has_text="个人待办").first.click()
+    tasks = main.locator('.taskGroup[data-group="5"]')
+    main.locator(".workTabs button").filter(has_text="我发起的").click()
+    expect(tasks.locator(".personalRow")).to_have_count(2)
+    role.select_option("7")
+    expect(tasks.locator(".personalRow")).to_have_count(1)
+    expect(tasks).to_contain_text("IR-002")
+    role.select_option("9")
+    expect(tasks.locator(".personalRow")).to_have_count(1)
+    expect(tasks).to_contain_text("IR-003")
+    tasks.get_by_text("查看当前作业", exact=True).click()
+    dialog.get_by_text("开始测试", exact=True).click()
+    tasks.get_by_text("查看当前作业", exact=True).click()
+    dialog.get_by_text("反馈结果", exact=True).click()
+    expect(tasks).to_have_count(0)
+    role.select_option("6")
+    page.locator("#side button").filter(has_text="团队空间").first.click()
+    main.get_by_text("计划与质量", exact=True).click()
+    expect(main.locator("#qualityRows")).to_contain_text("方乔 · 通过")
+    expect(main.locator(".planSummary")).to_contain_text("已反馈 1 项")
+    assert not errors, errors
+
+
 def check_continuity(page):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -454,6 +528,7 @@ if __name__ == "__main__":
         browser = playwright.chromium.launch(channel="chrome", headless=True)
         try:
             check(browser.new_page(viewport={"width": 1440, "height": 960}))
+            check_test_dispatch(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_continuity(browser.new_page(viewport={"width": 1280, "height": 800}))
             check_dialogue(browser.new_page(viewport={"width": 1280, "height": 800}))
         finally:
