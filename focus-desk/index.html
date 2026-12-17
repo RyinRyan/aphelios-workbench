@@ -1128,6 +1128,347 @@
           flex-basis: 100%;
         }
       }
+      .pblock {
+        background: #fff;
+        border-radius: 12px;
+        border: 1px solid #e1e7f2;
+        margin-top: 14px;
+        overflow: hidden;
+        box-shadow: 0 2px 6px #21488704;
+        min-width: 0;
+      }
+      .blockhead {
+        padding: 12px 15px;
+        min-height: 50px;
+      }
+      .blockTitle {
+        font-size: 15px;
+        font-weight: 600;
+        padding: 3px 4px;
+      }
+      .noitems {
+        color: #8592a9;
+        padding: 12px 23px;
+        font-size: 13px;
+      }
+      .pblock .px {
+        padding: 0 18px;
+      }
+      .pblock .tableWrap {
+        border-radius: 0;
+        box-shadow: none;
+        border: 0;
+      }
+      .pblock th,
+      .pblock td {
+        padding: 9px 13px;
+        font-size: 13px;
+      }
+      .pblock th {
+        color: #51627d;
+        font-weight: 500;
+        background: #f3f6fc;
+      }
+      .pblock button.tiny {
+        padding: 2px 4px;
+        font-size: 13px;
+      }
+      .pblock tr:last-child td {
+        border-bottom: 0;
+      }
+      .pblock .flowcell {
+        background: #fafcff;
+        padding: 13px 24px;
+      }
+      .fold {
+        height: 19px;
+        width: 19px;
+        border: 1px solid #c7d1e2;
+        border-radius: 4px;
+        padding: 0;
+        color: #375478;
+        margin-right: 8px;
+      }
+      .jobFlow {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+      .jobFlow button {
+        position: relative;
+        border: 1px solid #d6dfed;
+        padding: 8px 10px;
+        flex-direction: column;
+        flex: 1;
+        min-width: 112px;
+        gap: 2px;
+        background: #fff;
+        color: #66758a;
+        border-radius: 10px;
+      }
+      .jobFlow .current {
+        background: #eaf9f7;
+        border-color: #32aea3;
+        box-shadow: 0 0 0 2px #32aea311;
+        color: #006f69;
+      }
+      .jobFlow .past {
+        background: #eff4ff;
+        border-color: #ccdafe;
+        color: #375bac;
+      }
+      .jobFlow button:hover {
+        border-color: #5178f0;
+      }
+      .jobFlow button + button:before {
+        content: "→";
+        position: absolute;
+        right: calc(100% + 4px);
+        color: #879bc1;
+        top: 17px;
+      }
+      .jobFlow small {
+        font-size: 12px;
+      }
+      .jobFlow b {
+        font-weight: 500;
+      }
+      .ratio small {
+        font-size: 11px;
+      }
+      .road {
+        display: flex;
+        align-items: center;
+        padding: 7px 20px 18px;
+        overflow-x: auto;
+      }
+      .dot {
+        display: flex;
+        position: relative;
+        flex-direction: column;
+        flex: 1;
+        min-width: 108px;
+        padding: 4px 0;
+        gap: 10px;
+        overflow: hidden;
+      }
+      .dot i {
+        height: 12px;
+        width: 12px;
+        background: #d6dced;
+        border-radius: 50%;
+      }
+      .dot i:before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: calc(1.6em + 19px);
+        height: 2px;
+        background: #d6dced;
+      }
+      .dot.elapsed i,
+      .dot.elapsed i:before {
+        background: #7765dc;
+      }
+      .dot b {
+        font-size: 14px;
+        max-width: 130px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .dot small {
+        font-size: 12px;
+      }
+      .arrow {
+        border: 1px solid #e0e6f6;
+        border-radius: 50%;
+        background: #fff;
+        padding: 0;
+        width: 27px;
+        height: 27px;
+        color: #536b9f;
+        font-size: 19px;
+        flex: none;
+      }
+      .gantt {
+        background: #f7f7ff;
+        border-radius: 10px;
+        overflow: hidden;
+        margin: 0 15px 13px;
+        padding: 8px 14px 6px;
+        --offset: 192px;
+      }
+      .pbar {
+        display: grid;
+        grid-template-columns: var(--offset) minmax(0, 1fr);
+        align-items: center;
+        height: 34px;
+      }
+      .bartext {
+        font-size: 13px;
+        text-align: left;
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .track {
+        position: relative;
+        height: 25px;
+      }
+      .period {
+        position: absolute;
+        top: 1px;
+        height: 23px;
+        font-size: 11px;
+        display: block;
+        padding: 0;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        background: #d8e3ff;
+        color: #214fa7;
+        border-left: 3px solid #5384f6;
+        border-radius: 4px;
+      }
+      .period.c1 {
+        background: #d8f3ee;
+        color: #0c726a;
+        border-color: #29b9a6;
+      }
+      .period.c2 {
+        background: #e6dcfe;
+        color: #7358c5;
+        border-color: #9268e3;
+      }
+      .axis {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        color: #6c7393;
+        font-size: 12px;
+      }
+      .lanes {
+        position: relative;
+      }
+      .ruler {
+        pointer-events: none;
+        position: absolute;
+        left: var(--offset);
+        right: 0;
+        top: 0;
+        bottom: 0;
+        background: repeating-linear-gradient(
+          to right,
+          #cbd2ea66 0 1px,
+          transparent 1px 16.66667%
+        );
+      }
+      .ruler i {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        color: #df5564;
+        border-left: 1px dashed #df5564;
+        font-style: normal;
+        line-height: 0;
+      }
+      .zoom {
+        gap: 5px;
+      }
+      .zoom small {
+        font-size: 11px;
+      }
+      .zoom button {
+        background: #fff;
+        border: 1px solid #e5e7f3;
+        width: 24px;
+        height: 23px;
+      }
+      #qualityRows th,
+      #qualityRows td {
+        font-size: 12px;
+        padding: 10px 8px;
+      }
+      #qualityRows table {
+        min-width: 970px;
+      }
+      #qualityRows td:first-child,
+      #qualityRows th:first-child {
+        position: sticky;
+        left: 0;
+        background: #f6f9ff;
+      }
+      #plError {
+        color: #bf411e;
+      }
+      #main.testApp {
+        max-width: 1480px;
+        width: 95%;
+        padding: 14px 0 35px;
+      }
+      .testApp .space {
+        margin: 12px 0;
+      }
+      .testApp .subtle {
+        padding: 7px 14px;
+      }
+      .testApp .tag {
+        font-size: 12px;
+      }
+      .testApp .tableWrap table {
+        width: 100%;
+      }
+      .testApp .blockhead .select {
+        font-size: 13px;
+      }
+      .testApp h2 {
+        font-size: 20px;
+      }
+      @media (max-width: 900px) {
+        .pblock .blockhead {
+          gap: 7px;
+          flex-wrap: wrap;
+          padding: 9px;
+        }
+        .pblock .blockhead button {
+          padding: 5px;
+        }
+        .pblock .blockhead .select {
+          max-width: 180px;
+        }
+        .gantt {
+          --offset: 122px;
+          margin: 0 8px 9px;
+          padding: 6px;
+        }
+        .pbar .row {
+          gap: 0;
+        }
+        .axis {
+          font-size: 10px;
+        }
+        .bartext {
+          font-size: 11px;
+          padding: 0;
+        }
+        .period {
+          font-size: 10px;
+        }
+        .pblock .tableWrap {
+          max-width: 100%;
+        }
+        .testApp .flex {
+          min-width: 0;
+        }
+        .dot {
+          min-width: 90px;
+        }
+        .jobFlow {
+          min-width: 650px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -1179,9 +1520,9 @@
       const tag = (s, c = "") => `<span class="tag ${c}">${esc(s)}</span>`;
       const names = [
           "今日",
-          "个人看板",
+          "个人待办",
           "团队看板",
-          "版本看板",
+          "版本空间",
           "质量分析",
           "专项工作",
         ],
@@ -1400,6 +1741,8 @@
         if (i === db.role || !rolesHere().includes(i)) return;
         if (proposal && sid) db.pins[sid] = proposal;
         sid = "";
+        const stay = page === 1 || page === 3 ? page : 0;
+        resetPc();
         root.role = db.role = i;
         expanded = false;
         proposal = null;
@@ -1409,7 +1752,7 @@
         reading = false;
         db.muted = [];
         save();
-        go(0);
+        go(stay);
       }
       function go(n, newTab = 0, q = "") {
         closeModal();
@@ -1420,13 +1763,761 @@
         render();
         window.scrollTo(0, 0);
       }
+      // Test work and release projections. IR-001 continues to use the delivery receipts.
+      const laneNames = ["测试策略", "测试设计", "测试执行"];
+      const stepNames = [
+        ["测试策略"],
+        ["设计策略", "测试设计", "测试规格评审", "文本用例归档"],
+        ["执行策略", "测试环境", "测试执行", "失败用例分析", "回归测试"],
+      ];
+      const stepActions = [
+        ["核对策略"],
+        ["查看策略", "交给 AI", "进入评审", "查看归档"],
+        ["查看策略", "搭建环境", "交给 AI", "分析 / 提单", "交给 AI"],
+      ];
+      const pc = {
+        closed: new Set(),
+        rows: new Set(),
+        milestone: 3,
+        move: 0,
+        zoom: 1,
+        kind: 0,
+        stage: "全部阶段",
+        q: "",
+        mapped: null,
+      };
+      function resetPc() {
+        Object.assign(pc, {
+          closed: new Set(),
+          rows: new Set(),
+          milestone: 3,
+          move: 0,
+          zoom: 1,
+          kind: 0,
+          stage: "全部阶段",
+          q: "",
+          mapped: null,
+        });
+      }
+      function caseData() {
+        if (!db.lab) {
+          const subjects = [
+            "统一登录认证",
+            "跨域登录认证",
+            "账号绑定",
+            "会话续期",
+            "光层保护切换",
+            "跨层资源管理",
+            "接口安全验证",
+            "身份凭据轮换",
+            "访问控制回归",
+            "高可用切换",
+            "消息转发",
+            "审计追溯",
+            "数据恢复",
+            "批处理性能",
+          ];
+          if (idx !== 4)
+            subjects.forEach(
+              (v, i) => (subjects[i] = work[i % 4].name + " · " + v),
+            );
+          const mk = (n, l, step, owner, tests = [], type = "") => ({
+            id: "IR-" + pad(n),
+            title: subjects[n - 2],
+            l,
+            step,
+            owner,
+            tests,
+            type,
+            closed: n === 7 ? 4 : n === 8 || n === 10 ? 9 : n === 11 ? 0 : 1,
+            defects: n === 7 ? 4 : n === 8 || n === 10 ? 14 : n === 11 ? 0 : 3,
+            trail: [],
+            points: [
+              0, 0, 0, 14, 22, 32, 42, 38, 27, 24, 30, 12, 0, 18, 21, 22,
+            ][n],
+          });
+          db.lab = {
+            modes: ["人工", "事件", "人工"],
+            jobs: [
+              mk(2, 0, 0, 7),
+              mk(3, 0, 0, 7),
+              mk(4, 1, 1, 7),
+              mk(5, 1, 2, 7),
+              mk(6, 2, 2, 9, [55, 100, 30, 55, 1, 2, 0], "新需求"),
+              mk(7, 2, 5, 9, [250, 250, 10, 10, 5, 5, 250], "继承功能"),
+              mk(8, 2, 4, 9, [200, 200, 25, 25, 12, 20, 192], "专项测试"),
+              mk(9, 2, 2, 7, [55, 100, 30, 55, 1, 2, 0], "新需求"),
+              mk(10, 2, 4, 7, [200, 200, 25, 25, 12, 20, 192], "专项测试"),
+              mk(11, 2, 1, 7, [0, 40, 0, 0, 0, 0, 0], "继承功能"),
+              mk(12, 0, 0, 9),
+              mk(13, 1, 2, 9),
+              mk(14, 1, 1, 9),
+              mk(15, 2, 3, 9, [80, 80, 2, 5, 0, 2, 75], "专项测试"),
+            ],
+          };
+        }
+        return db.lab;
+      }
+      const isTest = () =>
+        (idx === 4 && [7, 9].includes(db.role)) || (idx !== 4 && db.role === 3);
+      const validAssignee = (j) => (idx === 4 ? j.owner : 3);
+      const jobFor = (id) => caseData().jobs.find((j) => j.id === id);
+      const tasksHere = () =>
+        caseData().jobs.filter((j) => validAssignee(j) === db.role);
+      const groupCount = () =>
+        isTest()
+          ? tasksHere().filter((j) => !j.done && j.step < stepNames[j.l].length)
+              .length
+          : 0;
+      function pcBtn(t, fn, extra = "") {
+        return btn(t, fn, "blue tiny " + extra);
+      }
+      const percent = (a, b) => (b ? Math.round((a / b) * 100) + "%" : "—");
+      const ratio = (a, b) =>
+        b
+          ? `<span class="ratio">${percent(a, b)} <small>(${a}/${b})</small></span>`
+          : "—";
+      function pick(id) {
+        pc.rows.has(id) ? pc.rows.delete(id) : pc.rows.add(id);
+        render();
+      }
+      function collapse(n) {
+        pc.closed.has(n) ? pc.closed.delete(n) : pc.closed.add(n);
+        render();
+      }
+      function modePanel(l) {
+        const mode = caseData().modes[l];
+        modal(
+          laneNames[l] + " · 触发模式",
+          `<p>当前产品版本　${scopeKey(idx)}</p><div class="soft space">事件模式下，前置结果到达后自动准备下一步草稿。人工模式下，由责任人主动发起。审批、提单和签收均需人工确认。</div><div class="flex">${["人工", "事件"].map((m, i) => btn(m, `setMode(${l},${i})`, m === mode ? "primary" : "outline")).join("")}</div>`,
+        );
+      }
+      function setMode(l, i) {
+        caseData().modes[l] = ["人工", "事件"][i];
+        audit(laneNames[l] + "切换为" + caseData().modes[l] + "触发");
+        closeModal();
+        render();
+        notify("已更新触发方式");
+      }
+      function laneStep(j) {
+        const names = stepNames[j.l];
+        return names[j.step] || "已完成";
+      }
+      function openJob(id, step = -1) {
+        const j = jobFor(id),
+          n = step < 0 ? Math.min(j.step, stepNames[j.l].length - 1) : step;
+        const ready = n === j.step,
+          canEdit = validAssignee(j) === db.role,
+          complete = n < j.step;
+        const role = validAssignee(j),
+          mode = caseData().modes[j.l];
+        const auto = mode === "事件" && ready;
+        if (auto && !j.auto?.[n]) {
+          j.auto ??= {};
+          j.auto[n] = stamp();
+          save();
+        }
+        const material = [
+          ["需求范围、风险等级、设计与执行策略"],
+          [
+            "策略基线和已确认的测试点",
+            "规格草稿、边界场景和异常路径",
+            "评审意见及逐条处理结论",
+            "文本用例、追溯关系和基线编号",
+          ],
+          [
+            "执行范围与批次",
+            "可用环境和构建版本",
+            "测试结果及失败用例清单",
+            "失败归因、问题单与回归范围",
+            "复测报告与未闭环清单",
+          ],
+        ][j.l][n];
+        const entries = j.trail.filter((v) => v.step === n);
+        const ai = [1, 2].includes(j.l) && stepActions[j.l][n] === "交给 AI";
+        const action = ai
+          ? "授权 AgentSpace 执行"
+          : j.l === 0
+            ? "确认策略基线"
+            : j.l === 1 && n === 2
+              ? "确认评审通过"
+              : j.l === 1
+                ? "确认归档回执"
+                : n === 3
+                  ? "确认分析与提单"
+                  : "确认环境就绪";
+        modal(
+          id + " · " + stepNames[j.l][n],
+          `<h2>${j.title}</h2><p>${tag(roles[role] + " · " + people[role])}　${tag(complete ? "已完成" : ready ? "当前阶段" : "待前置完成", complete ? "ok" : "")}</p>
+ <div class="soft space"><b>${complete ? "已收到的交付物" : auto ? "事件已触发 · 待核对" : "本阶段交付物"}</b><p>${material}</p>
+ ${ready && auto ? "<p>已准备输入 · " + j.auto[n] + "　" + (j.l === 1 ? j.points + " 个测试点 · 24 条计划用例" : j.tests[1] + " 条用例 · " + j.type) + "</p>" : ""}
+ ${j.l === 1 && n >= 2 ? "<p>检查项　正常输入、非法输入、边界条件、异常恢复。</p>" : ""}
+ ${j.l === 2 ? `<p>已执行 ${ratio(...j.tests.slice(0, 2))}　回归 ${ratio(...j.tests.slice(4, 6))}</p>` : ""}
+ ${j.spec ? "<p>" + esc(j.spec) + "</p>" : ""}
+ ${entries.map((v) => "<p>" + esc(v.time) + " · " + esc(v.note) + "</p>").join("")}</div>
+ ${complete ? "<p>记录来自测试平台的样例回执。</p>" : !ready ? "<p>尚未到达该阶段。当前任务在「" + laneStep(j) + "」。</p>" : !canEdit ? btn("切换至责任人", `changeRole(${role});go(1);openJob('${id}')`, "primary") : `<label class="field">处理意见（选填）<textarea rows="2" id="jobNote" maxlength="300"></textarea></label><p class="dim">${ai ? "仅授权本次模拟作业。执行、观测由 AgentSpace 承担，结果由测试平台回传。" : "模拟接收测试平台的处理结果。"}</p>${btn(action, `finishJob('${id}',${n})`, "primary")}`}
+ <div class="line"></div>${btn("查看需求质量", `reqDetail('${id}')`, "blue")}`,
+        );
+      }
+      function finishJob(id, n) {
+        const j = jobFor(id);
+        if (validAssignee(j) !== db.role || j.step !== n) return;
+        const note = $("jobNote")?.value.trim() || "已确认本阶段结果";
+        j.trail.push({ step: n, note, time: stamp() });
+        if (j.l === 0) {
+          j.l = 1;
+          j.step = 1;
+          j.points = 12;
+          j.spec =
+            caseData().modes[1] === "事件"
+              ? "基线事件已到达，设计输入已备齐。"
+              : "等待手动发起设计。";
+        } else if (j.l === 1) {
+          if (n === 1)
+            j.spec = "测试规格草稿 · 正常、异常、边界三个场景，待评审。";
+          if (n === 2) j.spec = "规格已通过，待归档文本用例。";
+          if (n === 3) {
+            j.spec = "文本用例已基线 · " + id + "-V1";
+            j.done = true;
+          }
+          j.step++;
+        } else {
+          const t = j.tests;
+          if (n === 2) {
+            t[6] += t[1] - t[0];
+            t[0] = t[1];
+          }
+          if (n === 2 && !t[3]) {
+            j.step = 4;
+          }
+          if (n === 3) {
+            t[2] = t[3];
+            j.spec = "失败用例已完成分析，关联回归集 " + id + "-REG。";
+          }
+          if (n === 4) {
+            t[4] = t[5];
+            t[6] = t[1];
+            j.done = true;
+          }
+          j.step++;
+          if (j.step === 5) j.done = true;
+        }
+        audit(id + " · " + (j.done ? "已处理" : laneStep(j)));
+        render();
+        modal(
+          "处理回执",
+          `<div class="donebar"><b>${j.title} · ${j.done ? "已完成" : "已推进至" + laneStep(j)}</b><p>${esc(note)}</p></div><p>版本空间的阶段和指标已更新。</p><div class="flex">${j.done ? btn("我已处理", "go(1,2)", "primary") : btn("继续处理", `openJob('${id}')`, "primary")}${btn("查看版本空间", `locate('${id}')`, "outline")}</div>`,
+        );
+      }
+      function jobFlow(j) {
+        return (
+          '<div class="jobFlow">' +
+          stepNames[j.l]
+            .map((s, n) =>
+              btn(
+                `<b>${s}</b><small>${j.step > n ? "✓ 已完成" : j.step === n ? stepActions[j.l][n] : "待前置完成"}</small>`,
+                `openJob('${j.id}',${n})`,
+                n === j.step ? "current" : n < j.step ? "past" : "",
+              ),
+            )
+            .join("") +
+          "</div>"
+        );
+      }
+      function taskBlock(l, rows) {
+        const mode = caseData().modes[l],
+          closed = pc.closed.has(l);
+        const headers =
+          l === 0
+            ? ["需求编号", "需求标题", "当前责任人", "操作"]
+            : l === 1
+              ? ["需求编号", "需求标题", "当前阶段", "当前责任人", "操作"]
+              : [
+                  "测试任务",
+                  "任务类型",
+                  "当前阶段",
+                  "当前责任人",
+                  "用例执行率",
+                  "失败用例分析率",
+                  "回归测试完成率",
+                  "操作",
+                ];
+        return `<section class="pblock"><div class="spread blockhead">${btn((closed ? "▸ " : "▾ ") + laneNames[l] + "　" + rows.length, `collapse(${l})`, "blockTitle")}${l ? btn("触发模式 · " + mode + "　⚙", `modePanel(${l})`, "dim") : ""}</div>${
+          closed
+            ? ""
+            : !rows.length
+              ? '<div class="noitems">当前无事项</div>'
+              : `<div class="tableWrap"><table><thead><tr>${headers.map((h) => "<th>" + h + "</th>").join("")}</tr></thead><tbody>${rows
+                  .map((j, r) => {
+                    const open = (r === 0) !== pc.rows.has(j.id);
+                    const id = j.id,
+                      t = j.tests,
+                      owner = people[validAssignee(j)];
+                    return `<tr><td>${l ? btn(open ? "−" : "+", `pick('${id}')`, "fold") : ""}${pcBtn(l === 2 ? j.title : id, `reqDetail('${id}')`)}</td><td>${l === 2 ? j.type : j.title}</td>${l ? "<td>" + tag(laneStep(j), j.done ? "ok" : "") + "</td>" : ""}<td>${owner}</td>${l === 2 ? "<td>" + ratio(t[0], t[1]) + "</td><td>" + ratio(t[2], t[3]) + "</td><td>" + ratio(t[4], t[5]) + "</td>" : ""}
+ <td>${pcBtn(l ? "查看" : "策略详情", `reqDetail('${id}')`)}${!j.done && l ? pcBtn("▶ 处理", `openJob('${id}')`) : !j.done ? pcBtn("进入", `openJob('${id}')`) : ""}</td></tr>
+ ${l && open ? `<tr><td class="flowcell" colspan="${headers.length}">${jobFlow(j)}</td></tr>` : ""}`;
+                  })
+                  .join("")}</tbody></table></div>`
+        }</section>`;
+      }
+      function personalV8() {
+        const done = tab === 2;
+        const current = tasksHere().filter((j) =>
+          done
+            ? j.done || j.step >= stepNames[j.l].length
+            : !j.done && j.step < stepNames[j.l].length,
+        );
+        const assigned = all().filter(
+          (t) => t.owner === db.role && (done ? t.state === 2 : t.state < 2),
+        );
+        const created = all().filter((t) => !t.event && t.by === db.role);
+        const existing = assigned.filter((t) => t.event);
+        const local = assigned.filter((t) => !t.event);
+        const links =
+          idx === 4
+            ? flow.filter((e) => e.owner === db.role && !can(e) && !has(e.key))
+            : [];
+        const controls =
+          btn(
+            "我的待办 " + (mine().length + groupCount()),
+            "go(1,0)",
+            tab === 0 ? "on" : "",
+          ) +
+          btn("我已处理", "go(1,2)", done ? "on" : "") +
+          btn("我发起的", "go(1,1)", tab === 1 ? "on" : "") +
+          (idx === 4
+            ? btn("等待上游 " + links.length, "go(1,3)", tab === 3 ? "on" : "")
+            : "");
+        $("main").innerHTML =
+          `<div class="spread"><h2>个人待办　${tag(roles[db.role])}</h2><small>产品版本　${scopeKey(idx)}</small></div><div class="spread space"><div class="tabs">${controls}</div>${btn("＋ 新建跟进", "manually()", "outline")}</div>` +
+          (tab === 1
+            ? '<div class="panel inset">' +
+              (created.map(taskLine).join("") || "暂无发起记录") +
+              "</div>"
+            : tab === 3
+              ? '<div class="panel inset">' +
+                (links.map(eventButton).join("") || "暂无等待项") +
+                "</div>"
+              : (existing.length
+                  ? `<section class="pblock"><div class="spread blockhead">${btn((pc.closed.has(3) !== isTest() ? "▸ " : "▾ ") + "IR-001 · 交付协作　" + existing.length, "collapse(3)", "blockTitle")}${pcBtn("交付全景 ›", "go(2)")}</div>${pc.closed.has(3) !== isTest() ? "" : '<div class="px">' + existing.map((t) => eventButton(byKey(t.event))).join("") + "</div>"}</section>`
+                  : "") +
+                (isTest()
+                  ? laneNames
+                      .map((n, l) =>
+                        taskBlock(
+                          l,
+                          current.filter((j) => j.l === l),
+                        ),
+                      )
+                      .join("")
+                  : "") +
+                (local.length
+                  ? '<div class="panel inset">' +
+                    local.map(taskLine).join("") +
+                    "</div>"
+                  : !existing.length && !isTest()
+                    ? "<p>暂无记录</p>"
+                    : ""));
+      }
+      const md = (d) => d.slice(5).replace("-", "/");
+      function release() {
+        if (!db.release) {
+          const x = catalog[idx][3],
+            dt = (d) => "2026-12-" + String(d).padStart(2, "0");
+          db.release = {
+            nodes: [
+              ["Planned", "2026-09-07"],
+              ["Charter", "2026-09-28"],
+              ["TR1", "2026-10-14"],
+              ["TR2", "2026-10-30"],
+              ["Active", "2026-11-10"],
+              ["TR4", dt(x - 11)],
+              ["TR5", dt(x)],
+              ["GA", dt(Math.min(31, x + 2))],
+            ].map(([name, date]) => ({ name, date })),
+            plans: [
+              ["B1 · 首轮验证", x - 9, x - 5],
+              ["B2 · 回归与新增首测", x - 4, x - 2],
+              ["B3 · 质量收敛", x - 1, x],
+            ].map(([name, a, b]) => ({
+              name,
+              start: dt(a),
+              end: dt(b),
+              person: idx === 4 ? 6 : 3,
+            })),
+            logs: [],
+          };
+        }
+        return db.release;
+      }
+      function timeline() {
+        const a = release().nodes,
+          pos = Math.min(pc.milestone, Math.max(0, a.length - 5));
+        return `<div class="road">${btn("‹", "pc.milestone=Math.max(0,pc.milestone-1);render()", "arrow")}${a
+          .slice(pos, pos + 5)
+          .map((o, j) =>
+            btn(
+              `<b>${esc(o.name)}</b><i></i><small>${o.date}</small>`,
+              `nodeInfo(${pos + j})`,
+              o.date <= day ? "dot elapsed" : "dot",
+            ),
+          )
+          .join(
+            "",
+          )}${btn("›", `pc.milestone=Math.min(${Math.max(0, a.length - 5)},pc.milestone+1);render()`, "arrow")}</div>`;
+      }
+      function nodeInfo(i) {
+        const o = release().nodes[i];
+        modal(
+          o.name,
+          `<p>${scopeKey(idx)}　·　计划日期 ${o.date}</p><p>${o.date <= day ? "已到计划日期" : "尚未到计划日期"}　${o.draft ? "本地草稿" : "版本计划"}</p>${idx === 4 && o.name === "TR5" ? eventButton(byKey("b3")) : ""}${o.draft ? btn("删除草稿", `removePlan(1,${i})`, "outline") : ""}`,
+        );
+      }
+      const dayMs = 86400000;
+      const dateAdd = (origin, n) =>
+        new Date(Date.parse(origin) + dayMs * n).toISOString().slice(0, 10);
+      function planChart() {
+        const w = [24, 16, 9][pc.zoom],
+          start = dateAdd(day, pc.move - Math.floor(w * 0.5)),
+          pct = (d) => ((Date.parse(d) - Date.parse(start)) * 100) / dayMs / w;
+        const now = pct(day),
+          a = release().plans;
+        const bounds = (i) =>
+          pc.kind === 0 ||
+          (pc.kind === 1 && a[i].end >= day) ||
+          (pc.kind === 2 && a[i].draft);
+        let lines = "";
+        a.forEach((t, i) => {
+          const left = Math.max(0, pct(t.start)),
+            right = Math.min(100, pct(t.end) + 100 / w);
+          if (right <= left || !bounds(i)) return;
+          lines += `<div class="pbar"><button class="bartext" onclick="planInfo(${i})">${esc(t.name)} ${t.draft ? " · 草稿" : ""}</button><div class="track"><button class="period c${i % 3}" style="left:${left}%;width:${right - left}%" onclick="planInfo(${i})" title="${md(t.start)} – ${md(t.end)}">${md(t.start)} – ${md(t.end)}</button></div></div>`;
+        });
+        return `<div class="gantt"><div class="pbar"><div class="row">${btn("‹", "panPlan(-1)", "arrow")}${btn("今天", "pc.move=0;render()", "tiny blue")}${btn("›", "panPlan(1)", "arrow")}</div><div class="axis">${Array.from({ length: 6 }, (_, i) => "<span>" + md(dateAdd(start, Math.floor((w * i) / 6))) + "</span>").join("")}</div></div>
+ <div class="lanes">${lines || '<div class="noitems">该日期范围没有匹配的计划</div>'}<div class="ruler">${now >= 0 && now <= 100 ? `<i style="left:${now}%">⚑</i>` : ""}</div></div>
+ <div class="row zoom"><small>时间范围　${md(start)} 至 ${md(dateAdd(start, w - 1))}</small>${btn("−", "pc.zoom=Math.max(0,pc.zoom-1);render()", "push tiny")}${btn("＋", "pc.zoom=Math.min(2,pc.zoom+1);render()", "tiny")}</div></div>`;
+      }
+      function panPlan(dir) {
+        pc.move += dir * [12, 8, 4][pc.zoom];
+        render();
+      }
+      function planInfo(i) {
+        const t = release().plans[i];
+        modal(
+          t.name,
+          `<p>${t.start} — ${t.end}</p><p>责任人　${people[t.person]} · ${roles[t.person]}</p>${
+            t.draft
+              ? btn("删除草稿", `removePlan(0,${i})`, "outline")
+              : idx === 4
+                ? testRows()
+                    .filter((row) => row[0].startsWith(t.name.slice(0, 2)))
+                    .map((row) => eventButton(byKey(row[4])))
+                    .join("")
+                : ""
+          }`,
+        );
+      }
+      function saveLog(s) {
+        release().logs.unshift({ s, time: stamp(), user: people[db.role] });
+        audit(s);
+        closeModal();
+        render();
+        notify(s);
+      }
+      function removePlan(node, i) {
+        const arr = node ? release().nodes : release().plans;
+        if (arr[i]?.draft) {
+          const n = arr.splice(i, 1)[0];
+          saveLog("已移除草稿 · " + n.name);
+        }
+      }
+      function addPlan(node = false) {
+        modal(
+          node ? "添加活动 / 节点" : "创建测试计划",
+          `<form class="stack" onsubmit="savePlan(event,${node})">
+ <label class="field">名称<input required maxlength="38" id="plName"></label>
+ <label class="field">${node ? "计划日期" : "开始日期"}<input required type="date" min="2026-01-01" max="2027-12-31" value="${day}" id="plStart"></label>
+ ${
+   node
+     ? ""
+     : `<label class="field">结束日期<input type="date" required min="2026-01-01" max="2027-12-31" id="plEnd" value="${dateAdd(day, 2)}"></label><label class="field">责任人<select id="plPerson">${rolesHere()
+         .map(
+           (i) =>
+             `<option value="${i}" ${i === db.role ? "selected" : ""}>${roles[i]} · ${people[i]}</option>`,
+         )
+         .join("")}</select></label>`
+ }
+ <small>${scopeKey(idx)} · 仅保存本地草稿，不改变平台基线。</small><div id="plError" role="alert"></div><button class="primary">保存草稿</button></form>`,
+        );
+      }
+      function savePlan(e, node) {
+        e.preventDefault();
+        const name = $("plName").value.trim(),
+          start = $("plStart").value,
+          end = node ? start : $("plEnd").value;
+        const a = node ? release().nodes : release().plans;
+        if (
+          !name ||
+          a.some((x) => x.name === name) ||
+          end < start ||
+          /[\n\r,"]/.test(name) ||
+          /^[=+@-]/.test(name)
+        )
+          return ($("plError").textContent =
+            "请检查名称是否重复、含特殊字符，或结束日期早于开始日期。");
+        if (node) {
+          a.push({ name, date: start, draft: true });
+          a.sort((x, y) => x.date.localeCompare(y.date));
+          pc.milestone = Math.max(0, a.findIndex((x) => x.name === name) - 2);
+        } else {
+          a.push({
+            name,
+            start,
+            end,
+            person: +$("plPerson").value,
+            draft: true,
+          });
+          pc.kind = 0;
+          pc.move = (Date.parse(start) - Date.parse(day)) / dayMs;
+        }
+        saveLog("已添加草稿 · " + name);
+      }
+      function plLog() {
+        modal(
+          "版本变更记录",
+          release()
+            .logs.map(
+              (x) => `<p class="break">${x.time} · ${x.user}　${esc(x.s)}</p>`,
+            )
+            .join("") || "本版本暂无本地变更",
+        );
+      }
+      function planCSV(template) {
+        const lines = ["测试计划,开始日期,结束日期,责任人"];
+        if (template)
+          lines.push("补充回归,2026-12-18,2026-12-20," + people[db.role]);
+        else
+          release().plans.forEach((x) =>
+            lines.push([x.name, x.start, x.end, people[x.person]].join(",")),
+          );
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob(["\ufeff" + lines.join("\r\n")], {
+            type: "text/csv;charset=utf-8",
+          }),
+        );
+        a.download = template
+          ? "测试计划模板.csv"
+          : version() + "-测试计划.csv";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+      async function importPlan(input) {
+        const f = input.files[0];
+        if (!f) return;
+        const ver = idx,
+          person = db.role;
+        if (f.size > 120000) return notify("文件过大，请使用 CSV 模板");
+        const text = await f.text();
+        input.value = "";
+        if (ver !== idx || person !== db.role) return;
+        const [header, ...data] = text.trim().split(/\r?\n/);
+        const valid = (d) =>
+          /^202[67]-\d\d-\d\d$/.test(d) &&
+          Number.isFinite(Date.parse(d)) &&
+          dateAdd(d, 0) === d;
+        const names = new Set(release().plans.map((t) => t.name));
+        const rows = [];
+        if (
+          header !== "测试计划,开始日期,结束日期,责任人" ||
+          !data.length ||
+          data.length > 80
+        )
+          return notify("请使用下载的模板，最多 80 行");
+        for (const [i, line] of data.entries()) {
+          const c = line.split(",").map((v) => v.trim()),
+            [name, start, end, user] = c,
+            person = people.indexOf(user);
+          if (
+            c.length !== 4 ||
+            !name ||
+            name.length > 38 ||
+            /^[=+@-]|"/.test(name) ||
+            names.has(name) ||
+            !valid(start) ||
+            !valid(end) ||
+            start > end ||
+            !rolesHere().includes(person)
+          )
+            return notify(
+              "第 " + (i + 2) + " 行名称、日期或责任人无效，未导入",
+            );
+          names.add(name);
+          rows.push({ name, start, end, person, draft: true });
+        }
+        release().plans.push(...rows);
+        pc.kind = 0;
+        pc.move = (Date.parse(rows[0].start) - Date.parse(day)) / dayMs;
+        saveLog("已导入 " + rows.length + " 条测试计划草稿");
+      }
+      const metricCols = [
+        "需求编号",
+        "需求标题",
+        "当前阶段",
+        "当前责任人",
+        "设计策略闭环率",
+        "执行策略闭环率",
+        "测试点",
+        "用例数",
+        "用例执行率",
+        "用例通过率",
+        "缺陷闭环率",
+      ];
+      function metricsRows() {
+        const list = caseData().jobs.map((j) => {
+          const t = j.tests,
+            ex = j.l === 2,
+            finished = j.done || j.step === 5;
+          return [
+            j.id,
+            j.title,
+            finished ? "已完成" : laneStep(j),
+            people[validAssignee(j)],
+            j.l ? "100%" : "进行中",
+            ex ? "100%" : "—",
+            j.points || "—",
+            ex ? t[1] : j.l === 1 ? 24 : "—",
+            ex ? percent(t[0], t[1]) : "—",
+            ex ? percent(t[6], t[0]) : "—",
+            ex ? percent(j.closed, j.defects) : "—",
+          ];
+        });
+        if (idx === 4) {
+          const ran = count(["b11", "b12", "b23"]),
+            ok = count(["b11", "reg", "b23"]),
+            e = byKey(focusKey());
+          list.unshift([
+            "IR-001",
+            "商用功能增强",
+            phase(),
+            e ? people[e.owner] : "—",
+            has("strategy") ? "100%" : "进行中",
+            has("cases") ? "100%" : "—",
+            "—",
+            "—",
+            "—",
+            "—",
+            has("dts") ? (has("close") ? "100%" : "0%") : "—",
+          ]);
+        } else
+          work.forEach((w, i) => {
+            const t = tests[i];
+            list.push([
+              w.ref,
+              w.name,
+              w.gate,
+              people[w.lead],
+              "—",
+              "—",
+              "—",
+              t[2],
+              "—",
+              "—",
+              "—",
+            ]);
+          });
+        return list;
+      }
+      function locate(id) {
+        pc.q = id;
+        pc.stage = "全部阶段";
+        go(3);
+        $("qualityRows").scrollIntoView({ block: "center" });
+      }
+      function reqDetail(id) {
+        if (id === "IR-001") {
+          modal(
+            "IR-001 · 商用功能增强",
+            `<p>${overview()}</p><div class="soft">已验证功能单元 ${count(["b11", "b12", "b23"])} / 3，按最新验证结果通过 ${count(["b11", "reg", "b23"])} 项。测试点及完整用例总数尚未回传。</div>${batchTable()}${btn("交付全景", "go(2)", "blue")}${btn("缺陷追溯", "defects()", "blue")}`,
+          );
+          return;
+        }
+        const j = jobFor(id);
+        if (!j) return evidence(work.findIndex((w) => w.ref === id));
+        const row = metricsRows().find((r) => r[0] === id);
+        modal(
+          id + " · " + j.title,
+          `<p>${scopeKey(idx)}　·　${people[validAssignee(j)]}　·　${laneStep(j)}</p>${table(
+            ["指标", "结果"],
+            metricCols.slice(4).map((c, i) => [c, row[i + 4]]),
+          )}
+ ${j.l === 2 ? `<div class="soft space">执行 ${ratio(j.tests[0], j.tests[1])}　通过 ${ratio(j.tests[6], j.tests[0])}<br>失败分析 ${ratio(j.tests[2], j.tests[3])}　回归 ${ratio(j.tests[4], j.tests[5])}</div>` : ""}
+ ${j.trail.map((v) => '<p class="break">' + esc(v.note) + "</p>").join("")}
+ <div class="flex space">${btn("查看作业", `openJob('${id}')`, "primary")}${btn("版本中定位", `locate('${id}')`, "blue")}</div>`,
+        );
+      }
+      function showMetrics() {
+        const rows = metricsRows().filter(
+          (r) =>
+            (pc.stage === "全部阶段" || r[2] === pc.stage) &&
+            r
+              .slice(0, 4)
+              .join(" ")
+              .toLowerCase()
+              .includes(pc.q.trim().toLowerCase()),
+        );
+        $("qualityRows").innerHTML = table(
+          metricCols,
+          rows.map((r) => [
+            pcBtn(r[0], `reqDetail('${r[0]}')`),
+            r[1],
+            tag(r[2], r[2] === "已完成" ? "ok" : "grey"),
+            ...r.slice(3),
+          ]),
+        );
+        $("qualityCount").textContent = rows.length;
+      }
+      function syncQuality() {
+        release().sync = stamp();
+        save();
+        pc.q = "";
+        pc.stage = "全部阶段";
+        render();
+        notify("版本需求已同步 · " + metricsRows().length + " 项");
+      }
+      function versionV8() {
+        const stages = [
+          ...new Set(["全部阶段", ...metricsRows().map((r) => r[2])]),
+        ];
+        if (!stages.includes(pc.stage)) pc.stage = "全部阶段";
+        $("main").innerHTML =
+          `<div class="spread"><h2>版本空间　${tag(scopeKey(idx))}</h2><div>${idx === 4 ? btn("IR-001 交付全景", "go(2)", "blue") : ""}${btn("生成看板", "launch(1)", "outline")}</div></div>
+ <section class="pblock"><div class="spread blockhead"><h3>版本计划　<small>${catalog[idx][2]}</small></h3><div class="flex">${btn("＋ 添加活动 / 节点", "addPlan(true)", "blue")}${btn("变更记录", "plLog()")}</div></div>${timeline()}
+ <div class="spread blockhead border"><select class="select" aria-label="计划视图" onchange="pc.kind=+this.value;render()">${["测试计划", "未结束计划", "计划草稿"].map((n, i) => `<option value="${i}" ${i === pc.kind ? "selected" : ""}>${n}</option>`).join("")}</select>
+ <div class="flex">${btn("导出", "planCSV(false)")}${btn("导入", "$('planInput').click()")}<input id="planInput" hidden type="file" accept=".csv" onchange="importPlan(this)">${btn("下载模板", "planCSV(true)")}${btn("＋ 创建测试计划", "addPlan()", "ghost")}</div></div>${planChart()}</section>
+ <section class="pblock"><div class="spread blockhead"><h3>版本需求　<span id="qualityCount"></span></h3>
+ <div class="flex"><small>${release().sync ? "上次同步 " + release().sync : ""}</small>
+ <input type="search" value="${esc(pc.q)}" class="select" placeholder="查编号、标题或责任人" oninput="pc.q=this.value;showMetrics()">
+ <select class="select" aria-label="当前阶段" onchange="pc.stage=this.value;showMetrics()">${stages.map((n) => `<option ${n === pc.stage ? "selected" : ""}>${n}</option>`).join("")}</select>
+ ${btn("同步版本需求", "syncQuality()", "primary")}</div></div>
+ <div id="qualityRows"></div><div class="spread subtle"><small>— 暂无有效数据　·　通过率按已执行用例计算</small>${btn("指标口径", "metricHelp()", "blue")}</div></section>
+ ${idx === 4 ? '<div class="spread space"><h3>IR-001 · 批次与验收</h3>' + btn("查看验收与回填", "go(2)", "blue") + "</div>" + batchTable() + traceTable() : ""}`;
+        showMetrics();
+      }
+      function metricHelp() {
+        modal(
+          "版本指标口径",
+          "<p>策略闭环率来自设计与执行策略的完成记录。单条策略未完成时显示进行中。</p><p>用例执行率 = 已执行数 / 计划用例数。用例通过率 = 通过数 / 已执行数。</p><p>缺陷闭环率 = 已关闭缺陷 / 已登记缺陷。回归验证完成与缺陷关闭分别统计。</p><p>没有有效分母时显示 —，不推算为 0% 或 100%。</p>",
+        );
+      }
+
       function chrome() {
         const nav = (i) =>
           btn(
             icon(symbols[i]) +
               names[i] +
-              (i === 1 && mine().length
-                ? `<span class="navCount">${mine().length}</span>`
+              (i === 1 && mine().length + groupCount()
+                ? `<span class="navCount">${mine().length + groupCount()}</span>`
                 : ""),
             "go(" + i + ")",
             page === i ? "on" : "",
@@ -1446,6 +2537,10 @@
       function render() {
         chrome();
         $("main").className = page === 0 ? "home" : "";
+        if (page === 3 || page === 1) {
+          $("main").className = "testApp";
+          return page === 1 ? personalV8() : versionV8();
+        }
         if (!page) today();
         else if (idx === 4) irBoards();
         else boards();
@@ -1618,6 +2713,7 @@
         );
       }
       function resetAll() {
+        resetPc();
         root = blank();
         bind(0);
         expanded = false;
@@ -3005,6 +4101,7 @@
         serial++;
         reading = false;
         menuItems = [];
+        resetPc();
         root.index = i;
         bind(i);
         root.role = db.role;
@@ -3177,7 +4274,7 @@
         const t = task(id);
         if (!t || t.event) return;
         if (t.owner !== db.role || t.state >= 2) return;
-        const before = mine().length;
+        const before = mine().length + groupCount();
         if (!t.state) {
           t.state = 1;
           audit(id + " · 开始处理", id);
@@ -3197,7 +4294,7 @@
           rest = related(w).filter((x) => x.state < 2);
         modal(
           "跟进回执",
-          `<div class="donebar"><h2>✓ 跟进已完成</h2><p class="break">${esc(t.title)}</p><b>待我处理　${before} → ${mine().length}　 ·　 已移至「我已完成」</b></div><h3>处理结论</h3><p class="break">${esc(t.outcome)}</p><div class="line"></div>
+          `<div class="donebar"><h2>✓ 跟进已完成</h2><p class="break">${esc(t.title)}</p><b>待我处理　${before} → ${mine().length + groupCount()}　 ·　 已移至「我已完成」</b></div><h3>处理结论</h3><p class="break">${esc(t.outcome)}</p><div class="line"></div>
  <h3>${w.ref}　${w.name}　${tag(w.gate, "warn")}</h3><p>关联业务状态未变。${w.next}</p>${rest.map(taskLine).join("") || "<small>暂无其他未完成跟进</small>"}
  <div class="flex space">${btn("查看我已完成", "go(1,2)", "primary")}${btn("返回今日", "enter()", "outline")}${btn("撤销完成", `reopen('${id}')`, "blue")}</div>`,
         );
@@ -3768,6 +4865,38 @@
       }
 
       function snapshot(k) {
+        if (k === 1) {
+          const r = release(),
+            records = metricsRows();
+          return {
+            who: scope(),
+            at: stamp(),
+            metrics: [
+              ["版本节点", r.nodes.length],
+              ["测试计划", r.plans.length],
+              ["需求数", records.length],
+              [
+                "测试执行",
+                records.filter((row) => row[2] === "测试执行").length,
+              ],
+            ],
+            data: [
+              ["测试计划", "开始", "结束", "负责人", "状态"],
+              r.plans.map((t) => [
+                t.name,
+                t.start,
+                t.end,
+                people[t.person],
+                t.draft ? "本地草稿" : "计划内",
+              ]),
+            ],
+            extraRows: records,
+            summary: r.nodes
+              .map((n) => n.name + " " + n.date + (n.draft ? "（草稿）" : ""))
+              .join("　·　"),
+          };
+        }
+
         if (idx === 4) return irSnapshot(k);
         const total = tests.reduce((a, t) => a + t[2], 0),
           passed = tests.reduce((a, t) => a + t[1], 0);
@@ -3848,10 +4977,7 @@
       function documentHTML(m) {
         const s = m.snapshot,
           [cols, rows] = s.data;
-        return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${scheduleNames[m.k]}</title><style>*{box-sizing:border-box}body{margin:0;padding:17px;font:14px/1.55 sans-serif;color:#1a3050;background:#f7faff}strong{font-size:18px}small{color:#687891}article{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;gap:9px}div{background:white;padding:12px;border-radius:9px}b{display:block;font:600 23px/1.4 Arial;color:#2757d0}table{font-size:13px;width:100%;border-collapse:collapse;text-align:left;background:white}th,td{padding:10px;border-bottom:1px solid #e9eef7}th{background:#eaf1fe}progress{width:60px;height:10px;accent-color:#456ee6}p{margin:12px 0 0;color:#46587b}@media(max-width:560px){body{padding:7px}article{grid-template-columns:1fr 1fr}td,th{padding:5px}progress{display:none}}aside{width:234px}aside button{padding:8px 11px;font-size:13px}aside label{margin:14px 10px 6px}.brand{margin-bottom:16px}#surface{margin-left:234px;background:radial-gradient(ellipse at 40% 33%,#ebf3ff,transparent 56%),linear-gradient(125deg,#fafbff,#f6f6ff 65%,#f9fbff)}.home{max-width:930px!important}.prior,.appGrid{display:grid;gap:11px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}.appGrid{grid-template-columns:repeat(3,minmax(0,1fr))}.appBtn{text-align:left;padding:15px;justify-content:flex-start;background:#ffffffcc;border:1px solid #e2e8f4;border-radius:14px;gap:13px;min-width:0;box-shadow:0 3px 8px #4560aa04}.appBtn:hover{background:white;border-color:#a5baff;box-shadow:0 5px 14px #3757b50c}.appBtn small{display:block;margin-top:3px}.welcome{display:flex;align-items:center;justify-content:center;gap:14px;margin:48px 0 23px}.inner textarea{min-height:91px}.appGrid button:nth-child(3n) .sym{background:#f0ebff;color:#744bd8}.appGrid button:nth-child(3n+2) .sym{background:#e3f7f5;color:#038971}.appBtn br{display:none}.groupTitle{margin-top:30px}iframe{width:100%;height:410px;border:1px solid #e1e8f4;border-radius:12px;margin:10px 0}.chat .reply{overflow:hidden}.chat:not(:empty)+.composer{position:sticky;bottom:10px}.chat:not(:empty)+.composer textarea{min-height:40px}.chat:not(:empty)+.composer #commands{bottom:102%;top:auto}.chat{padding-bottom:10px}.bottom{padding-top:12px}#side .clip{text-align:left}#side .bottom button{padding:5px 11px}.prior .appBtn{background:#ffffff99}.appGrid .appBtn{font-size:14px}
-@media(max-width:1050px){.appGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.appBtn{padding:11px}.welcome h1{font-size:22px}}
-@media(max-width:800px){#surface{margin:0}.prior,.appGrid{grid-template-columns:1fr}.welcome{margin:22px 0 15px}.welcome h1{font-size:18px}.appBtn{padding:9px}.chat iframe{height:535px}.welcome .spark{width:34px;height:34px}}
-</style><strong>${scopeKey(idx)} · ${scheduleNames[m.k]}</strong>　<small>${s.who}　${s.at} 快照</small><article>${s.metrics.map(([l, v]) => `<div>${l}<b>${v}</b></div>`).join("")}</article><table><tr>${cols.map((c) => "<th>" + c + "</th>").join("")}</tr>${rows.map((row) => "<tr>" + row.map((c) => "<td>" + (/%$/.test(c) ? `<progress max="100" value="${parseInt(c)}"></progress>　` : "") + esc(c) + "</td>").join("") + "</tr>").join("")}</table><p>${s.summary}</p></html>`;
+        return `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${scheduleNames[m.k]}</title><style>*{box-sizing:border-box}body{margin:0;padding:17px;font:14px/1.55 sans-serif;color:#1a3050;background:#f7faff}strong{font-size:18px}small{color:#687891}article{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;gap:9px}div{background:white;padding:12px;border-radius:9px}b{display:block;font:600 23px/1.4 Arial;color:#2757d0}table{font-size:13px;width:100%;border-collapse:collapse;text-align:left;background:white}th,td{padding:10px;border-bottom:1px solid #e9eef7}th{background:#eaf1fe}progress{width:60px;height:10px;accent-color:#456ee6}p{margin:12px 0 0;color:#46587b}@media(max-width:560px){body{padding:7px}article{grid-template-columns:1fr 1fr}td,th{padding:5px}progress{display:none}}table{white-space:nowrap}body{overflow:auto}</style><strong>${scopeKey(idx)} · ${scheduleNames[m.k]}</strong>　<small>${s.who}　${s.at} 快照</small><article>${s.metrics.map(([l, v]) => `<div>${l}<b>${v}</b></div>`).join("")}</article><table><tr>${cols.map((c) => "<th>" + c + "</th>").join("")}</tr>${rows.map((row) => "<tr>" + row.map((c) => "<td>" + (/%$/.test(c) ? `<progress max="100" value="${parseInt(c)}"></progress>　` : "") + esc(c) + "</td>").join("") + "</tr>").join("")}</table><p>${esc(s.summary)}</p>${s.extraRows ? "<h3>版本需求</h3><table><tr>" + metricCols.map((c) => "<th>" + esc(c) + "</th>").join("") + "</tr>" + s.extraRows.map((row) => "<tr>" + row.map((c) => "<td>" + esc(c) + "</td>").join("") + "</tr>").join("") + "</table>" : ""}</html>`;
       }
       function mount(m) {
         const f = $("frame" + m.id);
@@ -4193,17 +5319,30 @@
         switch (m.kind) {
           case "mine":
             html =
-              "<b>个人看板 · 当前 " +
+              "<b>个人待办 · 当前 " +
               mine().length +
+              groupCount() +
               " 项待处理</b>" +
               mine().map(taskLine).join("") +
-              btn("进入个人看板", "go(1)", "blue");
+              (isTest()
+                ? tasksHere()
+                    .filter((j) => !j.done && j.step < stepNames[j.l].length)
+                    .map((j) =>
+                      btn(
+                        j.id + " · " + j.title + " · " + laneStep(j),
+                        `openJob('${j.id}')`,
+                        "ev wide",
+                      ),
+                    )
+                    .join("")
+                : "") +
+              btn("进入个人待办", "go(1)", "blue");
             break;
           case "risk":
             html =
               "<b>版本计划 · 交付依赖与质量风险</b>" +
               [0, 1, 2].map((i) => topic(i, true)).join("") +
-              btn("版本看板 ›", "go(3)", "blue");
+              btn("版本空间 ›", "go(3)", "blue");
             break;
           case "report":
             html =
