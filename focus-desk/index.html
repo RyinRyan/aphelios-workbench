@@ -4397,11 +4397,44 @@
           owner: 8, template: "dev", cursor: 6, state: "failed",
           note: "断言 TestLegacyPromptMatch 未通过。",
         },
+        // Independent requirements stay visible alongside the client-management ARs.
+        {
+          id: "VS-DES-004", category: "design", ref: requirements[0][0], title: "光纤路由优化需求分析",
+          owner: accountId, template: "design", cursor: 0, state: "waiting",
+          note: "待选择分析范围。",
+        },
+        {
+          id: "VS-DES-005", category: "design", ref: requirements[1][0], title: "终端接入区域校验设计",
+          owner: accountId, template: "design", cursor: 5, state: "review",
+          note: "待确认区域边界、准入规则及异常提示。",
+        },
+        {
+          id: "VS-DES-006", category: "design", ref: requirements[3][0], title: "补丁升级兼容性设计",
+          owner: accountId, template: "design", cursor: 10, state: "done",
+          note: "需求分析说明书已确认。",
+        },
+        {
+          id: "VS-DEV-004", objectId: "US20250110000110", category: "dev", ref: requirements[9][0], title: "实现终端接入策略校验",
+          owner: accountId, template: "dev", cursor: 4, state: "running",
+          note: "正在实现准入规则并补充策略冲突的 DT 用例。",
+        },
+        {
+          id: "VS-DEV-005", objectId: "US20250103000103", category: "dev", ref: requirements[2][0], title: "优化采集进程启停时延",
+          owner: accountId, template: "dev", cursor: 7, state: "review", localDebug: true,
+          note: "代码检视通过，待验证进程启动和停止耗时。",
+        },
       ];
       function vsOverride(id) {
         return (db.wfOverrides ??= {})[id] || null;
       }
       function buildTrackedStreamWorkflow(def) {
+        if (def.localDebug) {
+          db.streamDebug ??= {};
+          const {debug} = db.streamDebug[def.id] ??= {id:def.id, debug:debugSeed(0,{step:def.cursor, rev:1})};
+          const current = debugSummary(debug);
+          return developmentWorkflow(def.id,debug.offset ?? def.cursor,debug.offset ? "review" : current.state,
+            debug.note || current.note);
+        }
         const ov = vsOverride(def.id);
         const cursor = ov?.cursor ?? def.cursor;
         const curState = normState(ov?.state ?? def.state);
@@ -4873,7 +4906,7 @@
         if (idx === deliveryIndex) {
           // Tracked Design & Dev Value Streams
           for (const def of TRACKED_STREAM_DEFS) {
-            if(devMode() && def.category==="dev")continue;
+            if(devMode() && def.objectId?.startsWith("AR-"))continue;
             const wf = buildTrackedStreamWorkflow(def);
             const cur = wf.steps[wf.cursor];
             rows.push({
@@ -4988,10 +5021,10 @@
         return rows;
       }
       function belongsTo(r, t) {
-        return t.members.includes(r.owner) && (t.id !== DESIGN_TEAM || r.workflow?.design);
+        return t.members.includes(r.owner) && (t.id !== DESIGN_TEAM || r.workflow?.design) &&
+          (t.id !== 0 || r.category==="test");
       }
-      function personalWork() {
-        const person = db.role;
+      function personalWork(person = db.role) {
         // Buckets: 0:需关注(failed/review/running), 1:执行失败, 2:待审核, 3:正在进行, 4:已完成, 5:未开始, 6:全部任务
         const lists = [...personalFilters,"等待协作","待我处理"].map(() => []);
         for (const i of spacesFor(person)) {
@@ -5092,9 +5125,20 @@
         }
         personalView(personalWork());
       }
+      function openInbox(taskKey = "") {
+        if (db.role !== accountId) changeRole(accountId);
+        if (!taskKey) return go(1,pc.inboxTab);
+        pc.inboxCat = "all";
+        pc.inboxQuery = "";
+        pc.closed.clear();
+        pc.rows.set(deliveryIndex+"-"+taskKey,true);
+        go(1);
+        const card = [...$("main").querySelectorAll("[data-task]")].find(el=>el.dataset.task===taskKey);
+        card?.scrollIntoView({block:"center"});
+      }
       function roleView() {
-        const options = roles.map((role, i) =>
-          `<option value="${i}" ${i===db.role?"selected":""}>${role}</option>`).join("");
+        const options = roles.map((role,i) =>
+          `<option value="${i}" ${i===db.role?"selected":""}>${i===accountId?"本人":role}</option>`).join("");
         return `<label class="roleView">岗位视角<select class="select" aria-label="岗位视角"
           onchange="changeRole(+this.value)">${options}</select></label>`;
       }
@@ -5124,11 +5168,14 @@
           `<button type="button" class="${pc.inboxCat === id ? "on" : ""}" onclick="setInboxCat('${id}')">${label} <small>${catCounts[id]}</small></button>`
         ).join("");
         const visibleCats = VALUE_CATEGORIES.filter(c => pc.inboxCat === "all" || pc.inboxCat === c.id);
+        const overview = db.role===accountId && pc.inboxCat==="all" && VALUE_CATEGORIES.filter(c=>catCounts[c.id]>0).length>1;
         const blocks = visibleCats.map(cat => {
           const idxCat = VALUE_CATEGORIES.indexOf(cat);
           const rows = activeList.filter(item => item.category === cat.id);
           if (!rows.length && pc.inboxCat === "all") return "";
           const closed = !query && (pc.closed.get(tab + "-" + idxCat) ?? false);
+          const expandFirst = (!overview || cat.id==="test") &&
+            !rows.some(item=>pc.rows.get(item.space+"-"+item.key));
           const nFail = rows.filter(r => r.state === "failed").length;
           const nRev = rows.filter(r => r.state === "review").length;
           const nRun = rows.filter(r => r.state === "running").length;
@@ -5146,7 +5193,7 @@
               <span class="catSummary">${summaryPills}</span>
             </button>
             <div class="todoRows" id="group-${idxCat}" ${closed?"hidden":""}>
-              ${rows.length ? rows.map((r,j) => personalRow(r,j===0 && (cat.id!=="design" || !rows.some(item=>pc.rows.get(item.space+"-"+item.key))))).join("") : `<div class="noitems">当前筛选下暂无「${cat.name}」类任务</div>`}
+              ${rows.length ? rows.map((r,j) => personalRow(r,j===0 && expandFirst)).join("") : `<div class="noitems">当前筛选下暂无「${cat.name}」类任务</div>`}
             </div>
           </section>`;
         }).filter(Boolean).join("");
@@ -5155,11 +5202,11 @@
           : "暂无任务";
         $("main").classList.add("inbox");
         $("main").innerHTML = `
-          ${devMode()&&!designOnly?arHeader():""}
+          ${devMode()&&db.role!==accountId&&!designOnly?arHeader():""}
           <div class="inboxToolbar">
             <div class="tabs workTabs" aria-label="状态筛选">${controls}</div>
             <div class="inboxFilters">
-              <div class="catFilterBar" aria-label="任务大类筛选">${catTabs}${!devMode() && idx===deliveryIndex?btn("开发协同","beginDevelopment()","blue"):""}</div>
+              <div class="catFilterBar" aria-label="任务大类筛选">${catTabs}${(!devMode() || db.role===accountId) && idx===deliveryIndex?btn("开发协同","beginDevelopment()","blue"):""}</div>
               ${roleView()}
             </div>
           </div>
@@ -6696,9 +6743,9 @@
         const findButton = `<button type="button" aria-label="搜索工作区" class="globalSearch" onclick="searchPanel()">
           ${icon("search")}<span>${page===0?"搜索工作区、事项或编号…":"搜索"}</span></button>`;
         return menu + crumbs + '<div class="push"></div>' + findButton + account +
-          (page===3 ? `<button class="alerts" aria-label="查看个人待办，共 ${count} 项" onclick="go(1)">${icon("bell")}${count?'<i></i>':""}</button>` : "");
+          (page===3 ? `<button class="alerts" aria-label="查看个人待办，共 ${count} 项" onclick="openInbox()">${icon("bell")}${count?'<i></i>':""}</button>` : "");
       }
-      function chrome(count = personalWork()[0].length) {
+      function chrome(count = personalWork(page===1 ? db.role : accountId)[0].length) {
         document.body.classList.toggle("glass",page!==1);
         document.body.classList.toggle("personal",page===1);
         document.body.dataset.view = pagePaths[page];
@@ -6713,7 +6760,7 @@
               (i === 1 && count
                 ? `<span class="navCount">${count}</span>`
                 : ""),
-            i === 1 ? "go(1,pc.inboxTab)" : (i === 2 ? "resetRoute();" : "") + "go(" + i + ")",
+            i === 1 ? "openInbox()" : (i === 2 ? "resetRoute();" : "") + "go(" + i + ")",
             page === i ? "on" : "",
           );
         $("side").innerHTML =
@@ -6748,7 +6795,7 @@
         stepRegistry.clear();
         mapObserver?.disconnect();
         activeDiagram = null;
-        const lists = personalWork();
+        const lists = personalWork(page===1 ? db.role : accountId);
         chrome(lists[0].length);
         $("main").className = page === 0 ? "home" : "";
         if (page === 3 || page === 1) {
@@ -7598,7 +7645,7 @@
         return {state,title,note};
       }
       function debugWorkflow(key,status,n,currentPhase) {
-        const t=n?arStore(n):task(key);
+        const t=n?arStore(n):task(key) || db.streamDebug?.[key];
         const d=t?(t.debug??=debugSeed(n,n?t:{step:t.state===2?11:0,rev:1})):null;
         const stream=TRACKED_STREAM_DEFS.find(def=>def.id===key);
         const ar=n||arNames.findIndex((name,i)=>storyNo(i)===key);
@@ -7620,21 +7667,26 @@
         const space=root.spaces[v.space];
         if(!space)return null;
         if(v.n)return space.paths[DEV_SCENE]?.development[v.n];
-        return space.tasks.find(t=>t.id===v.key);
+        return space.streamDebug?.[v.key] || space.tasks.find(t=>t.id===v.key);
       }
       function debugOwner(v) {
-        return v.n?root.spaces[v.space].paths[DEV_SCENE].owners["dev"+v.n]??8:debugSource(v)?.owner;
+        const space=root.spaces[v.space];
+        if(v.n)return space.paths[DEV_SCENE].owners["dev"+v.n]??8;
+        if(space.streamDebug?.[v.key])return space.sourceOwners?.[v.key]??TRACKED_STREAM_DEFS.find(s=>s.id===v.key).owner;
+        return debugSource(v)?.owner;
       }
       function debugActive(v) {
         const a=debugSource(v);
         if(!a || a.debug!==v.d || !v.active)return false;
         if(v.n)return devMode() && !a.due && a.step===7 && can(byKey("dev"+v.n));
+        if(root.spaces[v.space].streamDebug?.[v.key])return !v.d.offset;
         return a.state<2 && !v.d.offset && /性能/.test(a.type);
       }
+      const debugTasks = space => space.tasks.concat(Object.values(space.streamDebug || {}));
       function labHolder(d) {
         for(const space of Object.values(root.spaces)) {
           const holdsLab=t=>t.debug!==d && t.debug?.env==="LAB-02";
-          const busy=space.tasks.find(holdsLab);
+          const busy=debugTasks(space).find(holdsLab);
           if(busy)return busy.id;
           for(const [n,a] of Object.entries(space.paths?.[DEV_SCENE]?.development||{})){
             if(holdsLab(a))return arNo(+n);
@@ -7730,7 +7782,7 @@
       function resumeDebugRuns(){
         for(const [i,space] of Object.entries(root.spaces)){
           const resume=(key,n,d)=>{if(d?.due)scheduleDebug({space:+i,key,n,d});};
-          for(const t of space.tasks)resume(t.id,0,t.debug);
+          for(const t of debugTasks(space))resume(t.id,0,t.debug);
           for(const [n,a] of Object.entries(space.paths?.[DEV_SCENE]?.development||{}))resume(storyNo(+n),+n,a.debug);
         }
       }
@@ -8899,8 +8951,9 @@
       const storageKey = "xingyun.snapshot.orbit.20261217.1"+(devEntry?".dev":"");
       const blank = () => ({
         spaces: {},
-        index: 4,
+        index: deliveryIndex,
         role: accountId,
+        unifiedInbox: true,
         tpl: [],
         pref: {},
         auth: {},
@@ -8913,6 +8966,12 @@
         root = JSON.parse(localStorage.getItem(storageKey)) || blank();
       } catch {
         durable = false;
+      }
+      // Upgrade only the initial view. Keep existing owners, reports and work in progress.
+      if (!root.unifiedInbox) {
+        root.index = deliveryIndex;
+        root.role = accountId;
+        root.unifiedInbox = true;
       }
       let idx = root.index,
         db,
@@ -9933,14 +9992,11 @@
             return [intro, s.metrics.map(([name,value])=>name+" "+value).join("，")+"。", s.summary];
           }
           case "mine": {
-            const rows = progressRows().filter(r=>r.owner===db.role);
-            const todo = rows.filter(r=>["failed","review"].includes(r.state));
-            const agents = rows.filter(r=>r.agent);
-            const wf = todo.length && workflowFor(todo[0]);
-            return [`我来整理 ${here} 里由你负责的工作。`,
-              `有 ${todo.length} 项需要你处理，${agents.length} 项由 AgentSpace 执行，另有 ${rows.filter(r=>r.state==="waiting").length} 项还在等前置结果。`,
-              todo.length ? `建议先看「${todo[0].title}」。当前步骤是${wf.steps[wf.cursor].label}。`
-                : agents.length ? "暂无需要你处理的事项，可以等执行结果回传。" : "当前没有需要你处理的事项。"];
+            const current = personalWork(accountId)[0];
+            if (!current.length) return ["当前没有需要关注的任务。"];
+            const summary = VALUE_CATEGORIES.map(c=>c.name+" "+current.filter(r=>r.category===c.id).length+" 项");
+            return [`你有 ${current.length} 项任务需要关注。`, summary.join("，")+"。",
+              `建议先看「${current[0].title}」，当前阶段为${current[0].progress}。`];
           }
           case "extracted": return ["已从附件中提取第一条待办。",m.text,"可在来源平台核对责任人和处理进度。"];
           case "schedule":
@@ -10059,7 +10115,7 @@
           case "record": return btn("查看明细","showRecord("+m.table+","+m.index+")","blue");
           case "ir": return more("查看交付依据",`<p>${esc(m.text)}</p>`)+irActions(m);
           case "dash": return dashboardResult(m);
-          case "mine": return more("查看当前待办明细",reply(m,true)) + btn("进入个人待办","go(1)","blue");
+          case "mine": return more("查看当前待办明细",reply(m,true)) + btn("进入个人待办","openInbox()","blue");
           case "facts": case "risk": return more("查看关联记录",reply(m,true));
           case "report": return more("查看周报",`<div class="break">${esc(m.text)}</div>`) + btn("下载周报",`downloadReport(${index})`,"blue");
           case "help": return btn("查看我的待办","quick('我的待办')","blue");
@@ -10234,12 +10290,11 @@
         let html = "";
         switch (m.kind) {
           case "mine": {
-            const current = progressRows().filter(r => r.owner === db.role &&
-              ["ready", "active", "agent"].includes(r.state));
-            const running = current.filter(r => r.agent).length;
-            html = `<b>${scopeKey(idx)} · 待我处理 ${current.length - running} · Agent 执行中 ${running}</b>` +
-              current.map(r => btn(`<span class="grow break">${esc(r.title)}<small>${esc(r.progress)} · ${r.value}/${r.total}</small></span>${r.badge}`,
-                r.action, "ev wide")).join("") + (bodyOnly ? "" : btn("进入个人待办", "go(1)", "blue"));
+            const current = personalWork(accountId)[0];
+            html = current.map(r => btn(`<span class="grow break">${esc(r.title)}<small>${esc(r.progress)} · ${r.value}/${r.total}</small></span>${r.badge}`,
+              `openInbox(${JSON.stringify(r.key)})`, "ev wide")).join("") ||
+              "当前没有需要关注的任务。";
+            if (!bodyOnly) html += btn("进入个人待办", "openInbox()", "blue");
             break;
           }
           case "risk":

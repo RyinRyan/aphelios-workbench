@@ -148,9 +148,9 @@ def check(page):
 
     # 开发团队仍保留任务流转、前置事项与成员筛选。
     page.locator(".teamSwitch").get_by_text("开发团队", exact=True).click()
-    expect(main.locator(".routeTools .workTabs span")).to_have_text(["48", "3", "20", "8", "17", "19", "67"])
+    expect(main.locator(".routeTools .workTabs span")).to_have_text(["52", "3", "22", "9", "18", "20", "72"])
     expect(main.locator(".flowMap")).to_have_count(0)
-    expect(main.locator(".routeSection").first.locator(".routeRow")).to_have_count(3)
+    expect(main.locator(".routeSection").first.locator(".routeRow")).to_have_count(5)
     expect(main.locator(".teamProgress .routeLink")).to_have_count(6)
     total = main.locator(".prerequisites h3 span")
     expect(total).to_have_text("10")
@@ -171,7 +171,7 @@ def check(page):
     expect(member).to_be_in_viewport(ratio=1)
     expect(main.locator(".routeSelect .workName small").first).to_contain_text("阴若岩")
     main.locator(".workTabs button").filter(has_text="正在进行").click()
-    expect(main.locator(".routeRow")).to_have_count(3)
+    expect(main.locator(".routeRow")).to_have_count(4)
     expect(main.locator('.routeRow:not([data-owner="7"])')).to_have_count(0)
     main.locator(".workTabs button").filter(has_text="执行失败").click()
     expect(main.locator(".noitems")).to_be_visible()
@@ -192,21 +192,21 @@ def check(page):
     current = main.locator(".personalRow").filter(has_text="复核基础模式用例")
     panel = main.locator(".taskSteps:visible").first
     expect(main.locator(".workRail")).to_have_count(0)
-    expect(page.locator("#side .navCount")).to_have_text("10")
-    expect(main.locator(".workTabs button span")).to_have_text(["10", "0", "7", "3", "2", "5", "17"])
-    expect(main.locator(".blockTitle .catCount")).to_have_text(["10"])
-    expect(main.locator(".personalRow")).to_have_count(10)
+    expect(page.locator("#side .navCount")).to_have_text("14")
+    expect(main.locator(".workTabs button span")).to_have_text(["14", "0", "9", "4", "3", "6", "22"])
+    expect(main.locator(".blockTitle .catCount")).to_have_text(["2", "2", "10"])
+    expect(main.locator(".personalRow")).to_have_count(14)
     check_workspace_copy(page)
-    expect(main.locator(".itemStatus")).to_have_text(["待审核"] * 7 + ["正在进行"] * 3)
+    expect(main.locator('[data-cat="test"] .itemStatus')).to_have_text(["待审核"] * 7 + ["正在进行"] * 3)
     expect(current.locator("progress")).to_have_attribute("value", "6")
     expect(current.locator("progress")).to_have_attribute("max", "17")
     expect(panel.locator(".wfCaption span")).to_have_text(["阴若岩", "基础模式", "Orbit NetManager V100R025C00"])
     group = main.locator(".blockTitle").filter(has_text="测试")
     expect(group).to_have_attribute("aria-expanded", "true")
     group.click()
-    expect(main.locator(".personalRow:visible")).to_have_count(0)
+    expect(main.locator(".personalRow:visible")).to_have_count(4)
     group.click()
-    expect(main.locator(".personalRow:visible")).to_have_count(10)
+    expect(main.locator(".personalRow:visible")).to_have_count(14)
     search = page.get_by_label("搜索待办或编号")
     search.fill("IR20250108000108")
     expect(main.locator(".personalRow:visible")).to_have_count(1)
@@ -298,9 +298,9 @@ def check(page):
     expect(dialog).not_to_contain_text("复核基础模式用例")
     page.keyboard.press("Escape")
     navigate("个人待办")
-    expect(main.locator(".workTabs .on span")).to_have_text("9")
-    expect(page.locator("#side .navCount")).to_have_text("9")
-    expect(main.locator(".blockTitle .catCount")).to_have_text(["9"])
+    expect(main.locator(".workTabs .on span")).to_have_text("13")
+    expect(page.locator("#side .navCount")).to_have_text("13")
+    expect(main.locator(".blockTitle .catCount")).to_have_text(["2", "2", "9"])
     main.locator(".workTabs button").filter(has_text="全部任务").click()
     expect(main.locator(".personalRow").filter(has_text="登记问题单")).to_have_count(0)
     expect(main.locator('.todoCard:not([data-owner="7"])')).to_have_count(0)
@@ -357,6 +357,69 @@ def check(page):
     assert not errors, errors
 
 
+def check_unified_inbox(page):
+    """旧岗位与开发场景下，打开本人待办仍可操作三类工作。"""
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(5000)
+    url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
+    page.goto(url + "#/inbox")
+    main = page.locator("#main")
+    role = page.get_by_label("岗位视角", exact=True)
+
+    def check_groups():
+        expect(role.locator("option:checked")).to_have_text("本人")
+        expect(main.locator('.todoCard:not([data-owner="7"])')).to_have_count(0)
+        for cat, name in (("design", "光纤路由优化需求分析"), ("dev", "优化采集进程启停时延"), ("test", "移动端设备清单")):
+            rows = main.locator(f'[data-cat="{cat}"] .personalRow')
+            expect(rows.first).to_be_in_viewport()
+            expect(rows.filter(has_text=name)).to_be_visible()
+
+    check_groups()
+    main.get_by_role("button", name="开发协同", exact=True).click()
+    role.select_option("6")
+    page.evaluate("""() => {
+        delete root.unifiedInbox;
+        db.sourceOwners = {"VS-DEV-002": 9};
+        save();
+    }""")
+    page.reload()
+    check_groups()
+    assert page.evaluate('devMode() && sourceOwner("VS-DEV-002", 8) === 9')
+    dev = main.locator('[data-task="VS-DEV-005"]')
+    dev.locator(".personalRow").click()
+    expect(dev.locator(".wfPoint")).to_have_count(5)
+    dev.get_by_text("进入调测环境", exact=True).click()
+    dialog = page.locator("#modal")
+    dialog.locator("#debugLab").select_option("Docker")
+    for label in ("预约环境", "部署本地包", "执行调测用例"):
+        dialog.get_by_role("button", name=label, exact=True).click()
+    page.reload()
+    dev.locator(".personalRow").click()
+    dev.get_by_text("进入调测环境", exact=True).click()
+    expect(dialog).to_contain_text("第 1 轮 · 15/15 通过")
+    dialog.get_by_role("button", name="确认报告并提交 MR").click()
+    expect(dev.locator("[aria-current=step] strong")).to_have_text("入库审核")
+    main.locator(".catFilterBar button").filter(has_text="设计").click()
+    expect(main.locator(".workTabs button span")).to_have_text(["3", "1", "1", "1"])
+    design = main.locator('[data-task="VS-DES-004"]')
+    if design.locator(".personalRow").get_attribute("aria-expanded") == "false":
+        design.locator(".personalRow").click()
+    design.get_by_text("启动分析", exact=True).click()
+    expect(design.get_by_role("checkbox")).to_have_count(11)
+    design.get_by_text("全选", exact=True).click()
+    design.get_by_text("执行设计", exact=True).click()
+    expect(design.locator(".itemStatus")).to_have_text("分析中")
+    role.select_option("8")
+    page.locator("#side button").filter(has_text="个人待办").first.click()
+    check_groups()
+    page.reload()
+    check_groups()
+    expect(dev.locator(".itemStep")).to_contain_text("入库审核")
+    expect(design.locator(".itemStatus")).to_have_text("分析中")
+    assert not errors, errors
+
+
 def check_team_switching(page):
     """三种内置团队与岗位选择独立。验证入口、任务范围、旧状态和自定义团队。"""
     errors = []
@@ -400,13 +463,17 @@ def check_team_switching(page):
     main.get_by_text("需求交付", exact=True).click()
     expect(main.locator(".deliveryIR").first).to_be_visible()
     switch("设计团队")
-    expect(main.locator(".routeRow")).to_have_count(3)
+    expect(main.locator(".routeRow")).to_have_count(5)
     expect(main.locator(".gantt, .deliveryIR, .arMatrix")).to_have_count(0)
     expect(main.locator('[data-task="VS-DES-002"]')).to_be_visible()
     main.locator('[data-task="VS-DES-002"] .routeSelect').click()
     expect(dialog.locator(".mapNode")).to_have_count(11)
     page.keyboard.press("Escape")
     main.get_by_label("按团队成员筛选").select_option("7")
+    expect(main.locator(".routeRow")).to_have_count(2)
+    for key in ("VS-DES-004", "VS-DES-005"):
+        expect(main.locator(f'[data-task="{key}"]')).to_be_visible()
+    main.get_by_label("按团队成员筛选").select_option("8")
     expect(main.locator(".noitems")).to_be_visible()
     switch("测试团队")
     expect(main.locator(".gantt")).to_be_visible()
@@ -1189,6 +1256,15 @@ def check_dialogue(page):
     expect(page.locator("#main")).not_to_contain_text("创建一条跟进")
     page.keyboard.press("Escape")
     expect(prompt).to_be_editable()
+
+    send("我的待办")
+    finish()
+    expect(last).to_contain_text("设计 2 项，开发 2 项，测试 10 项")
+    last.get_by_text("查看当前待办明细", exact=True).click()
+    for title in ("光纤路由优化需求分析", "优化采集进程启停时延", "复核基础模式用例"):
+        expect(last.locator(".ev").filter(has_text=title)).to_be_visible()
+    last.locator(".ev").filter(has_text="优化采集进程启停时延").click()
+    expect(page.locator('[data-task="VS-DEV-005"] .taskSteps')).to_be_visible()
     assert not errors, errors
 
 
@@ -1199,6 +1275,7 @@ if __name__ == "__main__":
         browser = playwright.chromium.launch(**options, headless=True)
         try:
             check(browser.new_page(viewport={"width": 1440, "height": 960}))
+            check_unified_inbox(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_team_switching(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_test_dispatch(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_assignees(browser.new_page(viewport={"width": 1440, "height": 960}))
