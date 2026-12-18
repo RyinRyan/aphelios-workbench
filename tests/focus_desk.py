@@ -146,11 +146,15 @@ def check(page):
     expect(dialog.get_by_text("接收测试平台回执")).to_have_count(0)
     page.keyboard.press("Escape")
 
-    # 开发团队仍保留任务流转、前置事项与成员筛选。
+    # 开发团队按「设计、开发、测试」大类分组，保留任务流转、前置事项与成员筛选。
     page.locator(".teamSwitch").get_by_text("开发团队", exact=True).click()
     expect(main.locator(".routeTools .workTabs span")).to_have_text(["52", "3", "22", "9", "18", "20", "72"])
-    expect(main.locator(".flowMap")).to_have_count(0)
-    expect(main.locator(".routeSection").first.locator(".routeRow")).to_have_count(5)
+    expect(main.locator(".flowMap, .routePreview")).to_have_count(0)
+    expect(main.locator(".routeHeading b")).to_have_text(["设计", "开发", "测试"])
+    main.locator(".routeTools .catFilterBar button").filter(has_text="开发").click()
+    expect(main.locator(".routeHeading b")).to_have_text(["开发"])
+    main.locator(".routeTools .catFilterBar button").filter(has_text="全部大类").click()
+    expect(main.locator(".routeHeading b")).to_have_text(["设计", "开发", "测试"])
     expect(main.locator(".teamProgress .routeLink")).to_have_count(6)
     total = main.locator(".prerequisites h3 span")
     expect(total).to_have_text("10")
@@ -189,8 +193,9 @@ def check(page):
 
     navigate("个人待办")
     expect(page.get_by_label("选择版本")).to_have_count(0)
-    current = main.locator(".personalRow").filter(has_text="复核基础模式用例")
-    panel = main.locator(".taskSteps:visible").first
+    expect(main.locator(".taskSteps")).to_have_count(0)
+    expect(main.locator(".catFilterBar button")).to_have_text([re.compile("^全部大类"), re.compile("^设计"), re.compile("^开发"), re.compile("^测试")])
+    current = main.locator(".todoCard").filter(has_text="复核基础模式用例")
     expect(main.locator(".workRail")).to_have_count(0)
     expect(page.locator("#side .navCount")).to_have_text("14")
     expect(main.locator(".workTabs button span")).to_have_text(["14", "0", "9", "4", "3", "6", "22"])
@@ -200,7 +205,11 @@ def check(page):
     expect(main.locator('[data-cat="test"] .itemStatus')).to_have_text(["待审核"] * 7 + ["正在进行"] * 3)
     expect(current.locator("progress")).to_have_attribute("value", "6")
     expect(current.locator("progress")).to_have_attribute("max", "17")
-    expect(panel.locator(".wfCaption span")).to_have_text(["阴若岩", "基础模式", "Orbit NetManager V100R025C00"])
+    for width, height in ((1440, 960), (1280, 720)):
+        page.set_viewport_size({"width": width, "height": height})
+        xs = main.locator(".personalRow progress").evaluate_all("els => els.map(el => { const r = el.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.width)]; })")
+        assert len(xs) == 14 and len(set(map(tuple, xs))) == 1, (width, xs)
+    page.set_viewport_size({"width": 1440, "height": 960})
     group = main.locator(".blockTitle").filter(has_text="测试")
     expect(group).to_have_attribute("aria-expanded", "true")
     group.click()
@@ -220,7 +229,11 @@ def check(page):
         assert page.evaluate("""() => ![...document.querySelectorAll('#side, #main, #main *')].some(el =>
             (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY)) ||
             (el.scrollWidth > el.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(el).overflowX)))"""), width
-    expect(current).to_have_attribute("aria-expanded", "true")
+    page.set_viewport_size({"width": 1440, "height": 960})
+    current.locator(".personalRow").click()
+    panel = dialog.locator(".taskSteps")
+    expect(dialog).to_be_visible()
+    expect(panel.locator(".wfCaption span")).to_have_text(["阴若岩", "基础模式", "Orbit NetManager V100R025C00"])
     expect(panel.locator('[aria-current="step"]')).to_contain_text("失败归因")
     expect(panel.locator(".wfPoint")).to_have_count(6)
     card = page.locator("#vsWorkflowCard")
@@ -237,11 +250,10 @@ def check(page):
     expect(card).to_contain_text("等待 复核基础模式用例")
     page.keyboard.press("Escape")
     expect(card).to_be_hidden()
+    expect(dialog).to_be_visible()
     expect(panel.locator(".wfControls")).to_be_visible()
+    page.keyboard.press("Escape")
     expect(dialog).to_be_hidden()
-    current.click()
-    expect(current).to_have_attribute("aria-expanded", "false")
-    current.click()
     expect(main.locator('[onclick*="openTeam"], [onclick*="jumpWork"], [onclick*="locate("]')).to_have_count(0)
     navigate("团队空间")
     page.locator(".teamSwitch").get_by_text("开发团队", exact=True).click()
@@ -307,8 +319,9 @@ def check(page):
     role.select_option("9")
     expect(main.locator(".personalRow").filter(has_text="登记问题单")).to_have_count(1)
     main.locator(".workTabs button").filter(has_text="正在进行").click()
-    expect(panel.locator(".wfMetrics")).to_contain_text("55/100")
-    panel.get_by_text("质量追踪", exact=True).click()
+    main.locator(".personalRow").first.click()
+    expect(dialog.locator(".wfMetrics")).to_contain_text("55/100")
+    dialog.get_by_text("质量追踪", exact=True).click()
     check_workspace_copy(page)
     dialog.get_by_text("查看作业", exact=True).click()
     expect(dialog).to_contain_text("AS-27006")
@@ -387,29 +400,32 @@ def check_unified_inbox(page):
     check_groups()
     assert page.evaluate('devMode() && sourceOwner("VS-DEV-002", 8) === 9')
     dev = main.locator('[data-task="VS-DEV-005"]')
-    dev.locator(".personalRow").click()
-    expect(dev.locator(".wfPoint")).to_have_count(5)
-    dev.get_by_text("进入调测环境", exact=True).click()
     dialog = page.locator("#modal")
+    dev.locator(".personalRow").click()
+    expect(dialog.locator(".wfPoint")).to_have_count(5)
+    dialog.get_by_text("进入调测环境", exact=True).click()
     dialog.locator("#debugLab").select_option("Docker")
     for label in ("预约环境", "部署本地包", "执行调测用例"):
         dialog.get_by_role("button", name=label, exact=True).click()
     page.reload()
     dev.locator(".personalRow").click()
-    dev.get_by_text("进入调测环境", exact=True).click()
+    dialog.get_by_text("进入调测环境", exact=True).click()
     expect(dialog).to_contain_text("第 1 轮 · 15/15 通过")
     dialog.get_by_role("button", name="确认报告并提交 MR").click()
-    expect(dev.locator("[aria-current=step] strong")).to_have_text("入库审核")
+    page.keyboard.press("Escape")
+    dev.locator(".personalRow").click()
+    expect(dialog.locator("[aria-current=step] strong")).to_have_text("入库审核")
+    page.keyboard.press("Escape")
     main.locator(".catFilterBar button").filter(has_text="设计").click()
     expect(main.locator(".workTabs button span")).to_have_text(["3", "1", "1", "1"])
     design = main.locator('[data-task="VS-DES-004"]')
-    if design.locator(".personalRow").get_attribute("aria-expanded") == "false":
-        design.locator(".personalRow").click()
-    design.get_by_text("启动分析", exact=True).click()
-    expect(design.get_by_role("checkbox")).to_have_count(11)
-    design.get_by_text("全选", exact=True).click()
-    design.get_by_text("执行设计", exact=True).click()
-    expect(design.locator(".itemStatus")).to_have_text("分析中")
+    design.locator(".personalRow").click()
+    dialog.get_by_text("启动分析", exact=True).click()
+    expect(dialog.get_by_role("checkbox")).to_have_count(11)
+    dialog.get_by_text("全选", exact=True).click()
+    dialog.get_by_text("执行设计", exact=True).click()
+    expect(dialog.locator(".itemStatus")).to_have_text("分析中")
+    page.keyboard.press("Escape")
     role.select_option("8")
     page.locator("#side button").filter(has_text="个人待办").first.click()
     check_groups()
@@ -459,12 +475,16 @@ def check_team_switching(page):
     expect(team.locator("option")).to_have_text(["开发团队", "测试团队", "设计团队"])
     expect(page.locator(".teamSwitch button")).to_have_text(["开发团队", "测试团队", "设计团队"])
     switch("开发团队")
-    expect(main.locator(".routeHeading b").first).to_have_text("开发")
+    expect(main.locator(".routeHeading b")).to_have_text(["设计", "开发", "测试"])
     main.get_by_text("需求交付", exact=True).click()
-    expect(main.locator(".deliveryIR").first).to_be_visible()
+    expect(main.locator(".deliveryIRCard").first).to_be_visible()
+    expect(main.locator(".deliveryMore")).to_have_count(0)
+    main.locator(".deliveryFurRow").first.click()
+    expect(dialog.locator(".deliveryStory")).to_have_count(2)
+    page.keyboard.press("Escape")
     switch("设计团队")
     expect(main.locator(".routeRow")).to_have_count(5)
-    expect(main.locator(".gantt, .deliveryIR, .arMatrix")).to_have_count(0)
+    expect(main.locator(".gantt, .deliveryIRCard, .deliveryFurRow, .arMatrix")).to_have_count(0)
     expect(main.locator('[data-task="VS-DES-002"]')).to_be_visible()
     main.locator('[data-task="VS-DES-002"] .routeSelect').click()
     expect(dialog.locator(".mapNode")).to_have_count(11)
@@ -674,14 +694,14 @@ def check_assignees(page):
         expect(page.locator(f'[data-task="{key}"]')).to_have_count(0)
     role.select_option("9")
     for key, count in (("VS-DES-002", 11), ("VS-DEV-002", 5), ("cause", 6)):
-        row = page.locator(f'[data-task="{key}"]')
-        expect(row.locator(".wfPoint")).to_have_count(count)
-        if row.locator(".personalRow").get_attribute("aria-expanded") == "false":
-            row.locator(".personalRow").click()
-        for node in row.locator(".wfPoint").all():
+        row = page.locator(f'#main [data-task="{key}"]')
+        row.locator(".personalRow").click()
+        expect(dialog.locator(".wfPoint")).to_have_count(count)
+        for node in dialog.locator(".wfPoint").all():
             node.hover()
             expect(page.locator("#vsWorkflowCard .flowTimeline li").first).to_be_visible()
             check_workspace_copy(page)
+        page.keyboard.press("Escape")
     assert not errors, errors
 
 
@@ -784,8 +804,8 @@ def check_continuity(page):
     expect(prompt).to_have_value("\n历史对话的草稿")
 
     navigate("个人待办")
-    steps = page.locator(".taskSteps:visible").first
-    steps.get_by_text("作业详情", exact=True).click()
+    page.locator(".personalRow").filter(has_text="复核基础模式用例").click()
+    modal.locator(".taskSteps").get_by_text("作业详情", exact=True).click()
     modal.get_by_text("交接记录", exact=True).click()
     modal.locator("#handover").fill(draft)
     modal.locator("button").filter(has_text="执行首轮").first.click()
@@ -843,26 +863,28 @@ def check_development(page):
     role.select_option("2")
     row = main.locator('[data-task="W-107"]')
     expect(row.locator(".itemTitle")).to_have_text("IR20250103000103 采集进程启动和停止耗时")
-    expect(row.locator(".wfCaption span").first).to_have_text("陆嘉言")
     expect(page.locator("#head")).not_to_contain_text("新建跟进")
     check_workspace_copy(page)
     labels = ["实现设计", "编码与DT", "门禁检查与代码检视", "本地构建调测", "入库审核"]
-    expect(row.locator(".wfPoint strong")).to_have_text(labels)
-    ids = row.locator(".wfPoint").evaluate_all("els=>els.map(x=>x.dataset.workflow)")
-    assert ids == ["wf-dev-implementation-design","wf-dev-coding-dt","wf-dev-gate-review",None,"wf-dev-merge-review"]
-    if row.locator(".personalRow").get_attribute("aria-expanded") == "false":
-        row.locator(".personalRow").click()
-    row.locator('[data-platform="xingyun"]').click()
+    ids = ["wf-dev-implementation-design","wf-dev-coding-dt","wf-dev-gate-review",None,"wf-dev-merge-review"]
+    row.locator(".personalRow").click()
+    dialog = page.locator("#modal")
+    expect(dialog.locator(".wfCaption span").first).to_have_text("陆嘉言")
+    expect(dialog.locator(".wfPoint strong")).to_have_text(labels)
+    assert dialog.locator(".wfPoint").evaluate_all("els=>els.map(x=>x.dataset.workflow)") == ids
+    dialog.locator('[data-platform="xingyun"]').click()
     expect(page.locator("#debugDesk")).to_contain_text("采集进程启动和停止耗时")
     expect(page.locator("#debugDesk")).not_to_contain_text("AgentSpace")
     page.locator("#debugDesk").get_by_text("预约环境", exact=True).click()
     page.keyboard.press("Escape")
     page.goto(url + "#/development")
-    ar = main.locator('[data-task="dev4"]')
-    expect(ar.locator(".arPoint span")).to_have_text(labels)
-    ref = ar.locator(".objectCode").inner_text()
+    ar_row = main.locator('[data-task="dev4"]')
+    ref = ar_row.locator(".objectCode").inner_text()
     assert ref.startswith("US")
     card = page.locator("#vsWorkflowCard")
+    ar_row.locator(".personalRow").click()
+    ar = dialog.locator(".inboxDialog")
+    expect(ar.locator(".arPoint span")).to_have_text(labels)
     for index, count in enumerate([4, 1, 2, 4, 3]):
         point = ar.locator(".arPoint").nth(index)
         if index == 3:
@@ -876,6 +898,7 @@ def check_development(page):
             expect(page.locator("#debugLab")).to_contain_text("W-107 占用")
             expect(ar.locator(".agentLink")).to_have_count(0)
             page.keyboard.press("Escape")
+            ar_row.locator(".personalRow").click()
             continue
         expect(point).to_have_attribute("data-workflow", ids[index])
         point.click()
@@ -884,30 +907,22 @@ def check_development(page):
         expect(ar.locator(".arFiles > div")).to_have_count(count)
         expect(ar.locator("a.agentLink")).to_have_attribute("href", re.compile("/"+ids[index]+"/runs/.+ref="+ref))
         page.keyboard.press("Escape")
+    page.keyboard.press("Escape")
     page.locator("#side button").filter(has_text="团队空间").first.click()
     main.get_by_text("需求交付", exact=True).click()
-    root = main.locator(".deliveryIR").first
-    expect(root.locator(":scope > summary")).to_contain_text("FUR 已交付 0/3")
-    features = root.locator(".deliveryFUR")
+    expect(main.locator(".deliveryMore, .deliveryStory")).to_have_count(0)
+    root = main.locator(".deliveryIRCard").first
+    expect(root.locator(".deliveryIRHead")).to_contain_text("FUR 已交付 0/3")
+    features = root.locator(".deliveryFurRow")
     expect(features).to_have_count(3)
-    expect(root.locator(".deliveryStory")).to_have_count(6)
     for feature in features.all():
-        expect(feature.locator(".deliveryStory")).to_have_count(2)
         expect(feature.locator(".phaseCount span")).to_have_text(labels)
-        counts = [int(x) for x in feature.locator(".phaseCount b").all_text_contents()]
-        for i, count in enumerate(counts):
-            expect(feature.locator(f'.arPoint:nth-child({i+1})[aria-current]:not([data-ws="done"]):not([data-ws="waiting"])')).to_have_count(count)
-        assert sum(counts) + feature.locator('.deliveryStory:is([data-state="done"],[data-state="waiting"])').count() == 2
-    f = features.nth(1)
-    expect(f.locator(".phaseCount b")).to_have_text(["0","0","0","1","0"])
-    f.locator("summary").click()
-    expect(f.locator(".deliveryStory:visible")).to_have_count(0)
-    expect(features.first.locator(".deliveryStory:visible")).to_have_count(2)
-    root.locator(":scope > summary").click()
-    expect(main.locator(".deliveryFUR:visible")).to_have_count(0)
-    main.get_by_text("全部展开", exact=True).click()
-    expect(main.locator(".deliveryStory:visible")).to_have_count(6)
-    story = root.locator(f'[data-id="{ref}"]')
+    expect(features.nth(1).locator(".phaseCount b")).to_have_text(["0","0","0","1","0"])
+    features.first.click()
+    expect(dialog.locator(".deliveryStory")).to_have_count(2)
+    page.keyboard.press("Escape")
+    features.nth(1).click()
+    story = dialog.locator(f'[data-id="{ref}"]')
     expect(story.locator(".storyPerson b")).to_have_text("林溪")
     story.locator(".arPoint").nth(3).click()
     expect(page.locator("#debugDesk")).to_contain_text("AR-004")
@@ -915,8 +930,8 @@ def check_development(page):
     expect(page.locator("#modal .agentLink")).to_have_count(0)
     page.keyboard.press("Escape")
     # A rejected review reopens coding, while the other US remains in design.
-    features.first.locator(".storyState").nth(1).click()
-    dialog = page.locator("#modal")
+    features.first.click()
+    dialog.locator(".storyState").nth(1).click()
     dialog.get_by_role("button", name="切换为 开发工程师 处理").click()
     dialog.locator("#arReason").fill("补充兼容用例")
     dialog.get_by_text("退回修改", exact=True).click()
@@ -924,7 +939,7 @@ def check_development(page):
     page.locator("#side button").filter(has_text="团队空间").first.click()
     main.get_by_text("需求交付", exact=True).click()
     expect(features.first.locator(".phaseCount b")).to_have_text(["1","1","0","0","0"])
-    expect(root.locator(":scope > summary")).to_contain_text("阻塞 2")
+    expect(root.locator(".deliveryIRHead")).to_contain_text("阻塞 2")
     for width in (2040,1440,1360,1280,1024,820,390,320):
         page.set_viewport_size({"width":width,"height":900})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && surface.scrollWidth<=surface.clientWidth"), width
@@ -940,7 +955,10 @@ def check_debug(page):
     dialog = page.locator("#modal")
     desk = page.locator("#debugDesk")
     item = page.locator('#main [data-task="dev4"]')
-    point = item.locator('[data-platform="xingyun"]')
+
+    def open_dev_debug():
+        item.locator(".personalRow").click()
+        dialog.locator('[data-platform="xingyun"]').click()
 
     def click(label):
         dialog.get_by_role("button", name=label, exact=True).click()
@@ -956,7 +974,7 @@ def check_debug(page):
             assert dialog.evaluate("el=>el.scrollWidth<=el.clientWidth"), width
 
     page.goto(url+"#/development")
-    point.click()
+    open_dev_debug()
     expect(desk).not_to_contain_text("AgentSpace")
     click("执行历史 4")
     expect(desk).to_contain_text("B120 → B121")
@@ -978,7 +996,7 @@ def check_debug(page):
     expect(desk).to_contain_text("调测 4 轮")
     run()
     page.reload()
-    point.click()
+    open_dev_debug()
     expect(desk).to_contain_text("第 5 轮 · 13/15 通过")
     expect(desk).not_to_contain_text("提交 MR")
     click("用例明细")
@@ -995,7 +1013,6 @@ def check_debug(page):
     expect(desk.locator("#debugWarning")).to_contain_text("请填写回退原因")
     desk.locator("#debugReason").fill("修复设备应答超时")
     click("确认回退")
-    expect(item.locator("[aria-current=step] span")).to_have_text("编码与DT")
     expect(dialog).to_contain_text("修复设备应答超时")
     click("提交修订并重跑")
     click("切换为 开发工程师 处理")
@@ -1016,26 +1033,32 @@ def check_debug(page):
     expect(desk).to_contain_text("修复设备应答超时")
     click("调测现场")
     click("确认报告并提交 MR")
-    expect(item.locator("[aria-current=step] span")).to_have_text("入库审核")
     expect(dialog).to_contain_text("MR 入库审核")
+    page.keyboard.press("Escape")
+    page.locator("#main .workTabs button").filter(has_text="等待协作").click()
+    item.locator(".personalRow").click()
+    expect(dialog.locator("[aria-current=step] span")).to_have_text("入库审核")
 
     # Independently verify the design branch and propagation to the FUR.
     page.evaluate("localStorage.clear()")
     page.reload()
     page.goto(url+"#/development")
-    point.click()
+    open_dev_debug()
     run()
     desk.locator("#debugTarget").select_option("design")
     desk.locator("#debugReason").fill("重新定义设备超时上限")
     click("确认回退")
-    expect(item.locator("[aria-current=step] span")).to_have_text("实现设计")
     expect(dialog).to_contain_text("重新定义设备超时上限")
+    page.keyboard.press("Escape")
+    item.locator(".personalRow").click()
+    expect(dialog.locator("[aria-current=step] span")).to_have_text("实现设计")
     page.keyboard.press("Escape")
     page.locator("#side button").filter(has_text="团队空间").first.click()
     page.locator("#main").get_by_text("需求交付", exact=True).click()
-    feature = page.locator(".deliveryIR").first.locator(".deliveryFUR").nth(1)
+    feature = page.locator(".deliveryIRCard").first.locator(".deliveryFurRow").nth(1)
     expect(feature.locator(".phaseCount b")).to_have_text(["1","0","0","0","0"])
-    feature.locator(".deliveryStory").nth(1).locator("[data-platform]").click()
+    feature.click()
+    dialog.locator(".deliveryStory").nth(1).locator("[data-platform]").click()
     click("执行历史 5")
     expect(desk).to_contain_text("林溪 退回实现设计")
     expect(desk).to_contain_text("重新定义设备超时上限")
@@ -1050,15 +1073,13 @@ def check_design(page):
     url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
     page.goto(url + "#/inbox")
     main = page.locator("#main")
+    dialog = page.locator("#modal")
     role = page.get_by_label("岗位视角", exact=True)
     role.select_option("1")
 
     def open_row(key):
-        row = main.locator(f'[data-task="{key}"]')
-        toggle = row.locator(".personalRow")
-        if toggle.get_attribute("aria-expanded") == "false":
-            toggle.click()
-        return row
+        main.locator(f'[data-task="{key}"] .personalRow').click()
+        return dialog
 
     def click(parent, name):
         parent.get_by_role("button", name=name, exact=True).click()
@@ -1093,9 +1114,11 @@ def check_design(page):
     for width in (320,390,820,1024,1280,1360,1440,2040):
         page.set_viewport_size({"width":width, "height":900})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && surface.scrollWidth<=surface.clientWidth"), width
+        assert dialog.evaluate("el=>el.scrollWidth<=el.clientWidth"), width
     page.set_viewport_size({"width":1440, "height":960})
     row.get_by_label("选择评审人").select_option("2")
     click(row,"添加并发送")
+    page.keyboard.press("Escape")
     role.select_option("2")
     invitation = open_row("review-W-102")
     click(invitation,"查看结果")
@@ -1103,6 +1126,7 @@ def check_design(page):
     invitation.get_by_label("评审意见").fill("补充异常路径 <链路中断>")
     click(invitation,"发送")
     expect(invitation.locator(".designComment")).to_contain_text("<链路中断>")
+    page.keyboard.press("Escape")
     role.select_option("1")
     row = open_row("W-102")
     click(row,"查看结果")
@@ -1122,11 +1146,13 @@ def check_design(page):
     click(row,"确认无误，完成分析")
     expect(row.locator(".itemStatus")).to_have_text("已分析")
     expect(row.locator(".itemCount")).to_have_text("3/3 已确认")
+    page.keyboard.press("Escape")
     page.reload()
     row = open_row("W-102")
     click(row,"查看结果")
     expect(row.locator(".designReport")).to_contain_text("需求分析说明书")
     expect(row.locator(".designBody input")).to_have_count(0)
+    page.keyboard.press("Escape")
     design_filter()
     failed = open_row("VS-DES-002")
     click(failed,"查看原因")
@@ -1143,18 +1169,18 @@ def check_progress_links(page):
     inbox_url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()+"#/inbox"
     page.goto(inbox_url)
     page.get_by_label("岗位视角", exact=True).select_option("8")
-    row = page.locator('#main [data-task="VS-DEV-002"]')
-    toggle = row.locator(".personalRow")
-    if toggle.get_attribute("aria-expanded") == "false":
-        toggle.click()
+    dialog = page.locator("#modal")
+    page.locator('#main [data-task="VS-DEV-002"] .personalRow').click()
     progress = "在 AgentSpace 中查看进度"
-    row.get_by_role("button",name=progress).click()
+    dialog.get_by_role("button",name=progress).click()
     expect(page.locator("#toast")).to_contain_text("执行中")
-    expect(page.locator("#modal")).to_be_hidden()
-    row.locator('[aria-current="step"]').click()
+    expect(dialog).to_be_visible()
+    dialog.locator('[aria-current="step"]').click()
     page.locator("#vsWorkflowCard").get_by_role("button",name=progress).click()
     expect(page.locator("#vsWorkflowCard")).to_be_hidden()
-    expect(page.locator("#modal")).to_be_hidden()
+    expect(dialog).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(dialog).to_be_hidden()
     expect(page).to_have_url(inbox_url)
     assert len(page.context.pages)==1
     page.context.route("https://progress.example.test/**", lambda route: route.fulfill(body="progress"))
@@ -1164,28 +1190,26 @@ def check_progress_links(page):
     role = page.get_by_label("岗位视角", exact=True)
     for person, key in [("1","VS-DES-003"),("8","VS-DEV-002"),("9","IR20250105000105")]:
         role.select_option(person)
-        row = page.locator(f'#main [data-task="{key}"]')
-        toggle = row.locator(".personalRow")
-        if toggle.get_attribute("aria-expanded") == "false":
-            toggle.click()
-        link = row.get_by_role("link", name="在 AgentSpace 中查看进度")
+        page.locator(f'#main [data-task="{key}"] .personalRow').click()
+        link = dialog.get_by_role("link", name="在 AgentSpace 中查看进度")
         expect(link).to_have_attribute("href", re.compile(r"^https://progress.example.test/wf-.+/runs/.+action=observe&runtime=.+&ref=.+"))
         expected = link.get_attribute("href")
         with page.expect_popup() as opened:
             link.click()
         expect(opened.value).to_have_url(expected)
         opened.value.close()
-        expect(page.locator("#modal")).to_be_hidden()
+        expect(dialog).to_be_visible()
         if person=="8":
-            row.locator('[aria-current="step"]').click()
+            dialog.locator('[aria-current="step"]').click()
             card = page.locator("#vsWorkflowCard")
             expect(card.get_by_role("link")).to_have_attribute("href", expected)
             with page.expect_popup() as opened:
                 card.get_by_role("link").click()
             expect(opened.value).to_have_url(expected)
             opened.value.close()
-            expect(page.locator("#modal")).to_be_hidden()
+            expect(dialog).to_be_visible()
             page.keyboard.press("Escape")
+        page.keyboard.press("Escape")
     assert not errors, errors
 
 
@@ -1264,7 +1288,7 @@ def check_dialogue(page):
     for title in ("光纤路由优化需求分析", "优化采集进程启停时延", "复核基础模式用例"):
         expect(last.locator(".ev").filter(has_text=title)).to_be_visible()
     last.locator(".ev").filter(has_text="优化采集进程启停时延").click()
-    expect(page.locator('[data-task="VS-DEV-005"] .taskSteps')).to_be_visible()
+    expect(page.locator('#modal .inboxDialog[data-task="VS-DEV-005"] .taskSteps')).to_be_visible()
     assert not errors, errors
 
 

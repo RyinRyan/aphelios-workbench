@@ -1171,55 +1171,44 @@
       }
       .todoCard + .todoCard { margin-top:.49em; }
       .todoCard:hover { background-color:#ffffff7a; box-shadow:0 4px 12px #364a7721; }
-      .todoCard:has([aria-expanded="true"]) {
-        border-color:#dce3f3; box-shadow:0 2px 6px #2d417d0a;
-      }
-      .todoCard:has([aria-expanded="true"])::before {
-        content:""; position:absolute; inset:-1px; border-radius:inherit; pointer-events:none;
-        border-left:.32em solid #596beb;
-      }
       .personalRow, .itemTitle, .itemProgress, .itemStatus, .itemPosition { display:flex; align-items:center; }
       .personalRow {
-        width:100%; padding:.46em 1em .46em 1.26em; min-height:2.61em; text-align:left;
-        gap:.86em; background:none; justify-content:flex-start; line-height:1.45;
-        border-radius:inherit; font-size:1em;
+        display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,.82fr) 186px 112px 18px;
+        align-items:center; width:100%; padding:11px 16px 11px 18px; min-height:46px; text-align:left;
+        gap:12px; background:none; line-height:1.45;
+        border-radius:inherit; font-size:14px;
       }
       .personalRow:hover { background:none; color:inherit; }
-      .itemTitle { min-width:0; gap:.84em; font-size:1em; font-weight:600; }
-      .itemTitle span { text-overflow:ellipsis; overflow:hidden; white-space:nowrap; }
-      .itemTitle .chevron {
-        width:.51em; height:.51em; transform:rotate(-45deg); border:solid #748093;
-        border-width:0 .105em .105em 0;
-      }
+      .itemTitle { min-width:0; gap:6px; font-size:14px; font-weight:600; }
+      .itemTitle .itemName { text-overflow:ellipsis; overflow:hidden; white-space:nowrap; min-width:0; }
       .wfCaption span {
         display:inline-block; font-size:max(12px,.76em); font-weight:400; padding:.08em .48em; line-height:1.48;
         color:#435167; background:linear-gradient(#eef2f8b8,#e6ebf3bf); border:1px solid #8190ac40; border-radius:.37em;
       }
-      .itemStep { font-size:.93em; color:#273246; }
-      .itemProgress { margin-left:auto; gap:.68em; font-size:.84em; white-space:nowrap; color:#4f5d73; flex:none; }
-      .itemCount, .itemPosition { font-variant-numeric:tabular-nums; }
-      .itemProgress progress { width:clamp(70px,7.8vw,112px); height:.5em; border:0; border-radius:1em; background:#dbe1eb; appearance:none; overflow:hidden; }
-      .itemProgress progress::-webkit-progress-bar { background:#dbe1eb; }
-      .itemProgress progress::-webkit-progress-value { background:linear-gradient(95deg,#4c73ed,#a37df5); border-radius:1em; }
-      .itemProgress progress::-moz-progress-bar { background:linear-gradient(95deg,#4c73ed,#a37df5); border-radius:1em; }
-      .itemStatus, .itemPosition {
-        gap:.38em; font-size:.83em; padding:.12em .6em; border-radius:2em; flex:none; white-space:nowrap;
+      .itemStep { font-size:13px; color:#4E5D78; width:100%; min-width:0; }
+      .itemProgress {
+        display:grid; grid-template-columns:96px minmax(0,1fr); align-items:center;
+        margin-left:0; gap:10px; width:186px; font-size:12.5px; white-space:nowrap; color:#4f5d73; flex:none;
       }
-      .itemStatus { background:#ffebc8c9; color:#8a5106; font-weight:500; }
+      .itemCount, .itemPosition { font-variant-numeric:tabular-nums; }
+      .itemCount { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .itemProgress progress { width:96px; height:7px; border:0; border-radius:99px; background:#e2e8f0; appearance:none; overflow:hidden; }
+      .itemProgress progress::-webkit-progress-bar { background:#e2e8f0; }
+      .itemProgress progress::-webkit-progress-value { background:linear-gradient(90deg,#3B82F6,#14B8A6); border-radius:99px; }
+      .itemProgress progress::-moz-progress-bar { background:linear-gradient(90deg,#3B82F6,#14B8A6); border-radius:99px; }
+      .itemStatus, .itemPosition {
+        gap:.38em; font-size:.83em; padding:.18em .6em; border-radius:2em; flex:none; white-space:nowrap;
+      }
+      .itemStatus { background:#ffebc8c9; color:#8a5106; font-weight:500; width:100%; justify-content:center; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
       .itemStatus::before { content:""; width:.46em; height:.46em; border-radius:50%; background:var(--status,#e29c29); }
       [data-state="active"] .itemStatus { --status:#4186df; color:#2b60af; background:#e2edff; }
-      [data-state="agent"] .itemStatus { --status:#8559cc; color:#6b42a2; background:#ede5ff; }
+      [data-state="agent"] .itemStatus { --status:#0D9488; color:#0F766E; background:#EDFBF8; }
       [data-state="done"] .itemStatus { --status:#35af8d; color:#16725c; background:#dff6ef; }
       [data-state="waiting"] .itemStatus { --status:#8896ae; color:#535e73; background:#e8edf4; }
       .itemPosition { display:none; padding-block:.05em; color:#4f596d; border:1px solid #8291aa55; }
-      .personalRow[aria-expanded="true"] { padding: .84em 1em 0 1.26em; min-height:0; gap:.59em; }
-      .personalRow[aria-expanded="true"] .itemTitle { font-size:1.08em; }
-      .personalRow[aria-expanded="true"] .itemTitle span { white-space:normal; overflow-wrap:anywhere; }
-      .personalRow[aria-expanded="true"] :is(.itemStep,.chevron) { display:none; }
-      .personalRow[aria-expanded="true"] .itemProgress { flex-direction:row; margin-right:.22em; }
-      .personalRow[aria-expanded="true"] progress { width:clamp(66px,6.65vw,100px); }
-      .personalRow[aria-expanded="true"] .itemPosition { display:flex; }
-      .taskSteps { padding:.46em 1em .93em 1.26em; }
+      .rowChevron { display:inline-grid; place-items:center; color:#8a99b2; font-size:16px; line-height:1; transition:transform .14s ease,color .14s ease; }
+      .todoCard:hover .rowChevron { color:#2F66F6; transform:translateX(2px); }
+      .taskSteps { padding:0; }
       .wfCaption { display:flex; align-items:center; flex-wrap:wrap; gap:.42em; }
       .wfPath {
         padding:.72em .14em .69em; margin:.85em 0; border-radius:.65em; overflow:visible;
@@ -1318,17 +1307,13 @@
         .inboxToolbar { margin-top:.8em; }
         .inbox .workTabs { width:100%; gap:.28em .05em; }
         .inbox .workTabs button { flex:auto; padding-inline:.5em; gap:.33em; min-height:2.5em; }
-        .personalRow,.personalRow[aria-expanded="true"] { flex-wrap:wrap; padding:.8em .9em; gap:.48em .62em; }
-        .personalRow[aria-expanded="true"] { padding-bottom:0; }
-        .itemTitle { flex:1 1 65%; min-width:0; }
-        .itemTitle span { white-space:normal; overflow-wrap:anywhere; }
-        .itemStatus { order:1; }
-        .itemStep { order:3; max-width:34%; font-size:.84em; }
-        .itemProgress { order:4; }
-        .itemProgress progress,.personalRow[aria-expanded="true"] progress { width:clamp(38px,12vw,66px); }
-        .personalRow[aria-expanded="true"] .itemProgress { order:3; margin-left:0; flex-direction:row; }
-        .personalRow[aria-expanded="true"] .itemPosition { order:4; margin-left:auto; }
-        .taskSteps { padding-inline:.9em; }
+        .personalRow { grid-template-columns:minmax(0,1fr) auto; gap:8px 10px; padding:11px 12px; }
+        .itemTitle { grid-column:1; grid-row:1; }
+        .itemTitle .itemName { white-space:normal; overflow-wrap:anywhere; }
+        .itemStatus { grid-column:2; grid-row:1; width:auto; }
+        .itemStep,.rowChevron { display:none; }
+        .itemProgress { grid-column:1/-1; grid-row:2; width:100%; grid-template-columns:84px minmax(0,1fr); }
+        .itemProgress progress { width:84px; }
         .wfPath { margin-block:.75em; padding-inline:.3em; }
         .jobFlow .wfBands span { font-size:.77em; }
         .jobFlow .wfPoint strong { font-size:.8em; }
@@ -1702,12 +1687,54 @@
       .workName small,.workRail small { margin-top:.32em; font-size:.87em; color:#525d72; }
       .workName small { display:block; }
       .routeProgress { border-left:var(--line-soft); padding-left:1.57em; font-size:.88em; }
-      .routeProgress div { display:flex; align-items:center; color:#535f72; gap:.65em; margin-top:.3em; }
-      .routeProgress progress { flex:1; min-width:0; max-width:14em; height:.48em; border:0; appearance:none; background:#d9e0ee; border-radius:1em; overflow:hidden; }
+      .routeHeading[data-cat] { gap:10px; }
+      .routeHeading[data-cat] .catIcon {
+        display:inline-grid; place-items:center; width:26px; height:26px; border-radius:8px; flex:none;
+        background:#fff; border:1px solid #e2e8f0;
+      }
+      .routeHeading[data-cat="design"] { background:linear-gradient(90deg,#F0F9FF 0%,#F8FCFF 100%); color:#0369A1; }
+      .routeHeading[data-cat="dev"] { background:linear-gradient(90deg,#EEF4FF 0%,#F7FAFF 100%); color:#1D4ED8; }
+      .routeHeading[data-cat="test"] { background:linear-gradient(90deg,#EDFBF8 0%,#F6FEFC 100%); color:#0F766E; }
+      .routeHeading .catSummary { margin-left:auto; display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; }
+      .routeHeading .catPill { padding:2px 9px; border-radius:99px; font-size:11.5px; font-weight:600; white-space:nowrap; }
+      .routeHeading .catPill.failed { background:#FEE2E2; color:#B91C1C; border:1px solid #FECACA; }
+      .routeHeading .catPill.review { background:#FEF9C3; color:#854D0E; border:1px solid #FDE047; }
+      .routeHeading .catPill.running { background:#FFFBEB; color:#B45309; border:1px solid #FDE68A; }
+      .routeHeading .catCount {
+        font-size:12px; font-weight:650; padding:1px 9px; border-radius:99px;
+        background:rgba(255,255,255,0.88); color:inherit; white-space:nowrap; flex:none;
+      }
+      .routeProgress div { display:grid; grid-template-columns:minmax(72px,110px) auto; align-items:center; color:#535f72; gap:.65em; margin-top:.3em; font-variant-numeric:tabular-nums; }
+      .routeProgress progress { width:100%; min-width:0; max-width:none; height:.48em; border:0; appearance:none; background:#d9e0ee; border-radius:1em; overflow:hidden; }
+      .deliveryIRCard {
+        margin-top:12px; border:1px solid #dbe6f7; border-radius:14px; background:#fff; overflow:hidden;
+      }
+      .deliveryIRHead {
+        display:flex; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 16px;
+        background:#eef5ff; color:#224b94; border-bottom:1px solid #dbe9ff; font-size:13px;
+      }
+      .deliveryFurList { display:grid; }
+      .deliveryFurRow {
+        display:grid; grid-template-columns:minmax(180px,1.25fr) minmax(0,5fr) 92px 84px;
+        align-items:center; gap:12px; width:100%; padding:14px 16px; text-align:left;
+        background:#fff; border-radius:0; border-top:1px solid #edf1f6; min-width:0;
+      }
+      .deliveryFurRow:first-child { border-top:0; }
+      .deliveryFurRow:hover { background:#f7faff; color:inherit; }
+      .deliveryFurRow .featureState { grid-column:auto; justify-self:end; }
+      .deliveryFurAction { font-size:12.5px; color:#2F66F6; font-weight:550; justify-self:end; white-space:nowrap; }
+      @media(max-width:1050px){
+        .deliveryFurRow { grid-template-columns:1fr auto auto; }
+        .deliveryFurRow .phaseCounts { grid-row:2; grid-column:1/-1; }
+      }
+      @media(max-width:600px){
+        .deliveryFurRow { padding:12px 10px; gap:8px; }
+        .deliveryFurRow .featureName { padding-left:0; }
+      }
       .routeProgress progress::-webkit-progress-bar { background:#d9e0ee; }
       .routeProgress progress::-webkit-progress-value { border-radius:1em; background:var(--meter,var(--accent)); }
       .routeProgress progress::-moz-progress-bar { background:var(--meter,var(--accent)); border-radius:1em; }
-      .routeRow[data-state="agent"] { --meter:linear-gradient(105deg,#5567ed,#b475ef); }
+      .routeRow[data-state="agent"] { --meter:#0D9488; }
       .taskBadge {
         justify-self:end; font-size:.84em; padding:.28em .68em; display:inline-flex; gap:.4em; align-items:center;
         color:#845411; background:#ffedc6; border-radius:1.8em; line-height:1.45; white-space:nowrap;
@@ -2543,13 +2570,6 @@
         border-color: #D2E0F7;
         box-shadow: 0 6px 20px rgba(24, 34, 52, 0.06);
       }
-      .todoCard:has([aria-expanded="true"]) {
-        background: #FFFFFF;
-        border: 1.5px solid #C5DAFF;
-        box-shadow: 0 8px 26px rgba(47, 102, 246, 0.08);
-      }
-      .todoCard:has([aria-expanded="true"])::before { border-left-color: #2F66F6; }
-      .personalRow[aria-expanded="true"] .itemProgress { flex-direction: row; }
       .itemProgress progress::-webkit-progress-value { background: linear-gradient(90deg, #3B82F6, #14B8A6); }
       .itemProgress progress::-moz-progress-bar { background: linear-gradient(90deg, #3B82F6, #14B8A6); }
       .taskSteps { animation: v2FadeUp 0.2s ease; }
@@ -3056,16 +3076,29 @@
       .taskGroup[data-cat] .blockTitle .catSummary { margin-left:auto; }
       .routeRow > .tiny { min-width:3.5em; }
       .routeList,.workRail { grid-template-columns:minmax(0,1fr); }
-      #modal:has(.taskDialog),#modal:has(.ownerForm),#modal:has(.dispatchScope) {
+      #modal:has(.taskDialog),#modal:has(.inboxDialog),#modal:has(.deliveryDialog),#modal:has(.ownerForm),#modal:has(.dispatchScope) {
         width:min(540px,calc(100vw - 28px)); height:fit-content; max-height:calc(100dvh - 32px);
         border:1px solid #eaeef5; border-radius:18px; margin:auto;
         animation:v2FadeUp .18s ease-out; overscroll-behavior:contain;
       }
       #modal:has(.taskDialog) { width:min(1220px,calc(100vw - 48px)); }
-      #modal:has(.taskDialog) .head { gap:12px; padding:15px 22px; }
-      #modal:has(.taskDialog) #caption { overflow-wrap:anywhere; font-size:17px; }
-      #modal:has(.taskDialog) .head button { flex:none; }
+      #modal:has(.inboxDialog),#modal:has(.deliveryDialog) { width:min(1060px,calc(100vw - 40px)); max-height:calc(100dvh - 36px); }
+      #modal:has(.taskDialog) .head,#modal:has(.inboxDialog) .head,#modal:has(.deliveryDialog) .head { gap:12px; padding:15px 22px; }
+      #modal:has(.taskDialog) #caption,#modal:has(.inboxDialog) #caption,#modal:has(.deliveryDialog) #caption { overflow-wrap:anywhere; font-size:17px; }
+      #modal:has(.taskDialog) .head button,#modal:has(.inboxDialog) .head button,#modal:has(.deliveryDialog) .head button { flex:none; }
       #modal:has(.taskDialog) #detail { padding:0 22px 22px; }
+      #modal:has(.inboxDialog) #detail,#modal:has(.deliveryDialog) #detail { padding:14px 22px 22px; }
+      .inboxModalMeta { display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px; padding:0 0 14px; margin-bottom:14px; border-bottom:1px solid #eaeef5; }
+      .inboxModalMeta .itemProgress { margin-left:0; width:auto; display:inline-flex; align-items:center; gap:8px; }
+      .inboxModalMeta .itemStatus { width:auto; }
+      .inboxModalMeta .itemPosition { display:inline-flex; }
+      .inboxDialog .taskSteps { padding:0; }
+      .inboxDialog .arPath { margin-top:4px; }
+      .deliveryDialog .deliveryModalHead { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 16px; padding:12px 16px; background:#f8fafd; border:1px solid #e6edf6; border-radius:12px; margin-bottom:12px; }
+      .deliveryDialog .phaseCounts { flex:1 1 380px; }
+      .deliveryDialog .storyList { border:1px solid #e6edf6; border-radius:12px; overflow:hidden; background:#fff; }
+      .deliveryDialog .storyList .deliveryStory:first-child { border-top:0; }
+      .deliveryDialog .deliveryModalFoot { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:12px; font-size:13px; color:#526783; }
       .taskMeta { margin:14px 0; gap:8px; font-size:13px; color:#526581; }
       .taskMeta b { color:#182234; }
       .taskDialog .flowMap { padding:0; margin:0; min-width:0; border:1px solid #e6edf6; border-radius:12px; overflow:hidden; }
@@ -3090,9 +3123,11 @@
         #modal:has(.taskDialog) #workflowTip.pinned { top:auto !important; bottom:12px; translate:none; max-height:58dvh; }
       }
       @media(max-width:680px) {
-        #modal:has(.taskDialog) { width:calc(100vw - 16px); }
-        #modal:has(.taskDialog) .head { padding:12px; }
+        #modal:has(.taskDialog),#modal:has(.inboxDialog),#modal:has(.deliveryDialog) { width:calc(100vw - 16px); }
+        #modal:has(.taskDialog) .head,#modal:has(.inboxDialog) .head,#modal:has(.deliveryDialog) .head { padding:12px; }
         #modal:has(.taskDialog) #detail { padding:0 10px 12px; }
+        #modal:has(.inboxDialog) #detail,#modal:has(.deliveryDialog) #detail { padding:10px 12px 14px; }
+        .deliveryDialog .deliveryModalHead { padding:10px; }
         .taskDialog .mapTitle { padding:8px; gap:6px; }
         .taskDialog .mapLegend { gap:8px; }
         .taskDialog .flowMap .handoff { padding:12px; gap:24px; }
@@ -3260,9 +3295,7 @@
       @media(max-width:420px){.arBanner .arMetrics button{font-size:12px;padding:0}.arGridRow{padding:12px 0}}
 
       /* Requirement breakdown */
-      .objectCode,.arTop .objectCode{font:550 12px/1.6 ui-monospace,Consolas,monospace;color:#2959ab;margin-right:5px;white-space:nowrap}
-      .itemTitle span{white-space:normal;overflow-wrap:anywhere}
-      .personalRow .itemStep{max-width:22%;min-width:0}
+      .objectCode,.arTop .objectCode{font:550 12px/1.6 ui-monospace,Consolas,monospace;color:#2959ab;margin-right:4px;white-space:nowrap}
       .personalRow .itemStatus{flex:none}
       .asWorkflowId{overflow-wrap:anywhere;display:block;margin:4px 0}
       .flowTimeline .stageOpen{justify-content:flex-start;background:transparent;padding:2px;text-align:left;color:#215bc9;font-size:inherit}
@@ -3333,7 +3366,10 @@
         .deliveryFUR{margin-left:17px}
         .deliveryStory{padding-left:14px}
         .irCompletion{margin:0}
-        .personalRow .itemStep{display:none}
+      }
+      @media(min-width:651px) and (max-width:1050px){
+        .personalRow { grid-template-columns:minmax(0,1fr) 186px 112px 18px; }
+        .personalRow .itemStep { display:none; }
       }
       @media(max-width:600px){
         .deliveryTree{padding:10px 8px}
@@ -3352,7 +3388,6 @@
         .irName,.storyPerson b,.storyTitle b{font-size:12px}
         .phaseCounts{gap:0}
         .arCard .arFoot{flex-wrap:wrap}
-        .personalRow .itemTitle{flex-basis:100%}
       }
 
       #modal:has(#debugDesk){width:min(788px,calc(100vw - 24px));height:fit-content;max-height:91dvh;margin:auto;border-radius:16px;animation:v2FadeUp .18s ease-out;overscroll-behavior:contain}
@@ -3414,10 +3449,6 @@
         .debugSource{padding:9px;gap:2px}
       }
       /* Design analysis stays inside the assigned work item. */
-      .designCard .personalRow .itemTitle { font-size:14px; }
-      .designCard .personalRow progress { width:clamp(62px,7vw,100px); }
-      .designCard .personalRow .itemProgress { margin-right:0; }
-      .designCard .personalRow { gap:10px; }
       .designCard .wfPath { margin:10px 0; background:#f7faff; padding:10px 6px; }
       .designFlow .wfPoint,.designChoice { min-width:0; white-space:normal; overflow-wrap:anywhere; }
       .designFlow .wfPoint[aria-disabled=true] { cursor:default; }
@@ -3471,10 +3502,6 @@
         .designFlow .wfPath .wfPoint:not(:last-child)::before { display:block; }
         .designFlow .wfPath .wfPoint:nth-child(3n)::before { display:none; }
         .designFields { grid-template-columns:1fr; }
-        .designCard .personalRow .itemTitle { flex-basis:100%; }
-        .designCard .personalRow .itemProgress { margin-left:auto; }
-        .designCard .personalRow .itemStep { display:none; }
-        .designCard .personalRow progress { width:42px; }
         .designActions { gap:5px; }
         .designActions > span:first-child { flex-basis:100%; }
       }
@@ -3703,15 +3730,24 @@
         draft = "",
         menuItems = [];
       function notify(s) {
+        if ($("modal").open) {
+          if (!$("modal").contains($("toast"))) $("modal").append($("toast"));
+        } else if ($("modal").contains($("toast"))) {
+          document.body.append($("toast"));
+        }
         $("toast").textContent = s;
         clearTimeout(timer);
         timer = setTimeout(() => ($("toast").textContent = ""), 3400);
       }
-      let searchReturn = null;
+      let searchReturn = null, activeInboxModal = null, activeDeliveryModal = null;
       function searchPosition() {
         return $("modal").open && $("s") ? {query: $("s").value, scroll: $("modal").scrollTop} : null;
       }
       function resetInspector() {
+        if ($("modal").contains($("vsWorkflowCard"))) {
+          hideStepWorkflow();
+          document.body.append($("vsWorkflowCard"));
+        }
         if (!$("modal").contains($("workflowTip"))) return;
         hideWorkflow();
         mapObserver?.disconnect();
@@ -3722,6 +3758,8 @@
       function modal(title, html) {
         resetInspector();
         hideStepWorkflow();
+        activeInboxModal = null;
+        activeDeliveryModal = null;
         searchReturn ??= searchPosition();
         $("caption").textContent = title;
         $("detail").innerHTML = (searchReturn
@@ -3731,6 +3769,8 @@
       }
       function closeModal() {
         searchReturn = null;
+        activeInboxModal = null;
+        activeDeliveryModal = null;
         resetInspector();
         if($("modal").contains($("toast")))document.body.append($("toast"));
         $("modal").close();
@@ -3746,6 +3786,7 @@
       $("modal").addEventListener("cancel", e => {
         e.preventDefault();
         if (pinnedPoint) return hideWorkflow();
+        if (pinnedVsKey) return hideStepWorkflow();
         dismissModal();
       });
       function audit(text, id = "") {
@@ -4155,7 +4196,7 @@
         view.picks=[...flow.querySelectorAll("input:checked")].map(x=>+x.value);
       }
       function designAction(el,cmd,step) {
-        const card=el.closest(".todoCard"), space=+card.dataset.space;
+        const card=el.closest(".inboxDialog, .todoCard"), space=+card.dataset.space;
         const id=card.dataset.task, key=space+"-"+id;
         const row=personalWork()[6].find(r=>r.space===space && r.key===id);
         if(!row?.workflow.design)return;
@@ -4225,28 +4266,24 @@
             if(![0,6].includes(tab)){tab=pc.inboxTab=0;syncRoute();}
           }
         }
-        pc.rows.set(key,true);
-        const top=card.getBoundingClientRect().top;
         refreshDesignInbox(cmd==="comment"||cmd==="confirm"?key:"");
-        const updated=$("steps-"+key)?.closest(".todoCard");
-        if(updated){
-          $("surface").scrollTop+=updated.getBoundingClientRect().top-top;
-          const target=updated.querySelector(".designBody,.designChoices");
-          if(target && (target.getBoundingClientRect().top<56 || target.getBoundingClientRect().top>innerHeight-150))
-            target.scrollIntoView({block:"start"});
-        }
+        const target=$("modal").querySelector(".designBody,.designChoices");
+        if(target && (target.getBoundingClientRect().top<56 || target.getBoundingClientRect().top>innerHeight-150))
+          target.scrollIntoView({block:"nearest"});
       }
       function refreshDesignInbox(submitted="") {
         // An execution receipt can arrive while another review is being edited.
         const active=document.activeElement;
-        const drafts=[...document.querySelectorAll(".designReview input,.designReview select,#inboxSearch")].map(el=>({
-          panel:el.closest(".taskSteps")?.id,tag:el.localName,value:el.value,focused:el===active,
+        const openTask=activeInboxModal?{...activeInboxModal,scroll:$("modal").scrollTop}:null;
+        const drafts=[...document.querySelectorAll(".inboxDialog .designReview input,.inboxDialog .designReview select,#inboxSearch")].map(el=>({
+          inModal:!!el.closest(".inboxDialog"),tag:el.localName,value:el.value,focused:el===active,
           start:el.selectionStart,end:el.selectionEnd
         }));
         render();
+        if(openTask)openInboxTask(openTask.space,openTask.key,{scrollTop:openTask.scroll});
         for(const d of drafts){
-          if(d.panel==="steps-"+submitted)continue;
-          const el=d.panel?$(d.panel)?.querySelector(".designReview "+d.tag):$("inboxSearch");
+          if(d.inModal && openTask && submitted===openTask.space+"-"+openTask.key)continue;
+          const el=d.inModal?$("modal").querySelector(".designReview "+d.tag):$("inboxSearch");
           if(!el)continue;
           if(d.tag==="input" || [...el.options].some(o=>o.value===d.value))el.value=d.value;
           if(d.focused){
@@ -4503,6 +4540,11 @@
           btnEl.setAttribute("aria-pressed", "true");
         }
         const card = $("vsWorkflowCard");
+        if ($("modal").open && $("modal").contains(btnEl)) {
+          if (!$("modal").contains(card)) $("modal").append(card);
+        } else if ($("modal").contains(card)) {
+          document.body.append(card);
+        }
         previewPoint = btnEl;
         card.innerHTML = renderVsCard(regKey, pin);
         card.classList.toggle("pinned", pin);
@@ -5084,32 +5126,65 @@
         if(key.startsWith("signT"))return "TAR-"+pad(+key.slice(5));
         return unit<0 ? deliveryIR : furNo(unit);
       }
-      function personalRow(r, first) {
-        if(r.dev)return arCard(r,first);
+      function personalRow(r) {
+        if(r.dev)return arCard(r);
         if(devMode()&&r.event&&r.state==="review"&&/^(pack|signD)/.test(r.key))return devReceiptRow(r);
-        const source = `useSource(${r.space});`;
-        const key = r.space + "-" + r.key, j = r.job;
-        const open = pc.rows.get(key) ?? first;
+        const key = r.space + "-" + r.key;
         const {steps,cursor} = r.workflow;
         const ns = normState(r.state);
         const curWf = steps[cursor].wf || stageWorkflowMeta(steps[cursor].label, key + "-" + cursor, ns);
-        const metrics = j?.l === 2 ? `<div class="wfMetrics">用例执行率 ${ratio(j.tests[0],j.tests[1])}　失败分析率 ${ratio(j.tests[2],j.tests[3])}　回归完成率 ${ratio(j.tests[4],j.tests[5])}</div>` : "";
         const info = [objectCode(r),r.title,r.info,scopeKey(r.space),r.hint].join(" · ");
         const design=r.workflow.design;
         const label=design&&!r.blocked?(r.reviewFor?"待评审":ns==="failed"?"执行失败":designLabels[r.workflow.phase]):STATE_META[ns].label;
         const unit = design?"已确认":r.event ? (ns === "waiting" ? "前置" : "回执") : r.measured ? "用例" : "阶段";
         return `<article class="todoCard${design?" designCard":""}" data-space="${r.space}" data-state="${ns}" data-task="${esc(r.key)}" data-owner="${r.owner}">
-          <button class="personalRow" aria-expanded="${open}" aria-controls="steps-${key}"
-            onclick="toggleRun(this,'${key}')" title="${esc(info)}">
-            <span class="itemTitle"><i class="chevron"></i><span><b class="objectCode">${esc(objectCode(r))}</b> ${esc(r.title)}</span></span>
+          <button type="button" class="personalRow" onclick="openInboxTask(${r.space},'${esc(r.key)}')" title="${esc(info)}">
+            <span class="itemTitle"><b class="objectCode">${esc(objectCode(r))}</b> <span class="itemName">${esc(r.title)}</span></span>
             <span class="itemStep clip">${design?esc(r.blocked?r.hint:r.workflow.phase===1?steps[cursor].label+" · "+(ns==="review"?"待确认":STATE_META[ns].label):r.origin):esc(steps[cursor].label)+" · "+(curWf.native?"行云 Next":curWf.runtime === "local" ? "本地运行时" : "云上沙箱")}</span>
             <span class="itemProgress"><progress aria-label="${esc(r.progress)}" value="${r.value}" max="${r.total}"></progress>
               <span class="itemCount">${r.value}/${r.total} ${unit}</span></span>
             <span class="itemStatus">${label}</span>
-            <span class="itemPosition" ${design||steps[0].evidence?"hidden":""}>${cursor+1}/${steps.length}</span>
+            <span class="rowChevron" aria-hidden="true">›</span>
           </button>
-          <div class="taskSteps" id="steps-${key}" ${open ? "" : "hidden"}>${jobFlow(r,source)}${metrics}</div>
         </article>`;
+      }
+      function openInboxTask(space, key, opts = {}) {
+        const r = personalWork()[6].find(item => item.space === space && item.key === key);
+        if (!r) return closeModal();
+        const ns = normState(r.state);
+        const rowKey = r.space + "-" + r.key;
+        if (r.dev) {
+          const n = r.dev.n, d = arStatus(n);
+          modal(storyNo(n) + " · " + arNames[n], `<div class="inboxDialog arModal" data-space="${r.space}" data-task="${esc(r.key)}" data-state="${d.state}">
+            <div class="inboxModalMeta">
+              <span class="itemStatus">${d.handler!=null&&d.handler!==db.role?"等待 "+people[d.handler]+" · ":""}${d.title}</span>
+              <span class="itemProgress"><progress aria-label="${esc(r.progress)}" value="${d.a.step}" max="11"></progress><span class="itemCount">${d.a.step}/11 阶段</span></span>
+              <span class="tag grey">${furNo(d.unit)} · ${arNo(n)}</span>
+              <span class="tag">${d.phase+1} / 5 阶段</span>
+            </div>
+            ${arPath(n)}<div id="arBody${n}">${arDetail(n, devPanels.get(n) ?? d.phase)}</div>
+          </div>`);
+          activeInboxModal = { space, key };
+          if (opts.scrollTop != null) $("modal").scrollTop = opts.scrollTop;
+          return;
+        }
+        const source = `useSource(${r.space});`;
+        const j = r.job;
+        const {steps,cursor} = r.workflow;
+        const metrics = j?.l === 2 ? `<div class="wfMetrics">用例执行率 ${ratio(j.tests[0],j.tests[1])}　失败分析率 ${ratio(j.tests[2],j.tests[3])}　回归完成率 ${ratio(j.tests[4],j.tests[5])}</div>` : "";
+        const design = r.workflow.design;
+        const label = design&&!r.blocked?(r.reviewFor?"待评审":ns==="failed"?"执行失败":designLabels[r.workflow.phase]):STATE_META[ns].label;
+        const unit = design?"已确认":r.event ? (ns === "waiting" ? "前置" : "回执") : r.measured ? "用例" : "阶段";
+        modal(objectCode(r) + " · " + r.title, `<div class="inboxDialog${design?" designCard":""}" data-space="${r.space}" data-task="${esc(r.key)}" data-state="${ns}">
+          <div class="inboxModalMeta">
+            <span class="itemStatus">${label}</span>
+            <span class="itemProgress"><progress aria-label="${esc(r.progress)}" value="${r.value}" max="${r.total}"></progress><span class="itemCount">${r.value}/${r.total} ${unit}</span></span>
+            <span class="itemPosition" ${design||steps[0].evidence?"hidden":""}>${cursor+1}/${steps.length}</span>
+          </div>
+          <div class="taskSteps" id="steps-${rowKey}">${jobFlow(r,source)}${metrics}</div>
+        </div>`);
+        activeInboxModal = { space, key };
+        if (opts.scrollTop != null) $("modal").scrollTop = opts.scrollTop;
       }
       function matchesInbox(row, query) {
         return [objectCode(row),row.title, row.info, scopeKey(row.space), row.workflow.steps[row.workflow.cursor].label, row.workflow.design?designLabels[row.workflow.phase]:"", row.category]
@@ -5131,10 +5206,10 @@
         pc.inboxCat = "all";
         pc.inboxQuery = "";
         pc.closed.clear();
-        pc.rows.set(deliveryIndex+"-"+taskKey,true);
         go(1);
         const card = [...$("main").querySelectorAll("[data-task]")].find(el=>el.dataset.task===taskKey);
         card?.scrollIntoView({block:"center"});
+        if (card) openInboxTask(+card.dataset.space, taskKey);
       }
       function roleView() {
         const options = roles.map((role,i) =>
@@ -5193,7 +5268,7 @@
               <span class="catSummary">${summaryPills}</span>
             </button>
             <div class="todoRows" id="group-${idxCat}" ${closed?"hidden":""}>
-              ${rows.length ? rows.map((r,j) => personalRow(r,j===0 && expandFirst)).join("") : `<div class="noitems">当前筛选下暂无「${cat.name}」类任务</div>`}
+              ${rows.length ? rows.map(r => personalRow(r)).join("") : `<div class="noitems">当前筛选下暂无「${cat.name}」类任务</div>`}
             </div>
           </section>`;
         }).filter(Boolean).join("");
@@ -5206,7 +5281,8 @@
           <div class="inboxToolbar">
             <div class="tabs workTabs" aria-label="状态筛选">${controls}</div>
             <div class="inboxFilters">
-              <div class="catFilterBar" aria-label="任务大类筛选">${catTabs}${(!devMode() || db.role===accountId) && idx===deliveryIndex?btn("开发协同","beginDevelopment()","blue"):""}</div>
+              <div class="catFilterBar" aria-label="任务大类筛选">${catTabs}</div>
+              ${(!devMode() || db.role===accountId) && idx===deliveryIndex?btn("开发协同","beginDevelopment()","blue"):""}
               ${roleView()}
             </div>
           </div>
@@ -6160,11 +6236,12 @@
  )}</section></div>`;
       }
       // Selection is transient. Edges come only from the existing IPD needs list.
-      let teamPanel = 0, routeFilter = "open", routeOwner = -1;
+      let teamPanel = 0, routeFilter = "open", routeOwner = -1, routeCat = "all";
       function resetRoute() {
         teamPanel = 0;
         routeFilter = "open";
         routeOwner = -1;
+        routeCat = "all";
       }
       function pinRoute(key) {
         const map = $("modal").querySelector(".flowMap");
@@ -6322,7 +6399,7 @@
           ${r.event ? handoffPanel(r,rows) : taskStatus(r)}
         </details>`;
       }
-      let activeDiagram, pinnedPoint, mapObserver;
+      let activeDiagram, pinnedPoint, mapObserver, suppressMapHoverUntil = 0;
       function drawLinks(canvas,diagram) {
         const {nodes,phases} = diagram;
         const w = canvas.clientWidth / phases.length;
@@ -6346,12 +6423,14 @@
         canvas.querySelector("svg").innerHTML = links.join("");
       }
       function hideWorkflow() {
+        const wasPinned = !!pinnedPoint;
         const tip = $("workflowTip");
         tip.hidden = true;
         tip.classList.remove("pinned");
         tip.innerHTML = "";
         pinnedPoint?.setAttribute("aria-pressed",false);
         pinnedPoint = null;
+        if (wasPinned) suppressMapHoverUntil = performance.now() + 250;
         document.querySelectorAll(".mapCanvas").forEach(el=>el.classList.remove("spotlight"));
         document.querySelectorAll(".mapCanvas .related").forEach(el=>el.classList.remove("related"));
       }
@@ -6438,7 +6517,8 @@
         map.querySelectorAll(".mapNode").forEach((point,i) => {
           const node = diagram.nodes[i];
           point.setAttribute("aria-controls","workflowTip");
-          point.onmouseenter = point.onfocus = () => showWorkflow(point,node);
+          point.onmouseenter = () => { if (performance.now() >= suppressMapHoverUntil) showWorkflow(point,node); };
+          point.onfocus = () => showWorkflow(point,node);
           point.onmouseleave = () => { if (!pinnedPoint && document.activeElement!==point) hideWorkflow(); };
           point.onblur = () => { if (!pinnedPoint) hideWorkflow(); };
           point.onclick = () => showWorkflow(point,node,true);
@@ -6502,9 +6582,9 @@
         const caption = r.job && ns!=="done" ? r.progress + " · " + r.hint : r.progress;
         const badge = `<span class="taskBadge">${STATE_META[ns].label}</span>`;
         return `<div data-state="${ns}" class="routeRow" data-task="${esc(r.key)}" data-owner="${r.owner}">
-          ${btn(`<div class="workName"><b>${esc(r.title)}</b><small>${personLabel(r.owner)} · ${esc(r.origin)}${r.job || r.task?.planKey ? " · "+r.ref : ""}</small></div>
+          ${btn(`<div class="workName"><b><b class="objectCode">${esc(objectCode(r))}</b> ${esc(r.title)}</b><small>${personLabel(r.owner)} · ${esc(r.origin)}${r.job || r.task?.planKey ? " · "+r.ref : ""}</small></div>
             <div class="routeProgress" title="${esc(r.hint)}"><span>${esc(caption)}</span>
-              <div><progress value="${r.value}" max="${r.total}" aria-label="${esc(r.progress)}"></progress>${r.value}/${r.total}</div>
+              <div><progress value="${r.value}" max="${r.total}" aria-label="${esc(r.progress)}"></progress><span>${r.value}/${r.total}</span></div>
             </div>${badge}`, `focusWork('${r.key}')`, "routeSelect")}
           ${assignmentButton(r,team,"blue tiny") || pcBtn("详情",`focusWork('${r.key}')`)}</div>`;
       }
@@ -6531,27 +6611,40 @@
         const labels = {open:"未完成", failed:devMode()?"异常":"执行失败", review:"待审核", running:"正在进行", waiting:"未开始", done:"已完成", all:"全部"};
         const buttons = Object.entries(labels).map(([key,label]) =>
           btn(`${label} <span>${buckets[key].length}</span>`, `routeFilter='${key}';render()`,key===routeFilter?"on":"")).join("");
-        const visible = buckets[routeFilter] || buckets.open;
+        const statusScoped = buckets[routeFilter] || buckets.open;
+        const catCounts = {
+          all: statusScoped.length,
+          design: statusScoped.filter(r => r.category === "design").length,
+          dev: statusScoped.filter(r => r.category === "dev").length,
+          test: statusScoped.filter(r => r.category === "test").length,
+        };
+        const availableCats = VALUE_CATEGORIES.filter(c => rows.some(r => r.category === c.id));
+        const catFilterHtml = availableCats.length > 1 ? `<div class="catFilterBar" aria-label="流程大类筛选">${
+          [["all", "全部大类"], ...VALUE_CATEGORIES.map(c => [c.id, c.name])].map(([id, label]) =>
+            `<button type="button" class="${routeCat === id ? "on" : ""}" onclick="routeCat='${id}';render()">${label} <small>${catCounts[id]}</small></button>`
+          ).join("")}</div>` : "";
+        const visible = statusScoped.filter(r => routeCat === "all" || r.category === routeCat);
         const rank = {failed:0,review:1,running:2,waiting:3,done:4};
         visible.sort((a,b) => (rank[normState(a.state)]??5)-(rank[normState(b.state)]??5));
-        const groups = new Map();
-        for (const r of visible) {
-          const key = r.dev?units[r.dev.unit].id:r.event ? r.ref : taskGroups[r.group];
-          if (!groups.has(key)) groups.set(key,[]);
-          groups.get(key).push(r);
-        }
-        // Lead with development tasks and retain the cross-team dependencies below.
-        const ordered = [...groups];
-        if (t.id===1) ordered.sort(([a],[b]) => Number(b===taskGroups[1])-Number(a===taskGroups[1]));
-        const sections = ordered.map(([key,items]) => {
-          const first = items[0], event = first.event;
-          const title = event ? key+" · "+(find(key)?.name || "客户端用户管理") : key;
-          const preview = event && event.unit>=0 ?
-            btn(`<span class="mapMini">${miniRoute(first)}</span>查看线路 ›`,`focusWork('${first.key}')`,"routePreview") : "";
-          return `<details class="pblock routeSection" open><summary class="routeHeading">
-            <span class="expander" aria-hidden="true">›</span><b>${esc(title)}</b><small>${items.length} 项</small>
-            </summary>${preview}${items.map(r=>routeItem(r,t)).join("")}</details>`;
-        }).join("");
+        const sections = VALUE_CATEGORIES
+          .filter(cat => routeCat === "all" || routeCat === cat.id)
+          .map(cat => {
+            const items = visible.filter(r => r.category === cat.id);
+            if (!items.length) return "";
+            const nFail = items.filter(r => normState(r.state) === "failed").length;
+            const nRev = items.filter(r => normState(r.state) === "review").length;
+            const nRun = items.filter(r => normState(r.state) === "running").length;
+            const summaryPills = [
+              nFail ? `<span class="catPill failed">${nFail} ${devMode() && cat.id === "dev" ? "阻塞 / 退回" : "执行失败"}</span>` : "",
+              nRev ? `<span class="catPill review">${nRev} 待审核</span>` : "",
+              nRun ? `<span class="catPill running">${nRun} 正在进行</span>` : "",
+            ].filter(Boolean).join("");
+            return `<details class="pblock routeSection" data-cat="${cat.id}" open><summary class="routeHeading" data-cat="${cat.id}">
+              <span class="expander" aria-hidden="true">›</span><span class="catIcon">${icon(cat.icon)}</span><b>${cat.name}</b>
+              <span class="catCount">${items.length} 项</span>
+              <span class="catSummary">${summaryPills}</span>
+              </summary>${items.map(r=>routeItem(r,t)).join("")}</details>`;
+          }).filter(Boolean).join("");
         const gaps = new Map();
         for (const r of scoped.filter(x=>x.state==="waiting" && x.event)) {
           for (const k of missing(r.event)) {
@@ -6572,9 +6665,9 @@
         }).join("");
         const more = coordination.length>5 ? `<details class="moreGaps"><summary>其余 ${coordination.length-5} 项</summary>${coordination.slice(5).join("")}</details>` : "";
         return `<div class="routeTools">${teamTabs(t)}<div class="tabs workTabs" aria-label="任务状态">${buttons}</div>
+          ${catFilterHtml}
           <select aria-label="按团队成员筛选" class="select" onchange="routeOwner=+this.value;render()">
           <option value="-1">全部成员</option>${t.members.map(i=>`<option value="${i}" ${routeOwner===i?"selected":""}>${personLabel(i)}</option>`).join("")}</select></div>
-          ${devMode() && t.id===1 ? devMatrix(t):""}
           <div class="workGrid">
             <div class="routeList">${sections||'<p class="noitems">当前筛选下没有任务</p>'}</div>
             <div class="workRail">
@@ -7696,11 +7789,17 @@
       }
       function debugLog(d,text) { d.logs.push(debugClock()+" · "+text); }
       function debugRefresh(v) {
+        const openTask=activeInboxModal?{...activeInboxModal,scroll:$("modal").scrollTop}:null;
+        const openDelivery=activeDeliveryModal?{...activeDeliveryModal,scroll:$("modal").scrollTop}:null;
         if(v.n)devPanels.delete(v.n);
         if(idx===deliveryIndex)refreshProjection();
         save();
         if([1,2,3].includes(page))render();
         if($("debugDesk") && debugView?.d===v.d)drawDebug();
+        else if($("modal").open && !$("arDesk")){
+          if(openTask)openInboxTask(openTask.space,openTask.key,{scrollTop:openTask.scroll});
+          else if(openDelivery)openDeliveryFeatureModal(openDelivery.irId,openDelivery.furId,{scrollTop:openDelivery.scroll});
+        }
       }
       function debugAct(action) {
         if(!$("debugDesk"))return;
@@ -7908,9 +8007,15 @@
       }
       function refreshDevelopment(n) {
         const scroll=$("surface").scrollTop;
+        const openTask=activeInboxModal?{...activeInboxModal,scroll:$("modal").scrollTop}:null;
+        const openDelivery=activeDeliveryModal?{...activeDeliveryModal,scroll:$("modal").scrollTop}:null;
         devPanels.delete(n);
         refreshProjection();save();render();
         $("surface").scrollTop=scroll;
+        if($("modal").open && !$("arDesk") && !$("debugDesk")){
+          if(openTask)openInboxTask(openTask.space,openTask.key,{scrollTop:openTask.scroll});
+          else if(openDelivery)openDeliveryFeatureModal(openDelivery.irId,openDelivery.furId,{scrollTop:openDelivery.scroll});
+        }
       }
       function logDev(n,note) {
         const a=arStore(n);
@@ -7994,10 +8099,9 @@
         return developmentPath(arWorkflow(n),"ar-"+n,storyNo(n),arNames[n],team?0:n);
       }
       function selectArPhase(n,p) {
-        devPanels.set(n,p);pc.rows.set("4-dev"+n,true);
+        devPanels.set(n,p);
         const el=$("arBody"+n);
-        el.hidden=false;el.innerHTML=arDetail(n,p);
-        $("arToggle"+n).setAttribute("aria-expanded","true");
+        if(el){el.hidden=false;el.innerHTML=arDetail(n,p);}
       }
       function arEvidence(n,p) {
         const d=arStatus(n), [,lo]=devPhases[p];
@@ -8028,13 +8132,18 @@
           ${btn(d.handler===db.role && active?({design:"审核方案",review:"检视代码",merge:"审核 MR",repair:"处理退回"}[a.action]||d.title)+"　›":"作业详情　›","devDesk("+n+","+p+")",d.handler===db.role&&active?"primary":"outline")}</div>
         </div>`;
       }
-      function arCard(r,first) {
-        const n=r.dev.n,d=arStatus(n),a=d.a,key="4-dev"+n,open=pc.rows.get(key)??first;
-        return `<article class="arCard" data-task="dev${n}" data-state="${d.state}" data-owner="${r.owner}">
-          <button id="arToggle${n}" class="arTop" aria-expanded="${open}" aria-controls="arBody${n}" onclick="toggleRun(this,'${key}')">
-          <i class="chevron"></i><b><b class="objectCode">${storyNo(n)}</b> ${arNames[n]}</b><span>${furNo(d.unit)} · ${arNo(n)}</span>
-          <small>${d.phase+1} / 5 阶段</small><strong>${d.handler!=null&&d.handler!==db.role?"等待 "+people[d.handler]+" · ":""}${d.title}</strong>
-          </button>${arPath(n)}<div id="arBody${n}" ${open?"":"hidden"}>${arDetail(n,devPanels.get(n)??d.phase)}</div>
+      function arCard(r) {
+        const n=r.dev.n,d=arStatus(n);
+        const statusText=(d.handler!=null&&d.handler!==db.role?"等待 "+people[d.handler]+" · ":"")+d.title;
+        return `<article class="todoCard arCardRow" data-space="${r.space}" data-task="dev${n}" data-state="${d.state}" data-owner="${r.owner}">
+          <button type="button" class="personalRow" onclick="openInboxTask(${r.space},'${esc(r.key)}')" title="${esc(storyNo(n)+" · "+arNames[n])}">
+            <span class="itemTitle"><b class="objectCode">${storyNo(n)}</b> <span class="itemName">${esc(arNames[n])}</span></span>
+            <span class="itemStep clip">${furNo(d.unit)} · ${d.phase+1}/5 阶段 · ${esc(d.title)}</span>
+            <span class="itemProgress"><progress aria-label="${esc(d.title)}" value="${d.a.step}" max="11"></progress>
+              <span class="itemCount">${d.a.step}/11 阶段</span></span>
+            <span class="itemStatus">${esc(statusText)}</span>
+            <span class="rowChevron" aria-hidden="true">›</span>
+          </button>
         </article>`;
       }
       function arHandoffs(n) {
@@ -8710,7 +8819,7 @@
           <button class="storyState" title="${esc(stage.note)}" onclick="${story.open}">${label} ${icon("next")}</button>
         </div>`;
       }
-      function deliveryFeature(f) {
+      function deliveryFeatureRow(irId, f) {
         const counts=devPhases.map(()=>0);
         let done=0,waiting=0;
         for(const {workflow:w} of f.stories) {
@@ -8720,32 +8829,57 @@
         }
         const cells=devPhases.map(([name],p)=>`<span class="phaseCount" data-count="${counts[p]}">
           <span>${name}</span><b>${counts[p]}</b></span>`).join("");
-        const title=`<div class="featureName"><b>${f.id}　${esc(f.name)}</b>
-          <small>${f.stories.length} 条 US · 未开始 ${waiting} · 已完成 ${done}</small></div>
+        return `<button type="button" class="deliveryFurRow" data-id="${esc(f.id)}" onclick="openDeliveryFeatureModal('${esc(irId)}','${esc(f.id)}')">
+          <div class="featureName"><b>${esc(f.id)}　${esc(f.name)}</b>
+            <small>${f.stories.length} 条 US · 未开始 ${waiting} · 已完成 ${done}</small></div>
           <div class="phaseCounts">${cells}</div>
-          <span class="featureState" data-state="${f.stage}">${f.stage}</span>`;
-        const body=`<div class="storyList">${f.stories.map(deliveryStory).join("")}
-          <div class="featureFoot"><span>${esc(f.detail)}</span>${btn("查看交付依据"+icon("next"),f.open,"blue tiny")}</div></div>`;
-        return deliveryBranch(f.id,"FUR",title,body);
+          <span class="featureState" data-state="${f.stage}">${f.stage}</span>
+          <span class="deliveryFurAction">查看 US ›</span>
+        </button>`;
+      }
+      function openDeliveryFeatureModal(irId, furId, opts = {}) {
+        const ir = deliveryRequirements().find(item => item.id === irId);
+        const f = ir?.features.find(item => item.id === furId);
+        if (!f) return closeModal();
+        const counts = devPhases.map(()=>0);
+        let done = 0, waiting = 0;
+        for (const {workflow:w} of f.stories) {
+          if (w.state==="done") done++;
+          else if (w.state==="waiting") waiting++;
+          else counts[w.cursor]++;
+        }
+        const cells = devPhases.map(([name],p)=>`<span class="phaseCount" data-count="${counts[p]}">
+          <span>${name}</span><b>${counts[p]}</b></span>`).join("");
+        modal(`${f.id} · ${f.name}`, `<div class="deliveryDialog" data-ir="${esc(ir.id)}" data-fur="${esc(f.id)}">
+          <div class="deliveryModalHead">
+            <div class="flex">${tag(ir.id, "grey")}<span class="featureState" data-state="${f.stage}">${f.stage}</span>
+              <small>${f.stories.length} 条 US · 未开始 ${waiting} · 已完成 ${done}</small></div>
+            <div class="phaseCounts">${cells}</div>
+          </div>
+          <div class="storyList">${f.stories.map(deliveryStory).join("")}</div>
+          <div class="deliveryModalFoot"><span>${esc(f.detail)}</span>${btn("查看交付依据"+icon("next"), f.open, "outline tiny")}</div>
+        </div>`);
+        activeDeliveryModal = { irId, furId };
+        if (opts.scrollTop != null) $("modal").scrollTop = opts.scrollTop;
       }
       function deliveryTree() {
         return `<section class="deliveryTree" aria-label="需求交付全景图">
-          <div class="treeHead"><h2>需求交付全景图</h2>
-          <div class="flex">${btn("全部展开","foldDelivery(true)","blue tiny")}${btn("全部收起","foldDelivery(false)","dim tiny")}</div></div>
+          <div class="treeHead"><h2>需求交付全景图</h2><small>点击功能单元查看关联 US 交付流水线</small></div>
           ${deliveryRequirements().map(ir=>{
             const states=new Map();
             for(const f of ir.features)states.set(f.stage,(states.get(f.stage)||0)+1);
             const total=ir.features.length,accepted=states.get("已交付")||0;
             const stats=Array.from(states,([state,count])=>`<span data-state="${state}">${state} <b>${count}</b></span>`).join("");
-            const title=`<div class="irName"><b>${ir.id}　${esc(ir.name)}</b></div>
-              <div class="irBreakdown">${stats}</div>
-              ${total?`<div class="irCompletion">FUR 已交付 ${accepted}/${total}<progress value="${accepted}" max="${total}"></progress></div>`:"<small>暂无关联 FUR</small>"}`;
-            return deliveryBranch(ir.id,"IR",title,ir.features.map(deliveryFeature).join("")||'<p class="noitems">尚未关联功能单元</p>',!!total);
+            return `<section class="deliveryIRCard" data-id="${esc(ir.id)}">
+              <div class="deliveryIRHead">
+                <div class="irName"><b>${esc(ir.id)}　${esc(ir.name)}</b></div>
+                <div class="irBreakdown">${stats}</div>
+                ${total?`<div class="irCompletion">FUR 已交付 ${accepted}/${total}<progress value="${accepted}" max="${total}"></progress></div>`:"<small>暂无关联 FUR</small>"}
+              </div>
+              <div class="deliveryFurList">${ir.features.map(f=>deliveryFeatureRow(ir.id,f)).join("")||'<p class="noitems">尚未关联功能单元</p>'}</div>
+            </section>`;
           }).join("")}
         </section>`;
-      }
-      function foldDelivery(open) {
-        document.querySelectorAll(".deliveryTree details").forEach(el=>el.open=open);
       }
       function irBoards() {
         const own = flow.filter((e) => e.owner === db.role);
@@ -8814,11 +8948,7 @@
         $("main").innerHTML = page===2
           ? `<div class="spread treeTools"><b>${phase()}</b><div class="flex">
             ${btn("切换时点","sceneMenu()","outline tiny")}${btn("交付轨迹","receipts()","outline tiny")}${btn("生成看板","launch(0)","primary tiny")}</div></div>
-            ${deliveryTree()}
-            <details class="deliveryMore"><summary>测试、签收与版本回填</summary>
-              <div class="signal spread"><div class="grow"><b>${defectState()}</b><div>${overview()}</div></div>
-                ${key?btn("查看下一步",`inspectEvent('${key}')`,"outline"):btn("查看回填结果","inspectEvent('version')","outline")}</div>
-              ${content}</details>` : hdr + content;
+            ${deliveryTree()}` : hdr + content;
       }
       function roleMenu() {
         modal("选择岗位视角", roleChart());
@@ -8940,7 +9070,7 @@
         return `<div class="flex">${m.i >= 0 ? btn("查看当前单元", `unitPanel(${m.i})`, "ghost") : btn("交付全景", "openDelivery()", "ghost")}${btn("缺陷追溯", "defects()", "blue")}${btn("刷新回答", `askIR(db.thread[${db.thread.indexOf(m)}].q)`, "blue")}</div>`;
       }
       function irAnswer(m) {
-        return `<div class="me break">${esc(m.q)}</div><div class="reply"><b class="blue">✦ 白小泽　</b><small>${deliveryIR} · ${scenes[m.scene]}</small><p>${esc(m.text)}</p>${irActions(m)}</div>`;
+        return `<div class="me break">${esc(m.q)}</div><div class="reply"><b class="blue">白小泽　</b><small>${deliveryIR} · ${scenes[m.scene]}</small><p>${esc(m.text)}</p>${irActions(m)}</div>`;
       }
 
       // Role-specific activity models share one observed C version.
