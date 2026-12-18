@@ -3101,6 +3101,160 @@
         .taskGroup[data-cat] .blockTitle { gap:6px; }
         .taskGroup[data-cat] .blockTitle .catSummary { flex-wrap:wrap; }
       }
+      /* AR delivery timeline. Keep the same rails in personal and team contexts. */
+      .arBanner,.arMatrix,.arRisks {background:white;border:1px solid #e3eaf4;border-radius:14px;box-shadow:0 3px 12px #243b5c05; margin:0 0 14px; padding:14px 20px; color:#182234; font-size:14px}
+      .arBanner,.arBanner>div,.arMeta,.arFoot,.arMatrix header,.arViews,.arGaps,.arButtons {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+      .arBanner,.arMatrix header,.arFoot{justify-content:space-between}
+      .arBanner {background:linear-gradient(105deg,#edf5ff,#f4fbfc 75%,white);border-color:#dae8fa}
+      .arBanner small,.arMeta span,.arFoot small,.arName small,.arRisks small,.arUnit summary span,.arMatrix small {color:#536680;font-size:12px}
+      .arBanner>div:first-child>b,.arMatrix header b{font-size:16px}
+      .arBanner .arMetrics{gap:21px;color:#51647b;font-size:13px}
+      .arMetrics b {font:600 16px Arial;color:#233c62;padding-left:5px}
+      .arCard{color:#182234;background:#fff; border:1px solid #e5ebf3;border-radius:12px;padding:13px 18px; margin:8px 0;min-width:0;font-size:14px;box-shadow:0 2px 4px #34597e04}
+      .arCard:has(.arTop[aria-expanded=true]){border-color:#cbdcf6;box-shadow:0 3px 12px #2f66f609}
+      .arTop {display:flex;width:100%;gap:14px;align-items:center;justify-content:flex-start;text-align:left;padding:0;background:none;min-width:0;border:none;border-radius:4px;flex-wrap:wrap}
+      .arTop b,.arName b{font-weight:600;color:#182234}
+      .arTop .chevron{width:7px;height:7px;border-right:1.6px solid #7086a2;border-bottom:1.6px solid #7086a2;transform:rotate(-45deg)}
+      .arTop[aria-expanded=true] .chevron{transform:rotate(45deg)}
+      .arTop span,.arTop small{color:#576b86;font-size:12px}
+      .arTop small {margin-left:auto}
+      .arTop strong{background:#fff6df;color:#945300;font-size:12px;border-radius:6px;padding:4px 9px;font-weight:500}
+      .arCard[data-state=failed] .arTop strong,.arDecision[data-state=failed]{background:#fff1f3;color:#bd2142}
+      .arCard:is([data-state=running],[data-state=done]) .arTop strong{color:#087567;background:#edfbf8}
+      .arPath {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start;min-width:0;width:100%;margin:12px 0 2px}
+      .arPoint {position:relative;border:0;background:transparent;padding:0 2px;display:flex;align-items:center;flex-direction:column;gap:5px;font-size:12px;color:#657791;min-width:0;text-align:center;line-height:1.4}
+      .arPoint:hover,.arPoint:focus-visible{color:#1959d4;background:#f6f9ff}
+      .arPoint:not(:last-child):after {content:"";position:absolute;left:calc(50% + 14px);right:calc(-50% + 14px);top:10px;height:2px;background:#e2eaf3}
+      .arPoint i{display:grid;place-items:center;height:21px;width:21px;font:600 11px Arial;border-radius:100%;background:#f1f4fa;color:#657995}
+      .arPoint i svg{width:14px;height:14px;stroke-width:2.4}
+      .arPoint[data-ws=done] {color:#285a58}
+      .arPoint[data-ws=done]:after {background:#92dacc}
+      .arPoint[data-ws=done] i{background:#109a87;color:white}
+      .arPoint[data-ws=failed] i{background:#e11d48;color:white;box-shadow:0 0 0 4px #ffe5eb}
+      .arPoint[data-ws=failed],.arName[data-state=failed] b,.arRed {color:#cc2348}
+      .arPoint[data-ws=review] i{background:#db820b;color:white;box-shadow:0 0 0 4px #fff2d6}
+      .arPoint[data-ws=review]{color:#995500}
+      .arPoint[aria-current] span{font-weight:600}
+      .arPoint[data-ws=running] i,.arRunning:before{background:#099588;color:white;animation:arPulse 1.3s ease-in-out infinite}
+      @keyframes arPulse{50%{box-shadow:0 0 0 6px #0eab951f}}
+      .arDetail{margin-top:14px;padding:12px 15px;border-radius:10px;background:#f6f9fd;font-size:13px}
+      .arFiles{margin:8px 0;min-width:0}
+      .arFiles>div{display:flex;align-items:center;gap:12px;padding:6px 0;flex-wrap:wrap;font-size:12px}
+      .arFiles code{font-size:12px;color:#466184;overflow-wrap:anywhere;background:none;padding:0}
+      .arFiles>div>span{margin-left:auto;color:#856019}
+      .arFiles [data-ws=done]>span{color:#00796a}
+      .arFiles [data-ws=waiting]>span{color:#62758c}
+      .arFoot {border-top:1px solid #e2e9f2;padding-top:9px}
+      .arFoot p{margin:0 0 5px;line-height:1.6}
+      .arFoot>div{flex:1 1 310px}
+      .arFoot .primary,.arButtons .primary{font-size:13px;padding:8px 14px}
+      .arMatrix header {margin-bottom:10px}
+      .arViews{gap:3px;padding:3px;background:#f0f4f9;border-radius:9px}
+      .arViews button{padding:6px 12px;font-size:13px;border-radius:7px;color:#56677c}
+      .arViews .arActive{color:#225edb;background:white;box-shadow:0 2px 5px #35547312}
+      .arUnit summary,.arLog summary{cursor:pointer;padding:8px 0;font-weight:600;font-size:13px}
+      .arUnit summary{background:#f5f8fc;padding:8px 12px;border-radius:6px}
+      .arUnit summary span{font-weight:400}
+      .arGridRow,.arMember,.arRisks>div{display:grid;align-items:center;grid-template-columns:175px minmax(0,1fr) 154px 50px;gap:12px;padding:9px 0}
+      .arGridRow+.arGridRow,.arRisks>div+div,.arMember+.arMember{border-top:1px solid #edf0f6}
+      .arName{display:grid;justify-items:start;text-align:left;gap:3px;font-size:13px;padding:4px;white-space:normal;min-width:0}
+      .arName:hover{background:#f5f9ff}
+      .arGridRow .arPath{margin:1px 0}
+      .arGridRow .arPoint{font-size:11.5px}
+      .arMember{grid-template-columns:180px 204px 1fr;font-size:13px}
+      .arMember span,.arRisks>div>span{font-size:12px;color:#546684}
+      .arGaps {font-size:12px;padding:11px 12px;background:#fff8ed;color:#924e17;border-radius:7px;margin-top:4px}
+      .arRisks{margin-top:14px}
+      .arRisks>div{grid-template-columns:170px 115px minmax(0,1fr) 112px;font-size:13px}
+      .arRisks button{padding:3px 6px;text-align:left;font-size:12px;white-space:normal}
+      #modal:has(#arDesk){width:min(600px,calc(100vw - 24px));height:auto;max-height:90dvh;margin:auto;border-radius:16px}
+      #arDesk{font-size:14px;color:#192d47;overflow-wrap:anywhere}
+      .arDecision{padding:15px;border-radius:10px;background:#f1f6fe;margin:16px 0}
+      .arDecision h3,.arRisks h3{margin:0 0 6px;font-size:16px}
+      .arDecision p,.arLog p{font-size:13px;color:#43546c;line-height:1.65;margin:4px 0}
+      .arDecision label{display:grid;gap:6px;margin-top:12px;color:#30496a;font-size:13px}
+      .arDecision :is(select,input){background-color:white;max-width:100%;min-width:0;width:100%;border-radius:7px;padding:9px 10px;border:1px solid #dae3f1;color:#24364d}
+      .arDecision select{padding-right:26px}
+      .arButtons,.arDecision>button,.arRunning{margin-top:13px}
+      .arLog{border-bottom:1px solid #e7edf6;padding:4px 0}
+      .arLog:last-of-type{margin-bottom:12px}
+      .arRunning{color:#057869}
+      .arRunning:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px}
+      @media(max-width:1220px){
+        .arGridRow{grid-template-columns:1fr 1fr 50px;gap:4px}
+        .arGridRow .arPath{grid-column:1/-1;grid-row:2}
+      }
+      @media(max-width:900px){
+        .arMember,.arRisks>div{grid-template-columns:1fr auto}
+        .arMember>div,.arRisks>div>div{grid-column:1/-1}
+        .arBanner,.arMatrix,.arRisks{padding:12px}
+      }
+      @media(max-width:600px){
+        .arTop{gap:6px 9px}
+        .arTop b{font-size:13px}
+        .arCard{padding:12px 9px}
+        .arTop span{order:4;width:100%}
+        .arTop strong{order:5}
+        .arPoint,.arGridRow .arPoint{font-size:11px}
+        .arBanner .arMetrics{gap:9px;order:3}
+        .arBanner>div:first-child{display:grid;gap:3px}
+        .arBanner>div:first-child small{font-size:11px}
+        .arBanner .arMetrics span{font-size:12px}
+        .arDetail{padding:10px}
+        .arMeta{gap:6px 11px}
+        .arFoot .primary,.arFoot button{width:100%}
+        .arFiles>div{gap:5px}
+        .arFiles code {order:3;width:100%}
+        .arMember,.arRisks>div{grid-template-columns:1fr;gap:6px}
+        .arGridRow{grid-template-columns:minmax(0,1fr) auto}
+        .arGridRow .arName:nth-child(3){grid-column:1/-1;grid-row:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+        .arUnit summary span{display:block;margin-top:4px}
+      }
+      @media(prefers-reduced-motion:reduce){.arPoint i,.arRunning:before{animation:none!important}}
+      .desk #head .inboxRole select { width:calc(var(--name-width,7em) + 5em) }
+      .glass #head .breadcrumbs #teamChoice {padding-right:22px;min-width:6.3em}
+      .arMatrix .arHeading{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;padding-bottom:12px}
+      .arMatrix .arHeading b{font-size:16px}
+      .arTop .arAction {display:inline-flex;align-items:center;gap:6px}
+      .arMember>div,.arMember>span{min-width:0;overflow-wrap:anywhere}
+      .arName b{font-size:13px}
+      .arName small{font-size:11.5px}
+      .arUnit summary{color:#2c4e89}
+      .arUnit summary:hover{background:#eef3fe}
+      .arLog .arFiles{margin-top:0}
+      .arDecision[data-state=done]{background:#edfbf8}
+      #arDesk .arDecision h3{margin-top:0}
+      #arDesk .arLog summary {color:#314669}
+      #arDesk .arLog[open] summary{color:#245ad5}
+      #arDesk .arLog{margin-top:0}
+      .arCard .arFoot .primary {font-weight:550}
+      @media(max-width:600px) {
+        .arPoint span {text-wrap:balance;overflow-wrap:anywhere}
+        .arPoint,.arGridRow .arPoint{padding:0;font-size:11px}
+        #modal:has(#arDesk) #detail{padding:14px}
+        #modal:has(#arDesk) .head {padding:12px;flex-wrap:nowrap}
+        #modal:has(#arDesk) #caption{font-size:15px;overflow-wrap:anywhere}
+        #modal:has(#arDesk) .head button{flex:none}
+        .arDecision select{font-size:12px}
+        .arBanner {position:relative}
+        .arBanner>button{position:absolute;top:8px;right:7px;font-size:12px}
+        .arBanner .arMetrics {width:100%;justify-content:space-between;gap:3px}
+        .arBanner>div:first-child small {padding-top:5px}
+      }
+      @media(max-width:370px){
+        .personal #head .inboxRole select {width:calc(var(--name-width,7em) + 2em)}
+        .personal #head .inboxCreate{padding-left:.15em}
+        .personal #head .inboxCreate:before{display:none}
+        .arGridRow .arPoint,.arPoint{font-size:10.5px}
+      }
+      .glass #head .breadcrumbs #teamChoice{min-width:7.2em}
+      .arBanner .arMetrics button {font-size:13px;color:#51647b;padding:3px}
+      .arBanner .arMetrics button:hover{color:#245ad5}
+      .arBanner .arMetrics button[aria-pressed=true]{color:#245ad5}
+      .arReceipt{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#fff;border:1px solid #e5ebf3;border-radius:12px;min-width:0;flex-wrap:wrap;font-size:13px}
+      .arReceipt span{color:#617593;font-size:12px}
+      .arReceipt button{margin-left:auto}
+      @media(max-width:420px){.arBanner .arMetrics button{font-size:12px;padding:0}.arGridRow{padding:12px 0}}
     </style>
   </head>
   <body class="desk">
@@ -3405,6 +3559,7 @@
           return changeSpace(spacesFor(i)[0], true);
         }
         parkConversation();
+        devPanels.clear();
         const stay = [1, 2, 3].includes(page) || settingsPages.has(page) ? page : 0;
         const inPlans = page===2 && activeTeam()?.id===0 && builtins()[0].members.includes(i);
         const previousPlan = inPlans && {cycle:pc.cycle, planKey:pc.planKey, kind:pc.kind, move:pc.move, zoom:pc.zoom};
@@ -3444,6 +3599,7 @@
         const n = pagePaths.indexOf(path);
         restoringRoute = true;
         try {
+          if(path==="development" || (!path && devEntry))return beginDevelopment();
           if (n <= 0 || ([4,5].includes(n) && !db.apps.includes(n))) {
             const existing = n === 0 && sub === String(idx) && historyRows().some(h => h.sid === id);
             return enter(existing ? id : "");
@@ -3452,7 +3608,7 @@
             resetRoute();
             teamPanel = activeTeam()?.id!==0 && sub==="details" ? 1 : 0;
           }
-          go(n, n === 1 && progressTabs.includes(+sub) ? +sub : 0);
+          go(n, n === 1 && (progressTabs.includes(+sub) || devMode()&&["7","8"].includes(sub)) ? +sub : 0);
         } finally {
           restoringRoute = false;
         }
@@ -4001,6 +4157,11 @@
         })[key] || e.name;
       };
       function eventStep(e, stage = stagesIR[e.stage]) {
+        if(devKey(e.key)) {
+          const d=arStatus(+e.key.slice(3)), wf=arWorkflow(d.n);
+          return {key:e.key,label:shortEvent(e),state:d.state,stage,gate:arRole(e.owner),note:d.description,
+            title:arNo(d.n)+" · "+arNames[d.n],person:d.handlerLabel,origin:e.origin,wf:wf.steps[wf.cursor].wf};
+        }
         const received = session().rows[e.key];
         const waitFor = missing(e).map(key => byKey(key).name);
         // 首轮基础模式测试在缺陷未关闭前，作为失败触发点标记为红色执行失败，清晰呈现失败链路
@@ -4017,6 +4178,7 @@
           state: st, note, title: e.name, person: personLabel(e.owner), origin: e.origin, wf };
       }
       function activityWorkflow(e) {
+        if(devKey(e.key))return arWorkflow(+e.key.slice(3));
         const design = e.key.startsWith("design");
         const labels = design
           ? ["RR 需求整理","5W2H 澄清","IR 需求分析","SR 提炼","AR 软件设计","实验设计 / TR2","交付件归档"]
@@ -4209,6 +4371,7 @@
         if (idx === deliveryIndex) {
           // Tracked Design & Dev Value Streams
           for (const def of TRACKED_STREAM_DEFS) {
+            if(devMode() && def.category==="dev")continue;
             const wf = buildTrackedStreamWorkflow(def);
             const cur = wf.steps[wf.cursor];
             rows.push({
@@ -4244,6 +4407,12 @@
                 : next.length ? stagesIR[e.stage] + " → " + next.join("、") : STATE_META[evStep.state].label,
               action: `inspectEvent('${e.key}')`,
             };
+            if(devKey(e.key)) {
+              const d=arStatus(+e.key.slice(3));
+              Object.assign(row,{dev:d,title:arNo(d.n)+" · "+arNames[d.n],owner:d.owner,state:d.state,
+                ref:furNo(d.unit)+" · "+units[d.unit].id,progress:d.title,value:d.a.step,total:11,
+                hint:d.description,action:"devDesk("+d.n+")"});
+            }
             row.category = categoryOf(row);
             row.group = VALUE_CATEGORIES.findIndex(c => c.id === row.category);
             rows.push(row);
@@ -4305,14 +4474,20 @@
       function personalWork() {
         const person = db.role;
         // Buckets: 0:需关注(failed/review/running), 1:执行失败, 2:待审核, 3:正在进行, 4:已完成, 5:未开始, 6:全部任务
-        const lists = personalFilters.map(() => []);
+        const lists = [...personalFilters,"等待协作","待我处理"].map(() => []);
         for (const i of spacesFor(person)) {
           withSpace(i, () => {
             for (const r of progressRows()) {
-              if (r.owner !== person) continue;
+              if (r.owner !== person && r.dev?.handler!==person) continue;
+              if(r.dev && r.dev.handler!==null && r.dev.handler!==person){
+                r.workflow=workflowFor(r);
+                lists[6].push(r);lists[7].push(r);
+                continue;
+              }
               r.workflow = workflowFor(r);
               const s = normState(r.state);
               lists[6].push(r);
+              if ((s==="failed"||s==="review")&&r.event&&r.category==="dev") lists[8].push(r);
               if (s === "failed") { lists[0].push(r); lists[1].push(r); }
               else if (s === "review") { lists[0].push(r); lists[2].push(r); }
               else if (s === "running") { lists[0].push(r); lists[3].push(r); }
@@ -4330,6 +4505,8 @@
           <progress value="${r.value}" max="${r.total}" aria-label="${esc(r.progress)}"></progress></div>`;
       }
       function personalRow(r, first) {
+        if(r.dev)return arCard(r,first);
+        if(devMode()&&r.event&&r.state==="review"&&/^(pack|signD)/.test(r.key))return devReceiptRow(r);
         const source = `useSource(${r.space});`;
         const key = r.space + "-" + r.key, j = r.job;
         const open = pc.rows.get(key) ?? first;
@@ -4367,9 +4544,10 @@
         pc.inboxCat ??= "all";
         const query = pc.inboxQuery.trim().toLowerCase();
         if (query) lists = lists.map(list => list.filter(r => matchesInbox(r, query)));
-        const activeList = lists[tab] || lists[0];
-        const controls = progressTabs.map(n =>
-          `<button type="button" class="${tab===n?"on":""}" aria-pressed="${tab===n}" onclick="go(1,${n})">${personalFilters[n]} <span>${lists[n].length}</span></button>`
+        const activeList = [...(lists[tab] || lists[0])];
+        if(devMode())activeList.sort((a,b)=>Number(!!b.dev)-Number(!!a.dev) || Number(b.key==="dev4")-Number(a.key==="dev4"));
+        const controls = (devMode()?[...progressTabs,7,...(tab===8?[8]:[])]:progressTabs).map(n =>
+          `<button type="button" class="${tab===n?"on":""}" aria-pressed="${tab===n}" onclick="go(1,${n})">${n===8?"待我处理":n===7?"等待协作":devMode()&&n===1?"阻塞 / 退回":personalFilters[n]} <span>${lists[n].length}</span></button>`
         ).join("");
         const catCounts = {
           all: activeList.length,
@@ -4389,8 +4567,8 @@
           const nFail = rows.filter(r => r.state === "failed").length;
           const nRev = rows.filter(r => r.state === "review").length;
           const nRun = rows.filter(r => r.state === "running").length;
-          const summaryPills = [
-            nFail ? `<span class="catPill failed">${nFail} 执行失败</span>` : "",
+          const summaryPills = devMode()&&tab===7?"":[
+            nFail ? `<span class="catPill failed">${nFail} ${devMode()&&cat.id==="dev"?"阻塞 / 退回":"执行失败"}</span>` : "",
             nRev ? `<span class="catPill review">${nRev} 待审核</span>` : "",
             nRun ? `<span class="catPill running">${nRun} 正在进行</span>` : "",
           ].filter(Boolean).join("");
@@ -4410,9 +4588,10 @@
           : "暂无任务";
         $("main").classList.add("inbox");
         $("main").innerHTML = `
+          ${devMode()?arHeader():""}
           <div class="inboxToolbar">
             <div class="tabs workTabs" aria-label="状态筛选">${controls}</div>
-            <div class="catFilterBar" aria-label="任务大类筛选">${catTabs}</div>
+            <div class="catFilterBar" aria-label="任务大类筛选">${catTabs}${!devMode() && idx===deliveryIndex?btn("开发协同","beginDevelopment()","blue"):""}</div>
           </div>
           <div class="inboxList">${blocks || `<div class="noitems">${empty}</div>`}</div>`;
       }
@@ -4546,12 +4725,13 @@
         return progressRows().filter(r=>belongsTo(r,team));
       }
       function assignable(r) {
-        if (!r || r.state==="done") return false;
+        if (!r || r.state==="done" || (devMode() && r.key.startsWith("signD"))) return false;
         const planKey=r.job?.planKey || r.task?.planKey;
         if (planKey) return canIssue(allPlans().find(p=>p.key===planKey));
         return !!(r.vs || r.event || r.job || r.task);
       }
       function assignmentMembers(team,r) {
+        if(r.dev)return team.members.filter(i=>![2,4].includes(i));
         if (r.task?.teamId!=null && !r.task.planKey) {
           const sourceTeam=listTeams().find(t=>t.id===r.task.teamId);
           return team.members.filter(i=>sourceTeam?.members.includes(i));
@@ -4606,6 +4786,7 @@
       async function updateOwners(form,changes) {
         if (form.ariaBusy==="true") return;
         const space=idx, team=activeTeam(), actor=db.role, model=db;
+        const devScope=devMode()?session():null;
         const submit=form.querySelector('[type="submit"]');
         const error=form.querySelector('[role="alert"]');
         const requests=changes.map(r=>({
@@ -4632,6 +4813,7 @@
               job.owner=r.next;
               if (r.planKey) { job.planKey=r.planKey; job.plan=r.plan || job.plan; }
             } else if (previous) previous.owner=r.next;
+            else if(devScope && r.event) devScope.owners[r.key]=r.next;
             else (model.sourceOwners ??= {})[r.key]=r.next;
             if (r.planKey && actor===db.role) pc.picks.get(space+"/"+r.planKey)?.delete(r.ref);
           }
@@ -5619,7 +5801,8 @@
           const node = diagram.nodes[i];
           point.setAttribute("aria-controls","workflowTip");
           point.onmouseenter = point.onfocus = () => showWorkflow(point,node);
-          point.onmouseleave = point.onblur = () => { if (!pinnedPoint) hideWorkflow(); };
+          point.onmouseleave = () => { if (!pinnedPoint && document.activeElement!==point) hideWorkflow(); };
+          point.onblur = () => { if (!pinnedPoint) hideWorkflow(); };
           point.onclick = () => showWorkflow(point,node,true);
         });
         const center = () => {
@@ -5646,7 +5829,7 @@
         }
         if ($("workflowTip").hidden || $("workflowTip").contains(e.target)) return;
         if (!pinnedPoint) {
-          const anchor = $("modal").querySelector(".mapNode:hover, .mapNode:focus-visible");
+          const anchor = $("modal").querySelector(".mapNode:focus, .mapNode:hover");
           if (anchor) return placeTip(anchor);
         }
         if (pinnedPoint) {
@@ -5697,7 +5880,7 @@
       }
       function routeBoard(t) {
         const rows = teamRows(t);
-        const scoped = rows.filter(r => routeOwner<0 || r.owner===routeOwner);
+        const scoped = rows.filter(r => routeOwner<0 || r.owner===routeOwner || r.dev?.handler===routeOwner);
         const buckets = {
           open: scoped.filter(r => normState(r.state)!=="done"),
           failed: scoped.filter(r => normState(r.state)==="failed"),
@@ -5707,7 +5890,7 @@
           done: scoped.filter(r => normState(r.state)==="done"),
           all: scoped,
         };
-        const labels = {open:"未完成", failed:"执行失败", review:"待审核", running:"正在进行", waiting:"未开始", done:"已完成", all:"全部"};
+        const labels = {open:"未完成", failed:devMode()?"异常":"执行失败", review:"待审核", running:"正在进行", waiting:"未开始", done:"已完成", all:"全部"};
         const buttons = Object.entries(labels).map(([key,label]) =>
           btn(`${label} <span>${buckets[key].length}</span>`, `routeFilter='${key}';render()`,key===routeFilter?"on":"")).join("");
         const visible = buckets[routeFilter] || buckets.open;
@@ -5715,7 +5898,7 @@
         visible.sort((a,b) => (rank[normState(a.state)]??5)-(rank[normState(b.state)]??5));
         const groups = new Map();
         for (const r of visible) {
-          const key = r.event ? r.ref : taskGroups[r.group];
+          const key = r.dev?units[r.dev.unit].id:r.event ? r.ref : taskGroups[r.group];
           if (!groups.has(key)) groups.set(key,[]);
           groups.get(key).push(r);
         }
@@ -5750,6 +5933,7 @@
         return `<div class="routeTools">${teamTabs(t)}<div class="tabs workTabs" aria-label="任务状态">${buttons}</div>
           <select aria-label="按团队成员筛选" class="select" onchange="routeOwner=+this.value;render()">
           <option value="-1">全部成员</option>${t.members.map(i=>`<option value="${i}" ${routeOwner===i?"selected":""}>${personLabel(i)}</option>`).join("")}</select></div>
+          ${devMode() && t.id===1 ? devMatrix(t):""}
           <div class="workGrid">
             <div class="routeList">${sections||'<p class="noitems">当前筛选下没有任务</p>'}</div>
             <div class="workRail">
@@ -5854,7 +6038,7 @@
         const teams = myTeams().map(t => btn(`<b class="break">${esc(t.name)}</b>
           <small><span class="faces">${t.members.slice(0,4).map(portrait).join("")}</span>
           ${people[t.owner]} · ${t.members.length} 位成员 ${icon("next")}</small>`, `openTeam(${t.id})`, "tile teamShortcut")).join("");
-        const headline = current ? roles[current.owner] + " · " + current.name : ir ? "版本回填已完成" :
+        const headline = current && devKey(current.key) ? current.name+" · "+arStatus(+current.key.slice(3)).title+" · "+people[current.owner] : current ? roles[current.owner] + " · " + current.name : ir ? "版本回填已完成" :
           blocked.length ? blocked.length + " 项需求存在上游依赖" : "当前没有上游阻塞";
         const urgent = ir ? !!current : !!blocked.length;
         const action = ir ? `inspectEvent('${key || "version"}')` : blocked.length ? `evidence(${work.indexOf(blocked[0])})` : "launch(0)";
@@ -5865,6 +6049,7 @@
         $("main").innerHTML = `<div class="spread versionTitle"><div class="row"><h1>版本空间</h1>${tag(scopeKey(idx))}</div>
           <div class="flex">${canVisit(1) ? btn("研发团队","openDelivery()","outline") : ""}
           ${canVisit(0) ? btn("进入测试团队"+icon("arrow"),"openTeam(0)","primary") : ""}</div></div>
+          ${devMode()?devRisks():""}
           ${snapshotPanel()}
           <section class="versionMetrics" aria-label="版本概览">
             ${versionMetric("GA · 2025",9,30,"freeze")}
@@ -5949,9 +6134,9 @@
         document.querySelector(activeNav)?.setAttribute("aria-current","page");
         const menu = `<button class="mobile" aria-label="展开或收起导航" aria-controls="side" onclick="$('side').classList.toggle('visible')">${icon("menu")}</button>`;
         const roleOptions = roles.map((_,i)=>i).map(i=>
-          `<option value="${i}" ${i===db.role?"selected":""}>${roles[i]} · ${people[i]}</option>`).join("");
+          `<option value="${i}" ${i===db.role?"selected":""}>${devMode()?({2:"检视人",4:"入库审核"}[i]||roles[i]):roles[i]} · ${people[i]}</option>`).join("");
         const rolePicker = `<select aria-label="切换角色" class="select" onchange="changeRole(+this.value)">${roleOptions}</select>`;
-        const account = `<label class="inboxRole" style="--name-width:${/^[A-Z]+$/.test(roles[db.role]) ? 5.2 : roles[db.role].length+3.5}em">${portrait(db.role)}${rolePicker}</label>`;
+        const account = `<label class="inboxRole" style="--name-width:${devMode()&&db.role===4?7.4:/^[A-Z]+$/.test(roles[db.role]) ? 6.2 : roles[db.role].length+3.5}em">${portrait(db.role)}${rolePicker}</label>`;
         if (page === 1) {
           $("head").innerHTML = `<div class="inboxHeading">${menu}<h1>个人待办</h1></div>
             <label class="inboxSearch">${icon("search")}<input id="inboxSearch" type="search" aria-label="搜索待办或编号"
@@ -6377,7 +6562,7 @@
         testSystem = "测试管理平台";
       const participants = [5, 6, 7, 1, 8, 9];
       const rolesHere = (space = idx) =>
-        space === deliveryIndex ? participants : [0, 1, 2, 3, 4];
+        space === deliveryIndex ? (root.spaces[space]?.scene===DEV_SCENE?devPeople():participants) : [0, 1, 2, 3, 4];
       const spacesFor = person => [4,0].filter(i => rolesHere(i).includes(person));
       const stagesIR = [
         "版本与测试计划",
@@ -6430,7 +6615,14 @@
         flow.push({
           key,
           stage,
-          get owner() { return sourceOwner(key,owner); },
+          get owner() {
+            if(devKey(key)) {
+              const d=arStatus(+key.slice(3));
+              return d.handler ?? d.owner;
+            }
+            if(devMode()) return session().owners[key] ?? (key.startsWith("signD") ? arOwner(+key.slice(5)) : owner);
+            return sourceOwner(key,owner);
+          },
           name,
           origin,
           output,
@@ -6674,6 +6866,326 @@
         ["ir"],
       );
       const byKey = (k) => flow.find((e) => e.key === k);
+      // Development checkpoints belong to a delivery timepoint, just like the source receipts.
+      const DEV_SCENE = 6;
+      const devMode = () => idx===deliveryIndex && db.scene===DEV_SCENE;
+      const devKey = key => devMode() && /^dev[1-6]$/.test(key);
+      const devPhases = [
+        ["实现设计",0,4], ["编码与 DT",4,5], ["门禁检查与代码检视",5,7],
+        ["本地构建调测",7,8], ["入库审核",8,11],
+      ];
+      const arSteps = [
+        ["实现计划","plan.md","基于接口基线和验收范围制定实现策略。"],
+        ["任务细化","tasks.md","拆分代码变更、独立验证与依赖联调任务。"],
+        ["测试用例设计","delta-testcases.md","覆盖新增行为、边界、异常恢复与历史回归。"],
+        ["调测项对齐设计","delta-debugcases.md","核对数据快照、领域判据、构建版本与调测环境。"],
+        ["开发实现","changes.diff","变更函数已关联 DT 结果和覆盖记录。"],
+        ["本地代码检视","review.md","逐项核对兼容分支、缺省值、异常路径及变更范围。"],
+        ["UT 一致性校验","ut-check.log","检查变更函数与 UT 覆盖范围的一致性。"],
+        ["环境调测","verification.md","核对新增功能、历史回归、联调结果及未覆盖风险。"],
+        ["提交 MR","merge-request.md","关联本次修订的变更、门禁报告及自验证结果。"],
+        ["MR 检查审核","approval.md","复核本次修订的检视、构建、门禁与调测证据。"],
+        ["确认归档","archive.md","合入记录和交付凭证归档，回传开发自验证结果。"],
+      ];
+      const arNames = ["","密码策略解析","策略字段映射","基础规则匹配","批量规则校验","提示状态回写","通知失败重试"];
+      const arFunctions = ["","parsePolicy","mapFields","matchRule","validateBatch","syncStatus","retryFailed"];
+      const arNo = n => "AR-"+pad(n);
+      const furNo = i => "FuR-"+pad(i+1);
+      const arUnit = n => units.findIndex(u=>u.dev.includes(n));
+      const arPhase = step => step>=11 ? 4 : devPhases.findIndex(([,lo,hi])=>lo<=step && step<hi);
+      const arStore = n => session().development[n];
+      const arOwner = n => session().owners["dev"+n] ?? 8;
+      const arRole = n => ({2:"Code Reviewer",4:"Committer"}[n] || roles[n]);
+      const devPeople = () => [...participants,2,4];
+      function seedDevelopment() {
+        const entries = {};
+        for (const [n,step,action] of [[1,3,"design"],[2,5,"review"],[3,11,"done"],[4,7,"resource"],[5,7,"report"],[6,5,"review"]]) {
+          const log = {
+            1:["设计 Agent 已整理兼容方案与验证范围"],
+            2:["修订 2 · 补充 DT 通过，已提交检视","修订 1 · 门禁发现旧模板缺失值，自动退回编码与 DT"],
+            3:["合入记录与验证报告已归档，收到开发自验证回执"],
+            4:["原联调窗口被占用，环境 Agent 推荐 LAB-02","检视通过，UT 与代码变更范围一致"],
+            5:["验证 Agent 已提交第 1 轮自验证报告"],
+            6:["开发 Agent 与 DT Agent 已完成重试分支和异常样本验证"]
+          }[n];
+          entries[n]={step,action,rev:n===2?2:1,round:1,seq:0,log,env:n===5?"SIM-01":n===3?"LAB-01":"",due:0};
+        }
+        return entries;
+      }
+      // An AR remains visible to its delivery owner while a separate party handles the current gate.
+      function arStatus(n) {
+        const a=arStore(n), owner=arOwner(n), unit=arUnit(n), phase=arPhase(a.step);
+        const handler=a.due || a.action==="done" ? null : a.action==="review" ? 2 : a.action==="merge" ? 4 : owner;
+        const stage=devPhases[phase][0];
+        const [title,description]={
+          design:["设计文档审核","旧模板缺省值可能被覆盖。建议保留原值，单独校验新增字段。"],
+          review:["代码检视",n===2?"兼容分支已修复，补充 DT 通过。请核对旧字段映射和默认值。":"重试上限与异常恢复路径已覆盖，请检查重复通知的处理。"],
+          resource:["调测环境冲突",(n===4?"AR-003 已就绪。":"")+"LAB-01 已被占用，建议改用 LAB-02 和三路并行的 SIM-02。"],
+          reserved:["确认启动验证",a.env+" 已预约，等待启动自验证与联调。"],
+          report:["自验证报告审核","测新 3/3、自动化回归 12/12。"+(a.env.includes("LAB")?"联调通过，待确认剩余风险。":"当前仅覆盖虚拟环境，实体设备仍需验证。")],
+          merge:["MR 入库审核","MR !"+(220+n)+" 已关联本次修订的代码变更、检视、构建与自验证报告。"],
+          repair:["修改并重新提交",a.reason || "请按检视意见修正本次变更。"],
+          done:["已归档","交付证据已归档，开发自验证结果已回传。"],
+          run:[arSteps[a.step]?.[0] || stage,a.log[0]]
+        }[a.action];
+        const state=a.action==="done"?"done":a.due?"running":a.action==="resource"||a.action==="repair"?"failed":"review";
+        const agent=["设计 Agent","开发 / DT Agent","检视 Agent","验证 Agent","交付 Agent"][phase];
+        const handlerLabel=handler===null ? (a.due?agent:"已归档") : arRole(handler)+" · "+people[handler];
+        return {n,a,unit,phase,stage,title,description,owner,handler,state,handlerLabel,agent};
+      }
+      function arWorkflow(n) {
+        const d=arStatus(n), cursor=Math.min(d.a.step,10);
+        const steps=arSteps.map(([label,file,note],i)=>{
+          const state=i<d.a.step?"done":i===cursor?d.state:"waiting";
+          const wf=stageWorkflowMeta(label,"dev"+n+"-"+i,state);
+          return {label,stage:devPhases[arPhase(i)][0],file,state,wf,gate:i===5?"Code Reviewer":i===9?"Committer":"Developer",
+            note:i===cursor?d.description:note};
+        });
+        return {name:arNo(n),steps,cursor};
+      }
+      const devPanels = new Map();
+      const devTimers = new Map();
+      let devPerspective="task";
+      function beginDevelopment() {
+        if(idx!==deliveryIndex) { root.index=deliveryIndex; bind(root.index); }
+        db.paths[DEV_SCENE] ??= initialState(DEV_SCENE);
+        db.scene=DEV_SCENE;
+        db.teamId=1;
+        root.role=db.role=8;
+        resetRoute();resetPc();devPanels.clear();devPerspective="task";
+        pc.inboxCat="all";
+        resumeConversation();refreshProjection();save();go(1);
+        resumeDevRuns();
+      }
+      function refreshDevelopment(n) {
+        const scroll=$("surface").scrollTop;
+        devPanels.delete(n);
+        refreshProjection();save();render();
+        $("surface").scrollTop=scroll;
+      }
+      function logDev(n,note) {
+        const a=arStore(n);
+        a.log.unshift(stamp()+" · "+note);
+        audit(arNo(n)+" · "+note);
+      }
+      // A callback belongs to exactly one scene instance, revision and attempt.
+      function scheduleDev(n) {
+        const scope=session(), a=arStore(n), rev=a.rev, seq=a.seq;
+        clearTimeout(devTimers.get(n));
+        devTimers.set(n,setTimeout(()=>{
+          if(!devMode() || session()!==scope || !receiveDev(n,rev,seq))return;
+          refreshDevelopment(n);
+          if($("arDesk")?.dataset.ar===String(n)) devDesk(n);
+          else notify(arNo(n)+" · "+arStatus(n).title);
+        },Math.max(0,a.due-Date.now())));
+      }
+      function resumeDevRuns() {
+        if(devMode()) for(const n of units.flatMap(u=>u.dev)) if(arStore(n).due) scheduleDev(n);
+      }
+      function receiveDev(n,rev,seq) {
+        if(!devMode())return false;
+        const a=arStore(n);
+        if(!a || a.rev!==rev || a.seq!==seq || !a.due || has("dev"+n))return false;
+        const next=a.next;
+        a.due=0; a.seq++; a.action=next; delete a.next;
+        if(next==="done"){
+          a.step=11;
+          session().rows["dev"+n]={time:stamp(),note:"MR !"+(220+n)+" · 修订 "+rev+" · 已归档",revision:rev,receipt:arNo(n)+"-"+rev+"-"+seq};
+          session().trail.unshift("dev"+n);
+        } else a.step={design:3,review:5,resource:7,report:7,merge:9}[next];
+        logDev(n,({design:"设计修改完成，请复核方案",review:"编码与 DT 通过，已通知检视人",resource:"UT 校验通过，等待选择联调窗口",report:"第 "+a.round+" 轮验证结束，报告待审核",merge:"MR 已提交，等待 Committer 复核",done:"合入证据已归档，开发自验证回执已同步"})[next]);
+        return true;
+      }
+      function devAct(n,seq,action) {
+        if(!devMode())return;
+        const d=arStatus(n), a=d.a;
+        if(a.seq!==seq || d.handler!==db.role || !can(byKey("dev"+n)))return notify("处理人或修订已变化，请重新查看");
+        const reason=$("arReason")?.value.trim();
+        if(reason) a.log.unshift(stamp()+" · "+people[db.role]+" · "+reason);
+        const run=(step,next,message)=>{
+          Object.assign(a,{step,next,action:"run",due:Date.now()+2400});
+          logDev(n,message);scheduleDev(n);
+        };
+        a.seq++;
+        if(action==="release" && a.action==="reserved"){
+          a.action="resource";a.env="";logDev(n,"已释放联调环境");
+        } else if(action==="return" && ["review","merge","design","report"].includes(a.action)){
+          if(a.action==="report"){
+            a.round++;run(7,"report","按退回意见补测，复核异常恢复场景");
+          } else if(a.action==="design"){
+            a.rev++;run(0,"design",reason || "重新核对旧模板兼容策略");
+          } else {
+            a.rev++;a.step=4;a.action="repair";
+            a.reason=reason || "补充边界场景，重新执行 DT 与门禁";
+            logDev(n,people[db.role]+" 退回 · "+a.reason);
+          }
+        } else {
+          switch(a.action) {
+            case "design": run(4,"review",($("arStrategy")?.value||"保留原值")+"，开发与 DT 并行执行");break;
+            case "repair": run(4,"review","修订 "+a.rev+" · 重新执行编码、DT 和门禁");break;
+            case "review": run(6,"resource",people[db.role]+" 检视通过，正在校验 UT");break;
+            case "resource": {
+              const env=$("arLab")?.value;
+              if(!["LAB-02 + SIM-02","LAB-02 + SIM-03"].includes(env))return notify("请选择可用的联调环境");
+              const occupied=units.flatMap(u=>u.dev).find(id=>{
+                const other=arStore(id);
+                return id!==n && other.env.startsWith("LAB-02") && (other.action==="reserved" || (other.due && other.step===7));
+              });
+              if(occupied) {
+                a.seq--;
+                $("arConflict").textContent="LAB-02 被 "+arNo(occupied)+" 占用，请等待该任务完成验证或释放环境。";
+                return;
+              }
+              a.env=env; a.action="reserved";logDev(n,env+" 预约成功");break;
+            }
+            case "reserved":run(7,"report","验证 Agent 正在执行构建、测新、回归与联调");break;
+            case "report":run(8,"merge","报告已确认，正在关联验证证据并提交 MR");break;
+            case "merge":run(10,"done",people[db.role]+" 审核通过，正在合入并归档");break;
+            default:return;
+          }
+        }
+        refreshDevelopment(n);devDesk(n);
+      }
+      function arPath(n,team=false) {
+        const d=arStatus(n),a=d.a;
+        return '<div class="arPath">'+devPhases.map(([title,lo,hi],p)=>{
+          const state=hi<=a.step?"done":p===d.phase?d.state:"waiting",reg="ar-"+n+"-"+p;
+          const sequence=arSteps.slice(lo,hi).map(r=>r[0]);
+          const wf={...stageWorkflowMeta(title,"ar-"+n+"-"+p,state),sequence,nodes:hi-lo,
+            doneNodes:Math.max(0,Math.min(hi-lo,a.step-lo)),wfName:arNo(n)+" · "+title};
+          stepRegistry.set(reg,{wf,step:{label:title,state,note:p===d.phase?d.description:arSteps.slice(lo,hi).map(s=>s[1]).join(" · ")}});
+          return `<button class="arPoint" data-ws="${state}" aria-label="${title} · ${STATE_META[state].label}"
+          ${p===d.phase?'aria-current="step"':""} onmouseenter="showStepWorkflow(this,'${reg}')" onfocus="showStepWorkflow(this,'${reg}')"
+          onmouseleave="leaveStepWorkflow()" onblur="leaveStepWorkflow()" onclick="${team?'devDesk('+n+','+p+')':'selectArPhase('+n+','+p+')'}">
+          <i>${state==="done"?icon("check"):state==="failed"?"!":p+1}</i><span>${title}</span></button>`;
+        }).join("")+'</div>';
+      }
+      function selectArPhase(n,p) {
+        hideStepWorkflow();devPanels.set(n,p);pc.rows.set("4-dev"+n,true);
+        const el=$("arBody"+n);
+        el.hidden=false;el.innerHTML=arDetail(n,p);
+        $("arToggle"+n).setAttribute("aria-expanded","true");
+      }
+      function arEvidence(n,p) {
+        const d=arStatus(n), [,lo,hi]=devPhases[p];
+        return `<div class="arFiles">${arWorkflow(n).steps.slice(lo,hi).map((s,j)=>
+          `<div data-ws="${s.state}"><b>${String(lo+j+1).padStart(2,"0")}　${s.label}</b><code>${s.file}</code><span>${s.state==="done"?"已回传":s.state==="waiting"?"等待前置":s.state==="running"?"生成中":d.title}</span></div>`).join("")}</div>`;
+      }
+      function arDetail(n,p) {
+        const d=arStatus(n),a=d.a,u=units[d.unit],active=p===d.phase;
+        const note=active?d.description:arSteps[devPhases[p][1]][2];
+        return `<div class="arDetail">
+          <div class="arMeta"><strong>${devPhases[p][0]}</strong><span>修订 ${a.rev}</span><span>交付 · ${people[d.owner]}</span><span>当前 · ${d.handlerLabel}</span><span>${d.agent} · ${[1,2].includes(d.phase)?"本地":"云端"}</span></div>
+          ${arEvidence(n,p)}
+          <div class="arFoot"><div><p>${esc(note)}</p><small>上游 · ${u.id}设计已确认　 /　下游 · ${u.batch}　开发齐套 ${completeD(u)}/${u.dev.length}</small></div>
+          ${btn(d.handler===db.role && active?({resource:"协调环境",reserved:"启动验证",design:"审核方案",report:"审核报告",review:"检视代码",merge:"审核 MR",repair:"处理退回"}[a.action]||d.title)+"　›":"作业详情　›","devDesk("+n+","+p+")",d.handler===db.role&&active?"primary":"outline")}</div>
+        </div>`;
+      }
+      function arCard(r,first) {
+        const n=r.dev.n,d=arStatus(n),a=d.a,key="4-dev"+n,open=pc.rows.get(key)??first;
+        return `<article class="arCard" data-task="dev${n}" data-state="${d.state}" data-owner="${r.owner}">
+          <button id="arToggle${n}" class="arTop" aria-expanded="${open}" aria-controls="arBody${n}" onclick="toggleRun(this,'${key}')">
+          <i class="chevron"></i><b>${arNo(n)}　${arNames[n]}</b><span>${furNo(d.unit)} · ${units[d.unit].id}</span>
+          <small>${a.step} / 11 步</small><strong>${d.handler!=null&&d.handler!==db.role?"等待 "+people[d.handler]+" · ":""}${d.title}</strong>
+          </button>${arPath(n)}<div id="arBody${n}" ${open?"":"hidden"}>${arDetail(n,devPanels.get(n)??d.phase)}</div>
+        </article>`;
+      }
+      function arHandoffs(n) {
+        const d=arStatus(n), i=d.unit;
+        const keys=["signD"+n,"pack"+i,"take"+i,...(i===1?defectChain:[passed[i]]),...units[i].test.map(t=>"signT"+t),"accept"+i];
+        const available=keys.filter(k=>can(byKey(k)));
+        return `<h3>下游交接</h3>${(available.length?available:["pack"+i,"accept"+i]).map(k=>eventButton(byKey(k))).join("")}`;
+      }
+      function devDesk(n,p) {
+        if(!devMode())return;
+        const d=arStatus(n),{a,owner,handler,phase}=d;
+        const confirm={design:"确认方案并开发",review:"检视通过",resource:"预约环境",reserved:"确认并启动验证",report:"通过，准备 MR",merge:"审核通过并合入",repair:"提交修订并重跑"};
+        const canReturn=["review","merge","design","report"].includes(a.action);
+        const here=arSteps[Math.min(a.step,10)];
+        const platform=a.action==="merge"?"CodeHub":a.action==="resource"||a.action==="reserved"?"环境管理":"AgentSpace";
+        const acting=handler===db.role;
+        const act=op=>"devAct("+n+","+a.seq+",'"+op+"')";
+        const decision=handler===null?"":!acting?
+          btn("切换为 "+d.handlerLabel+" 处理","changeRole("+handler+");devDesk("+n+")","outline"):
+          `${a.action==="resource"?'<label>联调资源<select class="select" id="arLab"><option disabled>LAB-01 · 其他团队占用</option><option selected value="LAB-02 + SIM-02">LAB-02 + SIM-02 · 30 分钟</option><option value="LAB-02 + SIM-03">LAB-02 + SIM-03 · 90 分钟</option></select></label>':""}
+          ${a.action==="design"?'<label>字段策略<select class="select" id="arStrategy"><option>保留旧值并补充兼容用例</option><option>使用新默认值并补充迁移说明</option></select></label>':""}
+          ${canReturn?'<label>审核意见<input id="arReason" maxlength="160" placeholder="可填写修改建议或补测范围"></label>':""}
+          <div class="arButtons">${btn(confirm[a.action],act("ok"),"primary")}${canReturn?btn(a.action==="report"?"退回补测":"退回修改",act("return"),"outline"):a.action==="reserved"?btn("释放环境",act("release"),"outline"):""}</div><small role="alert" id="arConflict"></small>`;
+        modal(arNo(n)+" · "+arNames[n],`<section id="arDesk" data-ar="${n}">
+          <div class="arMeta">${tag(platform)}<span>修订 ${a.rev}</span><span>交付 · ${people[owner]}</span><span>当前 · ${d.handlerLabel}</span></div>
+          <section class="arDecision" data-state="${d.state}"><h3>${d.title}</h3><p>${esc(d.description)}</p>
+          <small>${arFunctions[n]}()　·　${here[1]}　·　${a.env || d.agent}</small>
+          ${a.action==="report"?`<p>第 ${a.round} 轮　·　DS-${pad(n)} / KB-${pad(n)}<br>历史兼容 5 项，异常回归 4 项，历史缺陷 3 项。未覆盖全量系统测试。</p>`:""}
+          ${a.due?'<div class="arRunning">正在执行</div>':decision}</section>
+          ${a.action==="done"?arHandoffs(n):""}
+          <details class="arLog" open><summary>执行与决策记录</summary>${a.log.map(s=>"<p>"+esc(s)+"</p>").join("")}</details>
+          <h3>交付证据　${a.step} / 11</h3>
+          ${devPhases.map(([title],k)=>`<details class="arLog" ${(p??phase)===k?"open":""}><summary>${title}</summary>${arEvidence(n,k)}</details>`).join("")}
+          <div class="arMeta"><span>${irCode}</span><span>${furNo(d.unit)} · ${units[d.unit].id}</span><span>${units[d.unit].batch}</span></div>
+          ${a.action!=="done"?arHandoffs(n):""}
+        </section>`);
+      }
+      function filterDev(n) {
+        pc.inboxQuery="";
+        pc.inboxCat="dev";pc.closed.set(n+"-1",false);
+        go(1,n);
+      }
+      function devReceiptRow(r) {
+        const e=r.event,i=e.unit;
+        return `<article class="arReceipt" data-task="${e.key}" data-owner="${e.owner}">
+          <b>${e.key.startsWith("signD")?arNo(+e.key.slice(5))+"　开发活动签收":esc(e.name)}</b>
+          <span>${furNo(i)} · ${units[i].id}</span>
+          <span>${e.key.startsWith("signD")?"交付证据齐套":"开发齐套 "+completeD(units[i])+"/"+units[i].dev.length}</span>
+          ${btn(e.key.startsWith("signD")?"核对并签收　›":"汇总转测包　›",r.action,"blue")}</article>`;
+      }
+      function arHeader() {
+        const data=units.flatMap(u=>u.dev).map(arStatus);
+        const decisions=data.filter(d=>d.handler===db.role).length;
+        const pending=nextEvents().filter(e=>e.owner===db.role&&!devKey(e.key)&&eventStep(e).state==="review"&&categoryOf({event:e})==="dev").length;
+        const running=data.filter(d=>d.owner===db.role&&d.a.due).length+nextEvents().filter(e=>e.key==="fix"&&e.owner===db.role).length;
+        const waiting=data.filter(d=>d.owner===db.role&&d.handler!==null&&d.handler!==db.role).length;
+        return `<div class="arBanner"><div><b>开发协同</b><small>${irCode}　客户端用户管理</small></div>
+          <div class="arMetrics"><button onclick="filterDev(8)">待我处理 <b>${decisions+pending}</b></button><button onclick="filterDev(3)">Agent 执行 <b>${running}</b></button><button onclick="filterDev(7)">等待协作 <b>${waiting}</b></button></div>
+          ${btn("交付时点"+icon("next"),"sceneMenu()","blue tiny")}</div>`;
+      }
+      function devMatrix(t) {
+        const allDev=units.flatMap(u=>u.dev).map(arStatus).filter(d=>t.members.includes(d.owner));
+        const data=allDev.filter(d=>routeOwner<0 || d.owner===routeOwner || d.handler===routeOwner);
+        const shown=data.filter(d=>routeFilter==="all" || (routeFilter==="open"?data.some(x=>x.unit===d.unit&&x.state!=="done"):routeFilter===d.state));
+        const byPerson=devPerspective==="person";
+        const controls=btn("任务视角","devPerspective='task';render()",byPerson?"":"arActive")+btn("成员视角","devPerspective='person';render()",byPerson?"arActive":"");
+        const shared=new Map();
+        for(const d of data) {
+          const k=d.a.action==="resource"?"联调环境":d.handler===2||d.handler===4?d.handlerLabel:"";
+          if(k)shared.set(k,[...(shared.get(k)||[]),arNo(d.n)]);
+        }
+        const hints=Array.from(shared,([who,ids])=>who+"　"+ids.join("、"));
+        const peopleGrid=t.members.filter(i=>routeOwner<0||i===routeOwner).map(i=>{
+          const owned=data.filter(d=>d.owner===i), pending=data.filter(d=>d.handler===i);
+          const items=[...new Set([...pending,...owned])];
+          return `<div class="arMember"><strong>${people[i]} · ${arRole(i)}</strong><span>交付 ${owned.length}　待处理 ${pending.length}　执行中 ${owned.filter(d=>d.a.due).length}</span><div>${items.map(d=>btn(arNo(d.n)+" · "+d.title,"devDesk("+d.n+")","blue tiny")).join("")||"—"}</div></div>`;
+        }).join("");
+        const taskGrid=units.map((u,i)=>{
+          const selected=shown.filter(d=>d.unit===i);
+          if(!selected.length)return "";
+          return `<details open class="arUnit"><summary>${furNo(i)}　${u.id}　<span>开发齐套 ${completeD(u)}/${u.dev.length}　·　${u.batch}</span></summary>
+          ${selected.map(d=>`<div class="arGridRow">
+            <button class="arName" onclick="devDesk(${d.n})"><b>${arNo(d.n)} · ${arNames[d.n]}</b><small>交付 · ${people[d.owner]}</small></button>
+            ${arPath(d.n,true)}
+            <button class="arName" data-state="${d.state}" onclick="devDesk(${d.n})"><b>${d.title}</b><small>${d.handlerLabel}</small></button>
+            ${assignmentButton({event:byKey("dev"+d.n),key:"dev"+d.n,state:d.state,owner:d.owner},t,"blue tiny")||"<span></span>"}
+          </div>`).join("")}</details>`;
+        }).join("");
+        return `<section class="arMatrix"><div class="arHeading"><div><b>开发活动</b>　<small>${irCode} · 客户端用户管理</small></div><div class="arViews">${controls}</div></div>
+        ${byPerson?peopleGrid:taskGrid || '<p class="noitems">当前筛选下暂无开发活动</p>'}
+        ${hints.length?`<div class="arGaps"><b>待协调</b>${hints.map(h=>"<span>"+esc(h)+"</span>").join("")}</div>`:""}</section>`;
+      }
+      function devRisks() {
+        return `<section class="arRisks"><h3>转测与风险</h3>${units.map((u,i)=>{
+          const open=u.dev.map(arStatus).filter(d=>d.a.action!=="done");
+          return `<div><b>${furNo(i)} · ${u.id}</b><span>${u.batch} · ${completeD(u)}/${u.dev.length}</span><div>${open.map(d=>btn(arNo(d.n)+"　"+d.title+" · "+d.handlerLabel,"devDesk("+d.n+")",d.state==="failed"?"arRed":"blue")).join("")||esc(outcome(i))}</div><small>${open.length?"延期风险待评估":has("take"+i)?"已排批":"开发已齐套"}</small></div>`;
+        }).join("")}</section>`;
+      }
       const scenes = [
         "版本启动",
         "转测前",
@@ -6681,6 +7193,7 @@
         "次轮并行验证",
         "双层签收",
         "交付回填",
+        "开发协同",
       ];
       function initialState(p) {
         const rows = {};
@@ -6688,6 +7201,10 @@
           const e = byKey(k);
           e.needs.forEach(add);
           rows[k] = { note: "", time: "基线记录" };
+        }
+        if (p===DEV_SCENE) {
+          ["cases","design0","design1","design2","dev3"].forEach(add);
+          return {rows, trail:[], development:seedDevelopment(), owners:{}};
         }
         if (p > 0) ["cases", "dev1", "dev2", "dev3", "dev5"].forEach(add);
         if (p > 1) ["b11", "b12", "dev6"].forEach(add);
@@ -6813,6 +7330,7 @@
         );
       }
       function selectScene(p) {
+        if(p===DEV_SCENE && !devMode())return beginDevelopment();
         if (p === db.scene) {
           closeModal();
           return;
@@ -6821,6 +7339,7 @@
         db.paths[p] ??= initialState(p);
         refreshProjection();
         const defaultOwner = [5, 8, 7, 9, 7, 5][p];
+        pc.inboxTab=0;
         if (db.role !== defaultOwner) changeRole(defaultOwner);
         openDelivery();
         save();
@@ -6834,6 +7353,7 @@
       function resetScene() {
         for (const e of flow) handovers.delete([idx, e.owner, db.scene, e.key].join(":"));
         db.paths[db.scene] = initialState(db.scene);
+        if(devMode())return beginDevelopment();
         refreshProjection();
         save();
         openDelivery();
@@ -6883,7 +7403,16 @@
       }
       const handovers = new Map();
       const handoverKey = k => [idx, db.role, db.scene, k].join(":");
+      function eventAction(k) {
+        if(k.startsWith("sign"))return "确认活动签收";
+        if(k.startsWith("pack"))return "提交整体转测包";
+        if(k.startsWith("take"))return "接收并排批";
+        if(k.startsWith("accept"))return "确认验收";
+        return ({b11:"回传首测通过",b12:"回传首测失败",cause:"确认产品问题",dts:"登记问题单",fix:"交付修复版本",
+          reg:"回传回归通过",close:"确认关闭",b23:"回传首测通过",b3:"核对发布质量",ir:"回填需求",version:"确认版本回填"})[k] || "同步状态";
+      }
       function inspectEvent(k) {
+        if(devKey(k))return devDesk(+k.slice(3));
         const e = byKey(k),
           record = session().rows[k],
           deps = e.needs.map(byKey),
@@ -6905,13 +7434,13 @@
                 </div>
                 <p class="dim" style="margin:2px 0 8px;">Workflow: <code>${esc(wf.wfId)}</code> · Run: <code>${esc(wf.runId)}</code></p>
                 <div class="flex">
-                ${agentSpaceLink(url,meta)}
+                ${devMode() ? "" : agentSpaceLink(url,meta)}
                   ${!own && !record ? btn("切换为" + roles[e.owner] + "视角", `changeRole(${e.owner});inspectEvent('${k}')`, "outline") : ""}
                 </div>
               </div>
-              ${own && !record ? `<details class="receiptAction"><summary>交接记录</summary>
+              ${own && !record ? `<details class="receiptAction" ${devMode()?"open":""}><summary>交接记录</summary>
                 <label class="field">交接备注（可选）<textarea id="handover" rows="2" maxlength="300" oninput="handovers.set(handoverKey('${k}'),this.value)">${esc(handovers.get(handoverKey(k)))}</textarea></label>
-                <div style="margin-top:8px;">${btn("同步状态", `applyEvent('${k}')`, "outline tiny")}</div>
+                <div style="margin-top:8px;">${btn(devMode()?eventAction(k):"同步状态", `applyEvent('${k}')`, devMode()?"primary":"outline tiny")}</div>
               </details>` : ""}`;
         modal(
           e.name,
@@ -6924,6 +7453,7 @@
         );
       }
       function applyEvent(k) {
+        if(devKey(k))return;
         const e = byKey(k);
         if (idx !== 4 || !e || !can(e) || db.role !== e.owner) return;
         const previous = nextEvents().map((x) => x.key);
@@ -7030,7 +7560,7 @@
         );
       }
       const focusKey = () =>
-        ["cause", "dts", "fix", "reg", "close", "b23", "ir", "version"].find(
+        (devMode() && can(byKey("dev4")) && arStore(4).action==="resource" ? "dev4":null) || ["cause", "dts", "fix", "reg", "close", "b23", "ir", "version"].find(
           (k) => can(byKey(k)),
         ) || nextEvents()[0]?.key;
       function overview() {
@@ -7369,7 +7899,8 @@
       const currentRelease = ["Orbit NetManager","V100R025C00","项目里程碑",20];
       const catalog = {0:currentRelease,4:currentRelease};
       const scopeKey = i => catalog[i][0] + " " + catalog[i][1];
-      const storageKey = "xingyun.snapshot.orbit.20261217.1";
+      const devEntry = document.documentElement.hasAttribute("data-development");
+      const storageKey = "xingyun.snapshot.orbit.20261217.1"+(devEntry?".dev":"");
       const blank = () => ({
         spaces: {},
         index: 4,
@@ -7457,6 +7988,7 @@
         root.role = db.role;
         save();
         go([4, 5].includes(page) ? 0 : page, nextTab);
+        resumeDevRuns();
         if (personal) return;
         notify("已切换至 " + scopeKey(i));
       }
@@ -9199,6 +9731,7 @@
         if (location.hash !== currentRoute()) restoreRoute();
       });
       restoreRoute();
+      resumeDevRuns();
       for (const [space, records] of Object.entries(root.spaces)) {
         for (const m of [...(records.thread || []), ...Object.values(records.pins || {})]) {
           if (m.playAt) animateReply(m,+space);
