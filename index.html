@@ -602,7 +602,10 @@
       }
       #toast {
         position: fixed;
-        z-index: 10;
+        z-index: 120;
+        width:max-content;
+        max-width:calc(100vw - 32px);
+        overflow-wrap:anywhere;
         bottom: 26px;
         left: 50%;
         transform: translateX(-50%);
@@ -3402,6 +3405,71 @@
         .debugCase>div{grid-column:1/-1}
         .debugSource{padding:9px;gap:2px}
       }
+      /* Design analysis stays inside the assigned work item. */
+      .designCard .personalRow .itemTitle { font-size:14px; }
+      .designCard .personalRow progress { width:clamp(62px,7vw,100px); }
+      .designCard .personalRow .itemProgress { margin-right:0; }
+      .designCard .personalRow { gap:10px; }
+      .designCard .wfPath { margin:10px 0; background:#f7faff; padding:10px 6px; }
+      .designFlow .wfPoint,.designChoice { min-width:0; white-space:normal; overflow-wrap:anywhere; }
+      .designFlow .wfPoint[aria-disabled=true] { cursor:default; }
+      .designFlow .wfPoint[aria-pressed=true] { background:#e8f0ff; }
+      .designFlow .wfPoint[data-skipped] :is(strong,small) { color:#75849a; }
+      .designFlow .wfPoint[data-ws=done] small { color:#06775e; }
+      .designFlow .wfPoint[data-ws=review] :is(strong,small) { color:#255bd4; }
+      .designFlow .wfPoint[data-ws=running] :is(strong,small) { color:#0f766e; }
+      .designFlow .wfPoint small { min-height:1em; }
+      .designFlow .wfPoint strong { text-wrap:balance; }
+      .designFlow .wfPoint[data-ws=failed] small { color:#be123c; }
+      .designFlow .wfPoint[aria-disabled=true]:hover { color:inherit; background:transparent; }
+      .designFlow .wfPoint[data-skipped] .wfBall { border-style:dashed; }
+      .designFlow .wfBands span { color:#526583; font-size:12px; }
+      .designChoices { gap:4px; margin-top:9px; }
+      .designChoice { cursor:pointer; text-align:center; padding:7px 2px; border:1px solid #dce4ef; border-radius:9px; background:white; font-size:12px; }
+      .designChoice:has(:checked) { border-color:#b7d0ff; background:#edf4ff; color:#2254bc; }
+      .designChoice:focus-within { outline:2px solid #2f66f6; }
+      .designChoice input { width:15px; height:15px; margin:0 6px 0 0; vertical-align:middle; accent-color:#2f66f6; }
+      .designChoice strong { text-wrap:balance; display:block; margin-top:5px; font-weight:550; }
+      .designActions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:flex-end; min-width:0; font-size:13px; color:#4e5d78; }
+      .designActions > :is(b,span):first-child { margin-right:auto; }
+      .designActions > b { color:#182234; font-size:14px; }
+      .designActions .primary { padding:8px 14px; background:linear-gradient(135deg,#3b76ff,#2b60f0); color:#fff; font-size:14px; }
+      .designActions .primary:disabled { opacity:.5; cursor:default; }
+      .designActions .agentLink,.wfControls .agentLink,.vswc-foot .agentLink,#workflowTip .agentLink { font-size:13px; }
+      .designBody { border-top:1px solid #eaeef5; padding:12px 0 2px; font-size:13px; }
+      .designBody > .designActions:first-child > b { margin-right:0; }
+      .designBody > .designActions:first-child > span { margin-right:auto; }
+      .designBody p { margin:6px 0; overflow-wrap:anywhere; }
+      .designColumns { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(290px,1fr); gap:18px; margin-top:10px; }
+      .designReview { border-left:1px solid #eaeef5; padding-left:18px; }
+      .designReview .designActions { justify-content:flex-start; }
+      .designReview form { margin-top:10px; }
+      .designReview input { flex:1 1 120px; min-width:0; padding:8px 10px; border:1px solid #dce4ef; border-radius:8px; font:inherit; }
+      .designReview select { max-width:100%; padding:6px 24px 6px 9px; font-size:13px; }
+      .designComment { border-radius:8px; background:#f6f8fb; padding:6px 10px; }
+      .designFields { margin:0; display:grid; grid-template-columns:minmax(116px,auto) 1fr; font-size:13px; overflow-wrap:anywhere; }
+      .designFields dt,.designFields dd { margin:0; padding:5px 10px; border-bottom:1px solid #edf1f7; }
+      .designFields dt { color:#526583; background:#f6f8fb; }
+      .designFoot { margin-top:12px; }
+      .designReport { overflow-wrap:anywhere; }
+      .designReport summary { cursor:pointer; padding:6px 0; color:#2356ba; }
+      .designReport details { border-top:1px solid #eaeef5; }
+      @media(max-width:1170px) {
+        .designColumns { grid-template-columns:minmax(0,1fr); gap:10px; }
+        .designReview { padding:10px 0 0; border:0; border-top:1px solid #eaeef5; }
+      }
+      @media(max-width:650px) {
+        .designFlow .wfPath .wfPoints { grid-template-columns:repeat(3,minmax(0,1fr)); }
+        .designFlow .wfPath .wfPoint:not(:last-child)::before { display:block; }
+        .designFlow .wfPath .wfPoint:nth-child(3n)::before { display:none; }
+        .designFields { grid-template-columns:1fr; }
+        .designCard .personalRow .itemTitle { flex-basis:100%; }
+        .designCard .personalRow .itemProgress { margin-left:auto; }
+        .designCard .personalRow .itemStep { display:none; }
+        .designCard .personalRow progress { width:42px; }
+        .designActions { gap:5px; }
+        .designActions > span:first-child { flex-basis:100%; }
+      }
     </style>
   </head>
   <body class="desk">
@@ -3654,6 +3722,7 @@
       function closeModal() {
         searchReturn = null;
         resetInspector();
+        if($("modal").contains($("toast")))document.body.append($("toast"));
         $("modal").close();
         $("detail").replaceChildren();
       }
@@ -3781,7 +3850,7 @@
         closed: new Map(),
         rows: new Map(),
         inboxQuery: "",
-        inboxTab: 0,
+        inboxTab: 0, designView:new Map(), designOrder:new Map(), designPhase:-1,
         cycle: 0, planKey: "", picks: new Map(),
         milestone: 7,
         move: 0,
@@ -3796,7 +3865,7 @@
           closed: new Map(),
           rows: new Map(),
           inboxQuery: "",
-          inboxTab: 0, inboxCat: "all",
+          inboxTab: 0, inboxCat: "all", designView:new Map(), designOrder:new Map(), designPhase:-1,
           cycle: 0, planKey: "", picks: new Map(),
           milestone: 7,
           move: 0,
@@ -3912,7 +3981,7 @@
       ];
       const STATE_META = {
         done: { label: "已完成", cta: "在 AgentSpace 查看产出", mode: "artifact", btnCls: "outline" },
-        running: { label: "正在进行", cta: "在 AgentSpace 查看进度", mode: "observe", btnCls: "asJumpBtn" },
+        running: { label: "正在进行", cta: "在 AgentSpace 中查看进度", mode: "observe", btnCls: "asJumpBtn" },
         review: { label: "待审核", cta: "在 AgentSpace 审核", mode: "review", btnCls: "asJumpBtn review" },
         failed: { label: "执行失败", cta: "在 AgentSpace 排查", mode: "debug", btnCls: "asJumpBtn failed" },
         waiting: { label: "未开始", cta: "在 AgentSpace 查看流程", mode: "workflow", btnCls: "outline" },
@@ -3944,15 +4013,261 @@
         ["MR 检查审核","approval.md","复核本次修订的检视、构建、门禁与调测证据。"],
         ["确认归档","archive.md","合入记录和交付凭证归档，回传开发自验证结果。"],
       ];
+      // Stable indices match the design platform, including steps omitted for a particular IR.
+      const designStages = [
+        ["IR整理", "intake", "梳理需求", ["提取原始需求","整理 5W2H","核对需求边界"]],
+        ["特性影响分析", "impact", "梳理需求", ["关联特性资产","识别影响范围","核对变更清单"]],
+        ["场景分析", "scenarios", "梳理需求", ["识别参与人","梳理触发条件","核对异常分支"]],
+        ["用例分析", "cases", "功能设计", ["拆解业务操作","生成用例","检查覆盖范围"]],
+        ["UCD设计", "ucd", "功能设计", ["梳理用户旅程","拟定交互反馈","核对界面状态"]],
+        ["功能分析", "functions", "功能设计", ["划分功能边界","确认输入输出","核对验收标准"]],
+        ["安全功能规范分析", "security", "DFX 分析", ["识别敏感操作","核对访问控制","检查审计要求"]],
+        ["可靠性分析", "reliability", "DFX 分析", ["识别故障场景","制定恢复策略","验证幂等性"]],
+        ["可服务性分析", "service", "DFX 分析", ["梳理定位路径","定义观测指标","核对运维手段"]],
+        ["定义分解SR", "sr", "需求交付", ["拆分系统需求","关联功能","核对验收条件"]],
+        ["需求分析说明书", "report", "需求交付", ["汇总确认结果","生成说明书","核对评审意见"]],
+      ];
+      const designLabels = ["待分析","分析中","已分析"];
+      const designNumber = i => String(i+1).padStart(2,"0");
+      const designTitle = i => i===0 ? "IR整理（5W2H）" : designStages[i][0];
+      const allDesignSteps = designStages.map((_,i)=>i);
+      function designFlow(key, initial, start=0, failure="") {
+        const storage = /^design\d+$/.test(key) ? session() : db;
+        const record = storage.designRuns?.[key];
+        const run = initial==="done" ? {...record,state:"done"} : record || {state:initial};
+        const selected = run.selected || allDesignSteps;
+        const state = run.state;
+        const cursor = state==="done" ? selected.at(-1) : run.cursor ?? start;
+        const pending = state==="waiting";
+        const steps = designStages.map(([label,,stage],i)=>{
+          const skipped = !pending && !selected.includes(i);
+          const st = skipped ? "waiting" : state==="done" || i<cursor ? "done" : i===cursor ? state : "waiting";
+          const note = skipped ? "未勾选，已跳过" : st==="failed" ? failure :
+            st==="review" ? designTitle(i)+"结果待确认" : st==="done" ? "已确认" : STATE_META[st].label;
+          const wf = stageWorkflowMeta(label,key+"-"+i,st);
+          return {label,stage,state:st,skipped,note,gate:"结果确认",wf};
+        });
+        return {name:"设计", steps,cursor,state,run,selected,design:true,
+          phase:pending ? 0 : state==="done" ? 2 : 1,
+          confirmed:steps.filter(step=>step.state==="done").length};
+      }
+
+      // Each result is derived from the current work item. A report only includes selected sections.
+      function designFields(r, i) {
+        const title = (r.subject || r.title).replace(/^(确认 |评审|归档)/,"");
+        const feature = r.vs?.objectId ? r.ref : r.event ? units[r.event.unit].label : requirements.find(([id])=>id===r.ref)?.[1] || title;
+        const ref = objectCode(r);
+        const context = /密码/.test(title) ? ["密码策略","密码不符合策略","提示当前未满足的规则，不回显密码","策略校验通过后保存"]
+          : /告警/.test(title) ? ["告警级别映射","历史级别缺少映射","列出未映射的级别，保留原配置","校验通过后更新告警配置"]
+          : /路由/.test(title) ? ["光纤路由","链路不可用","标记不可用链路并给出可选路径","检查连通性后应用路由"]
+          : /补丁/.test(title) ? ["补丁版本","版本不匹配","提示兼容版本，保留当前版本","校验签名后执行升级"]
+          : /区域/.test(title) ? ["接入区域","终端不在允许区域内","拒绝接入并标明限制原因","通过区域校验后准入"]
+          : ["基础模式设置","必填项缺失","定位到首个错误字段并保留输入","校验通过后保存并回显"];
+        const [subject, exception, recovery, success] = context;
+        const prefix = "SR-"+ref.replace(/^IR/,"")+"-";
+        return [
+          [["Who · 用户","网络运维人员"],["When · 时机","提交"+subject+"变更时"],["What · 目标",title],
+            ["Why · 原因","避免"+exception+"导致错误配置生效"],["Where · 范围",feature+" · "+subject],
+            ["How much · 规模","1 条正常路径、1 条异常路径"],["How · 方案",success+"，异常时"+recovery]],
+          [["关联特性",feature],["影响类型","修改 · "+subject],["影响描述",success+"，已生效的配置保持兼容"]],
+          [["参与人","网络运维人员"],["主场景","提交"+subject+" → "+success],["异常场景",exception+" → "+recovery]],
+          [["UC-01 · 正常提交","前置条件满足时，"+success],["UC-02 · 输入异常",exception+"时，"+recovery],["UC-03 · 重复提交","返回首次处理结果，不重复写入"]],
+          [["用户操作","编辑"+subject+" → 预览变更 → 确认提交"],["成功反馈",success+"，显示生效时间"],["异常反馈",recovery]],
+          [["输入",subject+"、当前版本、变更内容"],["处理",success],["验收条件",exception+"时，"+recovery+"，原数据不变"]],
+          [["权限","仅授权运维角色可变更"+subject],["数据保护","传输加密，敏感字段不写入日志"],["审计","记录操作者、对象编号、操作时间与结果"]],
+          [["故障模式",subject+"提交超时或重复请求"],["恢复策略","按请求编号查询结果，失败时回滚至变更前版本"],["验收条件","同一请求多次重试只生效一次"]],
+          [["观测项",subject+"提交成功率、处理时延、校验失败次数"],["定位依据","按请求编号关联校验与保存日志"],["处理建议",exception+"时，"+recovery]],
+          [[prefix+"01",subject+"变更 · "+success],[prefix+"02",subject+"校验 · "+exception+"时，"+recovery]],
+        ][i];
+      }
+      function designResult(r,i) {
+        const fields = rows=>'<dl class="designFields">'+rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")+"</dl>";
+        if(i!==10)return fields(designFields(r,i));
+        const {selected,run}=r.workflow;
+        return `<div class="designReport"><b>${esc(r.subject||r.title)} · 需求分析说明书</b>
+          <p>${esc(scopeKey(r.space))}　${esc(objectCode(r))}　${people[r.author??r.owner]}</p>
+          ${selected.filter(n=>n!==10).map(n=>`<details><summary>${designNumber(n)}　${designTitle(n)}</summary>
+            ${fields(designFields(r,n))}${designComments(run,n)}</details>`).join("")}
+          ${selected.length===1?fields([["需求范围",r.subject||r.title],["关联对象",r.ref]]):""}</div>`;
+      }
+      function designComments(run,i) {
+        return (run.reviews?.[i]?.comments || []).map(c=>
+          `<p class="designComment"><b>${people[c.by]}</b>　<small>${esc(c.time)}</small><br>${esc(c.text)}</p>`).join("");
+      }
+      function designReview(r,i) {
+        const run=r.workflow.run, review=run.reviews?.[i], invited=review?.people || [];
+        const members=rolesHere(r.space).filter(id=>id!==r.owner&&!invited.includes(id));
+        const canWrite=r.workflow.state!=="done" && i===r.workflow.cursor;
+        return `<section class="designReview">
+          <div class="designActions"><b>评审人</b>${invited.map(id=>tag(people[id])).join("")}
+          ${canWrite&&!r.reviewFor&&members.length?`<select class="select" aria-label="选择评审人"><option value="">选择评审人</option>
+            ${members.map(id=>`<option value="${id}">${people[id]}</option>`).join("")}</select>
+            ${btn("添加并发送","designAction(this,'invite')","outline tiny")}`:""}</div>
+          ${designComments(run,i)}
+          ${canWrite?`<form class="designActions" onsubmit="event.preventDefault();designAction(this,'comment')">
+            <input aria-label="评审意见" placeholder="请输入评审意见" maxlength="500" required>
+            <button class="outline tiny">发送</button></form>`:""}
+        </section>`;
+      }
+      function designPane(r) {
+        const {run,steps,cursor,state,phase,selected}=r.workflow, key=r.space+"-"+r.key;
+        const view=pc.designView.get(key);
+        const i=view?.step??cursor, current=i===cursor, s=steps[i];
+        const action=(label,cmd,cls="primary tiny")=>btn(label,`designAction(this,'${cmd}')`,cls);
+        const showDetails = !r.reviewFor && (r.event || r.task) ? btn("作业详情",`useSource(${r.space});`+r.action,"outline tiny") : "";
+        if(!phase && r.blocked)return `<div class="designActions">${esc(r.hint)}${showDetails}</div>`;
+        if(!phase && !view)return `<div class="designActions">${showDetails}${action("启动分析","start")}</div>`;
+        if(!phase)return `<div class="designActions"><span>已选 <b data-chosen>${view.picks.length}</b> / 11</span>
+          ${action("全选","all","blue tiny")}${action("清空","clear","blue tiny")}
+          ${action("收起流程","close","outline tiny")}<button class="primary tiny" type="button" onclick="designAction(this,'execute')" ${view.picks.length?"":"disabled"}>执行设计</button></div>`;
+        const progress = state==="running" ? workflowButton(key+":"+cursor) : "";
+        if(!view)return `<div class="designActions"><span>${esc(steps[cursor].note)}</span>${showDetails}${progress}
+          ${action(state==="failed"?"查看原因":"查看结果","view",state==="running"?"outline tiny":"primary tiny")}</div>`;
+        const ready=s.state==="done" || s.state==="review";
+        const last=cursor===selected.at(-1);
+        return `<div class="designBody" data-step="${i}" aria-live="polite">
+          <div class="designActions"><b>${designNumber(i)}　${designTitle(i)}</b>
+            ${tag(s.skipped?"已跳过":s.state==="review"?"待确认":s.state==="done"?"已确认":STATE_META[s.state].label,s.state==="done"?"ok":"grey")}
+            ${!current&&phase===1?action("返回当前步骤","view","blue tiny"):""}${action("收起结果","close","blue tiny")}</div>
+          ${ready?`<div class="designColumns"><div>${designResult(r,i)}</div>${designReview(r,i)}</div>`:`<p>${esc(s.note)}</p>`}
+          ${current&&phase===1&&!r.reviewFor?`<div class="designActions designFoot">
+            ${progress}${state==="failed"?workflowButton(key+":"+i)+action("重新执行","retry")
+              :state==="running"?(!run.readyAt?action("获取分析结果","retry","outline tiny"):"")
+              :action(last?"确认无误，完成分析":"确认无误，继续下一步","confirm")}</div>`:""}
+        </div>`;
+      }
+      function designChoice(box) {
+        const flow=box.closest(".jobFlow");
+        const count=flow.querySelectorAll("input:checked").length;
+        flow.querySelector("[data-chosen]").textContent=count;
+        flow.querySelector(".designActions .primary").disabled=!count;
+        const view=pc.designView.get(flow.dataset.design);
+        view.picks=[...flow.querySelectorAll("input:checked")].map(x=>+x.value);
+      }
+      function designAction(el,cmd,step) {
+        const card=el.closest(".todoCard"), space=+card.dataset.space;
+        const id=card.dataset.task, key=space+"-"+id;
+        const row=personalWork()[6].find(r=>r.space===space && r.key===id);
+        if(!row?.workflow.design)return;
+        const {state,phase,cursor,steps,run,selected}=row.workflow;
+        const view=pc.designView.get(key);
+        if(cmd==="step") {
+          if(!phase || steps[step].skipped || steps[step].state==="waiting" || row.reviewFor&&cursor!==step)return;
+          pc.designView.set(key,{step});
+        } else if(cmd==="close") pc.designView.delete(key);
+        else if(cmd==="view" || cmd==="start")pc.designView.set(key,{step:cursor,picks:selected});
+        else if(cmd==="all"||cmd==="clear"){
+          const boxes=card.querySelectorAll(".designChoices input");
+          boxes.forEach(box=>box.checked=cmd==="all");
+          designChoice(boxes[0]);
+          return;
+        } else {
+          if(!view || view.step!==cursor || phase===2 || row.blocked ||
+            row.reviewFor && cmd!=="comment")return;
+          const next={...run,selected,cursor};
+          if(cmd==="comment"||cmd==="invite"){
+            if(state!=="review")return;
+            const review=(next.reviews??={})[cursor]??={people:[],comments:[]};
+            if(cmd==="invite"){
+              const value=card.querySelector(".designReview select").value;
+              if(!value || !rolesHere(space).includes(+value) || +value===row.owner || review.people.includes(+value))
+                return notify("请选择评审人");
+              review.people.push(+value);
+              notify("已添加评审人 "+people[+value]);
+            }else{
+              const text=el.querySelector("input").value.trim();
+              if(!text)return notify("请填写评审意见");
+              review.comments.push({by:db.role,text,time:stamp()});
+            }
+          }else if(cmd==="confirm" && state==="review"){
+            const following=selected.find(n=>n>cursor);
+            next.state=following==null?"done":"running";
+            next.cursor=following??cursor;
+          }else if(cmd==="execute"&&!phase&&view.picks?.length){
+            next.selected=view.picks;
+            next.cursor=next.selected[0];
+            next.state="running";
+          }else if(cmd==="retry" && ["failed","running"].includes(state))next.state="running";
+          else return;
+          if(next.state==="running")next.readyAt=Date.now()+1200;
+          withSpace(space,()=>{
+            const storage=row.event?session():db;
+            (storage.designRuns??={})[row.reviewFor||id]=next;
+            if(row.task && !row.reviewFor){
+              row.task.state=next.state==="done"?2:1;
+              if(row.task.state===2)Object.assign(row.task,{closedOn:day,closedAt:Date.now(),outcome:"设计分析完成，已确认 "+next.selected.length+" 个步骤。"});
+            }
+            if(row.event && next.state==="done" && can(row.event)){
+              session().rows[id]={note:"设计分析已确认",time:stamp()};
+              session().trail.unshift(id);
+              refreshProjection();
+            }
+            save();
+          });
+          pc.designView.set(key,{step:next.cursor});
+          if(next.state==="done"){
+            pc.designPhase=2;
+            tab=pc.inboxTab=pc.inboxCat==="design"?6:4;
+            syncRoute();
+            notify("分析完成，可按步骤回看结果");
+          }else if(next.state==="running"){
+            if(pc.designPhase===0)pc.designPhase=1;
+            if(![0,6].includes(tab)){tab=pc.inboxTab=0;syncRoute();}
+          }
+        }
+        pc.rows.set(key,true);
+        const top=card.getBoundingClientRect().top;
+        refreshDesignInbox(cmd==="comment"||cmd==="confirm"?key:"");
+        const updated=$("steps-"+key)?.closest(".todoCard");
+        if(updated){
+          $("surface").scrollTop+=updated.getBoundingClientRect().top-top;
+          const target=updated.querySelector(".designBody,.designChoices");
+          if(target && (target.getBoundingClientRect().top<56 || target.getBoundingClientRect().top>innerHeight-150))
+            target.scrollIntoView({block:"start"});
+        }
+      }
+      function refreshDesignInbox(submitted="") {
+        // An execution receipt can arrive while another review is being edited.
+        const active=document.activeElement;
+        const drafts=[...document.querySelectorAll(".designReview input,.designReview select,#inboxSearch")].map(el=>({
+          panel:el.closest(".taskSteps")?.id,tag:el.localName,value:el.value,focused:el===active,
+          start:el.selectionStart,end:el.selectionEnd
+        }));
+        render();
+        for(const d of drafts){
+          if(d.panel==="steps-"+submitted)continue;
+          const el=d.panel?$(d.panel)?.querySelector(".designReview "+d.tag):$("inboxSearch");
+          if(!el)continue;
+          if(d.tag==="input" || [...el.options].some(o=>o.value===d.value))el.value=d.value;
+          if(d.focused){
+            el.focus({preventScroll:true});
+            if(d.start!=null)el.setSelectionRange(d.start,d.end);
+          }
+        }
+      }
+      function designTick() {
+        let changed=false;
+        for(const d of Object.values(root.spaces)){
+          for(const storage of [d,d.paths?.[d.scene]]){
+            for(const run of Object.values(storage?.designRuns||{})){
+              if(run.state==="running" && run.readyAt && run.readyAt<=Date.now()){
+                run.state="review";
+                delete run.readyAt;
+                changed=true;
+              }
+            }
+          }
+        }
+        if(changed){
+          save();
+          if(page===1)refreshDesignInbox();
+        }
+      }
+
       const STAGE_WORKFLOWS = {
-        // 设计价值流 (7 价值点)
-        "RR 需求整理": { wfId: "wf-design-rr-intake", wfName: "RR 原始需求结构化", runtime: "sandbox", sequence: ["读取原始需求", "提取关键字段", "核对需求清单"] },
-        "5W2H 澄清": { wfId: "wf-design-5w2h-clarify", wfName: "5W2H 需求澄清与契约校验", runtime: "sandbox", sequence: ["识别使用场景", "拆解业务规则", "校验接口契约", "确认澄清结论"] },
-        "IR 需求分析": { wfId: "wf-design-ir-analysis", wfName: "IR 需求分解与影响面分析", runtime: "sandbox", sequence: ["关联原始需求", "分析影响范围", "拆解需求", "审核分析结果"] },
-        "SR 提炼": { wfId: "wf-design-sr-extract", wfName: "SR 特性需求提炼", runtime: "sandbox", sequence: ["读取需求基线", "提炼特性", "确认验收条件"] },
-        "AR 软件设计": { wfId: "wf-design-ar-arch", wfName: "AR 架构与接口设计生成", runtime: "local", sequence: ["识别模块边界", "梳理依赖", "定义接口", "划分模块", "生成时序图"] },
-        "实验设计 / TR2": { wfId: "wf-design-tr2-review", wfName: "TR2 实验设计与兼容性门禁", runtime: "sandbox", sequence: ["提取设计约束", "设计实验场景", "生成评审材料", "评审兼容性与边界"] },
-        "交付件归档": { wfId: "wf-design-archive", wfName: "设计交付件自动基线归档", runtime: "sandbox", sequence: ["核验交付件", "归档设计基线"] },
+        ...Object.fromEntries(designStages.map(([label,id,,sequence])=>[
+          label,{wfId:"wf-design-"+id,wfName:(label==="IR整理"?"IR整理（5W2H）":label)+" Workflow",runtime:"sandbox",sequence}
+        ])),
         // The workbench handles local verification without an AgentSpace run.
         ...Object.fromEntries(devPhases.filter(p=>p[3]).map(([label,lo,hi,id,runtime]) => [
           label, { wfId:"wf-dev-"+id, wfName:label+" Workflow", runtime,
@@ -4030,6 +4345,14 @@
           : `<span class="rtBadge sandbox">${icon("cloud")}云上沙箱</span>`;
       }
       function agentSpaceUrl(wfId, runId, mode, runtime, ref) {
+        if(mode==="observe"){
+          // Public fixtures have no real run to open. Only a source-provided link may navigate.
+          if(typeof window.focusDeskSource?.agentSpaceUrl!=="function")return "";
+          try {
+            const url = new URL(window.focusDeskSource.agentSpaceUrl({wfId,runId,mode,runtime,ref}));
+            return url.protocol==="https:" ? url.href : "";
+          } catch { return ""; }
+        }
         return `https://agentspace.internal/workflows/${encodeURIComponent(wfId)}/runs/${encodeURIComponent(runId)}?action=${encodeURIComponent(mode)}&runtime=${encodeURIComponent(runtime)}&ref=${encodeURIComponent(ref || "")}`;
       }
 
@@ -4037,7 +4360,7 @@
         {
           id: "VS-DES-001", objectId: "FUR-002", category: "design", ref: "基础模式", title: "基础模式交互与提示规范设计",
           owner: 1, template: "design", cursor: 5, state: "review",
-          note: "TR2 实验设计草案已生成，兼容性与边界场景待审核。",
+          note: "功能分析已生成，待确认验收条件。",
         },
         {
           id: "VS-DES-002", category: "design", ref: "IR20250109000109", title: "告警配置升级接口基线澄清",
@@ -4047,7 +4370,7 @@
         {
           id: "VS-DES-003", objectId: "FUR-001", category: "design", ref: "密码设置", title: "用户密码策略 AR 架构设计",
           owner: 1, template: "design", cursor: 4, state: "running",
-          note: "正在生成模块划分和接口时序图。",
+          note: "正在整理密码策略的交互反馈。",
         },
         {
           id: "VS-DEV-001", objectId: "AR-004", category: "dev", ref: "基础模式", title: "提示文案校验实现",
@@ -4073,24 +4396,7 @@
         const cursor = ov?.cursor ?? def.cursor;
         const curState = normState(ov?.state ?? def.state);
         if(def.template==="dev") return developmentWorkflow(def.id,cursor,curState,ov?.note||def.note);
-        const labels = ["RR 需求整理", "5W2H 澄清", "IR 需求分析", "SR 提炼", "AR 软件设计", "实验设计 / TR2", "交付件归档"];
-        const phases = ["需求澄清与分解", "架构设计与评审", "归档"];
-        const gates = { 1: "AgentSpace 审核", 5: "AgentSpace 审核", 6: "自动归档" };
-        const steps = labels.map((label, i) => {
-          const st = curState === "done" ? "done" : i < cursor ? "done" : i === cursor ? curState : "waiting";
-          const stage = phases[i < 4 ? 0 : i < 6 ? 1 : 2];
-          const wf = stageWorkflowMeta(label, def.id + "-" + i, st);
-          const note = i === cursor ? (ov?.note || def.note)
-            : st === "done" ? `${wf.wfName}已完成。`
-            : `等待「${labels[i - 1]}」完成。`;
-          return { label, state: st, stage, gate: gates[i] || "Agent 编排", note, wf };
-        });
-        return {
-          name: "设计",
-          steps,
-          cursor: curState === "done" ? steps.length - 1 : cursor,
-          state: curState,
-        };
+        return designFlow(def.id,curState,cursor,ov?.note||def.note);
       }
 
       // Interactive Registry for Hover / Click Popover on Value Stream Nodes
@@ -4140,7 +4446,7 @@
         ${executionFlow(wf,s)}
         <div class="vswc-note ${s}">${esc(step.note)}</div>
         <div class="vswc-row">${runtimeBadgeHtml(wf.runtime)}<small>${wf.native?"执行历史 "+(wf.ctx.d?.runs.length||0):esc(s==="waiting" ? wf.syncTime : wf.runId)}</small></div>
-        ${pin ? `<div class="vswc-foot">${btn(icon("external")+meta.cta,"hideStepWorkflow();openWorkflow('"+regKey+"')",meta.btnCls+" tiny wide")}</div>` : ""}`;
+        ${pin ? `<div class="vswc-foot">${workflowButton(regKey,"hideStepWorkflow();")}</div>` : ""}`;
       }
       function showStepWorkflow(btnEl, regKey, pin = false) {
         const wf=stepRegistry.get(regKey)?.wf;
@@ -4173,6 +4479,14 @@
           step:s, title:def.title, ref:def.objectId || def.ref, wf:s.wf,
         });
       }
+      function workflowButton(key,close="") {
+        const {step,wf,ref}=stepRegistry.get(key);
+        const meta=STATE_META[normState(step.state)];
+        if(!wf.native && meta.mode==="observe"){
+          return agentSpaceLink(agentSpaceUrl(wf.wfId,wf.runId,meta.mode,wf.runtime,ref),meta,wf);
+        }
+        return btn(wf.native?"进入调测环境":icon("external")+meta.cta,close+"openWorkflow('"+key+"')",meta.btnCls+" tiny");
+      }
       function openWorkflow(regKey, customPayload = null) {
         const item = customPayload || stepRegistry.get(regKey);
         if (!item) return;
@@ -4182,16 +4496,33 @@
         const wf = item.wf || stageWorkflowMeta(step.label, item.ref || "AS", s);
         if(wf.native)return openDebug(wf);
         const url = agentSpaceUrl(wf.wfId, wf.runId, meta.mode, wf.runtime, item.ref || "");
+        if(meta.mode==="observe"){
+          if(!url)return showProgress(progressSummary(wf));
+          window.open(url,"_blank","noopener,noreferrer");
+          return;
+        }
         modal(step.label, `<div class="vswc-row"><b>${esc(wf.wfName)}</b>${statusTag(step)}</div>
           <p>${esc(item.ref)} · ${esc(item.title)}</p>
           <small>AgentSpace　<code>${esc(wf.wfId)}</code></small>
           ${executionFlow(wf,s)}
           <div class="vswc-note ${s}">${esc(step.note || meta.label)}</div>
           <div class="vswc-row">${runtimeBadgeHtml(wf.runtime)}<small>${esc(wf.runId)}</small></div>
-          <div class="flex space">${agentSpaceLink(url,meta)}
+          <div class="flex space">${agentSpaceLink(url,meta,wf)}
             ${btn("复制链接",`copyAgentSpaceLink(${JSON.stringify(url)})`,"outline")}</div>`);
       }
-      function agentSpaceLink(url,meta) {
+      function progressSummary(wf) {
+        return `AgentSpace · ${wf.runId}　${wf.sequence[wf.doneNodes] || wf.wfName}执行中，已完成 ${wf.doneNodes}/${wf.nodes} 步`;
+      }
+      function showProgress(message) {
+        hideStepWorkflow();
+        hideWorkflow();
+        if($("modal").open)$("modal").append($("toast"));
+        notify(message);
+      }
+      function agentSpaceLink(url,meta,wf) {
+        if(meta.mode==="observe" && !url){
+          return btn(icon("external")+meta.cta,`showProgress(${JSON.stringify(progressSummary(wf))})`,meta.btnCls+" agentLink tiny");
+        }
         return `<a class="${meta.btnCls} agentLink" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${icon("external")}${meta.cta}</a>`;
       }
       async function copyAgentSpaceLink(url) {
@@ -4226,7 +4557,7 @@
  ${j.spec ? "<p>" + esc(j.spec) + "</p>" : ""}
  ${entries.map((v) => "<p>" + esc(v.time) + " · " + esc(v.note) + "</p>").join("")}</div>
  <div class="flex space">
-                ${agentSpaceLink(url,meta)}
+                ${agentSpaceLink(url,meta,wf)}
    ${btn("查看需求质量", `reqDetail('${id}')`, "outline")}
  </div>
  ${ready && canEdit ? `<details class="receiptAction"><summary>同步进展</summary>${btn("同步状态", `receiveTestReceipt('${id}',${n})`, "outline tiny")}</details>` : ""}`,
@@ -4338,25 +4669,11 @@
       }
       function activityWorkflow(e) {
         if(/^dev\d+$/.test(e.key))return storyWorkflow(e);
-        const labels = ["RR 需求整理","5W2H 澄清","IR 需求分析","SR 提炼","AR 软件设计","实验设计 / TR2","交付件归档"];
-        const phases = ["需求澄清与分解","架构设计与评审","归档"];
-        const gates = {1:"AgentSpace 审核",5:"AgentSpace 审核",6:"自动归档"};
-        const current = eventStep(e);
-        const cursor = has(e.key) ? labels.length-1 : 0;
-        const steps = labels.map((label,i) => {
-          const state = i < cursor ? "done" : i === cursor ? current.state : "waiting";
-          const gate = gates[i] || "Agent 编排";
-          const stage = phases[i < 4 ? 0 : i < 6 ? 1 : 2];
-          const wf = stageWorkflowMeta(label, e.key + "-" + i, state);
-          const note = i === cursor ? current.note
-            : i < cursor ? `${wf.wfName} 已完成并同步回执。`
-            : "等待「" + labels[i-1] + "」完成。";
-          return {label,state,stage,gate,note,wf};
-        });
-        return { name: "设计", steps, cursor };
+        return designFlow(e.key,has(e.key)?"done":"waiting");
       }
       const defectChain = ["b12", "cause", "dts", "fix", "reg", "close"];
       function workflowFor(r) {
+        if(r.workflow?.design)return r.workflow;
         if (r.vs) return buildTrackedStreamWorkflow(r.vs);
         if (r.job) {
           const j = r.job, labels = stepNames[j.l];
@@ -4456,9 +4773,9 @@
       function jobFlow(r, source) {
         const {steps, cursor} = r.workflow;
         const rowUid = r.space + "-" + r.key;
-        const curStep = steps[cursor];
-        const curState = normState(curStep.state);
-        const curMeta = STATE_META[curState] || STATE_META.waiting;
+        const {design,phase}=r.workflow;
+        const view=design && pc.designView.get(rowUid);
+        const selecting=design && !phase && view && !r.blocked;
         const curRegKey = rowUid + ":" + cursor;
         const tags = [personLabel(r.owner), r.ref!==objectCode(r)?r.ref:"", r.job?.plan, scopeKey(r.space)].filter(Boolean);
         const points = steps.map((s, i) => {
@@ -4468,22 +4785,33 @@
           stepRegistry.set(regKey, {
             step:{...s,state:ns}, title:r.title, ref:objectCode(r), wf,
           });
-          return `<button type="button" class="wfPoint" data-ws="${ns}" aria-controls="vsWorkflowCard" data-reg="${esc(regKey)}" ${wf.native?'data-platform="xingyun"':`data-workflow="${esc(wf.wfId)}"`} aria-pressed="false"
-            ${i===cursor?'aria-current="step"':""} aria-label="${esc(s.label+" · "+STATE_META[ns].label+" · "+wf.wfName)}"
+          if(selecting)return `<label class="designChoice"><input type="checkbox" value="${i}" aria-label="${designTitle(i)}" ${view.picks.includes(i)?"checked":""} onchange="designChoice(this)">
+            <span>${designNumber(i)}</span><strong>${s.label}</strong></label>`;
+          const clickable=design && phase && !s.skipped && ns!=="waiting" && (!r.reviewFor || i===cursor);
+          const handler=design ? clickable?`designAction(this,'step',${i})`:"" : `showStepWorkflow(this,'${esc(regKey)}',true)`;
+          return `<button type="button" class="wfPoint" data-ws="${ns}" aria-controls="vsWorkflowCard" data-reg="${esc(regKey)}" ${wf.native?'data-platform="xingyun"':`data-workflow="${esc(wf.wfId)}"`} aria-pressed="${!!(view && view.step===i)}"
+            ${design&&!clickable?'aria-disabled="true"':""} ${s.skipped?'data-skipped="true"':""}
+            ${i===cursor&&(!design||phase===1)?'aria-current="step"':""} aria-label="${esc(s.label+" · "+(s.skipped?"已跳过":STATE_META[ns].label)+" · "+wf.wfName)}"
             onmouseenter="showStepWorkflow(this,'${esc(regKey)}',false)"
             onfocus="showStepWorkflow(this,'${esc(regKey)}',false)"
             onmouseleave="leaveStepWorkflow()"
             onblur="leaveStepWorkflow()"
-            onclick="showStepWorkflow(this,'${esc(regKey)}',true)">
-            ${stepBall({ ...s, state: ns }, i)}<strong>${esc(s.label)}</strong><span class="wfRtMicro ${wf.runtime}">${wf.native?"行云 Next":wf.runtime==="local"?"本地":"沙箱"}</span></button>`;
+            onclick="${handler}">
+            ${stepBall({ ...s, state: ns }, i)}<strong>${esc(s.label)}</strong>${design?
+              `<small>${s.skipped?"已跳过":ns==="done"?"已确认":ns==="review"?"待确认":ns==="running"?"执行中":ns==="failed"?"执行失败":""}</small>`:
+              `<span class="wfRtMicro ${wf.runtime}">${wf.native?"行云 Next":wf.runtime==="local"?"本地":"沙箱"}</span>`}</button>`;
         }).join("");
+        if(design)return `<div class="jobFlow designFlow" data-design="${esc(rowUid)}" data-cursor="${cursor}" style="--steps:${steps.length}">
+          <div class="wfCaption">${tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+          <div class="wfPath longPath">${phaseBands(steps)}<div class="wfPoints${selecting?" designChoices":""}">${points}</div></div>
+          ${designPane(r)}</div>`;
         return `<div class="jobFlow" data-cursor="${cursor}" style="--steps:${steps.length}">
           <div class="wfCaption">${tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
           <div class="wfPath${steps.length>8?" longPath":""}">${steps[0].evidence?"":phaseBands(steps)}<div class="wfPoints">${points}</div></div>
           <div class="wfFooter">
             <div class="wfControls">
-              <button type="button" class="${curMeta.btnCls} tiny" onclick="openWorkflow('${esc(curRegKey)}')">${curStep.wf?.native?"进入调测环境":icon("external")+curMeta.cta}</button>
-              ${!curStep.wf?.native && (r.event || r.task && !r.task.planKey) ? btn("作业详情",source+r.action,"outline tiny") : ""}
+              ${workflowButton(curRegKey)}
+              ${!steps[cursor].wf?.native && (r.event || r.task && !r.task.planKey) ? btn("作业详情",source+r.action,"outline tiny") : ""}
               ${r.job ? btn("质量追踪",source+`reqDetail('${r.key}')`,"outline tiny") : ""}
             </div>
           </div>
@@ -4636,6 +4964,13 @@
         }
         for (const r of rows) {
           r.space = idx;
+          if(r.vs?.category==="design" || r.event && /^design\d+$/.test(r.key) || r.task && r.category==="design"){
+            const wf = r.task ? designFlow(r.key,["waiting","review","done"][r.task.state]) : workflowFor(r);
+            const blocked=!!(r.event && missing(r.event).length);
+            const caption=blocked?"前置待齐套":wf.phase===1?wf.steps[wf.cursor].label:designLabels[wf.phase];
+            Object.assign(r,{workflow:wf,blocked,state:wf.state,progress:caption,
+              value:wf.confirmed,total:wf.selected.length,hint:blocked?r.hint:wf.steps[wf.cursor].note});
+          }
           r.state = normState(r.state);
           r.info = [r.ref, r.event && ["dts","fix","reg","close"].includes(r.key) ? issues[0][0] : "", r.event ? (r.ref===deliveryIR ? "" : deliveryIR) : r.job?.pi || r.task?.id, r.origin, personLabel(r.owner)].filter(Boolean).join(" · ");
           r.badge = statusTag(r);
@@ -4652,7 +4987,15 @@
         for (const i of spacesFor(person)) {
           withSpace(i, () => {
             for (const r of progressRows()) {
-              if (r.owner !== person && r.dev?.handler!==person) continue;
+              if (r.owner !== person && r.dev?.handler!==person) {
+                const wf=r.workflow;
+                if(wf?.design && wf.state==="review" && wf.run.reviews?.[wf.cursor]?.people.includes(person)){
+                  const invite={...r,reviewFor:r.key,key:"review-"+r.key,owner:person,author:r.owner,subject:r.title,
+                    title:"评审 · "+r.title,info:people[r.owner]+" 邀请评审"};
+                  for(const n of [0,2,6])lists[n].push(invite);
+                }
+                continue;
+              }
               if(r.dev && r.dev.handler!==null && r.dev.handler!==person){
                 r.workflow=workflowFor(r);
                 lists[6].push(r);lists[7].push(r);
@@ -4666,11 +5009,21 @@
               else if (s === "review") { lists[0].push(r); lists[2].push(r); }
               else if (s === "running") { lists[0].push(r); lists[3].push(r); }
               else if (s === "done") lists[4].push(r);
-              else lists[5].push(r);
+              else {
+                lists[5].push(r);
+                if(r.workflow.design && !r.blocked)lists[0].push(r);
+              }
             }
           });
         }
-        const priority = r => ({ failed: 0, review: 1, running: 2, waiting: 3, done: 4 })[normState(r.state)] ?? 5;
+        const priority = r => {
+          const rank=({failed:0,review:1,running:2,waiting:3,done:4})[r.state]??5;
+          if(!r.workflow.design)return rank;
+          const key=r.space+"-"+r.key;
+          // Keep an open analysis in place across execution and confirmation.
+          if(!pc.designOrder.has(key))pc.designOrder.set(key,!r.workflow.phase&&!r.blocked?-1:rank);
+          return pc.designOrder.get(key);
+        };
         for (const list of lists) list.sort((a, b) => priority(a) - priority(b));
         return lists;
       }
@@ -4699,26 +5052,34 @@
         const curWf = steps[cursor].wf || stageWorkflowMeta(steps[cursor].label, key + "-" + cursor, ns);
         const metrics = j?.l === 2 ? `<div class="wfMetrics">用例执行率 ${ratio(j.tests[0],j.tests[1])}　失败分析率 ${ratio(j.tests[2],j.tests[3])}　回归完成率 ${ratio(j.tests[4],j.tests[5])}</div>` : "";
         const info = [objectCode(r),r.title,r.info,scopeKey(r.space),r.hint].join(" · ");
-        const unit = r.event ? (ns === "waiting" ? "前置" : "回执") : r.measured ? "用例" : "阶段";
-        return `<article class="todoCard" data-state="${ns}" data-task="${esc(r.key)}" data-owner="${r.owner}">
+        const design=r.workflow.design;
+        const label=design&&!r.blocked?(r.reviewFor?"待评审":ns==="failed"?"执行失败":designLabels[r.workflow.phase]):STATE_META[ns].label;
+        const unit = design?"已确认":r.event ? (ns === "waiting" ? "前置" : "回执") : r.measured ? "用例" : "阶段";
+        return `<article class="todoCard${design?" designCard":""}" data-space="${r.space}" data-state="${ns}" data-task="${esc(r.key)}" data-owner="${r.owner}">
           <button class="personalRow" aria-expanded="${open}" aria-controls="steps-${key}"
             onclick="toggleRun(this,'${key}')" title="${esc(info)}">
             <span class="itemTitle"><i class="chevron"></i><span><b class="objectCode">${esc(objectCode(r))}</b> ${esc(r.title)}</span></span>
-            <span class="itemStep clip">${esc(steps[cursor].label)} · ${curWf.native?"行云 Next":curWf.runtime === "local" ? "本地运行时" : "云上沙箱"}</span>
+            <span class="itemStep clip">${design?esc(r.blocked?r.hint:r.workflow.phase===1?steps[cursor].label+" · "+(ns==="review"?"待确认":STATE_META[ns].label):r.origin):esc(steps[cursor].label)+" · "+(curWf.native?"行云 Next":curWf.runtime === "local" ? "本地运行时" : "云上沙箱")}</span>
             <span class="itemProgress"><progress aria-label="${esc(r.progress)}" value="${r.value}" max="${r.total}"></progress>
               <span class="itemCount">${r.value}/${r.total} ${unit}</span></span>
-            <span class="itemStatus">${STATE_META[ns].label}</span>
-            <span class="itemPosition" ${steps[0].evidence?"hidden":""}>${cursor+1}/${steps.length}</span>
+            <span class="itemStatus">${label}</span>
+            <span class="itemPosition" ${design||steps[0].evidence?"hidden":""}>${cursor+1}/${steps.length}</span>
           </button>
           <div class="taskSteps" id="steps-${key}" ${open ? "" : "hidden"}>${jobFlow(r,source)}${metrics}</div>
         </article>`;
       }
       function matchesInbox(row, query) {
-        return [objectCode(row),row.title, row.info, scopeKey(row.space), row.workflow.steps[row.workflow.cursor].label, row.category]
+        return [objectCode(row),row.title, row.info, scopeKey(row.space), row.workflow.steps[row.workflow.cursor].label, row.workflow.design?designLabels[row.workflow.phase]:"", row.category]
           .join(" ").toLowerCase().includes(query);
       }
       function setInboxCat(cat) {
         pc.inboxCat = cat;
+        pc.designPhase = -1;
+        if(cat==="design"){
+          tab=pc.inboxTab=6;
+          pc.closed.set("6-0",false);
+          syncRoute();
+        }
         personalView(personalWork());
       }
       function personalView(lists) {
@@ -4727,16 +5088,21 @@
         pc.inboxCat ??= "all";
         const query = pc.inboxQuery.trim().toLowerCase();
         if (query) lists = lists.map(list => list.filter(r => matchesInbox(r, query)));
-        const activeList = [...(lists[tab] || lists[0])];
+        const designOnly=pc.inboxCat==="design" && lists[6].some(r=>r.workflow.design);
+        const base=lists[tab] || lists[0];
+        const activeList = base.filter(r=>!designOnly || pc.designPhase===-1 || r.workflow.phase===pc.designPhase);
         if(devMode())activeList.sort((a,b)=>Number(!!b.dev)-Number(!!a.dev) || Number(b.key==="dev4")-Number(a.key==="dev4"));
-        const controls = (devMode()?[...progressTabs,7,...(tab===8?[8]:[])]:progressTabs).map(n =>
+        const controls = designOnly ? ["全部任务",...designLabels].map((label,i)=>{
+          const count=base.filter(r=>r.category==="design" && (i===0||r.workflow.phase===i-1)).length;
+          return `<button type="button" class="${pc.designPhase===i-1?"on":""}" aria-pressed="${pc.designPhase===i-1}" onclick="pc.designPhase=${i-1};personalView(personalWork())">${label} <span>${count}</span></button>`;
+        }).join("") : (devMode()?[...progressTabs,7,...(tab===8?[8]:[])]:progressTabs).map(n =>
           `<button type="button" class="${tab===n?"on":""}" aria-pressed="${tab===n}" onclick="go(1,${n})">${n===8?"待我处理":n===7?"等待协作":devMode()&&n===1?"阻塞 / 退回":personalFilters[n]} <span>${lists[n].length}</span></button>`
         ).join("");
         const catCounts = {
-          all: activeList.length,
-          design: activeList.filter(r => r.category === "design").length,
-          dev: activeList.filter(r => r.category === "dev").length,
-          test: activeList.filter(r => r.category === "test").length,
+          all: lists[tab].length,
+          design: base.filter(r => r.category === "design").length,
+          dev: lists[tab].filter(r => r.category === "dev").length,
+          test: lists[tab].filter(r => r.category === "test").length,
         };
         const catTabs = [["all", "全部大类"], ...VALUE_CATEGORIES.map(c => [c.id, c.name])].map(([id, label]) =>
           `<button type="button" class="${pc.inboxCat === id ? "on" : ""}" onclick="setInboxCat('${id}')">${label} <small>${catCounts[id]}</small></button>`
@@ -4750,7 +5116,9 @@
           const nFail = rows.filter(r => r.state === "failed").length;
           const nRev = rows.filter(r => r.state === "review").length;
           const nRun = rows.filter(r => r.state === "running").length;
-          const summaryPills = devMode()&&tab===7?"":[
+          const nPending=rows.filter(r=>r.workflow.design && !r.workflow.phase && !r.blocked).length;
+          const summaryPills = (devMode()&&tab===7 || designOnly)?"":[
+            nPending ? `<span class="catPill">${nPending} 待分析</span>` : "",
             nFail ? `<span class="catPill failed">${nFail} ${devMode()&&cat.id==="dev"?"阻塞 / 退回":"执行失败"}</span>` : "",
             nRev ? `<span class="catPill review">${nRev} 待审核</span>` : "",
             nRun ? `<span class="catPill running">${nRun} 正在进行</span>` : "",
@@ -4762,7 +5130,7 @@
               <span class="catSummary">${summaryPills}</span>
             </button>
             <div class="todoRows" id="group-${idxCat}" ${closed?"hidden":""}>
-              ${rows.length ? rows.map((r, j) => personalRow(r, j === 0)).join("") : `<div class="noitems">当前筛选下暂无「${cat.name}」类任务</div>`}
+              ${rows.length ? rows.map((r,j) => personalRow(r,j===0 && (cat.id!=="design" || !rows.some(item=>pc.rows.get(item.space+"-"+item.key))))).join("") : `<div class="noitems">当前筛选下暂无「${cat.name}」类任务</div>`}
             </div>
           </section>`;
         }).filter(Boolean).join("");
@@ -4771,7 +5139,7 @@
           : "暂无任务";
         $("main").classList.add("inbox");
         $("main").innerHTML = `
-          ${devMode()?arHeader():""}
+          ${devMode()&&!designOnly?arHeader():""}
           <div class="inboxToolbar">
             <div class="tabs workTabs" aria-label="状态筛选">${controls}</div>
             <div class="catFilterBar" aria-label="任务大类筛选">${catTabs}${!devMode() && idx===deliveryIndex?btn("开发协同","beginDevelopment()","blue"):""}</div>
@@ -4955,7 +5323,7 @@
       // The standalone fixture echoes the changed records. Configured adapters never
       // fall back to a local success on an invalid, failed, or incomplete response.
       async function writeOwners(rows) {
-        if (window.focusDeskSource) return window.focusDeskSource.updateOwners(rows);
+        if (window.focusDeskSource?.updateOwners) return window.focusDeskSource.updateOwners(rows);
         const endpoint=document.querySelector('meta[name="focus-desk-owner-url"]').content.trim();
         if (!endpoint) return rows;
         const response=await fetch(endpoint, {
@@ -5944,7 +6312,7 @@
           ${nested && curStep.evidence?`<small>${wf.native?"行云 Next":"AgentSpace · "+esc(wf.wfId)}　${wf.doneNodes}/${wf.nodes}</small>${executionFlow(wf,ns)}`:""}
           <div class="vswc-note ${ns}" style="margin-top:8px;"><b>${esc(curStep.label)}：</b>${esc(curStep.note)}</div>
           ${impacts.length?`<small style="display:block;margin-bottom:8px;">直接下游　${impacts.map(esc).join("、")}</small>`:""}
-          ${pin?`<div class="flex"><button type="button" class="${meta.btnCls} tiny" onclick="hideWorkflow();openWorkflow('${esc(tipRegKey)}')">${wf.native?"进入调测环境":icon("external")+meta.cta}</button>
+          ${pin?`<div class="flex">${workflowButton(tipRegKey,"hideWorkflow();")}
           ${node.event ? btn("作业详情","hideWorkflow();"+node.action,"outline tiny") : ""}
           ${locate ? btn("定位到该任务",`focusWork('${node.key}')`,"outline tiny") : ""}</div>`:""}`;
         tip.classList.toggle("pinned",pin);
@@ -7540,7 +7908,7 @@
       function developmentLink(n,p) {
         const {state,wf}=arWorkflow(n).steps[p], meta=STATE_META[state];
         if(wf.native)return btn("进入调测环境","arDebug("+n+")","primary");
-        return agentSpaceLink(agentSpaceUrl(wf.wfId,wf.runId,meta.mode,wf.runtime,storyNo(n)),meta);
+        return agentSpaceLink(agentSpaceUrl(wf.wfId,wf.runId,meta.mode,wf.runtime,storyNo(n)),meta,wf);
       }
       function arDetail(n,p) {
         const d=arStatus(n),a=d.a,u=units[d.unit],active=p===d.phase;
@@ -7915,7 +8283,7 @@
                 </div>
                 <p class="dim" style="margin:2px 0 8px;">Workflow: <code>${esc(wf.wfId)}</code> · Run: <code>${esc(wf.runId)}</code></p>
                 <div class="flex">
-                ${agentSpaceLink(url,meta)}
+                ${agentSpaceLink(url,meta,wf)}
                   ${!own && !record ? btn("切换为" + roles[e.owner] + "视角", `changeRole(${e.owner});inspectEvent('${k}')`, "outline") : ""}
                 </div>
               </div>
@@ -8726,6 +9094,7 @@
         const t = task(id);
         if (t.owner !== db.role || !t.closedOn || t.state !== 2) return;
         t.state = 1;
+        if(db.designRuns)delete db.designRuns[id];
         delete t.closedOn;
         delete t.outcome;
         audit(id + " · 已恢复进行中", id);
@@ -9034,6 +9403,7 @@
         openResult(id);
       }
       function tick() {
+        designTick();
         let changed = false,
           visible = false;
         for (const s of root.timers) {
