@@ -9,7 +9,7 @@ from playwright.sync_api import expect, sync_playwright
 
 def check_workspace_copy(page):
     for area in ("#side", "#head", "#main", "#modal[open]", "#workflowTip", "#vsWorkflowCard"):
-        expect(page.locator(area).get_by_text(re.compile(r"离线演示|演示|模拟|样例数据|只读快照|本地规则|悬浮或点击|价值流 ·|编排|平台边界|观测与审核|查看团队线路|团队中定位|查看测试计划"))).to_have_count(0)
+        expect(page.locator(area).get_by_text(re.compile(r"离线演示|演示|模拟|样例数据|只读快照|本地规则|悬浮或点击|价值流 ·|编排|平台边界|观测与审核|查看团队线路|团队中定位|查看测试计划|新建(?:个人|团队)?跟进|发起(?:个人)?跟进"))).to_have_count(0)
 
 
 def check(page):
@@ -85,7 +85,8 @@ def check(page):
         expect(main.locator("h1")).to_have_text(name)
         assert page.evaluate("surface.scrollWidth <= surface.clientWidth")
     page.set_viewport_size({"width": 1440, "height": 960})
-    expect(main.locator(".appGrid .appBtn")).to_have_count(6)
+    expect(main.locator(".appGrid .appBtn")).to_have_count(5)
+    expect(main).not_to_contain_text("发起跟进")
     click("工作建议")
     expect(dialog).to_contain_text("复核基础模式用例")
     page.keyboard.press("Escape")
@@ -199,7 +200,7 @@ def check(page):
     expect(main.locator(".itemStatus")).to_have_text(["待审核"] * 7 + ["正在进行"] * 3)
     expect(current.locator("progress")).to_have_attribute("value", "6")
     expect(current.locator("progress")).to_have_attribute("max", "17")
-    expect(panel.locator(".wfCaption span")).to_have_text(["TSE · 沈墨", "基础模式", "Orbit NetManager V100R025C00"])
+    expect(panel.locator(".wfCaption span")).to_have_text(["沈墨", "基础模式", "Orbit NetManager V100R025C00"])
     group = main.locator(".blockTitle").filter(has_text="测试")
     expect(group).to_have_attribute("aria-expanded", "true")
     group.click()
@@ -262,10 +263,14 @@ def check(page):
     page.keyboard.press("Escape")
     expect(tip).to_be_hidden()
     dev.focus()
-    expect(tip).to_contain_text("调测项对齐")
-    expect(tip.locator(".flowTimeline li")).to_have_count(11)
+    expect(tip.locator(".flowTimeline").first.locator("li")).to_have_count(5)
+    expect(tip.locator(".flowTimeline").last.locator("li")).to_have_count(3)
+    expect(tip).to_contain_text("入库审核")
+    expect(tip).to_contain_text("wf-dev-merge-review")
     dev.click()
     expect(dev).to_have_attribute("aria-pressed", "true")
+    expect(tip.locator(".stageOpen")).to_have_count(5)
+    assert tip.evaluate("el => el.getBoundingClientRect().bottom <= innerHeight")
     tip.get_by_role("button", name="关闭工作流详情").click()
     expect(tip).to_be_hidden()
     diagram.locator("summary").click()
@@ -330,8 +335,9 @@ def check(page):
     main.locator(".routeSelect").filter(has_text="汇总 基础模式").first.click()
     expect(dialog.locator(".hop").first).to_contain_text("缺 1 项")
     dev.click()
-    expect(tip).to_contain_text("4 / 11")
-    expect(tip.locator(".here")).to_contain_text("调测项对齐")
+    expect(tip).to_contain_text("1 / 5")
+    expect(tip.locator(".flowTimeline").first.locator(".here")).to_contain_text("实现设计")
+    expect(tip.locator(".flowTimeline").last.locator(".here")).to_contain_text("调测项对齐")
     expect(tip).to_contain_text("汇总 基础模式 整体转测包")
     page.keyboard.press("Escape")
     dialog.locator(".hop").first.get_by_text("开发活动 004 开发自验证").click()
@@ -466,7 +472,7 @@ def check_assignees(page):
     page.locator("#teamChoice").select_option("1")
     role = page.get_by_label("切换角色", exact=True)
     dialog = page.locator("#modal")
-    for key, member, count in (("VS-DES-002", "1", 7), ("VS-DEV-002", "8", 11), ("cause", "7", 6)):
+    for key, member, count in (("VS-DES-002", "1", 7), ("VS-DEV-002", "8", 5), ("cause", "7", 6)):
         row = page.locator(f'#main [data-task="{key}"]')
         expect(row).to_have_attribute("data-owner", member)
         row.locator(".routeSelect").click()
@@ -495,7 +501,7 @@ def check_assignees(page):
         page.get_by_role("button", name=re.compile("^全部任务")).click()
         expect(page.locator(f'[data-task="{key}"]')).to_have_count(0)
     role.select_option("9")
-    for key, count in (("VS-DES-002", 7), ("VS-DEV-002", 11), ("cause", 6)):
+    for key, count in (("VS-DES-002", 7), ("VS-DEV-002", 5), ("cause", 6)):
         row = page.locator(f'[data-task="{key}"]')
         expect(row.locator(".wfPoint")).to_have_count(count)
         if row.locator(".personalRow").get_attribute("aria-expanded") == "false":
@@ -572,7 +578,8 @@ def check_continuity(page):
     menu = page.locator(".toolbox button").filter(has_text="命令")
     menu.click()
     expect(menu).to_have_attribute("aria-expanded", "true")
-    expect(page.locator("#commands button")).to_have_count(7)
+    expect(page.locator("#commands button")).to_have_count(6)
+    expect(page.locator("#commands")).not_to_contain_text("/跟进")
     expect(prompt).to_have_value(draft)
     page.keyboard.press("Escape")
     expect(menu).to_have_attribute("aria-expanded", "false")
@@ -652,6 +659,86 @@ def check_continuity(page):
     assert not errors, errors
 
 
+def check_development(page):
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.set_default_timeout(4000)
+    url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
+    page.goto(url + "#/inbox")
+    main = page.locator("#main")
+    role = page.get_by_label("切换角色", exact=True)
+    role.select_option("2")
+    row = main.locator('[data-task="W-107"]')
+    expect(row.locator(".itemTitle")).to_have_text("IR20250103000103 采集进程启动和停止耗时")
+    expect(row.locator(".wfCaption span").first).to_have_text("陆嘉言")
+    expect(page.locator("#head")).not_to_contain_text("新建跟进")
+    check_workspace_copy(page)
+    labels = ["实现设计", "编码与DT", "门禁检查与代码检视", "本地构建调测", "入库审核"]
+    expect(row.locator(".wfPoint strong")).to_have_text(labels)
+    ids = row.locator(".wfPoint").evaluate_all("els=>els.map(x=>x.dataset.workflow)")
+    assert len(set(ids)) == 5 and all(x.startswith("wf-dev-") for x in ids)
+    page.goto(url + "#/development")
+    ar = main.locator('[data-task="dev4"]')
+    expect(ar.locator(".arPoint span")).to_have_text(labels)
+    ref = ar.locator(".objectCode").inner_text()
+    assert ref.startswith("US")
+    card = page.locator("#vsWorkflowCard")
+    for index, count in enumerate([4, 1, 2, 1, 3]):
+        point = ar.locator(".arPoint").nth(index)
+        expect(point).to_have_attribute("data-workflow", ids[index])
+        point.click()
+        expect(card.locator(".flowTimeline li")).to_have_count(count)
+        expect(card.locator(".vswc-title")).to_have_text(labels[index])
+        expect(ar.locator(".arFiles > div")).to_have_count(count)
+        expect(ar.locator("a.agentLink")).to_have_attribute("href", re.compile("/"+ids[index]+"/runs/.+ref="+ref))
+        page.keyboard.press("Escape")
+    page.locator("#side button").filter(has_text="团队空间").first.click()
+    main.get_by_text("需求交付", exact=True).click()
+    root = main.locator(".deliveryIR").first
+    expect(root.locator(":scope > summary")).to_contain_text("FUR 已交付 0/3")
+    features = root.locator(".deliveryFUR")
+    expect(features).to_have_count(3)
+    expect(root.locator(".deliveryStory")).to_have_count(6)
+    for feature in features.all():
+        expect(feature.locator(".deliveryStory")).to_have_count(2)
+        expect(feature.locator(".phaseCount span")).to_have_text(labels)
+        counts = [int(x) for x in feature.locator(".phaseCount b").all_text_contents()]
+        for i, count in enumerate(counts):
+            expect(feature.locator(f'.arPoint:nth-child({i+1})[aria-current]:not([data-ws="done"]):not([data-ws="waiting"])')).to_have_count(count)
+        assert sum(counts) + feature.locator('.deliveryStory:is([data-state="done"],[data-state="waiting"])').count() == 2
+    f = features.nth(1)
+    expect(f.locator(".phaseCount b")).to_have_text(["0","0","0","1","0"])
+    f.locator("summary").click()
+    expect(f.locator(".deliveryStory:visible")).to_have_count(0)
+    expect(features.first.locator(".deliveryStory:visible")).to_have_count(2)
+    root.locator(":scope > summary").click()
+    expect(main.locator(".deliveryFUR:visible")).to_have_count(0)
+    main.get_by_text("全部展开", exact=True).click()
+    expect(main.locator(".deliveryStory:visible")).to_have_count(6)
+    story = root.locator(f'[data-id="{ref}"]')
+    expect(story.locator(".storyPerson b")).to_have_text("林溪")
+    story.locator(".arPoint").nth(3).click()
+    card.locator(".vswc-foot button").click()
+    expect(page.locator("#modal .agentLink")).to_have_attribute("href", re.compile("/"+ids[3]+"/runs/.+ref="+ref))
+    page.keyboard.press("Escape")
+    # A rejected review reopens coding, while the other US remains in design.
+    features.first.locator(".storyState").nth(1).click()
+    dialog = page.locator("#modal")
+    dialog.get_by_role("button", name="切换为 陆嘉言 处理").click()
+    dialog.locator("#arReason").fill("补充兼容用例")
+    dialog.get_by_text("退回修改", exact=True).click()
+    page.keyboard.press("Escape")
+    page.locator("#side button").filter(has_text="团队空间").first.click()
+    main.get_by_text("需求交付", exact=True).click()
+    expect(features.first.locator(".phaseCount b")).to_have_text(["1","1","0","0","0"])
+    expect(root.locator(":scope > summary")).to_contain_text("阻塞 2")
+    for width in (2040,1440,1360,1280,1024,820,390,320):
+        page.set_viewport_size({"width":width,"height":900})
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && surface.scrollWidth<=surface.clientWidth"), width
+    check_workspace_copy(page)
+    assert not errors, errors
+
+
 def check_dialogue(page):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -703,6 +790,8 @@ def check_dialogue(page):
     expect(page.locator("#kind")).to_have_value("2")
     page.keyboard.press("Escape")
 
+    # Legacy commands and restored sessions must not recreate the removed form.
+    before = page.evaluate("db.tasks.length")
     send("/跟进 基础模式 请许安然明天前确认回归范围")
     expect(page.locator("#titleInput")).to_have_count(0)
     thread_url = page.url
@@ -710,10 +799,13 @@ def check_dialogue(page):
     expect(page).to_have_url(thread_url)
     expect(page).to_have_title("行云 Next · 对话")
     finish()
-    expect(page.locator("#titleInput")).to_have_value("确认回归范围")
-    expect(last).to_contain_text("当前尚未下发")
-    last.get_by_text("取消", exact=True).click()
-    expect(last).to_contain_text("未创建任务")
+    expect(page.locator("#titleInput")).to_have_count(0)
+    expect(last).not_to_contain_text("授权创建")
+    assert page.evaluate("db.tasks.length") == before
+    page.locator(".command").click()
+    expect(page.locator("#main")).not_to_contain_text("创建一条跟进")
+    page.keyboard.press("Escape")
+    expect(prompt).to_be_editable()
     assert not errors, errors
 
 
@@ -728,6 +820,7 @@ if __name__ == "__main__":
             check_assignees(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_owner_api(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_continuity(browser.new_page(viewport={"width": 1280, "height": 800}))
+            check_development(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_dialogue(browser.new_page(viewport={"width": 1280, "height": 800}))
         finally:
             browser.close()

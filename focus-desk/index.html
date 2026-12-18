@@ -1116,7 +1116,7 @@
       }
       .inboxHeading { display:flex; align-items:center; gap:.72em; margin-right:auto; white-space:nowrap; }
       .inboxHeading h1 { font-size:1.4em; line-height:1.25; font-weight:650; letter-spacing:0; }
-      .inboxSearch, .inboxRole, .inboxCreate { display:flex; align-items:center; position:relative; }
+      .inboxSearch, .inboxRole { display:flex; align-items:center; position:relative; }
       .inboxSearch, .inboxRole, .personal #head .outline {
         border-radius:.58em; background:#ffffff5e; border:1px solid #8998b677; height:2.45em;
         padding:0 .74em; gap:.45em; font-size:.92em;
@@ -1127,7 +1127,7 @@
         background:transparent; color:#253352; font:inherit; border:0; width:100%; padding:0; min-width:0; outline:none;
       }
       .inboxSearch input::placeholder { color:#748198; }
-      .inboxSearch svg, .inboxCreate svg { width:1.12em; height:1.12em; }
+      .inboxSearch svg { width:1.12em; height:1.12em; }
       .inboxRole {
         background:none; border-color:transparent; padding:0 .76em 0 .52em;
       }
@@ -1137,8 +1137,6 @@
         background:none; margin-left:-2.65em; padding:.45em .1em .45em 2.65em; outline:none;
         max-width:none; width:calc(var(--name-width, 8em) + 2.65em);
       }
-      .inboxCreate { padding-left:1em; }
-      .inboxCreate::before { content:""; position:absolute; left:0; height:78%; width:1px; background:#42558033; }
       .personal #head .outline { background:transparent; border-color:#8795ae8c; white-space:nowrap; }
       .personal #head .outline:hover { background:#ffffff8a; }
       .inboxToolbar { margin:1.29em 0 .12em; }
@@ -1195,11 +1193,10 @@
         width:.51em; height:.51em; transform:rotate(-45deg); border:solid #748093;
         border-width:0 .105em .105em 0;
       }
-      .itemRef, .wfCaption span {
+      .wfCaption span {
         display:inline-block; font-size:max(12px,.76em); font-weight:400; padding:.08em .48em; line-height:1.48;
         color:#435167; background:linear-gradient(#eef2f8b8,#e6ebf3bf); border:1px solid #8190ac40; border-radius:.37em;
       }
-      .itemRef { white-space:nowrap; flex:none; }
       .itemStep { font-size:.93em; color:#273246; }
       .itemProgress { margin-left:auto; gap:.68em; font-size:.84em; white-space:nowrap; color:#4f5d73; flex:none; }
       .itemCount, .itemPosition { font-variant-numeric:tabular-nums; }
@@ -1220,8 +1217,8 @@
       .personalRow[aria-expanded="true"] { padding: .84em 1em 0 1.26em; min-height:0; gap:.59em; }
       .personalRow[aria-expanded="true"] .itemTitle { font-size:1.08em; }
       .personalRow[aria-expanded="true"] .itemTitle span { white-space:normal; overflow-wrap:anywhere; }
-      .personalRow[aria-expanded="true"] :is(.itemRef,.itemStep,.chevron) { display:none; }
-      .personalRow[aria-expanded="true"] .itemProgress { flex-direction:row-reverse; margin-right:.22em; }
+      .personalRow[aria-expanded="true"] :is(.itemStep,.chevron) { display:none; }
+      .personalRow[aria-expanded="true"] .itemProgress { flex-direction:row; margin-right:.22em; }
       .personalRow[aria-expanded="true"] progress { width:clamp(66px,6.65vw,100px); }
       .personalRow[aria-expanded="true"] .itemPosition { display:flex; }
       .taskSteps { padding:.46em 1em .93em 1.26em; }
@@ -1319,8 +1316,6 @@
       @media(max-width:650px) {
         .inboxSearch { order:4; width:100%; height:2.8em; }
         .personal #head { gap:.64em; }
-        .inboxCreate { padding-left:0; }
-        .inboxCreate::before { display:none; }
         .personal #head .outline,.inboxRole { padding-inline:.5em; font-size:.89em; gap:.23em; }
         .personal #head .inboxRole select { width:calc(var(--name-width,8em) + 2.65em); }
         .inboxToolbar { margin-top:.8em; }
@@ -1331,7 +1326,6 @@
         .itemTitle { flex:1 1 65%; min-width:0; }
         .itemTitle span { white-space:normal; overflow-wrap:anywhere; }
         .itemStatus { order:1; }
-        .itemRef { order:2; }
         .itemStep { order:3; max-width:34%; font-size:.84em; }
         .itemProgress { order:4; }
         .itemProgress progress,.personalRow[aria-expanded="true"] progress { width:clamp(38px,12vw,66px); }
@@ -1347,7 +1341,7 @@
         .longPath .wfPoint:nth-child(4n)::before { display:none; }
       }
       @media(max-width:385px) {
-        .personal .inboxRole svg,.inboxCreate svg { display:none; }
+        .personal .inboxRole svg { display:none; }
         .personal #head .inboxRole select { margin:0; padding-inline:0; width:var(--name-width,7em); }
         .inboxHeading h1 { font-size:1.18em; }
         .jobFlow .wfBands { display:none; }
@@ -3075,12 +3069,12 @@
       .taskStatus p { color:#53627a; line-height:1.5; }
       .taskDialog .handoff { border-top:1px solid #eaeef5; }
       .taskDialog .hop .routeLink { text-align:left; white-space:normal; }
-      #modal:has(.taskDialog) #workflowTip.pinned { top:50% !important; transform:translateY(-50%); max-height:calc(100dvh - 36px); }
+      #modal:has(.taskDialog) #workflowTip.pinned { top:50% !important; translate:0 -50%; max-height:calc(100dvh - 36px); }
       @media(min-width:1050px) {
         #modal:has(.taskDialog):has(#workflowTip.pinned) { width:min(1220px,calc(100vw - 444px)); margin-left:max(18px,calc((100vw - 1630px) / 2)); }
       }
       @media(max-width:1049px) {
-        #modal:has(.taskDialog) #workflowTip.pinned { top:auto !important; bottom:12px; transform:none; max-height:58dvh; }
+        #modal:has(.taskDialog) #workflowTip.pinned { top:auto !important; bottom:12px; translate:none; max-height:58dvh; }
       }
       @media(max-width:680px) {
         #modal:has(.taskDialog) { width:calc(100vw - 16px); }
@@ -3135,7 +3129,7 @@
       .arPoint[data-ws=review] i{background:#db820b;color:white;box-shadow:0 0 0 4px #fff2d6}
       .arPoint[data-ws=review]{color:#995500}
       .arPoint[aria-current] span{font-weight:600}
-      .arPoint[data-ws=running] i,.arRunning:before{background:#099588;color:white;animation:arPulse 1.3s ease-in-out infinite}
+      .arPoint[data-ws=running] i,.arRunning:before{background:#d97706;color:white;animation:arPulse 1.3s ease-in-out infinite}
       @keyframes arPulse{50%{box-shadow:0 0 0 6px #0eab951f}}
       .arDetail{margin-top:14px;padding:12px 15px;border-radius:10px;background:#f6f9fd;font-size:13px}
       .arFiles{margin:8px 0;min-width:0}
@@ -3243,8 +3237,6 @@
       }
       @media(max-width:370px){
         .personal #head .inboxRole select {width:calc(var(--name-width,7em) + 2em)}
-        .personal #head .inboxCreate{padding-left:.15em}
-        .personal #head .inboxCreate:before{display:none}
         .arGridRow .arPoint,.arPoint{font-size:10.5px}
       }
       .glass #head .breadcrumbs #teamChoice{min-width:7.2em}
@@ -3255,6 +3247,103 @@
       .arReceipt span{color:#617593;font-size:12px}
       .arReceipt button{margin-left:auto}
       @media(max-width:420px){.arBanner .arMetrics button{font-size:12px;padding:0}.arGridRow{padding:12px 0}}
+
+      /* Requirement breakdown */
+      .objectCode,.arTop .objectCode{font:550 12px/1.6 ui-monospace,Consolas,monospace;color:#2959ab;margin-right:5px;white-space:nowrap}
+      .itemTitle span{white-space:normal;overflow-wrap:anywhere}
+      .personalRow .itemStep{max-width:22%;min-width:0}
+      .personalRow .itemStatus{flex:none}
+      .asWorkflowId{overflow-wrap:anywhere;display:block;margin:4px 0}
+      .flowTimeline .stageOpen{justify-content:flex-start;background:transparent;padding:2px;text-align:left;color:#215bc9;font-size:inherit}
+      .flowTimeline .stageOpen:hover{text-decoration:underline}
+      .storyState{white-space:nowrap}
+      .treeHead,.treeTools,.featureFoot,.deliveryIR>summary,.irBreakdown,.irCompletion{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+      .treeHead,.treeTools,.featureFoot{justify-content:space-between}
+      .treeTools{margin:16px 0 10px;font-size:13px;color:#526783}
+      .treeHead h2{margin:0;font-size:16px}
+      .deliveryTree{background:white;padding:16px 18px 18px;border:1px solid #e6ebf3;border-radius:16px;box-shadow:0 3px 12px #102d6405;min-width:0}
+      .deliveryTree summary,.deliveryMore>summary{list-style:none;cursor:pointer}
+      .deliveryTree summary::-webkit-details-marker,.deliveryMore>summary::-webkit-details-marker{display:none}
+      .deliveryTree summary:before,.deliveryMore>summary:before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(-45deg);flex:none}
+      .deliveryTree details[open]>summary:before,.deliveryMore[open]>summary:before{transform:rotate(45deg)}
+      .deliveryIR{margin-top:12px;font-size:13px}
+      .deliveryIR>summary{min-height:56px;background:#eef5ff;color:#224b94;border:1px solid #dbe9ff;padding:10px 16px;border-radius:10px}
+      .deliveryIR>summary:hover{background:#e6f0ff}
+      .irName{font-size:14px;margin-right:auto}
+      .irBreakdown span,.featureState,.storyState{padding:5px 9px;border-radius:7px;color:#255abe;background:#e7efff;line-height:1.35;font-weight:500;font-size:12px}
+      .irBreakdown span{background:#fff}
+      .irBreakdown [data-state="阻塞"],.featureState[data-state="阻塞"],.deliveryStory[data-state="failed"] .storyState{color:#c22442;background:#fff0f2}
+      .irBreakdown [data-state="已交付"],.featureState[data-state="已交付"],.deliveryStory[data-state="done"] .storyState{color:#067966;background:#e7faf4}
+      .irCompletion{font-size:12px;margin-left:6px;color:#365989}
+      .irCompletion progress{height:5px;width:80px}
+      .deliveryFUR{position:relative;margin:10px 0 0 26px;border-radius:11px;border:1px solid #e1e9f2;--storyCols:minmax(165px,1.25fr) minmax(0,5fr) minmax(90px,.8fr) 78px}
+      .deliveryFUR:before{content:"";position:absolute;left:-15px;top:-12px;height:calc(100% + 12px);border-left:1.5px solid #c8d9f0;pointer-events:none}
+      .deliveryFUR:last-child:before{height:42px}
+      .deliveryFUR:after{content:"";position:absolute;left:-15px;top:30px;width:14px;border-bottom:1.5px solid #c8d9f0}
+      .deliveryFUR>summary,.deliveryStory{display:grid;grid-template-columns:var(--storyCols);align-items:center;gap:10px;padding:12px 15px 12px 28px;min-width:0}
+      .deliveryFUR>summary{background:#f7f9fd;position:relative;border-radius:10px;color:#233856}
+      .deliveryFUR[open]>summary{border-radius:10px 10px 0 0}
+      .deliveryFUR>summary:hover{background:#f0f5fc}
+      .deliveryFUR>summary:before{position:absolute;left:12px;top:24px;color:#547193}
+      .featureName small,.storyPerson small,.storyTitle small{display:block;color:#60738e;line-height:1.35;font-size:12px;font-weight:400}
+      .featureName small,.storyPerson small{margin-top:4px}
+      .phaseCounts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+      .phaseCount{text-align:center;color:#617493;font-size:12px;line-height:1.36;min-width:0}
+      .phaseCount span{display:block;overflow-wrap:anywhere;text-wrap:balance}
+      .phaseCount b{display:inline-block;background:#dfecff;color:#225bd4;min-width:25px;border-radius:6px;margin-top:4px;font-size:13px}
+      .phaseCount[data-count="0"] b{color:#7889a5;background:transparent;font-weight:400}
+      .featureState{grid-column:3/-1;justify-self:end}
+      .deliveryStory{border-top:1px solid #edf1f6;min-height:77px}
+      .deliveryStory:hover{background:#fafdff}
+      .deliveryStory .arPath{margin:0}
+      .deliveryStory .arPoint{font-size:12px}
+      .storyTitle{display:block;background:none;text-align:left;padding:0;line-height:1.5;overflow-wrap:anywhere}
+      .storyTitle small{color:#3268b7;letter-spacing:.2px;margin-bottom:2px}
+      .storyTitle b,.storyPerson b{font-size:13px;font-weight:550}
+      .storyPerson{text-align:center}
+      .deliveryStory[data-state="review"] .storyState{background:#fff6e4;color:#9b5707}
+      .deliveryStory[data-state="waiting"] .storyState,.featureState[data-state="未开始"]{color:#627694;background:#eef2f7}
+      .storyState{justify-self:end;gap:3px}
+      .storyState svg,.featureFoot svg{height:13px;width:13px}
+      .featureFoot{padding:4px 12px 4px 28px;color:#526783;font-size:12px;border-top:1px solid #edf1f6}
+      .deliveryMore{padding:16px;background:#fff;border-radius:14px;margin-top:12px;border:1px solid #e6ebf3}
+      .deliveryMore>summary{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px}
+      @media(max-width:1210px){
+        .deliveryFUR{--storyCols:minmax(140px,1.5fr) minmax(0,5fr) 82px 72px}
+        .deliveryStory .arPoint,.phaseCount{font-size:11px}
+        .phaseCount{display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+        .deliveryStory,.deliveryFUR>summary{gap:6px}
+      }
+      @media(max-width:1050px){
+        .deliveryFUR{--storyCols:1fr auto auto}
+        .phaseCounts,.deliveryStory .arPath{grid-row:2;grid-column:1/-1}
+        .featureState{grid-column:2/-1}
+        .deliveryTree{padding:12px}
+        .deliveryFUR{margin-left:17px}
+        .deliveryStory{padding-left:14px}
+        .irCompletion{margin:0}
+        .personalRow .itemStep{display:none}
+      }
+      @media(max-width:600px){
+        .deliveryTree{padding:10px 8px}
+        .deliveryIR>summary{padding:10px;gap:8px}
+        .deliveryFUR{margin-left:0}
+        .deliveryFUR:before,.deliveryFUR:after{display:none}
+        .deliveryFUR>summary,.deliveryStory{padding:10px 6px}
+        .deliveryFUR>summary:before{left:7px;top:16px}
+        .featureName{padding-left:14px}
+        .featureFoot{padding:6px;gap:2px}
+        .storyTitle small,.featureName small,.storyPerson small{font-size:11px}
+        .storyPerson small{max-width:60px}
+        .storyState,.featureState{padding:4px;font-size:11px}
+        .storyState svg{display:none}
+        .deliveryStory .arPoint,.phaseCount{font-size:10.5px;padding:0}
+        .irName,.storyPerson b,.storyTitle b{font-size:12px}
+        .phaseCounts{gap:0}
+        .arCard .arFoot{flex-wrap:wrap}
+        .personalRow .itemTitle{flex-basis:100%}
+      }
+
     </style>
   </head>
   <body class="desk">
@@ -3471,7 +3560,6 @@
         tab = 0,
         filter = "",
         timer,
-        proposal = null,
         files = [],
         serial = 0,
         reading = false,
@@ -3493,7 +3581,7 @@
         mapObserver?.disconnect();
         activeDiagram=null;
         document.body.append($("workflowTip"));
-        stepRegistry.clear();
+        for(const key of stepRegistry.keys()) if(key.startsWith("map-"))stepRegistry.delete(key);
       }
       function modal(title, html) {
         resetInspector();
@@ -3536,7 +3624,6 @@
       const chatDrafts = new Map();
       const chatKey = () => [idx, db.role, sid].join(":");
       function parkConversation() {
-        if (proposal && sid) db.pins[sid] = proposal;
         if (draft || files.length) chatDrafts.set(chatKey(), {draft, files});
         else chatDrafts.delete(chatKey());
         serial++;
@@ -3545,7 +3632,6 @@
       }
       function resumeConversation(id = "") {
         sid = id;
-        proposal = db.pins[id] || null;
         const saved = chatDrafts.get(chatKey());
         draft = saved?.draft ?? "";
         files = saved?.files ?? [];
@@ -3780,6 +3866,26 @@
         if (s === "review" || s === "ready") return "review";
         return "waiting";
       }
+      const devPhases = [
+        ["实现设计",0,4,"implementation-design","local"],
+        ["编码与DT",4,5,"coding-dt","local"],
+        ["门禁检查与代码检视",5,7,"gate-review","sandbox"],
+        ["本地构建调测",7,8,"build-debug","local"],
+        ["入库审核",8,11,"merge-review","sandbox"],
+      ];
+      const arSteps = [
+        ["实现计划","plan.md","基于接口基线和验收范围制定实现策略。"],
+        ["任务细化","tasks.md","拆分代码变更、独立验证与依赖联调任务。"],
+        ["测试用例设计","delta-testcases.md","覆盖新增行为、边界、异常恢复与历史回归。"],
+        ["调测项对齐设计","delta-debugcases.md","核对数据快照、领域判据、构建版本与调测环境。"],
+        ["编码与 DT 验证","changes.diff","变更函数已关联 DT 结果和覆盖记录。"],
+        ["本地代码检视","review.md","逐项核对兼容分支、缺省值、异常路径及变更范围。"],
+        ["UT 一致性校验","ut-check.log","检查变更函数与 UT 覆盖范围的一致性。"],
+        ["本地构建与联调验证","verification.md","核对新增功能、历史回归、联调结果及未覆盖风险。"],
+        ["提交 MR","merge-request.md","关联本次修订的变更、门禁报告及自验证结果。"],
+        ["MR 检查审核","approval.md","复核本次修订的检视、构建、门禁与调测证据。"],
+        ["确认归档","archive.md","合入记录和交付凭证归档，回传开发自验证结果。"],
+      ];
       const STAGE_WORKFLOWS = {
         // 设计价值流 (7 价值点)
         "RR 需求整理": { wfId: "wf-design-rr-intake", wfName: "RR 原始需求结构化", runtime: "sandbox", sequence: ["读取原始需求", "提取关键字段", "核对需求清单"] },
@@ -3789,18 +3895,11 @@
         "AR 软件设计": { wfId: "wf-design-ar-arch", wfName: "AR 架构与接口设计生成", runtime: "local", sequence: ["识别模块边界", "梳理依赖", "定义接口", "划分模块", "生成时序图"] },
         "实验设计 / TR2": { wfId: "wf-design-tr2-review", wfName: "TR2 实验设计与兼容性门禁", runtime: "sandbox", sequence: ["提取设计约束", "设计实验场景", "生成评审材料", "评审兼容性与边界"] },
         "交付件归档": { wfId: "wf-design-archive", wfName: "设计交付件自动基线归档", runtime: "sandbox", sequence: ["核验交付件", "归档设计基线"] },
-        // 开发价值流 TSDD (11 价值点)
-        "实现计划": { wfId: "wf-dev-impl-plan", wfName: "TSDD 实现计划", runtime: "local", sequence: ["读取设计基线", "编制实现计划", "确认交付范围"] },
-        "任务细化": { wfId: "wf-dev-task-split", wfName: "子任务与代码改动拆解", runtime: "local", sequence: ["分析代码范围", "拆解改动", "梳理依赖", "确认子任务"] },
-        "用例确认": { wfId: "wf-dev-case-confirm", wfName: "研发自测用例对齐", runtime: "sandbox", sequence: ["关联测试点", "生成自测用例", "确认用例覆盖"] },
-        "调测项对齐": { wfId: "wf-dev-debug-align", wfName: "调测检查项对齐与门禁", runtime: "local", sequence: ["读取接口契约", "识别调测场景", "生成检查清单", "审核调测项"] },
-        "开发实现": { wfId: "wf-dev-coding", wfName: "TSDD Agent 自主编码循环", runtime: "local", sequence: ["分析代码上下文", "准备分支", "生成改动", "编译构建", "执行自测", "校正实现"] },
-        "代码检视": { wfId: "wf-dev-code-review", wfName: "静态扫描与 LLM 代码检视", runtime: "sandbox", sequence: ["读取变更", "静态扫描", "代码检视", "确认检视意见"] },
-        "UT 校验": { wfId: "wf-dev-ut-verify", wfName: "单元测试与性能基线校验", runtime: "sandbox", sequence: ["准备测试数据", "构建测试环境", "运行单元测试", "核验断言", "汇总覆盖率"] },
-        "环境调测": { wfId: "wf-dev-env-debug", wfName: "云上沙箱联调环境验证", runtime: "sandbox", sequence: ["申请环境", "部署版本", "加载数据", "执行联调", "校验结果"] },
-        "提交 MR": { wfId: "wf-dev-submit-mr", wfName: "代码变更打包与 MR 提交", runtime: "local", sequence: ["整理提交", "核对变更范围", "创建 MR"] },
-        "MR 审核": { wfId: "wf-dev-mr-gate", wfName: "MR 门禁检查与人工审核", runtime: "sandbox", sequence: ["获取变更", "流水线检查", "核对检视意见", "审核 MR"] },
-        "确认归档": { wfId: "wf-dev-archive", wfName: "研发交付件双门确认归档", runtime: "sandbox", sequence: ["确认交付件", "归档版本记录"] },
+        // Each development value point owns one AgentSpace workflow definition.
+        ...Object.fromEntries(devPhases.map(([label,lo,hi,id,runtime]) => [
+          label, { wfId:"wf-dev-"+id, wfName:label+" Workflow", runtime,
+            sequence:arSteps.slice(lo,hi).map(([name])=>name) }
+        ])),
         // 测试价值流
         "测试策略": { wfId: "wf-test-strategy", wfName: "测试风险评估与策略", runtime: "sandbox", sequence: ["识别需求风险", "拟定测试策略", "审核测试范围"] },
         "设计策略": { wfId: "wf-test-design-strategy", wfName: "测试设计策略基线", runtime: "sandbox", sequence: ["读取需求基线", "拆解测试点", "确认设计策略"] },
@@ -3833,7 +3932,6 @@
       };
       function stageWorkflowMeta(label, keySeed = "001", state = "waiting") {
         const base = STAGE_WORKFLOWS[label] || (
-          /^开发\s*\d/.test(label) ? { wfId: "wf-dev-coding", wfName: "TSDD 开发与自验证", runtime: "local", sequence: ["分析代码上下文", "准备分支", "生成改动", "编译构建", "执行自测", "校正实现"] } :
           /^开发签收/.test(label) ? { wfId: "wf-dev-signoff", wfName: "开发活动交付证据签收", runtime: "sandbox", sequence: ["检查代码变更", "核对自测结果", "确认开发签收"] } :
           /^测试签收/.test(label) ? { wfId: "wf-test-signoff", wfName: "测试活动验收证据签收", runtime: "sandbox", sequence: ["检查测试报告", "核对遗留问题", "确认测试签收"] } :
           { wfId: "wf-as-orchestrate", wfName: label, runtime: "sandbox", sequence: ["读取输入", "执行作业", "核对结果"] }
@@ -3853,12 +3951,12 @@
         };
       }
       // Workflow steps within one value point, in execution order.
-      function flowTimeline(steps, cursor) {
+      function flowTimeline(steps, cursor, actions = null) {
         return `<ol class="flowTimeline" aria-label="执行流程">${steps.map((step, i) => {
           const state = normState(step.state);
           const here = cursor === i;
           return `<li data-ws="${state}"${here ? ' class="here" aria-current="step"' : ""}>
-            ${stepBall(step,i)}<span>${esc(step.label)}</span><small>${STATE_META[state].label}</small></li>`;
+            ${stepBall(step,i)}${actions?btn(esc(step.label),actions(i),"stageOpen"):`<span>${esc(step.label)}</span>`}<small>${STATE_META[state].label}</small></li>`;
         }).join("")}</ol>`;
       }
       function executionFlow(wf, state) {
@@ -3878,7 +3976,7 @@
 
       const TRACKED_STREAM_DEFS = [
         {
-          id: "VS-DES-001", category: "design", ref: "基础模式", title: "基础模式交互与提示规范设计",
+          id: "VS-DES-001", objectId: "FUR-002", category: "design", ref: "基础模式", title: "基础模式交互与提示规范设计",
           owner: 1, template: "design", cursor: 5, state: "review",
           note: "TR2 实验设计草案已生成，兼容性与边界场景待审核。",
         },
@@ -3888,22 +3986,22 @@
           note: "接口契约校验失败，缺少历史告警级别映射。",
         },
         {
-          id: "VS-DES-003", category: "design", ref: "密码设置", title: "用户密码策略 AR 架构设计",
+          id: "VS-DES-003", objectId: "FUR-001", category: "design", ref: "密码设置", title: "用户密码策略 AR 架构设计",
           owner: 1, template: "design", cursor: 4, state: "running",
           note: "正在生成模块划分和接口时序图。",
         },
         {
-          id: "VS-DEV-001", category: "dev", ref: "基础模式", title: "开发活动 004 · 提示文案校验实现",
+          id: "VS-DEV-001", objectId: "AR-004", category: "dev", ref: "基础模式", title: "提示文案校验实现",
           owner: 8, template: "dev", cursor: 3, state: "review",
           note: "调测项清单已对齐，待审核。",
         },
         {
-          id: "VS-DEV-002", category: "dev", ref: "密码设置", title: "开发活动 003 · 密码校验核心编码",
+          id: "VS-DEV-002", objectId: "AR-003", category: "dev", ref: "密码设置", title: "密码校验核心编码",
           owner: 8, template: "dev", cursor: 4, state: "running",
           note: "正在实现密码校验逻辑。",
         },
         {
-          id: "VS-DEV-003", category: "dev", ref: "提示信息", title: "开发活动 005 · 客户端提示性能自验证",
+          id: "VS-DEV-003", objectId: "AR-005", category: "dev", ref: "提示信息", title: "客户端提示性能自验证",
           owner: 8, template: "dev", cursor: 6, state: "failed",
           note: "断言 TestLegacyPromptMatch 未通过。",
         },
@@ -3915,17 +4013,13 @@
         const ov = vsOverride(def.id);
         const cursor = ov?.cursor ?? def.cursor;
         const curState = normState(ov?.state ?? def.state);
-        const isDesign = def.template === "design";
-        const labels = isDesign
-          ? ["RR 需求整理", "5W2H 澄清", "IR 需求分析", "SR 提炼", "AR 软件设计", "实验设计 / TR2", "交付件归档"]
-          : ["实现计划", "任务细化", "用例确认", "调测项对齐", "开发实现", "代码检视", "UT 校验", "环境调测", "提交 MR", "MR 审核", "确认归档"];
-        const phases = isDesign ? ["需求澄清与分解", "架构设计与评审", "归档"] : ["人机协作备料", "自主循环执行", "确认归档"];
-        const gates = isDesign
-          ? { 1: "AgentSpace 审核", 5: "AgentSpace 审核", 6: "自动归档" }
-          : { 0: "审核门禁", 1: "审核门禁", 2: "审核门禁", 3: "审核门禁", 5: "LLM 门禁", 6: "UT 门禁", 9: "MR 审核", 10: "归档双门" };
+        if(def.template==="dev") return developmentWorkflow(def.id,cursor,curState,ov?.note||def.note);
+        const labels = ["RR 需求整理", "5W2H 澄清", "IR 需求分析", "SR 提炼", "AR 软件设计", "实验设计 / TR2", "交付件归档"];
+        const phases = ["需求澄清与分解", "架构设计与评审", "归档"];
+        const gates = { 1: "AgentSpace 审核", 5: "AgentSpace 审核", 6: "自动归档" };
         const steps = labels.map((label, i) => {
           const st = curState === "done" ? "done" : i < cursor ? "done" : i === cursor ? curState : "waiting";
-          const stage = isDesign ? phases[i < 4 ? 0 : i < 6 ? 1 : 2] : phases[i < 4 ? 0 : i < 10 ? 1 : 2];
+          const stage = phases[i < 4 ? 0 : i < 6 ? 1 : 2];
           const wf = stageWorkflowMeta(label, def.id + "-" + i, st);
           const note = i === cursor ? (ov?.note || def.note)
             : st === "done" ? `${wf.wfName}已完成。`
@@ -3933,7 +4027,7 @@
           return { label, state: st, stage, gate: gates[i] || "Agent 编排", note, wf };
         });
         return {
-          name: isDesign ? "设计" : "开发",
+          name: "设计",
           steps,
           cursor: curState === "done" ? steps.length - 1 : cursor,
           state: curState,
@@ -3983,6 +4077,7 @@
           <span class="vswc-state ${s}"><i class="vsLegendDot ${s}"></i>${meta.label}</span>
           ${pin ? '<button class="tipClose" aria-label="关闭卡片" onclick="hideStepWorkflow()">×</button>' : ""}
         </div>
+        <small class="asWorkflowId">AgentSpace　${esc(wf.wfId)}</small>
         ${executionFlow(wf,s)}
         <div class="vswc-note ${s}">${esc(step.note)}</div>
         <div class="vswc-row">${runtimeBadgeHtml(wf.runtime)}<small>${esc(s==="waiting" ? wf.syncTime : wf.runId)}</small></div>
@@ -4014,7 +4109,7 @@
         const i = stepIdx >= 0 && stepIdx < wfObj.steps.length ? stepIdx : wfObj.cursor;
         const s = wfObj.steps[i];
         openAgentSpace("", {
-          step:s, title:def.title, ref:def.ref, wf:s.wf,
+          step:s, title:def.title, ref:def.objectId || def.ref, wf:s.wf,
         });
       }
       function openAgentSpace(regKey, customPayload = null) {
@@ -4027,6 +4122,7 @@
         const url = agentSpaceUrl(wf.wfId, wf.runId, meta.mode, wf.runtime, item.ref || "");
         modal(step.label, `<div class="vswc-row"><b>${esc(wf.wfName)}</b>${statusTag(step)}</div>
           <p>${esc(item.ref)} · ${esc(item.title)}</p>
+          <small>AgentSpace　<code>${esc(wf.wfId)}</code></small>
           ${executionFlow(wf,s)}
           <div class="vswc-note ${s}">${esc(step.note || meta.label)}</div>
           <div class="vswc-row">${runtimeBadgeHtml(wf.runtime)}<small>${esc(wf.runId)}</small></div>
@@ -4060,7 +4156,7 @@
         const url = agentSpaceUrl(wf.wfId, wf.runId, meta.mode, wf.runtime, id);
         modal(
           id + " · " + stepNames[j.l][n],
-          `<h2>${j.title}</h2><p>${tag(roles[role] + " · " + people[role])}　<span class="vswc-state ${st}"><i class="vsLegendDot ${st}"></i>${meta.label}</span>　${runtimeBadgeHtml(wf.runtime)}</p>
+          `<h2>${j.title}</h2><p>${tag(people[role])}　<span class="vswc-state ${st}"><i class="vsLegendDot ${st}"></i>${meta.label}</span>　${runtimeBadgeHtml(wf.runtime)}</p>
  <div class="soft space"><b>执行进度</b>
  <p>${agent ? esc(agent)+" · " : ""}${esc(wf.wfName)}（<code>${esc(wf.wfId)}</code> · <code>${esc(wf.runId)}</code>）</p>
  ${executionFlow(wf,st)}<p>阶段交付物：${material}</p>
@@ -4168,7 +4264,8 @@
         const isB12Fail = e.key === "b12" && received && !has("reg");
         const st = isB12Fail ? "failed" : received ? "done" : waitFor.length ? "waiting" : (e.key === "fix" ? "running" : "review");
         const label = shortEvent(e);
-        const wf = stageWorkflowMeta(label, e.key, st);
+        const dev=/^dev\d+$/.test(e.key) ? storyWorkflow(e) : null;
+        const wf = dev ? dev.steps[dev.cursor].wf : stageWorkflowMeta(label, e.key, st);
         const note = isB12Fail ? "首轮基础模式用例失败，提示文案与实际操作不符。"
           : received ? [e.output, received.note].filter(Boolean).join("　")
           : waitFor.length ? "等待 " + waitFor.join("、")
@@ -4178,27 +4275,23 @@
           state: st, note, title: e.name, person: personLabel(e.owner), origin: e.origin, wf };
       }
       function activityWorkflow(e) {
-        if(devKey(e.key))return arWorkflow(+e.key.slice(3));
-        const design = e.key.startsWith("design");
-        const labels = design
-          ? ["RR 需求整理","5W2H 澄清","IR 需求分析","SR 提炼","AR 软件设计","实验设计 / TR2","交付件归档"]
-          : ["实现计划","任务细化","用例确认","调测项对齐","开发实现","代码检视","UT 校验","环境调测","提交 MR","MR 审核","确认归档"];
-        const phases = design ? ["需求澄清与分解","架构设计与评审","归档"] : ["人机协作备料","自主循环执行","确认归档"];
-        const gates = design ? {1:"AgentSpace 审核",5:"AgentSpace 审核",6:"自动归档"} :
-          {0:"审核门禁",1:"审核门禁",2:"审核门禁",3:"审核门禁",5:"LLM 门禁",6:"UT 门禁",9:"MR 审核",10:"归档双门"};
+        if(/^dev\d+$/.test(e.key))return storyWorkflow(e);
+        const labels = ["RR 需求整理","5W2H 澄清","IR 需求分析","SR 提炼","AR 软件设计","实验设计 / TR2","交付件归档"];
+        const phases = ["需求澄清与分解","架构设计与评审","归档"];
+        const gates = {1:"AgentSpace 审核",5:"AgentSpace 审核",6:"自动归档"};
         const current = eventStep(e);
-        const cursor = has(e.key) ? labels.length-1 : can(e) && e.key === "dev4" && db.scene === 1 ? 3 : 0;
+        const cursor = has(e.key) ? labels.length-1 : 0;
         const steps = labels.map((label,i) => {
           const state = i < cursor ? "done" : i === cursor ? current.state : "waiting";
           const gate = gates[i] || "Agent 编排";
-          const stage = design ? phases[i < 4 ? 0 : i < 6 ? 1 : 2] : phases[i < 4 ? 0 : i < 10 ? 1 : 2];
+          const stage = phases[i < 4 ? 0 : i < 6 ? 1 : 2];
           const wf = stageWorkflowMeta(label, e.key + "-" + i, state);
-          const note = i === cursor ? (i === 3 ? "调测项已对齐，待审核。" : current.note)
+          const note = i === cursor ? current.note
             : i < cursor ? `${wf.wfName} 已完成并同步回执。`
             : "等待「" + labels[i-1] + "」完成。";
           return {label,state,stage,gate,note,wf};
         });
-        return { name: design ? "设计" : "开发", steps, cursor };
+        return { name: "设计", steps, cursor };
       }
       const defectChain = ["b12", "cause", "dts", "fix", "reg", "close"];
       function workflowFor(r) {
@@ -4227,6 +4320,10 @@
         }
         if (r.task) {
           const t = r.task;
+          if(r.category==="dev" && !t.planKey) {
+            const offset=t.type==="CodeHub"?5:/性能/.test(t.type)?7:4;
+            return developmentWorkflow(t.id,offset,normState(r.state),t.title);
+          }
           if (t.planKey) {
             const st = normState(r.state);
             const steps = ["执行策略","测试执行","回归测试"].map((label,i)=>{
@@ -4296,15 +4393,15 @@
         const curState = normState(curStep.state);
         const curMeta = STATE_META[curState] || STATE_META.waiting;
         const curRegKey = rowUid + ":" + cursor;
-        const tags = [personLabel(r.owner), r.ref, r.job?.plan, scopeKey(r.space)].filter(Boolean);
+        const tags = [personLabel(r.owner), r.ref!==objectCode(r)?r.ref:"", r.job?.plan, scopeKey(r.space)].filter(Boolean);
         const points = steps.map((s, i) => {
           const ns = normState(s.state);
           const wf = s.wf || stageWorkflowMeta(s.label, rowUid + "-" + i, ns);
           const regKey = rowUid + ":" + i;
           stepRegistry.set(regKey, {
-            step:{...s,state:ns}, title:r.title, ref:r.ref || r.key, wf,
+            step:{...s,state:ns}, title:r.title, ref:objectCode(r), wf,
           });
-          return `<button type="button" class="wfPoint" data-ws="${ns}" aria-controls="vsWorkflowCard" data-reg="${esc(regKey)}" aria-pressed="false"
+          return `<button type="button" class="wfPoint" data-ws="${ns}" aria-controls="vsWorkflowCard" data-reg="${esc(regKey)}" data-workflow="${esc(wf.wfId)}" aria-pressed="false"
             ${i===cursor?'aria-current="step"':""} aria-label="${esc(s.label+" · "+STATE_META[ns].label+" · "+wf.wfName)}"
             onmouseenter="showStepWorkflow(this,'${esc(regKey)}',false)"
             onfocus="showStepWorkflow(this,'${esc(regKey)}',false)"
@@ -4315,7 +4412,7 @@
         }).join("");
         return `<div class="jobFlow" data-cursor="${cursor}" style="--steps:${steps.length}">
           <div class="wfCaption">${tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
-          <div class="wfPath${steps.length>8?" longPath":""}">${phaseBands(steps)}<div class="wfPoints">${points}</div></div>
+          <div class="wfPath${steps.length>8?" longPath":""}">${steps[0].evidence?"":phaseBands(steps)}<div class="wfPoints">${points}</div></div>
           <div class="wfFooter">
             <div class="wfControls">
               <button type="button" class="${curMeta.btnCls} tiny" onclick="openAgentSpace('${esc(curRegKey)}')">${icon("external")}${curMeta.cta}</button>
@@ -4334,9 +4431,9 @@
       const taskGroups = VALUE_CATEGORIES.map(c => c.name);
       const personalFilters = ["需关注", "执行失败", "待审核", "正在进行", "已完成", "未开始", "全部任务"];
       const progressTabs = [0, 1, 2, 3, 4, 5, 6];
-      const eventObject = e => e.unit < 0 ? "US20250101000101" : units[e.unit].id;
+      const eventObject = e => e.unit < 0 ? deliveryIR : units[e.unit].id;
       const following = e => flow.filter(x => x.needs.includes(e.key));
-      const personLabel = i => roles[i] + " · " + people[i];
+      const personLabel = i => people[i];
       const stateLabel = {
         done: "已完成", running: "正在进行", review: "待审核", failed: "执行失败", waiting: "未开始",
         ready: "待审核", active: "正在进行", agent: "正在进行",
@@ -4396,10 +4493,10 @@
             const evStep = eventStep(e);
             const missingKeys = missing(e);
             const downstream = following(e);
-            const next = downstream.map(x => roles[x.owner]).filter((v,i,a) => a.indexOf(v) === i);
+            const next = downstream.map(x => people[x.owner]).filter((v,i,a) => a.indexOf(v) === i);
             const row = {
               event: e, key: e.key, ref: eventObject(e), owner: e.owner,
-              title: e.name, origin: e.origin, state: evStep.state,
+              title: /^dev\d+$/.test(e.key) ? arNames[+e.key.slice(3)] : e.name, origin: e.origin, state: evStep.state,
               progress: missingKeys.length ? "前置待齐套" : shortEvent(e),
               value: missingKeys.length ? e.needs.length - missingKeys.length : tally.done,
               total: missingKeys.length ? e.needs.length : tally.total,
@@ -4412,6 +4509,11 @@
               Object.assign(row,{dev:d,title:arNo(d.n)+" · "+arNames[d.n],owner:d.owner,state:d.state,
                 ref:furNo(d.unit)+" · "+units[d.unit].id,progress:d.title,value:d.a.step,total:11,
                 hint:d.description,action:"devDesk("+d.n+")"});
+            }
+            if(/^dev\d+$/.test(e.key)) {
+              const wf=storyWorkflow(e);
+              Object.assign(row,{progress:wf.steps[wf.cursor].label,total:wf.steps.length,
+                value:wf.state==="done"?wf.steps.length:wf.cursor+1});
             }
             row.category = categoryOf(row);
             row.group = VALUE_CATEGORIES.findIndex(c => c.id === row.category);
@@ -4441,7 +4543,7 @@
           const st = ["review", "running", "done"][t.state];
           rows.push({
             task:t, key:t.id, category:"test", group:2, ref:t.ref, owner:t.owner,
-            title:t.plan+" · "+t.title, origin:testSystem, state:st,
+            title:t.title, origin:testSystem, state:st,
             progress:["待审核排期","沙箱执行中",t.outcome][t.state], value:t.state+1, total:3,
             hint:t.state===2 ? "状态已回传" : md(t.due)+" 到期",
             action:`openPlanTask('${t.id}')`,
@@ -4457,13 +4559,18 @@
             action: `detail('${t.id}')`,
           };
           row.category = categoryOf(row);
+          if(row.category==="dev") {
+            const wf=workflowFor(row);
+            Object.assign(row,{progress:wf.steps[wf.cursor].label,total:wf.steps.length,
+              value:wf.state==="done"?wf.steps.length:wf.cursor+1});
+          }
           row.group = VALUE_CATEGORIES.findIndex(c => c.id === row.category);
           rows.push(row);
         }
         for (const r of rows) {
           r.space = idx;
           r.state = normState(r.state);
-          r.info = [r.ref, r.event && ["dts","fix","reg","close"].includes(r.key) ? issues[0][0] : "", r.event ? (r.ref===irCode ? "" : irCode) : r.job?.pi || r.task?.id, r.origin, personLabel(r.owner)].filter(Boolean).join(" · ");
+          r.info = [r.ref, r.event && ["dts","fix","reg","close"].includes(r.key) ? issues[0][0] : "", r.event ? (r.ref===deliveryIR ? "" : deliveryIR) : r.job?.pi || r.task?.id, r.origin, personLabel(r.owner)].filter(Boolean).join(" · ");
           r.badge = statusTag(r);
         }
         return rows;
@@ -4504,6 +4611,16 @@
         return `<div class="workMeter"><div class="spread"><span>${esc(r.progress)}</span><small>${r.value}/${r.total}</small></div>
           <progress value="${r.value}" max="${r.total}" aria-label="${esc(r.progress)}"></progress></div>`;
       }
+      function objectCode(r) {
+        if(r.vs) return r.vs.objectId || r.ref;
+        if(!r.event) return r.ref || r.key;
+        const {key,unit}=r.event;
+        if(["dts","fix","reg","close"].includes(key))return issues[0][0];
+        if(/^dev\d+$/.test(key))return storyNo(+key.slice(3));
+        if(key.startsWith("signD"))return arNo(+key.slice(5));
+        if(key.startsWith("signT"))return "TAR-"+pad(+key.slice(5));
+        return unit<0 ? deliveryIR : furNo(unit);
+      }
       function personalRow(r, first) {
         if(r.dev)return arCard(r,first);
         if(devMode()&&r.event&&r.state==="review"&&/^(pack|signD)/.test(r.key))return devReceiptRow(r);
@@ -4514,24 +4631,23 @@
         const ns = normState(r.state);
         const curWf = steps[cursor].wf || stageWorkflowMeta(steps[cursor].label, key + "-" + cursor, ns);
         const metrics = j?.l === 2 ? `<div class="wfMetrics">用例执行率 ${ratio(j.tests[0],j.tests[1])}　失败分析率 ${ratio(j.tests[2],j.tests[3])}　回归完成率 ${ratio(j.tests[4],j.tests[5])}</div>` : "";
-        const info = [r.title, r.info, scopeKey(r.space), r.hint].join(" · ");
+        const info = [objectCode(r),r.title,r.info,scopeKey(r.space),r.hint].join(" · ");
         const unit = r.event ? (ns === "waiting" ? "前置" : "回执") : r.measured ? "用例" : "阶段";
         return `<article class="todoCard" data-state="${ns}" data-task="${esc(r.key)}" data-owner="${r.owner}">
           <button class="personalRow" aria-expanded="${open}" aria-controls="steps-${key}"
             onclick="toggleRun(this,'${key}')" title="${esc(info)}">
-            <span class="itemTitle"><i class="chevron"></i><span>${esc(r.title)}</span></span>
-            <span class="itemRef">${esc(r.ref || r.task?.id)}</span>
+            <span class="itemTitle"><i class="chevron"></i><span><b class="objectCode">${esc(objectCode(r))}</b> ${esc(r.title)}</span></span>
             <span class="itemStep clip">${esc(steps[cursor].label)} · ${curWf.runtime === "local" ? "本地运行时" : "云上沙箱"}</span>
             <span class="itemProgress"><progress aria-label="${esc(r.progress)}" value="${r.value}" max="${r.total}"></progress>
               <span class="itemCount">${r.value}/${r.total} ${unit}</span></span>
             <span class="itemStatus">${STATE_META[ns].label}</span>
-            <span class="itemPosition">${cursor+1}/${steps.length}</span>
+            <span class="itemPosition" ${steps[0].evidence?"hidden":""}>${cursor+1}/${steps.length}</span>
           </button>
           <div class="taskSteps" id="steps-${key}" ${open ? "" : "hidden"}>${jobFlow(r,source)}${metrics}</div>
         </article>`;
       }
       function matchesInbox(row, query) {
-        return [row.title, row.info, scopeKey(row.space), row.workflow.steps[row.workflow.cursor].label, row.category]
+        return [objectCode(row),row.title, row.info, scopeKey(row.space), row.workflow.steps[row.workflow.cursor].label, row.category]
           .join(" ").toLowerCase().includes(query);
       }
       function setInboxCat(cat) {
@@ -5491,7 +5607,7 @@
           ["进行中", rows.filter((x) => x.state === 1).length],
           ["已完成", rows.filter((x) => x.state === 2).length],
         ])}
- <div class="spread space"><h3>关注范围</h3>${btn("＋ 新建团队跟进", "createInTeam()", "ghost")}</div>
+ <div class="spread space"><h3>关注范围</h3></div>
  <div class="roster">${t.refs
    .map((ref) => {
      const w = find(ref);
@@ -5507,25 +5623,13 @@
    ["事项", "关联对象", "责任人", "来源", "状态", "操作"],
    group.map((r) => [
      '<span class="break">' + esc(r.title) + "</span>",
-     r.event && byKey(r.event).unit < 0 ? "US20250101000101" : r.ref,
+     r.event && byKey(r.event).unit < 0 ? deliveryIR : r.ref,
      people[r.owner],
      r.teamId != null ? "团队跟进" : r.type,
      stateBadge(r),
      btn("查看 ›", `focusWork('${r.event || r.id}')`, "blue"),
    ]),
  )}</section></div>`;
-      }
-      function createInTeam() {
-        const t = activeTeam();
-        if (t.id < 2) return;
-        modal(
-          "新建团队跟进",
-          `<div class="soft">${esc(t.name)} · ${scopeKey(idx)}</div><form onsubmit="commitTask(event,false,${t.id})">${fields({ owner: t.owner, due: day })}<p id="error"></p><button class="primary">创建跟进</button></form>`,
-        );
-        for (const o of [...$("owner").options])
-          if (!t.members.includes(+o.value) || !o.value) o.remove();
-        for (const o of [...$("reference").options])
-          if (!t.refs.includes(o.value)) o.remove();
       }
       // Selection is transient. Edges come only from the existing IPD needs list.
       let teamPanel = 0, routeFilter = "open", routeOwner = -1;
@@ -5619,7 +5723,7 @@
           unit.test.forEach((id,i) => put("signT"+id,end-1,131+54*(i-(unit.test.length-1)/2),"测试签收 "+pad(id)));
           put("accept"+n,end,130);
         } else if (e.stage === 7) {
-          title = "US20250101000101 · 签收与交付";
+          title = deliveryIR+" · 签收与交付";
           selected = e.key;
           height = 270;
           phases = ["测试结果","验收与发布评审","需求交付","版本交付"];
@@ -5631,7 +5735,7 @@
           put("ir",2,122);
           put("version",3,122);
         } else {
-          title = "US20250101000101 · 计划与分解";
+          title = deliveryIR+" · 计划与分解";
           selected = e.key;
           height = 270;
           phases = ["版本计划","排期与设计","测试策略","用例基线","整体转测"];
@@ -5748,12 +5852,17 @@
             el.classList.add("related");
         }
         const nested = node.event && (/^(dev|design)\d+$/.test(node.key) || defectChain.includes(node.key));
-        const timeline = nested ? flowTimeline(steps,cursor) : executionFlow(wf,ns);
+        const stageAction=pin && nested && curStep.evidence ? i=>{
+          const step=steps[i], reg="map-"+node.key+"-"+i;
+          stepRegistry.set(reg,{step,wf:step.wf,title:node.title,ref:objectCode({event:node.event})});
+          return "hideWorkflow();openAgentSpace('"+reg+"')";
+        } : null;
+        const timeline = nested ? flowTimeline(steps,cursor,stageAction) : executionFlow(wf,ns);
         const locate = pin && node.event && node.local && node.key !== activeDiagram.selected;
         const tipRegKey = "map-" + node.key;
         stepRegistry.set(tipRegKey, {
           step: { label: curStep.label || node.label, state: ns, note: curStep.note || node.note },
-          title:node.local?.title || node.title, ref:node.local?.ref || activeDiagram.title.split(" · ")[0], wf,
+          title:node.local?.title || node.title, ref:node.local ? objectCode(node.local) : activeDiagram.title.split(" · ")[0], wf,
         });
         tip.innerHTML = `<div class="spread"><b>${esc(node.title)}</b>
           ${pin?'<button aria-label="关闭工作流详情" onclick="hideWorkflow()">×</button>':""}</div>
@@ -5765,6 +5874,7 @@
           <div class="vswc-row"><b class="vswc-wf">${esc(nested ? steps[cursor].label : wf.wfName)}</b>
             <small>${nested ? (cursor+1)+" / "+steps.length : wf.doneNodes+" / "+wf.nodes}</small></div>
           ${timeline}
+          ${nested && curStep.evidence?`<small>AgentSpace · ${esc(wf.wfId)}　${wf.doneNodes}/${wf.nodes}</small>${executionFlow(wf,ns)}`:""}
           <div class="vswc-note ${ns}" style="margin-top:8px;"><b>${esc(curStep.label)}：</b>${esc(curStep.note)}</div>
           ${impacts.length?`<small style="display:block;margin-bottom:8px;">直接下游　${impacts.map(esc).join("、")}</small>`:""}
           ${pin?`<div class="flex"><button type="button" class="${meta.btnCls} tiny" onclick="hideWorkflow();openAgentSpace('${esc(tipRegKey)}')">${icon("external")}${meta.cta}</button>
@@ -5818,7 +5928,7 @@
       }
       document.addEventListener("pointerdown",e => {
         if (pinnedPoint && !e.target.closest("#workflowTip,.mapNode")) hideWorkflow();
-        if (pinnedVsKey && !e.target.closest("#vsWorkflowCard,.wfPoint")) hideStepWorkflow();
+        if (pinnedVsKey && !e.target.closest("#vsWorkflowCard,.wfPoint,.arPoint")) hideStepWorkflow();
       });
       document.addEventListener("scroll", e => {
         if (!$("vsWorkflowCard")?.hidden && !$("vsWorkflowCard").contains(e.target)) {
@@ -5959,7 +6069,10 @@
         if (!teamPanel) main.innerHTML = routeBoard(t);
         else if (t.id === 1) {
           if (idx === 4) irBoards();
-          else boards();
+          else {
+            boards();
+            main.insertAdjacentHTML("afterbegin",deliveryTree());
+          }
         } else main.innerHTML = customSpace(t);
         main.insertAdjacentHTML("afterbegin", teamHeader(t)+(teamPanel ? teamTabs(t) : ""));
       }
@@ -6038,7 +6151,7 @@
         const teams = myTeams().map(t => btn(`<b class="break">${esc(t.name)}</b>
           <small><span class="faces">${t.members.slice(0,4).map(portrait).join("")}</span>
           ${people[t.owner]} · ${t.members.length} 位成员 ${icon("next")}</small>`, `openTeam(${t.id})`, "tile teamShortcut")).join("");
-        const headline = current && devKey(current.key) ? current.name+" · "+arStatus(+current.key.slice(3)).title+" · "+people[current.owner] : current ? roles[current.owner] + " · " + current.name : ir ? "版本回填已完成" :
+        const headline = current && devKey(current.key) ? current.name+" · "+arStatus(+current.key.slice(3)).title+" · "+people[current.owner] : current ? people[current.owner] + " · " + current.name : ir ? "版本回填已完成" :
           blocked.length ? blocked.length + " 项需求存在上游依赖" : "当前没有上游阻塞";
         const urgent = ir ? !!current : !!blocked.length;
         const action = ir ? `inspectEvent('${key || "version"}')` : blocked.length ? `evidence(${work.indexOf(blocked[0])})` : "launch(0)";
@@ -6134,15 +6247,14 @@
         document.querySelector(activeNav)?.setAttribute("aria-current","page");
         const menu = `<button class="mobile" aria-label="展开或收起导航" aria-controls="side" onclick="$('side').classList.toggle('visible')">${icon("menu")}</button>`;
         const roleOptions = roles.map((_,i)=>i).map(i=>
-          `<option value="${i}" ${i===db.role?"selected":""}>${devMode()?({2:"检视人",4:"入库审核"}[i]||roles[i]):roles[i]} · ${people[i]}</option>`).join("");
+          `<option value="${i}" ${i===db.role?"selected":""}>${people[i]}</option>`).join("");
         const rolePicker = `<select aria-label="切换角色" class="select" onchange="changeRole(+this.value)">${roleOptions}</select>`;
-        const account = `<label class="inboxRole" style="--name-width:${devMode()&&db.role===4?7.4:/^[A-Z]+$/.test(roles[db.role]) ? 6.2 : roles[db.role].length+3.5}em">${portrait(db.role)}${rolePicker}</label>`;
+        const account = `<label class="inboxRole" style="--name-width:3.6em">${portrait(db.role)}${rolePicker}</label>`;
         if (page === 1) {
           $("head").innerHTML = `<div class="inboxHeading">${menu}<h1>个人待办</h1></div>
             <label class="inboxSearch">${icon("search")}<input id="inboxSearch" type="search" aria-label="搜索待办或编号"
               value="${esc(pc.inboxQuery)}" placeholder="搜索待办或编号…" oninput="searchInbox(this.value)"></label>
-            ${account}
-            <span class="inboxCreate">${btn(icon("plus")+"新建跟进","manually()","outline")}</span>`;
+            ${account}`;
         } else {
           $("head").innerHTML = workspaceHeader(menu,account,count);
         }
@@ -6150,6 +6262,7 @@
       function render() {
         hideWorkflow();
         hideStepWorkflow();
+        stepRegistry.clear();
         mapObserver?.disconnect();
         activeDiagram = null;
         const lists = personalWork();
@@ -6190,7 +6303,7 @@
         const live = related(w).find(
           (t) => t.source === "agent" && t.state < 2,
         );
-        return `<div class="topic row"><div class="sym ${["warn", "purple", "", "ok"][i]}">${icon(["risk", "file", "clock", "check"][i])}</div><div class="grow"><div class="flex"><h3>${headlines[db.role][i]}</h3>${tag(live ? "已发起跟进" : late ? "已逾期" : w.gate, live ? "ok" : late ? "warn" : "grey")}</div><div class="dim">${insight(i)}</div><div class="mini">${w.ref}　·　${["版本计划 / 需求依赖", "CodeHub / 测试用例", "性能专项 / 验收条件", "测试用例 / 回归记录"][i]}</div></div><div class="flex">${btn("看依据", `evidence(${i})`, "blue")}${live ? btn("查看跟进", `detail('${live.id}')`, "ghost") : btn("发起跟进", `prepare(${i})`, "ghost")}${compact ? "" : btn("稍后", `defer(${i})`, "dim")}</div></div>`;
+        return `<div class="topic row"><div class="sym ${["warn", "purple", "", "ok"][i]}">${icon(["risk", "file", "clock", "check"][i])}</div><div class="grow"><div class="flex"><h3>${headlines[db.role][i]}</h3>${tag(live ? "已发起跟进" : late ? "已逾期" : w.gate, live ? "ok" : late ? "warn" : "grey")}</div><div class="dim">${insight(i)}</div><div class="mini">${w.ref}　·　${["版本计划 / 需求依赖", "CodeHub / 测试用例", "性能专项 / 验收条件", "测试用例 / 回归记录"][i]}</div></div><div class="flex">${btn("看依据", `evidence(${i})`, "blue")}${live ? btn("查看跟进", `detail('${live.id}')`, "ghost") : ""}${compact ? "" : btn("稍后", `defer(${i})`, "dim")}</div></div>`;
       }
       function defer(i) {
         db.muted.push(i);
@@ -6225,7 +6338,7 @@
  ${w.facts.map(([a, b]) => `<h3>${a}</h3><p>${b}</p>`).join("")}
  ${w.dependencies.length ? "<h3>明确依赖</h3>" + w.dependencies.map((t) => tag(t + " · 等待基线")).join(" ") : ""}
  <div class="line"></div><h3>关联事项</h3>${related(w).map(taskLine).join("")}
- <div class="soft space"><b>建议</b><p>${w.next}</p></div><div class="flex">${btn("发起跟进", `prepare(${i})`, "primary")}${btn("带到对话", `suggest('/依据 ${w.ref}')`, "outline")}</div>`,
+ <div class="soft space"><b>建议</b><p>${w.next}</p></div><div class="flex">${btn("带到对话", `suggest('/依据 ${w.ref}')`, "outline")}</div>`,
         );
       }
       function taskLine(t) {
@@ -6295,7 +6408,6 @@
         files = [];
         serial++;
         reading = false;
-        proposal = null;
         draft = "";
         go(0);
       }
@@ -6341,15 +6453,10 @@
         ["/定时", "设置定时任务"],
         ["/待办", "查询我的待办与逾期事项"],
         ["/风险", "核对版本风险和依据"],
-        ["/跟进", "创建一条跟进并关联需求"],
         ["/依据", "查看需求、设计和测试记录"],
-        ["/附件", "从附件提取待办并起草跟进"],
+        ["/附件", "从附件提取待办事项"],
         ["/周报", "汇总团队进展，导出报告"],
       ];
-      const baseSamples = baseWork.map(w=>"/跟进 "+w.ref+" 请"+people[w.lead]+"明天前"+w.next);
-      function prepare(i) {
-        suggest(samples[i]);
-      }
       function suggest(text) {
         if (!draft) return fill(text);
         if (page) go(0);
@@ -6358,14 +6465,6 @@
         notify("已保留原草稿，请先发送或清空后再填入建议");
       }
       function fill(s) {
-        if (proposal && pending()) return notify("当前对话正在生成回复");
-        if (proposal) {
-          closeModal();
-          if (page) go(0);
-          notify("请先确认或取消当前授权");
-          $("titleInput").focus();
-          return;
-        }
         menuItems = [];
         closeModal();
         if (page) go(0);
@@ -6421,9 +6520,7 @@
         menuItems = [];
         if (text) return fill(c + " " + text);
         fill(
-          c === "/跟进"
-            ? samples[0]
-            : c === "/依据"
+          c === "/依据"
               ? "/依据 " + work[0].ref
               : c,
         );
@@ -6551,14 +6648,14 @@
         db.tpl ??= [];
         db.pref ??= {};
         db.n ??= 0;
-        db.pins ??= {};
         db.history ??= [];
         db.thread ??= [];
       }
       // Workspaces isolate business records and conversations. Templates and preferences follow the user.
       // Reference scenario. All gates below are projections of sample source receipts.
       const deliveryIndex = 4,
-        irCode = "US20250101000101",
+        deliveryIR = "IR20250117000117",
+        irCode = "US20250101000101", // test-plan source key, retained for existing assignments
         testSystem = "测试管理平台";
       const participants = [5, 6, 7, 1, 8, 9];
       const rolesHere = (space = idx) =>
@@ -6637,7 +6734,7 @@
         5,
         "确认版本迭代计划",
         "版本计划",
-        "US20250101000101 分首测、回归、收敛三个批次测试。",
+        deliveryIR+" 分首测、回归、收敛三个批次测试。",
       );
       eventDef(
         "cadence",
@@ -6851,9 +6948,9 @@
         "ir",
         7,
         5,
-        "汇总 3 项验收并回填 US20250101000101",
+        "汇总 3 项验收并回填 "+deliveryIR,
         "需求平台",
-        "3 个 功能单元 均已通过，US20250101000101 可交付。",
+        "3 个功能单元均已通过，"+deliveryIR+" 可交付。",
         ["accept0", "accept1", "accept2", "b3"],
       );
       eventDef(
@@ -6862,7 +6959,7 @@
         5,
         "核对版本中的 US 交付回填",
         "版本计划",
-        "Orbit NetManager V100R025C00 版本已收到 US20250101000101 交付结论。此结论只覆盖本需求。",
+        "Orbit NetManager V100R025C00 版本已收到 "+deliveryIR+" 交付结论。此结论只覆盖本需求。",
         ["ir"],
       );
       const byKey = (k) => flow.find((e) => e.key === k);
@@ -6870,29 +6967,19 @@
       const DEV_SCENE = 6;
       const devMode = () => idx===deliveryIndex && db.scene===DEV_SCENE;
       const devKey = key => devMode() && /^dev[1-6]$/.test(key);
-      const devPhases = [
-        ["实现设计",0,4], ["编码与 DT",4,5], ["门禁检查与代码检视",5,7],
-        ["本地构建调测",7,8], ["入库审核",8,11],
-      ];
-      const arSteps = [
-        ["实现计划","plan.md","基于接口基线和验收范围制定实现策略。"],
-        ["任务细化","tasks.md","拆分代码变更、独立验证与依赖联调任务。"],
-        ["测试用例设计","delta-testcases.md","覆盖新增行为、边界、异常恢复与历史回归。"],
-        ["调测项对齐设计","delta-debugcases.md","核对数据快照、领域判据、构建版本与调测环境。"],
-        ["开发实现","changes.diff","变更函数已关联 DT 结果和覆盖记录。"],
-        ["本地代码检视","review.md","逐项核对兼容分支、缺省值、异常路径及变更范围。"],
-        ["UT 一致性校验","ut-check.log","检查变更函数与 UT 覆盖范围的一致性。"],
-        ["环境调测","verification.md","核对新增功能、历史回归、联调结果及未覆盖风险。"],
-        ["提交 MR","merge-request.md","关联本次修订的变更、门禁报告及自验证结果。"],
-        ["MR 检查审核","approval.md","复核本次修订的检视、构建、门禁与调测证据。"],
-        ["确认归档","archive.md","合入记录和交付凭证归档，回传开发自验证结果。"],
-      ];
       const arNames = ["","密码策略解析","策略字段映射","基础规则匹配","批量规则校验","提示状态回写","通知失败重试"];
       const arFunctions = ["","parsePolicy","mapFields","matchRule","validateBatch","syncStatus","retryFailed"];
       const arNo = n => "AR-"+pad(n);
-      const furNo = i => "FuR-"+pad(i+1);
+      const furNo = i => "FUR-"+pad(i+1);
+      const storyNo = n => "US20250117000"+pad(100+n);
+      // Source relationships for development work in the other sample version.
+      const linkedStories = {
+        "W-104":{id:"US20250102000104",feature:"FUR-101"},
+        "W-107":{id:"US20250103000107",feature:"FUR-102"},
+        "W-114":{id:"US20250103000114",feature:"FUR-102"},
+      };
       const arUnit = n => units.findIndex(u=>u.dev.includes(n));
-      const arPhase = step => step>=11 ? 4 : devPhases.findIndex(([,lo,hi])=>lo<=step && step<hi);
+      const arPhase = step => step>=arSteps.length ? devPhases.length-1 : devPhases.findIndex(([,lo,hi])=>lo<=step && step<hi);
       const arStore = n => session().development[n];
       const arOwner = n => session().owners["dev"+n] ?? 8;
       const arRole = n => ({2:"Code Reviewer",4:"Committer"}[n] || roles[n]);
@@ -6930,18 +7017,37 @@
         }[a.action];
         const state=a.action==="done"?"done":a.due?"running":a.action==="resource"||a.action==="repair"?"failed":"review";
         const agent=["设计 Agent","开发 / DT Agent","检视 Agent","验证 Agent","交付 Agent"][phase];
-        const handlerLabel=handler===null ? (a.due?agent:"已归档") : arRole(handler)+" · "+people[handler];
+        const handlerLabel=handler===null ? (a.due?agent:"已归档") : people[handler];
         return {n,a,unit,phase,stage,title,description,owner,handler,state,handlerLabel,agent};
       }
-      function arWorkflow(n) {
-        const d=arStatus(n), cursor=Math.min(d.a.step,10);
-        const steps=arSteps.map(([label,file,note],i)=>{
-          const state=i<d.a.step?"done":i===cursor?d.state:"waiting";
-          const wf=stageWorkflowMeta(label,"dev"+n+"-"+i,state);
-          return {label,stage:devPhases[arPhase(i)][0],file,state,wf,gate:i===5?"Code Reviewer":i===9?"Committer":"Developer",
-            note:i===cursor?d.description:note};
+      function developmentWorkflow(key,offset,state,description,revision="") {
+        const position=state==="done"?arSteps.length:Math.min(offset,arSteps.length-1);
+        const cursor=arPhase(position);
+        const steps=devPhases.map(([label,lo,hi],p)=>{
+          const status=hi<=position?"done":p===cursor?state:"waiting";
+          const wf=stageWorkflowMeta(label,key+revision,status);
+          wf.doneNodes=Math.max(0,Math.min(wf.nodes,position-lo));
+          wf.runId="AS-"+key+"-"+(p+1)+revision;
+          const evidence=arSteps.slice(lo,hi).map(([name,file,note],i)=>({
+            label:name,file,note,state:i<wf.doneNodes?"done":lo+i===position?status:"waiting"
+          }));
+          const note=p===cursor && description ? description : status==="done"
+            ? evidence.map(x=>x.file).join(" · ") : p ? "等待「"+devPhases[p-1][0]+"」完成。" : "等待设计基线。";
+          return {label,stage:label,gate:label,state:status,note,wf,evidence};
         });
-        return {name:arNo(n),steps,cursor};
+        return {name:"开发",steps,cursor,state};
+      }
+      function arWorkflow(n) {
+        const d=arStatus(n);
+        return developmentWorkflow(storyNo(n),d.a.step,d.state,d.description,"-R"+d.a.rev+"-"+d.a.round);
+      }
+      function storyWorkflow(e) {
+        const n=+e.key.slice(3);
+        if(devKey(e.key))return arWorkflow(n);
+        const state=has(e.key)?"done":can(e)?"review":"waiting";
+        const offset=state==="review" && e.key==="dev4" && db.scene===1?3:0;
+        const note=state==="done"?e.output:state==="waiting"?"等待设计与分解确认。":offset?"调测项已对齐，待审核。":"待确认实现计划。";
+        return developmentWorkflow(storyNo(n),offset,state,note);
       }
       const devPanels = new Map();
       const devTimers = new Map();
@@ -7046,38 +7152,44 @@
         }
         refreshDevelopment(n);devDesk(n);
       }
-      function arPath(n,team=false) {
-        const d=arStatus(n),a=d.a;
-        return '<div class="arPath">'+devPhases.map(([title,lo,hi],p)=>{
-          const state=hi<=a.step?"done":p===d.phase?d.state:"waiting",reg="ar-"+n+"-"+p;
-          const sequence=arSteps.slice(lo,hi).map(r=>r[0]);
-          const wf={...stageWorkflowMeta(title,"ar-"+n+"-"+p,state),sequence,nodes:hi-lo,
-            doneNodes:Math.max(0,Math.min(hi-lo,a.step-lo)),wfName:arNo(n)+" · "+title};
-          stepRegistry.set(reg,{wf,step:{label:title,state,note:p===d.phase?d.description:arSteps.slice(lo,hi).map(s=>s[1]).join(" · ")}});
-          return `<button class="arPoint" data-ws="${state}" aria-label="${title} · ${STATE_META[state].label}"
-          ${p===d.phase?'aria-current="step"':""} onmouseenter="showStepWorkflow(this,'${reg}')" onfocus="showStepWorkflow(this,'${reg}')"
-          onmouseleave="leaveStepWorkflow()" onblur="leaveStepWorkflow()" onclick="${team?'devDesk('+n+','+p+')':'selectArPhase('+n+','+p+')'}">
-          <i>${state==="done"?icon("check"):state==="failed"?"!":p+1}</i><span>${title}</span></button>`;
+      function developmentPath(flow,key,ref,title,expand=0) {
+        return '<div class="arPath">'+flow.steps.map((step,p)=>{
+          const {label,state,wf}=step, reg=key+"-"+p;
+          stepRegistry.set(reg,{wf,step,title,ref});
+          return `<button type="button" class="arPoint" data-ws="${state}" data-reg="${reg}" data-workflow="${wf.wfId}"
+            aria-controls="vsWorkflowCard" aria-pressed="false" aria-label="${label} · ${STATE_META[state].label}"
+            ${p===flow.cursor?'aria-current="step"':""} onmouseenter="showStepWorkflow(this,'${reg}')" onfocus="showStepWorkflow(this,'${reg}')"
+            onmouseleave="leaveStepWorkflow()" onblur="leaveStepWorkflow()"
+            onclick="${expand?'selectArPhase('+expand+','+p+');':''}showStepWorkflow(this,'${reg}',true)">
+            <i>${state==="done"?icon("check"):state==="failed"?"!":p+1}</i><span>${label}</span></button>`;
         }).join("")+'</div>';
       }
+      function arPath(n,team=false) {
+        return developmentPath(arWorkflow(n),"ar-"+n,storyNo(n),arNames[n],team?0:n);
+      }
       function selectArPhase(n,p) {
-        hideStepWorkflow();devPanels.set(n,p);pc.rows.set("4-dev"+n,true);
+        devPanels.set(n,p);pc.rows.set("4-dev"+n,true);
         const el=$("arBody"+n);
         el.hidden=false;el.innerHTML=arDetail(n,p);
         $("arToggle"+n).setAttribute("aria-expanded","true");
       }
       function arEvidence(n,p) {
-        const d=arStatus(n), [,lo,hi]=devPhases[p];
-        return `<div class="arFiles">${arWorkflow(n).steps.slice(lo,hi).map((s,j)=>
+        const d=arStatus(n), [,lo]=devPhases[p];
+        return `<div class="arFiles">${arWorkflow(n).steps[p].evidence.map((s,j)=>
           `<div data-ws="${s.state}"><b>${String(lo+j+1).padStart(2,"0")}　${s.label}</b><code>${s.file}</code><span>${s.state==="done"?"已回传":s.state==="waiting"?"等待前置":s.state==="running"?"生成中":d.title}</span></div>`).join("")}</div>`;
+      }
+      function developmentLink(n,p) {
+        const {state,wf}=arWorkflow(n).steps[p], meta=STATE_META[state];
+        return agentSpaceLink(agentSpaceUrl(wf.wfId,wf.runId,meta.mode,wf.runtime,storyNo(n)),meta);
       }
       function arDetail(n,p) {
         const d=arStatus(n),a=d.a,u=units[d.unit],active=p===d.phase;
-        const note=active?d.description:arSteps[devPhases[p][1]][2];
+        const point=arWorkflow(n).steps[p], note=point.note;
         return `<div class="arDetail">
-          <div class="arMeta"><strong>${devPhases[p][0]}</strong><span>修订 ${a.rev}</span><span>交付 · ${people[d.owner]}</span><span>当前 · ${d.handlerLabel}</span><span>${d.agent} · ${[1,2].includes(d.phase)?"本地":"云端"}</span></div>
+          <div class="arMeta"><strong>${devPhases[p][0]}</strong><span>修订 ${a.rev}</span><span>交付 · ${people[d.owner]}</span><span>当前 · ${d.handlerLabel}</span><span>AgentSpace · ${point.wf.wfId}</span>${runtimeBadgeHtml(point.wf.runtime)}</div>
           ${arEvidence(n,p)}
           <div class="arFoot"><div><p>${esc(note)}</p><small>上游 · ${u.id}设计已确认　 /　下游 · ${u.batch}　开发齐套 ${completeD(u)}/${u.dev.length}</small></div>
+          ${developmentLink(n,p)}
           ${btn(d.handler===db.role && active?({resource:"协调环境",reserved:"启动验证",design:"审核方案",report:"审核报告",review:"检视代码",merge:"审核 MR",repair:"处理退回"}[a.action]||d.title)+"　›":"作业详情　›","devDesk("+n+","+p+")",d.handler===db.role&&active?"primary":"outline")}</div>
         </div>`;
       }
@@ -7085,8 +7197,8 @@
         const n=r.dev.n,d=arStatus(n),a=d.a,key="4-dev"+n,open=pc.rows.get(key)??first;
         return `<article class="arCard" data-task="dev${n}" data-state="${d.state}" data-owner="${r.owner}">
           <button id="arToggle${n}" class="arTop" aria-expanded="${open}" aria-controls="arBody${n}" onclick="toggleRun(this,'${key}')">
-          <i class="chevron"></i><b>${arNo(n)}　${arNames[n]}</b><span>${furNo(d.unit)} · ${units[d.unit].id}</span>
-          <small>${a.step} / 11 步</small><strong>${d.handler!=null&&d.handler!==db.role?"等待 "+people[d.handler]+" · ":""}${d.title}</strong>
+          <i class="chevron"></i><b><b class="objectCode">${storyNo(n)}</b> ${arNames[n]}</b><span>${furNo(d.unit)} · ${arNo(n)}</span>
+          <small>${d.phase+1} / 5 阶段</small><strong>${d.handler!=null&&d.handler!==db.role?"等待 "+people[d.handler]+" · ":""}${d.title}</strong>
           </button>${arPath(n)}<div id="arBody${n}" ${open?"":"hidden"}>${arDetail(n,devPanels.get(n)??d.phase)}</div>
         </article>`;
       }
@@ -7120,8 +7232,8 @@
           ${a.action==="done"?arHandoffs(n):""}
           <details class="arLog" open><summary>执行与决策记录</summary>${a.log.map(s=>"<p>"+esc(s)+"</p>").join("")}</details>
           <h3>交付证据　${a.step} / 11</h3>
-          ${devPhases.map(([title],k)=>`<details class="arLog" ${(p??phase)===k?"open":""}><summary>${title}</summary>${arEvidence(n,k)}</details>`).join("")}
-          <div class="arMeta"><span>${irCode}</span><span>${furNo(d.unit)} · ${units[d.unit].id}</span><span>${units[d.unit].batch}</span></div>
+          ${devPhases.map(([title],k)=>`<details class="arLog" ${(p??phase)===k?"open":""}><summary>${title}</summary>${arEvidence(n,k)}${developmentLink(n,k)}</details>`).join("")}
+          <div class="arMeta"><span>${storyNo(n)}</span><span>${furNo(d.unit)} · ${units[d.unit].id}</span><span>${units[d.unit].batch}</span></div>
           ${a.action!=="done"?arHandoffs(n):""}
         </section>`);
       }
@@ -7133,7 +7245,7 @@
       function devReceiptRow(r) {
         const e=r.event,i=e.unit;
         return `<article class="arReceipt" data-task="${e.key}" data-owner="${e.owner}">
-          <b>${e.key.startsWith("signD")?arNo(+e.key.slice(5))+"　开发活动签收":esc(e.name)}</b>
+          <b><b class="objectCode">${objectCode(r)}</b> ${e.key.startsWith("signD")?"开发活动签收":esc(e.name)}</b>
           <span>${furNo(i)} · ${units[i].id}</span>
           <span>${e.key.startsWith("signD")?"交付证据齐套":"开发齐套 "+completeD(units[i])+"/"+units[i].dev.length}</span>
           ${btn(e.key.startsWith("signD")?"核对并签收　›":"汇总转测包　›",r.action,"blue")}</article>`;
@@ -7144,7 +7256,7 @@
         const pending=nextEvents().filter(e=>e.owner===db.role&&!devKey(e.key)&&eventStep(e).state==="review"&&categoryOf({event:e})==="dev").length;
         const running=data.filter(d=>d.owner===db.role&&d.a.due).length+nextEvents().filter(e=>e.key==="fix"&&e.owner===db.role).length;
         const waiting=data.filter(d=>d.owner===db.role&&d.handler!==null&&d.handler!==db.role).length;
-        return `<div class="arBanner"><div><b>开发协同</b><small>${irCode}　客户端用户管理</small></div>
+        return `<div class="arBanner"><div><b>开发协同</b><small>${deliveryIR}　客户端用户管理</small></div>
           <div class="arMetrics"><button onclick="filterDev(8)">待我处理 <b>${decisions+pending}</b></button><button onclick="filterDev(3)">Agent 执行 <b>${running}</b></button><button onclick="filterDev(7)">等待协作 <b>${waiting}</b></button></div>
           ${btn("交付时点"+icon("next"),"sceneMenu()","blue tiny")}</div>`;
       }
@@ -7163,7 +7275,7 @@
         const peopleGrid=t.members.filter(i=>routeOwner<0||i===routeOwner).map(i=>{
           const owned=data.filter(d=>d.owner===i), pending=data.filter(d=>d.handler===i);
           const items=[...new Set([...pending,...owned])];
-          return `<div class="arMember"><strong>${people[i]} · ${arRole(i)}</strong><span>交付 ${owned.length}　待处理 ${pending.length}　执行中 ${owned.filter(d=>d.a.due).length}</span><div>${items.map(d=>btn(arNo(d.n)+" · "+d.title,"devDesk("+d.n+")","blue tiny")).join("")||"—"}</div></div>`;
+          return `<div class="arMember"><strong>${people[i]}</strong><span>交付 ${owned.length}　待处理 ${pending.length}　执行中 ${owned.filter(d=>d.a.due).length}</span><div>${items.map(d=>btn(arNo(d.n)+" · "+d.title,"devDesk("+d.n+")","blue tiny")).join("")||"—"}</div></div>`;
         }).join("");
         const taskGrid=units.map((u,i)=>{
           const selected=shown.filter(d=>d.unit===i);
@@ -7176,7 +7288,7 @@
             ${assignmentButton({event:byKey("dev"+d.n),key:"dev"+d.n,state:d.state,owner:d.owner},t,"blue tiny")||"<span></span>"}
           </div>`).join("")}</details>`;
         }).join("");
-        return `<section class="arMatrix"><div class="arHeading"><div><b>开发活动</b>　<small>${irCode} · 客户端用户管理</small></div><div class="arViews">${controls}</div></div>
+        return `<section class="arMatrix"><div class="arHeading"><div><b>开发活动</b>　<small>${deliveryIR} · 客户端用户管理</small></div><div class="arViews">${controls}</div></div>
         ${byPerson?peopleGrid:taskGrid || '<p class="noitems">当前筛选下暂无开发活动</p>'}
         ${hints.length?`<div class="arGaps"><b>待协调</b>${hints.map(h=>"<span>"+esc(h)+"</span>").join("")}</div>`:""}</section>`;
       }
@@ -7268,11 +7380,11 @@
           )[0] ||
           nextEvents().find((e) => e.unit === i) ||
           nextEvents()[0];
-        return ev ? roles[ev.owner] + " · " + ev.name : "版本已收到交付结果";
+        return ev ? people[ev.owner] + " · " + ev.name : "版本已收到交付结果";
       }
       function phase() {
         if (has("version")) return "已回填版本";
-        if (has("ir")) return "US 可交付，待回填版本";
+        if (has("ir")) return "IR 可交付，待回填版本";
         if (has("close") && has("b23") && has("b11")) return "签收与验收";
         if (has("fix")) return "次轮回归与首测";
         if (has("b12") && !has("close"))
@@ -7286,7 +7398,7 @@
         db.blueprint = units.map((u, i) => ({
           ref: u.id,
           name: u.label,
-          ir: irCode,
+          ir: deliveryIR,
           lead: 6,
           dependencies: u.dev.filter((n) => !has("dev" + n)).map(devLabel),
           plan: u.batch,
@@ -7324,13 +7436,14 @@
               })),
           );
         work = db.blueprint;
-        samples = units.map(
-          (u) =>
-            "/跟进 " + u.id + " 请" + people[6] + "核对" + u.label + "交付条件",
-        );
       }
       function selectScene(p) {
-        if(p===DEV_SCENE && !devMode())return beginDevelopment();
+        if(p===DEV_SCENE && !devMode()) {
+          const fromDelivery=page===2 && teamPanel===1;
+          beginDevelopment();
+          if(fromDelivery)openDelivery();
+          return;
+        }
         if (p === db.scene) {
           closeModal();
           return;
@@ -7370,7 +7483,7 @@
       }
       function eventButton(e) {
         return btn(
-          `<span class="grow break">${e.name}<small>${roles[e.owner]} · ${e.origin}</small></span>${tag(has(e.key) ? "已回传" : can(e) ? "待处理" : "缺 " + missing(e).length + " 项", has(e.key) ? "ok" : can(e) ? "" : "grey")} ›`,
+          `<span class="grow break">${e.name}<small>${people[e.owner]} · ${e.origin}</small></span>${tag(has(e.key) ? "已回传" : can(e) ? "待处理" : "缺 " + missing(e).length + " 项", has(e.key) ? "ok" : can(e) ? "" : "grey")} ›`,
           `inspectEvent('${e.key}')`,
           "ev wide",
         );
@@ -7422,7 +7535,7 @@
         const ns = normState(step.state);
         const meta = STATE_META[ns];
         const wf = step.wf || stageWorkflowMeta(step.label, e.key, ns);
-        const url = agentSpaceUrl(wf.wfId, wf.runId, meta.mode, wf.runtime, e.unit < 0 ? "US20250101000101" : units[e.unit].id);
+        const url = agentSpaceUrl(wf.wfId, wf.runId, meta.mode, wf.runtime, objectCode({event:e}));
         const action = record && ns === "done"
           ? `<div class="donebar break"><b>已同步完成 · ${record.time}</b><p>${esc(record.note)}</p></div>`
           : !can(e) && ns === "waiting"
@@ -7434,7 +7547,7 @@
                 </div>
                 <p class="dim" style="margin:2px 0 8px;">Workflow: <code>${esc(wf.wfId)}</code> · Run: <code>${esc(wf.runId)}</code></p>
                 <div class="flex">
-                ${devMode() ? "" : agentSpaceLink(url,meta)}
+                ${agentSpaceLink(url,meta)}
                   ${!own && !record ? btn("切换为" + roles[e.owner] + "视角", `changeRole(${e.owner});inspectEvent('${k}')`, "outline") : ""}
                 </div>
               </div>
@@ -7444,8 +7557,8 @@
               </details>` : ""}`;
         modal(
           e.name,
-          `<div class="row" style="flex-wrap:wrap;">${tag(stagesIR[e.stage])}${tag(e.unit < 0 ? "US20250101000101" : units[e.unit].id, "grey")}<span class="vswc-state ${ns}"><i class="vsLegendDot ${ns}"></i>${meta.label}</span>${runtimeBadgeHtml(wf.runtime)}</div>
- ${fieldsFor(e)}<h3>责任人　${roles[e.owner]} · ${people[e.owner]}</h3><p>${e.origin}</p>
+          `<div class="row" style="flex-wrap:wrap;">${tag(stagesIR[e.stage])}${tag(eventObject(e), "grey")}<span class="vswc-state ${ns}"><i class="vsLegendDot ${ns}"></i>${meta.label}</span>${runtimeBadgeHtml(wf.runtime)}</div>
+ ${fieldsFor(e)}<h3>责任人　${people[e.owner]}</h3><p>${e.origin}</p>
  ${deps.length ? "<h3>前置依据</h3>" + deps.map(eventButton).join("") : ""}
  <h3>${record ? "已回传状态摘要" : "预期交付物"}</h3><p>${e.output}</p>${action}
  ${out.length ? "<h3>下游接收方</h3>" + out.map(eventButton).join("") : ""}
@@ -7464,7 +7577,7 @@
         handovers.delete(handoverKey(k));
         session().trail.unshift(k);
         refreshProjection();
-        audit("US20250101000101 · " + e.name + " · 收到回执");
+        audit(deliveryIR+" · " + e.name + " · 收到回执");
         render();
         const added = nextEvents().filter((x) => !previous.includes(x.key));
         const same = nextEvents().filter(
@@ -7472,7 +7585,7 @@
         );
         modal(
           "交接结果",
-          `<div class="donebar"><b>✓　${e.name}</b><p>${e.output}</p></div><h3>${added.length ? "新到达的待办" : has("version") ? "US20250101000101 已完成版本回填" : "等待其他并行活动"}</h3>${added.map(eventButton).join("")}${same.length ? "<h3>同一对象的其他待办</h3>" + same.map(eventButton).join("") : ""}<div class="flex space">${focusKey() ? btn("查看下一步", "inspectEvent('" + focusKey() + "')", "ghost") : ""}${page===1 ? "" : btn("交付全景", "openDelivery()", "primary")}${btn("新对话", "enter()", "outline")}</div>`,
+          `<div class="donebar"><b>✓　${e.name}</b><p>${e.output}</p></div><h3>${added.length ? "新到达的待办" : has("version") ? deliveryIR+" 已完成版本回填" : "等待其他并行活动"}</h3>${added.map(eventButton).join("")}${same.length ? "<h3>同一对象的其他待办</h3>" + same.map(eventButton).join("") : ""}<div class="flex space">${focusKey() ? btn("查看下一步", "inspectEvent('" + focusKey() + "')", "ghost") : ""}${page===1 ? "" : btn("交付全景", "openDelivery()", "primary")}${btn("新对话", "enter()", "outline")}</div>`,
         );
       }
       function testRows() {
@@ -7537,7 +7650,7 @@
         const u = units[i];
         modal(
           u.id + " · " + u.label,
-          `<div class="spread"><b>US20250101000101　/　${u.batch}</b>${tag(outcome(i))}</div>
+          `<div class="spread"><b>${furNo(i)}　/　${u.batch}</b>${tag(outcome(i))}</div>
  <div class="soft space"><b>开发齐套　${completeD(u)} / 2</b><p>${
    completeD(u) < 2
      ? "尚缺 " +
@@ -7556,7 +7669,7 @@
  )}${i === 1 ? btn("查看 DTS2025060100101 证据链", "defects()", "blue") : ""}
  <h3>开发活动签收 · ${signedD(u)}/2</h3>${buttonsFor(u.dev.map((n) => "signD" + n))}
  <h3>测试活动签收 · ${signedT(u)}/${u.test.length}</h3>${buttonsFor(u.test.map((n) => "signT" + n))}
- <h3>功能验收</h3>${buttonsFor(["accept" + i])}${btn("发起个人跟进", `prepare(${i})`, "blue")}`,
+ <h3>功能验收</h3>${buttonsFor(["accept" + i])}`,
         );
       }
       const focusKey = () =>
@@ -7567,7 +7680,7 @@
         const e = byKey(focusKey());
         if (!e) return "3 个 功能单元 已验收，需求与版本平台均已回传交付结果。";
         return (
-          roles[e.owner] +
+          people[e.owner] +
           " · " +
           e.name +
           "。" +
@@ -7579,7 +7692,7 @@
       function deliveryAdvice() {
         const personal = nextEvents().filter((e) => e.owner === db.role);
         return `<div class="spread">${tag(roles[db.role], "grey")}${canVisit(1) ? btn("交付全景", "openDelivery()", "blue") : ""}</div>
- <div class="irHome"><div class="spread"><div class="row">${tag(phase(), "statusDot " + (has("version") ? "ok" : has("b12") && !has("close") ? "warn" : ""))}${tag("已验收 " + totals()[2] + "/3", "grey")}<b>${irCode} · 客户端用户管理</b></div>${btn("切换时点" + icon("next"), "sceneMenu()", "blue")}</div>
+ <div class="irHome"><div class="spread"><div class="row">${tag(phase(), "statusDot " + (has("version") ? "ok" : has("b12") && !has("close") ? "warn" : ""))}${tag("已验收 " + totals()[2] + "/3", "grey")}<b>${deliveryIR} · 客户端用户管理</b></div>${btn("切换时点" + icon("next"), "sceneMenu()", "blue")}</div>
  ${personal.length ? `<div class="prior">${personal.slice(0, 2).map(eventButton).join("")}</div>` : `<p>${mine().length ? "另有 " + mine().length + " 项个人跟进。" : "本岗位暂无待办。"}${overview()}</p>`}
  <div class="line"></div><b>工作建议</b><p>${overview()}</p>${units.map((u, i) => btn(u.id + "　" + outcome(i) + "　›", `unitPanel(${i})`, "blue")).join("")}<div class="soft">${defectState()}　·　开发活动签收 ${totals()[0]}/6　·　测试活动签收 ${totals()[1]}/7</div>${page===2 ? "" : btn("查看全部待办", "go(1)", "blue")}${canVisit(0) ? btn("测试团队", "openTeam(0)", "blue") : ""}</div>`;
       }
@@ -7706,13 +7819,106 @@
               .join(""),
         );
       }
+      const deliveryFold = new Map();
+      function deliveryBranch(id,level,heading,body,initial=true) {
+        const key=[idx,db.scene,id].join("-");
+        const open=deliveryFold.get(key)??initial;
+        return `<details class="delivery${level}" data-id="${id}" ${open?"open":""}
+          ontoggle="if(this.isConnected)deliveryFold.set('${key}',this.open);hideStepWorkflow()">
+          <summary>${heading}</summary>${body}</details>`;
+      }
+      function deliveryRequirements() {
+        if(idx===deliveryIndex) {
+          const features=units.map((u,i)=>{
+            const stories=u.dev.map(n=>{
+              const e=byKey("dev"+n);
+              const d=devMode()?arStatus(n):null;
+              return {id:storyNo(n),name:arNames[n],owner:d?.owner??e.owner,handler:d?.handler,
+                workflow:storyWorkflow(e), open:d ? "devDesk("+n+")" : "focusWork('"+e.key+"')"};
+            });
+            const accepted=has("accept"+i);
+            const blocked=stories.some(st=>st.workflow.state==="failed") || (i===1 && has("b12")&&!has("reg"));
+            const stage=accepted?"已交付":blocked?"阻塞":has("take"+i)?"验证中":has("pack"+i)?"待接收":
+              stories.every(s=>s.workflow.state==="done")?"待转测":has("design"+i)?"开发中":"未开始";
+            const blocker=stories.find(st=>st.workflow.state==="failed");
+            const detail=blocker ? "阻塞于"+blocker.workflow.steps[blocker.workflow.cursor].label+" · "+blocker.name
+              : "开发完成 "+stories.filter(st=>st.workflow.state==="done").length+"/"+stories.length+" · "+outcome(i);
+            return {id:furNo(i),name:u.id,stage,stories,detail,open:"unitPanel("+i+")"};
+          });
+          return [{id:deliveryIR,name:"客户端用户管理",features}];
+        }
+        // Other versions may only expose part of the requirement breakdown.
+        // Never count a test, sign-off or design task as an additional user story.
+        const rows=progressRows();
+        return work.map((w,i)=>{
+          const stories=rows.filter(r=>r.category==="dev" && r.ref===w.ref && linkedStories[r.key]).map(r=>({
+            ...linkedStories[r.key],
+            name:r.title,owner:r.owner,workflow:workflowFor(r),open:"focusWork('"+r.key+"')"
+          }));
+          const featureIds=[...new Set(stories.map(story=>story.feature))];
+          return {id:w.ref,name:w.name,features:featureIds.map(id=>{
+            const members=stories.filter(story=>story.feature===id);
+            const stage=members.some(story=>story.workflow.state==="failed")?"阻塞":
+              members.every(story=>story.workflow.state==="done")?"待验收":"开发中";
+            return {id,name:w.plan,stories:members,stage,detail:w.gate,open:"evidence("+i+")"};
+          })};
+        });
+      }
+      function deliveryStory(story) {
+        const {id,name,owner,handler,workflow}=story;
+        const stage=workflow.steps[workflow.cursor], state=workflow.state;
+        const label=state==="done"?"已完成":state==="waiting"?"未开始":state==="failed"?"阻塞":STATE_META[state].label;
+        return `<div class="deliveryStory" data-id="${id}" data-state="${state}">
+          <button class="storyTitle" onclick="${story.open}"><small>${id}</small><b>${esc(name)}</b></button>
+          ${developmentPath(workflow,"tree-"+id,id,name)}
+          <div class="storyPerson"><b>${people[owner]}</b>${handler!=null&&handler!==owner?`<small>待 ${people[handler]} 处理</small>`:""}</div>
+          <button class="storyState" title="${esc(stage.note)}" onclick="${story.open}">${label} ${icon("next")}</button>
+        </div>`;
+      }
+      function deliveryFeature(f) {
+        const counts=devPhases.map(()=>0);
+        let done=0,waiting=0;
+        for(const {workflow:w} of f.stories) {
+          if(w.state==="done")done++;
+          else if(w.state==="waiting")waiting++;
+          else counts[w.cursor]++;
+        }
+        const cells=devPhases.map(([name],p)=>`<span class="phaseCount" data-count="${counts[p]}">
+          <span>${name}</span><b>${counts[p]}</b></span>`).join("");
+        const title=`<div class="featureName"><b>${f.id}　${esc(f.name)}</b>
+          <small>${f.stories.length} 条 US · 未开始 ${waiting} · 已完成 ${done}</small></div>
+          <div class="phaseCounts">${cells}</div>
+          <span class="featureState" data-state="${f.stage}">${f.stage}</span>`;
+        const body=`<div class="storyList">${f.stories.map(deliveryStory).join("")}
+          <div class="featureFoot"><span>${esc(f.detail)}</span>${btn("查看交付依据"+icon("next"),f.open,"blue tiny")}</div></div>`;
+        return deliveryBranch(f.id,"FUR",title,body);
+      }
+      function deliveryTree() {
+        return `<section class="deliveryTree" aria-label="需求交付全景图">
+          <div class="treeHead"><h2>需求交付全景图</h2>
+          <div class="flex">${btn("全部展开","foldDelivery(true)","blue tiny")}${btn("全部收起","foldDelivery(false)","dim tiny")}</div></div>
+          ${deliveryRequirements().map(ir=>{
+            const states=new Map();
+            for(const f of ir.features)states.set(f.stage,(states.get(f.stage)||0)+1);
+            const total=ir.features.length,accepted=states.get("已交付")||0;
+            const stats=Array.from(states,([state,count])=>`<span data-state="${state}">${state} <b>${count}</b></span>`).join("");
+            const title=`<div class="irName"><b>${ir.id}　${esc(ir.name)}</b></div>
+              <div class="irBreakdown">${stats}</div>
+              ${total?`<div class="irCompletion">FUR 已交付 ${accepted}/${total}<progress value="${accepted}" max="${total}"></progress></div>`:"<small>暂无关联 FUR</small>"}`;
+            return deliveryBranch(ir.id,"IR",title,ir.features.map(deliveryFeature).join("")||'<p class="noitems">尚未关联功能单元</p>',!!total);
+          }).join("")}
+        </section>`;
+      }
+      function foldDelivery(open) {
+        document.querySelectorAll(".deliveryTree details").forEach(el=>el.open=open);
+      }
       function irBoards() {
         const own = flow.filter((e) => e.owner === db.role);
         const local = all().filter(
           (t) => !t.event && (t.owner === db.role || t.by === db.role),
         );
         const key = focusKey();
-        const hdr = `<div class="spread"><div><small>${irCode}　/　${scenes[db.scene]} 起点</small><h1>客户端用户管理　${tag(phase(), has("version") ? "ok" : "")}</h1></div><div class="flex">${btn("切换时点", "sceneMenu()", "outline")}${btn("交付轨迹", "receipts()", "outline")}${btn("生成看板", "launch(0)", "primary")}</div></div>
+        const hdr = `<div class="spread"><div><small>${deliveryIR}　/　${scenes[db.scene]} 起点</small><h1>客户端用户管理　${tag(phase(), has("version") ? "ok" : "")}</h1></div><div class="flex">${btn("切换时点", "sceneMenu()", "outline")}${btn("交付轨迹", "receipts()", "outline")}${btn("生成看板", "launch(0)", "primary")}</div></div>
  <div class="signal spread"><div class="grow"><b>${defectState()}</b><div>${overview()}</div></div>${key ? btn("查看下一步", `inspectEvent('${key}')`, "outline") : btn("查看回填结果", "inspectEvent('version')", "outline")}</div>`;
         const section = (s, body, link = "") =>
           `<div class="spread groupTitle"><h2>${s}</h2>${link}</div>${body}`;
@@ -7735,7 +7941,7 @@
           btn("缺陷追溯 ›", "defects()", "blue"),
         );
         const result = section(
-          "US20250101000101 · 功能单元",
+          deliveryIR+" · 功能单元",
           traceTable(),
           btn(
             "开发签收 " +
@@ -7756,7 +7962,7 @@
             own.filter((e) => !has(e.key) && !can(e)),
             own.filter((e) => has(e.key)),
           ];
-          content = `<div class="spread groupTitle"><div class="tabs">${["待我处理", "等待上游", "已回传"].map((s, i) => btn(s + " " + bucket[i].length, `go(1,${i})`, tab === i ? "on" : "")).join("")}</div>${btn("新建个人跟进", "manually()", "outline")}</div><div class="panel inset">${bucket[tab]?.map(eventButton).join("") || "暂无事项"}</div><h3 class="space">个人跟进</h3><div class="panel">${local.map(taskLine).join("") || '<p class="empty">暂无个人跟进</p>'}</div>`;
+          content = `<div class="spread groupTitle"><div class="tabs">${["待我处理", "等待上游", "已回传"].map((s, i) => btn(s + " " + bucket[i].length, `go(1,${i})`, tab === i ? "on" : "")).join("")}</div></div><div class="panel inset">${bucket[tab]?.map(eventButton).join("") || "暂无事项"}</div><h3 class="space">个人跟进</h3><div class="panel">${local.map(taskLine).join("") || '<p class="empty">暂无个人跟进</p>'}</div>`;
         } else if (page === 2)
           content =
             stepsView() +
@@ -7770,7 +7976,14 @@
             end;
         else if (page === 4) content = batch + end;
         else content = stepsView() + batch + result + end;
-        $("main").innerHTML = hdr + content;
+        $("main").innerHTML = page===2
+          ? `<div class="spread treeTools"><b>${phase()}</b><div class="flex">
+            ${btn("切换时点","sceneMenu()","outline tiny")}${btn("交付轨迹","receipts()","outline tiny")}${btn("生成看板","launch(0)","primary tiny")}</div></div>
+            ${deliveryTree()}
+            <details class="deliveryMore"><summary>测试、签收与版本回填</summary>
+              <div class="signal spread"><div class="grow"><b>${defectState()}</b><div>${overview()}</div></div>
+                ${key?btn("查看下一步",`inspectEvent('${key}')`,"outline"):btn("查看回填结果","inspectEvent('version')","outline")}</div>
+              ${content}</details>` : hdr + content;
       }
       function roleMenu() {
         modal("选择岗位视角", roleChart());
@@ -7795,7 +8008,7 @@
               const a = flow.filter((x) => x.stage === i);
               return [
                 s,
-                [...new Set(a.map((e) => roles[e.owner]))].join(" / "),
+                [...new Set(a.map((e) => people[e.owner]))].join(" / "),
                 a.filter((e) => has(e.key)).length + "/" + a.length,
               ];
             }),
@@ -7816,7 +8029,7 @@
             ["待办", "负责角色", "来源"],
             nextEvents()
               .filter((e) => e.owner === r)
-              .map((e) => [e.name, roles[e.owner], e.origin]),
+              .map((e) => [e.name, people[e.owner], e.origin]),
           ],
         ][k];
         return {
@@ -7892,7 +8105,7 @@
         return `<div class="flex">${m.i >= 0 ? btn("查看当前单元", `unitPanel(${m.i})`, "ghost") : btn("交付全景", "openDelivery()", "ghost")}${btn("缺陷追溯", "defects()", "blue")}${btn("刷新回答", `askIR(db.thread[${db.thread.indexOf(m)}].q)`, "blue")}</div>`;
       }
       function irAnswer(m) {
-        return `<div class="me break">${esc(m.q)}</div><div class="reply"><b class="blue">✦ 白小泽　</b><small>US20250101000101 · ${scenes[m.scene]}</small><p>${esc(m.text)}</p>${irActions(m)}</div>`;
+        return `<div class="me break">${esc(m.q)}</div><div class="reply"><b class="blue">✦ 白小泽　</b><small>${deliveryIR} · ${scenes[m.scene]}</small><p>${esc(m.text)}</p>${irActions(m)}</div>`;
       }
 
       // Role-specific activity models share one observed C version.
@@ -7923,7 +8136,6 @@
         work,
         tests,
         pipelines,
-        samples,
         headlines;
       const version = () => catalog[idx][1];
       const product = () => catalog[idx][0];
@@ -7945,12 +8157,6 @@
         work = db.blueprint || baseWork;
         tests = db.checks || baseTests;
         pipelines = db.builds || basePipelines;
-        samples = i
-          ? work.map(
-              (w) =>
-                "/跟进 " + w.ref + " 请" + people[w.lead] + "明天前" + w.next,
-            )
-          : baseSamples;
         headlines = i
           ? roles.map(() => work.map((w) => w.name + " · " + w.gate))
           : baseHeadlines;
@@ -8161,7 +8367,7 @@
           "个人待办、需求交付、版本计划与团队共享记录",
           "me",
         ],
-        ["跟进服务", "逐次确认", "本人跟进及团队跟进创建、撤回", "check"],
+        ["协作记录", "按需读取", "查询历史协作记录与处理结果", "check"],
         ["测试管理", "OAuth 2.0", "测试用例汇总及验证报告", "quality"],
         ["流水线", "企业 SSO", "构建结果、阶段与执行耗时", "version"],
         ["代码托管", "应用安装授权", "所选产品的合并请求摘要", "file"],
@@ -8513,7 +8719,6 @@
       function runPreset(q) {
         parkConversation();
         sid = "";
-        proposal = null;
         draft = q;
         files = [];
         start(q);
@@ -8530,9 +8735,7 @@
                 "</span>" +
                 (busy(h.sid)
                   ? '<span class="blue">•••</span>'
-                  : db.pins[h.sid]
-                    ? "待确认"
-                    : ""),
+                  : ""),
               `enter('${h.sid}')`,
               h.sid === sid && !page ? "on" : "",
             ),
@@ -8638,7 +8841,6 @@
           `<div class="spread"><h2>常用工作流</h2>${btn(icon("lightbulb") + "工作建议", "workAdvice()", "blue")}</div>
           <div class="appGrid">${workflows}
             ${appBtn("团队周报", "自动汇总本周进展", "calendar", "runPreset('/周报')")}
-            ${appBtn("发起跟进", "跨团队协同与催办", "messages", "enter();prepare(0)")}
           </div>
           <h2 class="space">个人应用</h2><div class="tile">${templates(true)}</div>
           <h2 class="space">公共应用</h2><div class="tile">${templates(false)}</div>`,
@@ -8713,7 +8915,7 @@
         const h = historyRows().find((x) => x.sid === sid);
         $("main").innerHTML =
           `<div class="spread groupTitle"><h2 class="clip grow">${esc(h?.q)}</h2>${btn("＋ 新对话", "enter()", "outline")}</div><div class="chat">${active()
-            .map(turn).join("")}${proposal ? turn(proposal) : ""}</div>${proposal ? "" : composer()}`;
+            .map(turn).join("")}</div>${composer()}`;
         active().forEach(m=>{ if (m.snapshot && !m.playAt) mount(m); });
       }
 
@@ -8828,7 +9030,7 @@
           <p>${esc(m.snapshot?.summary || "上次生成已中断，请重新查询。")}</p>${m.snapshot ? dashboardResult(m) : ""}</div>`;
       }
       function queryDash(k, q) {
-        if (proposal || pending()) return notify("请先完成当前回复");
+        if (pending()) return notify("请先完成当前回复");
         if (!allowed(k)) return playReply({q,k,kind:"permission"});
         remember(k);
         playReply({q,k,kind:"dash",id:++db.n,snapshot:snapshot(k)});
@@ -8897,7 +9099,7 @@
       }
       function nextDelivery() {
         const e = byKey(focusKey());
-        return e ? `当前处于「${phase()}」阶段。下一步由 ${roles[e.owner]} ${people[e.owner]}处理「${e.name}」。`
+        return e ? `当前处于「${phase()}」阶段。下一步由 ${people[e.owner]}处理「${e.name}」。`
           : "三个功能均已通过验收，版本平台已收到交付结果。";
       }
       function narration(m) {
@@ -8942,7 +9144,7 @@
           }
           case "mine": {
             const rows = progressRows().filter(r=>r.owner===db.role);
-            const todo = rows.filter(r=>["ready","active"].includes(r.state));
+            const todo = rows.filter(r=>["failed","review"].includes(r.state));
             const agents = rows.filter(r=>r.agent);
             const wf = todo.length && workflowFor(todo[0]);
             return [`我来整理 ${here} 里由你负责的工作。`,
@@ -8950,12 +9152,7 @@
               todo.length ? `建议先看「${todo[0].title}」。当前步骤是${wf.steps[wf.cursor].label}。`
                 : agents.length ? "暂无需要你处理的事项，可以等执行结果回传。" : "当前没有需要你处理的事项。"];
           }
-          case "proposal": {
-            const owner = m.owner >= 0 ? people[m.owner] : "尚待选择";
-            return [m.readFile ? "我先从附件中提取第一条待办。" : "我先核对跟进事项、责任人和截止日期。",
-              `关联需求${m.ref ? "为 "+m.ref+"「"+find(m.ref).name+"」" : "尚未确定"}，责任人${m.owner>=0?"为":""}${owner}，截止日期为 ${m.due}。`,
-              `已起草${m.title?"「"+m.title+"」":"一条跟进"}。请核对后授权创建，当前尚未下发。`];
-          }
+          case "extracted": return ["已从附件中提取第一条待办。",m.text,"可在来源平台核对责任人和处理进度。"];
           case "schedule":
             return ["我来确认执行内容和重复周期。", `将在 ${here} 汇总「${scheduleNames[m.k]}」，按${m.q.includes("工作日")?"工作日":m.q.includes("每周")?"每周":"每天"}重复。`,
               "请核对首次运行时间，保存后定时任务才会生效。"];
@@ -8975,23 +9172,18 @@
           default:
             return /^(你好|您好|hi|hello|嗨)[！!。\s]*$/i.test(m.q)
               ? [`你好，${people[db.role]}。`, `你目前在 ${here}，我可以帮你核对任务、测试和交付进展。`, "可以从「我的待办」开始，也可以直接告诉我想查的需求编号。"]
-              : ["暂时无法处理这条请求。", "我可以查询待办和交付进展、整理周报或起草跟进。", "请提供需求编号或具体事项。"];
+              : ["暂时无法处理这条请求。", "我可以查询待办和交付进展、整理周报或提取附件待办。", "请提供需求编号或具体事项。"];
         }
       }
       function pending(id = sid) {
         if (!id) return;
-        const p = db.pins[id];
-        if (p?.playAt) return p;
         return db.thread.find(m=>m.sid===id && m.playAt);
       }
       function playReply(message) {
-        if (proposal || pending()) return notify("请先完成当前回复");
+        if (pending()) return notify("请先完成当前回复");
         start(message.q);
         const m = {...message, sid, role:db.role, lines:narration(message), playAt:Date.now()};
-        if (m.kind === "proposal") {
-          proposal = db.pins[sid] = m;
-          files = [];
-        } else db.thread.push(m);
+        db.thread.push(m);
         save();
         chatEnd();
         animateReply(m, idx);
@@ -9014,7 +9206,7 @@
       function animateReply(m, space) {
         if (!m.playAt) return;
         const records = root.spaces[space];
-        if (records?.pins[m.sid] !== m && !records?.thread.includes(m)) return;
+        if (!records?.thread.includes(m)) return;
         const current = idx===space && db.role===m.role && sid===m.sid && !page;
         const lines = visibleLines(m);
         if (lines[2] !== m.lines[2]) {
@@ -9050,12 +9242,7 @@
         if (!m) return;
         const interrupted = {q:m.q,sid,role:m.role,kind:"stopped",lines:visibleLines(m)};
         delete m.playAt;
-        if (proposal===m) {
-          files = m.files;
-          delete db.pins[sid];
-          proposal = null;
-          db.thread.push(interrupted);
-        } else db.thread[db.thread.indexOf(m)] = interrupted;
+        db.thread[db.thread.indexOf(m)] = interrupted;
         save();
         chatEnd();
       }
@@ -9068,7 +9255,7 @@
           ${playing?"":resultTools(m)}</div>`;
       }
       function turn(m) {
-        if (!m.lines) return m.kind==="dash" ? block(m) : m===proposal ? preview() : reply(m);
+        if (!m.lines) return m.kind==="dash" ? block(m) : reply(m);
         return `<div class="me break">${esc(m.q)}</div>` + answerBubble(m);
       }
       function resultTools(m) {
@@ -9076,7 +9263,6 @@
         const more = (name,body) => `<details class="resultDetails"><summary>${name}</summary>${body}</details>`;
         switch(m.kind) {
           case "stopped": return '<small>已停止生成</small> '+btn("重新生成",`quick(db.thread[${index}].q)`,"blue");
-          case "proposal": return preview(true);
           case "schedule": return btn("核对定时设置",`prepareSchedule(${m.k},db.thread[${index}].q)`,"outline");
           case "permission": return allowed(m.k) ? btn("重新查询",`queryDash(${m.k},db.thread[${index}].q)`,"outline")
             : btn("连接并授权",`grantForm(${m.k},true)`,"outline");
@@ -9092,7 +9278,7 @@
       }
       function quick(s) {
         if (pending()) return notify("当前对话正在生成回复");
-        if (proposal || draft || files.length) return suggest(s);
+        if (draft || files.length) return suggest(s);
         draft = s;
         send();
       }
@@ -9141,10 +9327,10 @@
         const q = draft.trim();
         if (reading) return notify("附件读取中");
         if (!q) return notify("请输入指令，或键入 / 选择");
-        if (proposal) return;
         menuItems = [];
         draft = "";
-        if (!/^\/(跟进|附件)/.test(q) && !/(创建|发起|请.*确认)/.test(q)) {
+        if (!/^\/附件/.test(q) && !/(创建|发起|请.*确认)/.test(q)) {
+          if(idx===deliveryIndex && q.includes(deliveryIR))return askIR(q);
           const code=q.match(/(?:IR|SR|US|DTS)\d+/i)?.[0]?.toUpperCase();
           if (code) {
             const table=code.startsWith("IR")?0:1;
@@ -9188,47 +9374,10 @@
         let m = { q, kind: "help" };
         if (readFile && !todo) {
           m.kind = "noText";
-        } else if (
-          readFile ||
-          /^\/跟进|发起跟进|创建(一条)?(任务|跟进)|^请.{1,12}(确认|处理|复核)/.test(
-            q,
-          )
-        ) {
-          if (ref && !w) {
-            m.kind = "badRef";
-          } else {
-            const owner = people.findIndex(
-              (n, i) => rolesHere().includes(i) && source.includes(n),
-            );
-            const text = source
-              .replace(
-                /^(\/跟进|发起跟进|创建(一条)?(任务|跟进)|待办[:：]?\s*|TODO[:：]?|[-*] \[ \])/i,
-                "",
-              )
-              .replace(ref || "", "")
-              .trim()
-              .replace(/^请/, "")
-              .replace(people[owner] || "", "")
-              .replace(/(今天|明天|后天)前?/, "")
-              .trim();
-            return playReply({
-              kind:"proposal",
-              q,
-              ref: w?.ref || "",
-              title: text.slice(0, 100),
-              owner,
-              due: source.includes("后天")
-                ? "2026-12-19"
-                : source.includes("今天")
-                  ? day
-                  : "2026-12-18",
-              files: files.slice(),
-              role: db.role,
-              note: w ? w.next : "",
-              readFile,
-              initial: w?.ref,
-            });
-          }
+        } else if (readFile) {
+          m.kind="extracted";
+          m.text=todo.slice(0,500);
+          files=[];
         } else if (/待办|待处理/.test(q)) m.kind = "mine";
         else if (/风险|阻塞|逾期|版本/.test(q)) m.kind = "risk";
         else if (/周报|总结/.test(q)) {
@@ -9346,160 +9495,11 @@
             break;
           default:
             html =
-              "这条请求需要接入 AgentSpace 后才能处理。当前可直接查询待办、版本风险和需求依据，或创建跟进、提取附件待办、生成周报。";
+              "这条请求需要接入 AgentSpace 后才能处理。当前可直接查询待办、版本风险和需求依据，或提取附件待办、生成周报。";
         }
         if (bodyOnly) return html;
         return `<div class="me break">${esc(m.q)}</div><div class="reply"><b class="blue">✦　白小泽</b>${["created","cancel"].includes(m.kind) ? "<small>操作回执</small>" : ""}<div style="margin-top:9px">${html}</div></div>`;
       }
-      function fields(p) {
-        return `<div class="stack space"><label class="field">跟进事项（weTask）<input id="titleInput" required maxlength="100" placeholder="填写要跟进的事项" value="${esc(p.title)}"></label>
- <div class="flex"><label class="field">关联需求<select id="reference" required><option value="">选择需求</option>${work.map((w) => `<option ${p.ref === w.ref ? "selected" : ""} value="${w.ref}">${w.ref} · ${w.name}</option>`).join("")}</select></label>
- <label class="field">责任人<select id="owner" required><option value="">请选择</option>${rolesHere()
-   .map(
-     (i) =>
-       `<option ${p.owner === i ? "selected" : ""} value="${i}">${people[i]} · ${roles[i]}</option>`,
-   )
-   .join("")}</select></label>
- <label class="field">截止日期<input id="due" type="date" min="${day}" required value="${p.due}"></label></div>
- <label class="field">补充信息<textarea id="note" rows="2" maxlength="800">${esc(p.note)}</textarea></label></div>`;
-      }
-      function rememberProposal(e) {
-        if (!proposal) return;
-        const ref = $("reference").value;
-        if (ref !== proposal.ref) {
-          $("note").value = find(ref)?.next || "";
-          $("matched").textContent = ref
-            ? "已匹配 " + ref + " · " + find(ref).name
-            : "请选择关联需求";
-        }
-        Object.assign(proposal, {
-          ref,
-          owner: $("owner").value === "" ? -1 : +$("owner").value,
-          title: $("titleInput").value,
-          due: $("due").value,
-          note: $("note").value,
-        });
-      }
-      function preview(bodyOnly = false) {
-        const p = proposal;
-        const opening = bodyOnly ? '<div class="confirmFollowup">' : `<div class="me break">${esc(p.q)}</div><div class="reply"><b>白小泽</b>　${tag("等待你的授权","warn")}`;
-        return `${opening}
- <p id="matched">${p.ref ? "已匹配 " + p.ref + " · " + find(p.ref).name + "，请核对责任人和截止时间。" : "请选择关联需求，并核对以下信息。"}</p>
- <form oninput="rememberProposal(event)" onsubmit="commitTask(event,true)">${fields(p)}
- ${attachments(p.files)}
- <div class="soft">${icon("lock")}　<b>白小泽申请授权</b><br>仅本次 · 创建 1 条团队可见的跟进${p.files.length ? "，附带 " + p.files.length + " 个文件" : ""}。不修改需求、审批或版本状态。</div>
- <p class="blue" id="error"></p><div class="flex"><button class="primary">仅本次授权并创建</button>${btn("取消", "cancelProposal()", "outline")}</div></form></div>`;
-      }
-      function cancelProposal() {
-        files = proposal.files;
-        delete db.pins[sid];
-        logMessage({ kind: "cancel", q: proposal.q });
-        proposal = null;
-        chatEnd();
-      }
-      function requestOwners() {
-        const i = Number($("reference").selectedOptions[0]?.dataset.space ?? idx);
-        const owner = +$("owner").value;
-        $("owner").replaceChildren(...rolesHere(i).map(n =>
-          new Option(people[n] + " · " + roles[n], n)));
-        $("owner").value = rolesHere(i).includes(owner) ? owner : db.role;
-      }
-      function submitFollowup(e) {
-        const source = $("reference").selectedOptions[0]?.dataset.space;
-        if (source == null) return commitTask(e, false);
-        withSpace(+source, () => commitTask(e, false));
-        render();
-      }
-      function manually() {
-        modal(
-          "新建跟进",
-          `<form onsubmit="submitFollowup(event)">${fields({ owner: db.role, due: "2026-12-17" })}<p id="error" class="blue"></p><button class="primary">创建跟进</button></form>`,
-        );
-        if (page !== 1) return;
-        const select = $("reference");
-        select.replaceChildren(new Option("选择需求", ""));
-        for (const i of spacesFor(db.role)) {
-          withSpace(i, () => {
-            for (const w of work) {
-              const option = new Option(w.ref + " · " + w.name + " · " + scopeKey(i), w.ref);
-              option.dataset.space = i;
-              select.add(option);
-            }
-          });
-        }
-        select.onchange = requestOwners;
-      }
-      function commitTask(e, agent, group = null) {
-        e.preventDefault();
-        if (agent && (!proposal || proposal.role !== db.role)) return;
-        const title = $("titleInput").value.trim(),
-          ref = $("reference").value,
-          owner = +$("owner").value,
-          due = $("due").value,
-          note = $("note").value;
-        if (group != null) {
-          const team = activeTeam();
-          if (
-            team?.id !== group ||
-            !team.members.includes(owner) ||
-            !team.refs.includes(ref)
-          ) {
-            $("error").textContent = "请核对团队成员及范围";
-            return;
-          }
-        }
-        if (!title || !find(ref) || !rolesHere().includes(owner) || due < day) {
-          $("error").textContent = "请核对事项名称、需求、负责人和日期。";
-          return;
-        }
-        if (
-          openTasks().some(
-            (t) => t.title === title && t.ref === ref && t.owner === owner,
-          )
-        ) {
-          $("error").textContent = "已有相同未完成事项，请勿重复创建。";
-          return;
-        }
-        const id = "W-" + ++db.seq,
-          t = {
-            id,
-            title,
-            ref,
-            owner,
-            due,
-            note,
-            files: agent ? proposal.files : [],
-            type: "weTask",
-            source: agent ? "agent" : "manual",
-            state: 0,
-            by: db.role,
-          };
-        if (group != null) t.teamId = group;
-        db.tasks.unshift(t);
-        if (JSON.stringify(db).length > 3600000) {
-          db.tasks.shift();
-          db.seq--;
-          $("error").textContent =
-            "本地工作区空间不足。请减少附件大小或清理数据。";
-          return;
-        }
-        if (agent) {
-          delete db.pins[sid];
-          logMessage({ kind: "created", q: proposal.q, id });
-          proposal = null;
-        }
-        audit(
-          id + " · " + (agent ? "单次授权" : "手动") + "创建跟进 · " + ref,
-          id,
-        );
-        if (agent) chatEnd();
-        else if (group != null) {
-          openTeam(group);
-          notify("已创建 " + id + "，同步至责任人待办");
-        } else { closeModal(); render(); notify("已创建跟进 · "+people[owner]); }
-        if (!durable) notify("已保存在当前会话，浏览器存储不可用或空间不足");
-      }
-
       function metrics(entries) {
         return (
           '<div class="metrics panel">' +
@@ -9566,7 +9566,7 @@
           version() + " · 专项工作进展",
         ][page];
         $("main").innerHTML =
-          `<div class="spread"><div><h1>${!page && sid ? "对话" : names[page]}</h1><p class="dim">${sub}</p></div>${page < 3 ? btn("＋ 新建跟进", "manually()", "primary") : page === 3 ? btn("查看风险", "go(0);quick('/风险')", "primary") : btn("管理应用", "storePanel()", "outline")}</div>
+          `<div class="spread"><div><h1>${!page && sid ? "对话" : names[page]}</h1><p class="dim">${sub}</p></div>${page < 3 ? "" : page === 3 ? btn("查看风险", "go(0);quick('/风险')", "primary") : btn("管理应用", "storePanel()", "outline")}</div>
  ${page < 4 ? metrics(summary) : ""}
  <div class="spread space"><div class="tabs">${controls || "<b>关联需求</b>"}</div><input class="search" style="max-width:255px" placeholder="搜索编号、标题、责任人" value="${esc(filter)}" oninput="filter=this.value;dataView()"></div><div id="data"></div>`;
         dataView();
@@ -9640,7 +9640,7 @@
               ws
                 .map(
                   (w) =>
-                    `<div class="topic row"><div class="grow"><h3>${w.name}　${tag(w.gate)}</h3><p class="dim">${w.facts[2][0]} · ${w.facts[2][1]}</p><p class="dim">${w.facts[0][1]}</p></div>${btn("查看依据", `evidence(${work.indexOf(w)})`, "blue")}${btn("发起跟进", `prepare(${work.indexOf(w)})`, "ghost")}</div>`,
+                    `<div class="topic row"><div class="grow"><h3>${w.name}　${tag(w.gate)}</h3><p class="dim">${w.facts[2][0]} · ${w.facts[2][1]}</p><p class="dim">${w.facts[0][1]}</p></div>${btn("查看依据", `evidence(${work.indexOf(w)})`, "blue")}</div>`,
                 )
                 .join("") +
               (ws.length ? "" : '<div class="empty">暂无匹配</div>') +
@@ -9714,7 +9714,6 @@
         if (
           e.key === "/" &&
           !page &&
-          !proposal &&
           !$("modal").open &&
           !/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
         ) {
@@ -9733,7 +9732,7 @@
       restoreRoute();
       resumeDevRuns();
       for (const [space, records] of Object.entries(root.spaces)) {
-        for (const m of [...(records.thread || []), ...Object.values(records.pins || {})]) {
+        for (const m of (records.thread || [])) {
           if (m.playAt) animateReply(m,+space);
         }
       }
