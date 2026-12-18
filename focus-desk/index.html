@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>行云 Next · 新对话</title>
+    <meta name="focus-desk-owner-url" content="" />
     <style>
       * {
         box-sizing: border-box;
@@ -1362,7 +1363,7 @@
         padding:5px 0; border-radius:5px; margin-inline:2px; font-weight:600;
       }
       .flowMap .wfBands span:nth-child(3n+2) { color:#097871; background:#eaf8f6; }
-      .flowMap .wfBands span:nth-child(3n+3) { color:#6b4eb4; background:#f3efff; }
+      .flowMap .wfBands span:nth-child(3n+3) { color:#41587b; background:#f0f4fa; }
       .wfBall {
         z-index:2; width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
         font-size:11px; font-weight:600; color:white; background:var(--dot); border:2px solid var(--dot); margin-bottom:4px;
@@ -1649,12 +1650,10 @@
       .routeTools .workTabs button.on span { background:#ffffff30; color:white; }
       .workGrid {
         display:grid; grid-template-columns:minmax(0,1fr) minmax(0,29.1%);
-        grid-template-rows:max-content auto; gap:1.42em; align-items:start;
+        grid-template-rows:auto; gap:1.42em; align-items:start;
       }
       .workGrid > * { min-width:0; }
-      .workGrid .flowMap[open] { grid-column:1/-1; }
-      .workRail { grid-area:1/2/3/3; }
-      .workGrid:has(.flowMap[open]) .workRail { grid-row:2; }
+      .workRail { grid-area:1/2/2/3; }
       .workRail,.routeList { display:grid; align-items:start; gap:1.42em; }
       .mapTitle,.routeHeading {
         display:flex; gap:.73em; align-items:center; flex-wrap:wrap; font-size:1em; padding:.85em 1.43em;
@@ -1697,7 +1696,6 @@
       .routePreview { width:100%; color:#285fcc; font-size:.92em; padding:.94em 1.34em; }
       .routePreview .mapMini { flex:1; padding:0; font-size:.92em; border:0; color:#3f4d69; }
       .routeRow { display:flex; align-items:center; border-top:var(--line-soft); padding-right:1.45em; gap:1em; }
-      .routeRow.chosen { box-shadow:inset .25em 0 #5a73e7; background:#edf3ffb3; }
       .routeRow > .tiny {
         font-size:.98em; color:#3555ae; flex:none; border-left:var(--line-soft); border-radius:0;
         padding:.08em 0 .08em 1.14em; gap:.38em;
@@ -1779,12 +1777,6 @@
       #workflowTip strong { display:block; margin:10px 0 6px; font-size:13px; color:#264064; }
       #workflowTip small { color:#50668a; font-size:12px; }
       #workflowTip .spread button { font-size:20px; padding:0 6px; }
-      .wfChips { display:flex; gap:5px; flex-wrap:wrap; }
-      .wfChips b { flex:0 0 100%; font-size:11px; color:#627697; font-weight:500; }
-      .wfChips span { display:block; padding:4px 7px; border-radius:6px; font-size:12px; color:var(--ink); background:var(--wash); }
-      .wfChips span.here { outline:1px solid var(--dot); }
-      .wfChips span::before { content:""; display:inline-block; background:var(--dot); width:6px; height:6px; margin-right:5px; border-radius:50%; vertical-align:2px; }
-      #workflowTip .wfChips small { color:inherit; font-size:10px; margin-left:5px; }
       @media (max-width:680px) {
         .mapTitle { gap:6px; }
         .mapLegend { width:100%; }
@@ -2104,7 +2096,6 @@
         .teamHead .flex { margin-left:auto; }
         .workGrid { grid-template-columns:minmax(0,1fr); gap:1em; }
         .workGrid .workRail { grid-area:auto; grid-template-columns:repeat(2,minmax(0,1fr)); }
-        .workGrid:has(.flowMap[open]) .workRail { grid-row:auto; }
         .workRail:has(.prerequisites) { grid-row:2; }
 
         .workRail .prerequisites { grid-column:1/-1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.64em; }
@@ -2629,19 +2620,6 @@
         box-shadow: -8px 8px 32px rgba(24, 34, 52, 0.12);
         animation: v2SlideInRight 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       }
-      #workflowTip .wfChips span.here {
-        background: #2F66F6;
-        color: #FFFFFF;
-        outline: 0;
-        font-weight: 600;
-      }
-      #workflowTip .wfChips span.here::before { background: #FFFFFF; }
-      #workflowTip .wfChips span[data-ai="1"]:not(.here) {
-        background: #EDFBF8;
-        color: #0F766E;
-        border: 1px solid #CBEFE6;
-      }
-
       /* Version Space — Warm Blocker Banner, Symmetrical Animated Rings & Dot Matrix */
       .versionRing svg circle:last-child { animation: v2RingDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
       .finished .versionRing { color: #10B981; }
@@ -2894,25 +2872,6 @@
       .vsLegendDot.failed { background: #EF4444; }
       .vsLegendDot.waiting { background: #FFFFFF; border: 2px solid #CBD5E1; }
 
-      /* Platform Architecture Banner & Value Stream Legend */
-      .platformBanner {
-        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-        background: linear-gradient(100deg, #F4F8FF 0%, #FFFFFF 55%, #F2FCF9 100%);
-        border: 1px solid #DCE6F7; border-radius: 13px; padding: 11px 16px; margin-bottom: 14px;
-        font-size: 12.5px; color: #3B4961;
-      }
-      .platformBanner .pbLeft { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-      .platformBanner .pbBadge {
-        display: inline-flex; align-items: center; gap: 5px; font-weight: 650; font-size: 12px;
-        padding: 3px 10px; border-radius: 99px; background: #EEF4FF; color: #1D4ED8;
-      }
-      .platformBanner .pbBadge.as { background: #EDFBF8; color: #0F766E; border: 1px solid #BEEFE3; }
-      .vsLegendBar {
-        display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-        font-size: 12px; color: #475569;
-      }
-      .vsLegendBar span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
-
       /* Three Major Value Stream Category Headers (设计 / 开发 / 测试) */
       .catFilterBar {
         display: inline-flex; align-items: center; gap: 4px; padding: 3px;
@@ -2949,10 +2908,6 @@
         font-size: 12px; font-weight: 650; padding: 1px 9px; border-radius: 99px;
         background: rgba(255, 255, 255, 0.85); color: inherit; white-space: nowrap; flex: none;
       }
-      .taskGroup[data-cat] .blockTitle .catDesc {
-        font-size: 12px; font-weight: 400; color: #526075; margin-left: 2px;
-        background: none; padding: 0; border-radius: 0; white-space: nowrap;
-      }
       .taskGroup[data-cat] .blockTitle .catSummary {
         margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
         font-size: 11.5px; font-weight: 600; background: none; padding: 0; flex-wrap: wrap;
@@ -2965,11 +2920,8 @@
       .taskGroup[data-cat] .blockTitle .catPill.review { background: #FEF9C3; color: #854D0E; border: 1px solid #FDE047; }
       .taskGroup[data-cat] .blockTitle .catPill.running { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
       @media (max-width: 760px) {
-        .taskGroup[data-cat] .blockTitle .catDesc { display: none; }
         .taskGroup[data-cat] .blockTitle .catSummary { margin-left: auto; gap: 4px; }
-        .platformBanner { padding: 10px 12px; gap: 8px; }
-        .platformBanner .pbBadge { font-size: 11.5px; white-space: normal; text-align: left; }
-        .catFilterBar { width: 100%; justify-content: space-between; overflow-x: auto; }
+        .catFilterBar { width:100%; justify-content:space-between; flex-wrap:wrap; }
       }
 
       /* AgentSpace Workflow Hover/Click Popover Card */
@@ -3023,7 +2975,6 @@
         display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
         padding-top: 8px; border-top: 1px solid #EEF2F7;
       }
-      .vswc-hint { font-size: 11.5px; color: #64748B; }
 
       /* AgentSpace Jump Buttons & Handoff Dialog */
       .asJumpBtn {
@@ -3040,25 +2991,116 @@
         background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
         box-shadow: 0 3px 10px rgba(239, 68, 68, 0.26);
       }
-      .asDeepLink {
-        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-        font-size: 11.5px; background: #F1F5F9; border: 1px solid #E2E8F0;
-        border-radius: 8px; padding: 8px 10px; color: #334155;
-        word-break: break-all; margin: 8px 0 12px;
-      }
-      .demoCallback {
+      .receiptAction {
         margin-top: 16px; border: 1px dashed #CBD5E1; border-radius: 10px;
         padding: 10px 12px; background: #FAFBFD; font-size: 12.5px;
       }
-      .demoCallback summary { cursor: pointer; color: #64748B; font-weight: 550; }
-      .demoCallback[open] summary { margin-bottom: 10px; color: #334155; }
-      .wfFooter { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
-      .wfBoundaryNote { font-size: 11.5px; color: #64748B; display: inline-flex; align-items: center; gap: 5px; }
+      .receiptAction summary { cursor: pointer; color: #64748B; font-weight: 550; }
+      .receiptAction[open] summary { margin-bottom: 10px; color: #334155; }
+      .wfFooter { justify-content:flex-end; gap:10px; flex-wrap:wrap; margin-top:10px; }
 
       /* Tag variants for 4-state */
       .tag.failed { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
       .tag.review { background: #FEF9C3; color: #854D0E; border: 1px solid #FDE047; }
       .tag.running { background: #FFFBEB; color: #B45309; border: 1px solid #FDE68A; }
+      [hidden] { display:none !important; }
+      .flowTimeline { padding:0; margin:10px 0; list-style:none; }
+      .flowTimeline li {
+        display:grid; grid-template-columns:21px minmax(0,1fr) auto; gap:10px;
+        align-items:center; min-height:32px; position:relative; font-size:13px; color:#31405b;
+        --node:#9aabc1; --track:#dce4ef;
+      }
+      .flowTimeline li[data-ws="done"] { --node:#059669; --track:#67cfaf; }
+      .flowTimeline li[data-ws="running"] { --node:#d97706; }
+      .flowTimeline li[data-ws="review"] { --node:#b47708; }
+      .flowTimeline li[data-ws="failed"] { --node:#e11d48; }
+      .flowTimeline li[data-ws="waiting"] { color:#75849a; }
+      .flowTimeline li:not(:last-child)::after {
+        content:""; position:absolute; left:9px; top:calc(50% + 9px); height:calc(100% - 18px);
+        background:var(--track); width:2px;
+      }
+      .flowTimeline li:not(:last-child)::before {
+        content:""; position:absolute; left:7px; bottom:-4px; width:5px; height:5px;
+        border:solid var(--track); border-width:0 2px 2px 0; transform:rotate(45deg);
+      }
+      .flowTimeline li .wfBall {
+        width:20px; height:20px; border-radius:50%; display:grid; place-items:center;
+        font-size:10px; border:1.5px solid var(--node); color:var(--node); background:white;
+      }
+      .flowTimeline li:not([data-ws="waiting"]) .wfBall { color:white; background:var(--node); }
+      .flowTimeline li .wfBall svg { width:13px; height:13px; stroke-width:2.4; }
+      .flowTimeline li.here .wfBall { box-shadow:0 0 0 3px color-mix(in srgb,var(--node) 14%,white); }
+      .flowTimeline li.here { font-weight:650; }
+      .flowTimeline li.here:not([data-ws="waiting"]) { color:var(--node); }
+      .flowTimeline li small, #workflowTip .flowTimeline li small { color:inherit; font-size:11px; }
+      #vsWorkflowCard { max-height:calc(100dvh - 24px); overflow:auto; overflow-wrap:anywhere; }
+      .vswc-head > div:first-child { flex:1; min-width:0; }
+      .vswc-head .tipClose { font-size:18px; padding:0 4px; }
+      .vswc-state { flex:none; }
+      .agentLink { display:inline-flex; align-items:center; gap:6px; text-decoration:none; padding:8px 12px; border-radius:9px; }
+      .agentLink svg { width:16px; height:16px; }
+      .inboxToolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+      .ownerForm .flex:last-child { margin-top:18px; justify-content:flex-end; }
+      #detail .ownerForm h3 { margin-top:0; }
+      .routeTools select.select { min-width:9.5em; padding-right:24px; }
+      #modal:has(.taskDialog) .taskStatus p { margin:5px 0 0; }
+      .taskDialog .taskStatus > button { flex-shrink:0; }
+      .taskDialog .taskMeta span { min-width:0; }
+      .taskGroup[data-cat] .blockTitle .catSummary { margin-left:auto; }
+      .routeRow > .tiny { min-width:3.5em; }
+      .routeList,.workRail { grid-template-columns:minmax(0,1fr); }
+      #modal:has(.taskDialog),#modal:has(.ownerForm),#modal:has(.dispatchScope) {
+        width:min(540px,calc(100vw - 28px)); height:fit-content; max-height:calc(100dvh - 32px);
+        border:1px solid #eaeef5; border-radius:18px; margin:auto;
+        animation:v2FadeUp .18s ease-out; overscroll-behavior:contain;
+      }
+      #modal:has(.taskDialog) { width:min(1220px,calc(100vw - 48px)); }
+      #modal:has(.taskDialog) .head { gap:12px; padding:15px 22px; }
+      #modal:has(.taskDialog) #caption { overflow-wrap:anywhere; font-size:17px; }
+      #modal:has(.taskDialog) .head button { flex:none; }
+      #modal:has(.taskDialog) #detail { padding:0 22px 22px; }
+      .taskMeta { margin:14px 0; gap:8px; font-size:13px; color:#526581; }
+      .taskMeta b { color:#182234; }
+      .taskDialog .flowMap { padding:0; margin:0; min-width:0; border:1px solid #e6edf6; border-radius:12px; overflow:hidden; }
+      .taskDialog .mapTitle { padding:12px 16px; min-height:0; font-size:13px; }
+      .taskDialog .mapTitle .expander { transform:rotate(0); font-size:18px; }
+      .taskDialog [open] .mapTitle .expander { transform:rotate(90deg); }
+      .taskDialog .mapMini { flex-wrap:wrap; }
+      .taskDialog .mapViewport { position:relative; }
+      .taskDialog .mapNode .wfBall + span { white-space:normal; overflow-wrap:anywhere; max-width:100%; line-height:1.28; font-size:12px; }
+      .taskDialog .mapCanvas { background:linear-gradient(180deg,#f9fbff,#fff); }
+      .taskDialog .mapInner { min-width:calc(87px * var(--steps)); }
+      .taskDialog .mapNode:active { transform:translate(-50%,-12px); }
+      .taskDialog .taskStatus { gap:16px; border-top:1px solid #eaeef5; padding:14px 18px; font-size:13px; }
+      .taskStatus p { color:#53627a; line-height:1.5; }
+      .taskDialog .handoff { border-top:1px solid #eaeef5; }
+      .taskDialog .hop .routeLink { text-align:left; white-space:normal; }
+      #modal:has(.taskDialog) #workflowTip.pinned { top:50% !important; transform:translateY(-50%); max-height:calc(100dvh - 36px); }
+      @media(min-width:1050px) {
+        #modal:has(.taskDialog):has(#workflowTip.pinned) { width:min(1220px,calc(100vw - 444px)); margin-left:max(18px,calc((100vw - 1630px) / 2)); }
+      }
+      @media(max-width:1049px) {
+        #modal:has(.taskDialog) #workflowTip.pinned { top:auto !important; bottom:12px; transform:none; max-height:58dvh; }
+      }
+      @media(max-width:680px) {
+        #modal:has(.taskDialog) { width:calc(100vw - 16px); }
+        #modal:has(.taskDialog) .head { padding:12px; }
+        #modal:has(.taskDialog) #detail { padding:0 10px 12px; }
+        .taskDialog .mapTitle { padding:8px; gap:6px; }
+        .taskDialog .mapLegend { gap:8px; }
+        .taskDialog .flowMap .handoff { padding:12px; gap:24px; }
+        .ownerForm .topic { align-items:flex-start; flex-direction:column; }
+        .ownerForm select { max-width:100%; }
+        .catFilterBar button { padding:5px 7px; }
+        .glass #head .breadcrumbs .scopeName { display:block; max-width:32vw; text-overflow:ellipsis; }
+        .glass #head .breadcrumbs .scopeName b { display:none; }
+        .taskDialog .taskMeta .flex { flex-wrap:wrap; }
+        .taskDialog .taskMeta,.taskDialog .taskStatus { flex-wrap:wrap; }
+        .taskDialog .taskMeta span { overflow-wrap:anywhere; }
+        .taskDialog .mapNode { font-size:11px; }
+        .taskGroup[data-cat] .blockTitle { gap:6px; }
+        .taskGroup[data-cat] .blockTitle .catSummary { flex-wrap:wrap; }
+      }
     </style>
   </head>
   <body class="desk">
@@ -3069,7 +3111,7 @@
     </div>
     <div id="workflowTip" role="region" aria-label="工作流详情" hidden></div>
     <div id="vsWorkflowCard" role="dialog" aria-label="AgentSpace Workflow 执行情况" hidden></div>
-    <dialog id="modal">
+    <dialog id="modal" aria-labelledby="caption">
       <div class="head spread">
         <h2 id="caption"></h2>
         <button onclick="dismissModal()">关闭　×</button>
@@ -3291,7 +3333,17 @@
       function searchPosition() {
         return $("modal").open && $("s") ? {query: $("s").value, scroll: $("modal").scrollTop} : null;
       }
+      function resetInspector() {
+        if (!$("modal").contains($("workflowTip"))) return;
+        hideWorkflow();
+        mapObserver?.disconnect();
+        activeDiagram=null;
+        document.body.append($("workflowTip"));
+        stepRegistry.clear();
+      }
       function modal(title, html) {
+        resetInspector();
+        hideStepWorkflow();
         searchReturn ??= searchPosition();
         $("caption").textContent = title;
         $("detail").innerHTML = (searchReturn
@@ -3301,7 +3353,9 @@
       }
       function closeModal() {
         searchReturn = null;
+        resetInspector();
         $("modal").close();
+        $("detail").replaceChildren();
       }
       function dismissModal() {
         if (!searchReturn) return closeModal();
@@ -3312,6 +3366,7 @@
       }
       $("modal").addEventListener("cancel", e => {
         e.preventDefault();
+        if (pinnedPoint) return hideWorkflow();
         dismissModal();
       });
       function audit(text, id = "") {
@@ -3441,7 +3496,7 @@
           closed: new Map(),
           rows: new Map(),
           inboxQuery: "",
-          inboxTab: 0,
+          inboxTab: 0, inboxCat: "all",
           cycle: 0, planKey: "", picks: new Map(),
           milestone: 7,
           move: 0,
@@ -3460,7 +3515,7 @@
             pi: requirements[n-2][2],
             l,
             step,
-            owner,
+            owner: idx===deliveryIndex ? owner : 3,
             tests,
             type,
             closed: n === 7 ? 4 : n === 8 || n === 10 ? 9 : n === 11 ? 0 : 1,
@@ -3505,9 +3560,19 @@
           }
           db.lab.inboxSample = 2;
         }
+        // Reuse the primary test job for an outstanding assignment from an older workspace.
+        // Keep completed receipts and separate rounds intact.
+        if (!db.lab.ownersMigrated) {
+          for (const t of db.release?.assignments || []) {
+            const job=db.lab.jobs.find(j=>j.id===t.ref);
+            if (!job || job.done || job.step>=stepNames[job.l].length || job.planKey || t.state===2) continue;
+            Object.assign(job,{owner:t.owner,plan:t.plan,planKey:t.planKey});
+          }
+          db.lab.ownersMigrated=true;
+        }
         return db.lab;
       }
-      const validAssignee = (j) => (idx === 4 ? j.owner : 3);
+      const validAssignee = j => rolesHere().includes(j.owner) ? j.owner : 3;
       const jobFor = (id) => caseData().jobs.find((j) => j.id === id);
       function pcBtn(t, fn, extra = "") {
         return btn(t, fn, "blue tiny " + extra);
@@ -3541,16 +3606,16 @@
       //   - Four-State Visuals: done(绿) / running(闪烁黄) / review(静止黄) / failed(红) / waiting(灰)
       // =====================================================================
       const VALUE_CATEGORIES = [
-        { id: "design", name: "设计", desc: "需求澄清、架构设计与 TR2 实验评审价值流", icon: "design" },
-        { id: "dev", name: "开发", desc: "TSDD · GDD-Light 研发与自验证价值流", icon: "dev" },
-        { id: "test", name: "测试", desc: "测试策略、用例设计、沙箱执行与缺陷闭环价值流", icon: "test" },
+        { id: "design", name: "设计", icon: "design" },
+        { id: "dev", name: "开发", icon: "dev" },
+        { id: "test", name: "测试", icon: "test" },
       ];
       const STATE_META = {
-        done: { label: "已完成", cta: "前往 AgentSpace 查看产出", mode: "artifact", btnCls: "outline", desc: "Workflow 已执行完成并回传状态" },
-        running: { label: "正在进行", cta: "前往 AgentSpace 观测执行", mode: "observe", btnCls: "asJumpBtn", desc: "AgentSpace 正在运行编排任务（闪烁黄）" },
-        review: { label: "待审核", cta: "前往 AgentSpace 处理审核", mode: "review", btnCls: "asJumpBtn review", desc: "等待人工在 AgentSpace 审核门禁确认（静止黄）" },
-        failed: { label: "执行失败", cta: "前往 AgentSpace 排查失败", mode: "debug", btnCls: "asJumpBtn failed", desc: "Workflow 执行异常中断，请前往 AgentSpace 排查（红）" },
-        waiting: { label: "未开始", cta: "前往 AgentSpace 查看编排", mode: "workflow", btnCls: "outline", desc: "等待前置价值点完成" },
+        done: { label: "已完成", cta: "在 AgentSpace 查看产出", mode: "artifact", btnCls: "outline" },
+        running: { label: "正在进行", cta: "在 AgentSpace 查看进度", mode: "observe", btnCls: "asJumpBtn" },
+        review: { label: "待审核", cta: "在 AgentSpace 审核", mode: "review", btnCls: "asJumpBtn review" },
+        failed: { label: "执行失败", cta: "在 AgentSpace 排查", mode: "debug", btnCls: "asJumpBtn failed" },
+        waiting: { label: "未开始", cta: "在 AgentSpace 查看流程", mode: "workflow", btnCls: "outline" },
       };
       function normState(s) {
         if (s === "done") return "done";
@@ -3561,74 +3626,90 @@
       }
       const STAGE_WORKFLOWS = {
         // 设计价值流 (7 价值点)
-        "RR 需求整理": { wfId: "wf-design-rr-intake", wfName: "RR 原始需求结构化编排", runtime: "sandbox", nodes: 3 },
-        "5W2H 澄清": { wfId: "wf-design-5w2h-clarify", wfName: "5W2H 需求澄清与契约校验", runtime: "sandbox", nodes: 4 },
-        "IR 需求分析": { wfId: "wf-design-ir-analysis", wfName: "IR 需求分解与影响面分析", runtime: "sandbox", nodes: 4 },
-        "SR 提炼": { wfId: "wf-design-sr-extract", wfName: "SR 特性需求提炼编排", runtime: "sandbox", nodes: 3 },
-        "AR 软件设计": { wfId: "wf-design-ar-arch", wfName: "AR 架构与接口设计生成", runtime: "local", nodes: 5 },
-        "实验设计 / TR2": { wfId: "wf-design-tr2-review", wfName: "TR2 实验设计与兼容性门禁", runtime: "sandbox", nodes: 4 },
-        "交付件归档": { wfId: "wf-design-archive", wfName: "设计交付件自动基线归档", runtime: "sandbox", nodes: 2 },
+        "RR 需求整理": { wfId: "wf-design-rr-intake", wfName: "RR 原始需求结构化", runtime: "sandbox", sequence: ["读取原始需求", "提取关键字段", "核对需求清单"] },
+        "5W2H 澄清": { wfId: "wf-design-5w2h-clarify", wfName: "5W2H 需求澄清与契约校验", runtime: "sandbox", sequence: ["识别使用场景", "拆解业务规则", "校验接口契约", "确认澄清结论"] },
+        "IR 需求分析": { wfId: "wf-design-ir-analysis", wfName: "IR 需求分解与影响面分析", runtime: "sandbox", sequence: ["关联原始需求", "分析影响范围", "拆解需求", "审核分析结果"] },
+        "SR 提炼": { wfId: "wf-design-sr-extract", wfName: "SR 特性需求提炼", runtime: "sandbox", sequence: ["读取需求基线", "提炼特性", "确认验收条件"] },
+        "AR 软件设计": { wfId: "wf-design-ar-arch", wfName: "AR 架构与接口设计生成", runtime: "local", sequence: ["识别模块边界", "梳理依赖", "定义接口", "划分模块", "生成时序图"] },
+        "实验设计 / TR2": { wfId: "wf-design-tr2-review", wfName: "TR2 实验设计与兼容性门禁", runtime: "sandbox", sequence: ["提取设计约束", "设计实验场景", "生成评审材料", "评审兼容性与边界"] },
+        "交付件归档": { wfId: "wf-design-archive", wfName: "设计交付件自动基线归档", runtime: "sandbox", sequence: ["核验交付件", "归档设计基线"] },
         // 开发价值流 TSDD (11 价值点)
-        "实现计划": { wfId: "wf-dev-impl-plan", wfName: "TSDD 实现计划编排", runtime: "local", nodes: 3 },
-        "任务细化": { wfId: "wf-dev-task-split", wfName: "子任务与代码改动拆解", runtime: "local", nodes: 4 },
-        "用例确认": { wfId: "wf-dev-case-confirm", wfName: "研发自测用例对齐编排", runtime: "sandbox", nodes: 3 },
-        "调测项对齐": { wfId: "wf-dev-debug-align", wfName: "调测检查项对齐与门禁", runtime: "local", nodes: 4 },
-        "开发实现": { wfId: "wf-dev-coding", wfName: "TSDD Agent 自主编码循环", runtime: "local", nodes: 6 },
-        "代码检视": { wfId: "wf-dev-code-review", wfName: "静态扫描与 LLM 代码检视", runtime: "sandbox", nodes: 4 },
-        "UT 校验": { wfId: "wf-dev-ut-verify", wfName: "单元测试与性能基线校验", runtime: "sandbox", nodes: 5 },
-        "环境调测": { wfId: "wf-dev-env-debug", wfName: "云上沙箱联调环境验证", runtime: "sandbox", nodes: 5 },
-        "提交 MR": { wfId: "wf-dev-submit-mr", wfName: "代码变更打包与 MR 提交", runtime: "local", nodes: 3 },
-        "MR 审核": { wfId: "wf-dev-mr-gate", wfName: "MR 门禁检查与人工审核", runtime: "sandbox", nodes: 4 },
-        "确认归档": { wfId: "wf-dev-archive", wfName: "研发交付件双门确认归档", runtime: "sandbox", nodes: 2 },
+        "实现计划": { wfId: "wf-dev-impl-plan", wfName: "TSDD 实现计划", runtime: "local", sequence: ["读取设计基线", "编制实现计划", "确认交付范围"] },
+        "任务细化": { wfId: "wf-dev-task-split", wfName: "子任务与代码改动拆解", runtime: "local", sequence: ["分析代码范围", "拆解改动", "梳理依赖", "确认子任务"] },
+        "用例确认": { wfId: "wf-dev-case-confirm", wfName: "研发自测用例对齐", runtime: "sandbox", sequence: ["关联测试点", "生成自测用例", "确认用例覆盖"] },
+        "调测项对齐": { wfId: "wf-dev-debug-align", wfName: "调测检查项对齐与门禁", runtime: "local", sequence: ["读取接口契约", "识别调测场景", "生成检查清单", "审核调测项"] },
+        "开发实现": { wfId: "wf-dev-coding", wfName: "TSDD Agent 自主编码循环", runtime: "local", sequence: ["分析代码上下文", "准备分支", "生成改动", "编译构建", "执行自测", "校正实现"] },
+        "代码检视": { wfId: "wf-dev-code-review", wfName: "静态扫描与 LLM 代码检视", runtime: "sandbox", sequence: ["读取变更", "静态扫描", "代码检视", "确认检视意见"] },
+        "UT 校验": { wfId: "wf-dev-ut-verify", wfName: "单元测试与性能基线校验", runtime: "sandbox", sequence: ["准备测试数据", "构建测试环境", "运行单元测试", "核验断言", "汇总覆盖率"] },
+        "环境调测": { wfId: "wf-dev-env-debug", wfName: "云上沙箱联调环境验证", runtime: "sandbox", sequence: ["申请环境", "部署版本", "加载数据", "执行联调", "校验结果"] },
+        "提交 MR": { wfId: "wf-dev-submit-mr", wfName: "代码变更打包与 MR 提交", runtime: "local", sequence: ["整理提交", "核对变更范围", "创建 MR"] },
+        "MR 审核": { wfId: "wf-dev-mr-gate", wfName: "MR 门禁检查与人工审核", runtime: "sandbox", sequence: ["获取变更", "流水线检查", "核对检视意见", "审核 MR"] },
+        "确认归档": { wfId: "wf-dev-archive", wfName: "研发交付件双门确认归档", runtime: "sandbox", sequence: ["确认交付件", "归档版本记录"] },
         // 测试价值流
-        "测试策略": { wfId: "wf-test-strategy", wfName: "测试风险评估与策略编排", runtime: "sandbox", nodes: 3 },
-        "设计策略": { wfId: "wf-test-design-strategy", wfName: "测试设计策略基线编排", runtime: "sandbox", nodes: 3 },
-        "测试设计": { wfId: "wf-test-case-gen", wfName: "正常/边界/异常用例生成", runtime: "sandbox", nodes: 5 },
-        "测试规格评审": { wfId: "wf-test-spec-review", wfName: "测试规格覆盖度审核门禁", runtime: "sandbox", nodes: 4 },
-        "文本用例归档": { wfId: "wf-test-case-archive", wfName: "文本用例基线归档编排", runtime: "sandbox", nodes: 2 },
-        "执行策略": { wfId: "wf-test-exec-strategy", wfName: "测试批次与执行范围编排", runtime: "sandbox", nodes: 3 },
-        "测试环境": { wfId: "wf-test-env-setup", wfName: "云上沙箱测试环境拉起", runtime: "sandbox", nodes: 4 },
-        "测试执行": { wfId: "wf-test-batch-run", wfName: "自动化用例批次沙箱执行", runtime: "sandbox", nodes: 6 },
-        "失败用例分析": { wfId: "wf-test-failure-triage", wfName: "失败用例根因比对与归因", runtime: "local", nodes: 5 },
-        "回归测试": { wfId: "wf-test-regression", wfName: "修复版本定向回归测试", runtime: "sandbox", nodes: 5 },
+        "测试策略": { wfId: "wf-test-strategy", wfName: "测试风险评估与策略", runtime: "sandbox", sequence: ["识别需求风险", "拟定测试策略", "审核测试范围"] },
+        "设计策略": { wfId: "wf-test-design-strategy", wfName: "测试设计策略基线", runtime: "sandbox", sequence: ["读取需求基线", "拆解测试点", "确认设计策略"] },
+        "测试设计": { wfId: "wf-test-case-gen", wfName: "正常/边界/异常用例生成", runtime: "sandbox", sequence: ["读取测试点", "生成正常用例", "补充边界用例", "生成异常用例", "核对覆盖范围"] },
+        "测试规格评审": { wfId: "wf-test-spec-review", wfName: "测试规格覆盖度审核门禁", runtime: "sandbox", sequence: ["读取规格", "校验追溯关系", "汇总评审意见", "确认测试规格"] },
+        "文本用例归档": { wfId: "wf-test-case-archive", wfName: "文本用例基线归档", runtime: "sandbox", sequence: ["校验用例清单", "发布用例基线"] },
+        "执行策略": { wfId: "wf-test-exec-strategy", wfName: "测试批次与执行范围", runtime: "sandbox", sequence: ["读取测试计划", "匹配测试范围", "确认执行策略"] },
+        "测试环境": { wfId: "wf-test-env-setup", wfName: "云上沙箱测试环境拉起", runtime: "sandbox", sequence: ["分配环境", "部署构建", "准备数据", "检查环境"] },
+        "测试执行": { wfId: "wf-test-batch-run", wfName: "自动化用例批次沙箱执行", runtime: "sandbox", sequence: ["读取用例集", "校验环境", "分配执行机", "加载测试数据", "运行用例", "汇总执行结果"] },
+        "失败用例分析": { wfId: "wf-test-failure-triage", wfName: "失败用例根因比对与归因", runtime: "local", sequence: ["收集失败现场", "提取日志", "比对预期结果", "聚类失败原因", "审核归因"] },
+        "回归测试": { wfId: "wf-test-regression", wfName: "修复版本定向回归测试", runtime: "sandbox", sequence: ["关联修复版本", "筛选回归用例", "部署构建", "执行回归", "核对结果"] },
         // 缺陷与交付节点映射
-        "首轮测试": { wfId: "wf-defect-b1-run", wfName: "首轮构建沙箱冒烟与验收", runtime: "sandbox", nodes: 5 },
-        "次轮首测": { wfId: "wf-defect-b2-first", wfName: "次轮新增特性首测编排", runtime: "sandbox", nodes: 5 },
-        "失败归因": { wfId: "wf-defect-root-cause", wfName: "失败用例差异比对与归因审核", runtime: "local", nodes: 4 },
-        "缺陷登记": { wfId: "wf-defect-dts-create", wfName: "DTS 问题单自动关联与登记", runtime: "sandbox", nodes: 3 },
-        "修复交付": { wfId: "wf-defect-fix-build", wfName: "缺陷修复编码与构建验证", runtime: "local", nodes: 6 },
-        "次轮回归": { wfId: "wf-defect-b2-reg", wfName: "修复版本定向回归编排", runtime: "sandbox", nodes: 5 },
-        "缺陷关闭": { wfId: "wf-defect-dts-close", wfName: "回归证据核验与缺陷闭环", runtime: "sandbox", nodes: 2 },
-        "迭代计划": { wfId: "wf-ipd-plan", wfName: "版本迭代范围对齐编排", runtime: "sandbox", nodes: 3 },
-        "测试排期": { wfId: "wf-ipd-cadence", wfName: "测试窗口与批次排期编排", runtime: "sandbox", nodes: 3 },
-        "用例基线": { wfId: "wf-test-case-archive", wfName: "用例基线评审与发布编排", runtime: "sandbox", nodes: 4 },
-        "设计分解": { wfId: "wf-design-ar-arch", wfName: "特性设计与 AR 分解编排", runtime: "local", nodes: 5 },
-        "转测包": { wfId: "wf-dev-pack-check", wfName: "开发齐套校验与转测打包", runtime: "sandbox", nodes: 4 },
-        "接收转测": { wfId: "wf-test-intake-gate", wfName: "转测包准入校验与排期", runtime: "sandbox", nodes: 3 },
-        "功能验收": { wfId: "wf-test-fur-accept", wfName: "功能单元验收条件核验", runtime: "sandbox", nodes: 4 },
-        "末轮评审": { wfId: "wf-rel-b3-review", wfName: "发布评审质量视图汇聚", runtime: "sandbox", nodes: 4 },
-        "需求回填": { wfId: "wf-rel-ir-sync", wfName: "需求交付结论回填编排", runtime: "sandbox", nodes: 3 },
-        "版本回填": { wfId: "wf-rel-ver-sync", wfName: "版本交付状态核验回填", runtime: "sandbox", nodes: 3 },
+        "首轮测试": { wfId: "wf-defect-b1-run", wfName: "首轮构建沙箱冒烟与验收", runtime: "sandbox", sequence: ["读取构建版本", "准备环境", "执行冒烟用例", "核对预期结果", "汇总首测报告"] },
+        "次轮首测": { wfId: "wf-defect-b2-first", wfName: "次轮新增特性首测", runtime: "sandbox", sequence: ["识别新增特性", "匹配用例", "准备环境", "执行首测", "汇总缺陷"] },
+        "失败归因": { wfId: "wf-defect-root-cause", wfName: "失败用例差异比对与归因审核", runtime: "local", sequence: ["读取失败用例", "核对操作记录", "比对预期结果", "审核归因结论"] },
+        "缺陷登记": { wfId: "wf-defect-dts-create", wfName: "DTS 问题单自动关联与登记", runtime: "sandbox", sequence: ["汇总证据", "检查重复问题", "登记问题单"] },
+        "修复交付": { wfId: "wf-defect-fix-build", wfName: "缺陷修复编码与构建验证", runtime: "local", sequence: ["复现问题", "定位原因", "实现修复", "运行单测", "构建修复版本", "提交验证"] },
+        "次轮回归": { wfId: "wf-defect-b2-reg", wfName: "修复版本定向回归", runtime: "sandbox", sequence: ["关联修复版本", "选择用例", "部署版本", "执行定向回归", "核对报告"] },
+        "缺陷关闭": { wfId: "wf-defect-dts-close", wfName: "回归证据核验与缺陷闭环", runtime: "sandbox", sequence: ["核对回归证据", "关闭问题单"] },
+        "迭代计划": { wfId: "wf-ipd-plan", wfName: "版本迭代范围对齐", runtime: "sandbox", sequence: ["汇总需求", "核对容量", "确认迭代范围"] },
+        "测试排期": { wfId: "wf-ipd-cadence", wfName: "测试窗口与批次排期", runtime: "sandbox", sequence: ["提取版本节点", "制定测试批次", "确认测试窗口"] },
+        "用例基线": { wfId: "wf-test-case-archive", wfName: "用例基线评审与发布", runtime: "sandbox", sequence: ["关联测试点", "检查用例覆盖", "审核用例", "发布基线"] },
+        "设计分解": { wfId: "wf-design-ar-arch", wfName: "特性设计与 AR 分解", runtime: "local", sequence: ["识别模块边界", "梳理依赖", "定义接口", "划分模块", "生成时序图"] },
+        "转测包": { wfId: "wf-dev-pack-check", wfName: "开发齐套校验与转测打包", runtime: "sandbox", sequence: ["核对开发活动", "检查自测结果", "生成转测包", "确认转测"] },
+        "接收转测": { wfId: "wf-test-intake-gate", wfName: "转测包准入校验与排期", runtime: "sandbox", sequence: ["检查准入条件", "接收转测包", "匹配测试计划"] },
+        "功能验收": { wfId: "wf-test-fur-accept", wfName: "功能单元验收条件核验", runtime: "sandbox", sequence: ["读取交付件", "核对开发签收", "核对测试签收", "确认验收"] },
+        "末轮评审": { wfId: "wf-rel-b3-review", wfName: "发布评审质量视图汇聚", runtime: "sandbox", sequence: ["汇总批次结论", "核验遗留问题", "评估发布风险", "审核发布"] },
+        "需求回填": { wfId: "wf-rel-ir-sync", wfName: "需求交付结论回填", runtime: "sandbox", sequence: ["核对验收记录", "汇总交付结论", "回填需求"] },
+        "版本回填": { wfId: "wf-rel-ver-sync", wfName: "版本交付状态核验回填", runtime: "sandbox", sequence: ["核对交付范围", "确认里程碑", "回填版本"] },
       };
       function stageWorkflowMeta(label, keySeed = "001", state = "waiting") {
         const base = STAGE_WORKFLOWS[label] || (
-          /^开发\s*\d/.test(label) ? { wfId: "wf-dev-coding", wfName: "TSDD 开发与自验证编排", runtime: "local", nodes: 6 } :
-          /^开发签收/.test(label) ? { wfId: "wf-dev-signoff", wfName: "开发活动交付证据签收", runtime: "sandbox", nodes: 3 } :
-          /^测试签收/.test(label) ? { wfId: "wf-test-signoff", wfName: "测试活动验收证据签收", runtime: "sandbox", nodes: 3 } :
-          { wfId: "wf-as-orchestrate", wfName: label + " · AgentSpace 编排", runtime: "sandbox", nodes: 3 }
+          /^开发\s*\d/.test(label) ? { wfId: "wf-dev-coding", wfName: "TSDD 开发与自验证", runtime: "local", sequence: ["分析代码上下文", "准备分支", "生成改动", "编译构建", "执行自测", "校正实现"] } :
+          /^开发签收/.test(label) ? { wfId: "wf-dev-signoff", wfName: "开发活动交付证据签收", runtime: "sandbox", sequence: ["检查代码变更", "核对自测结果", "确认开发签收"] } :
+          /^测试签收/.test(label) ? { wfId: "wf-test-signoff", wfName: "测试活动验收证据签收", runtime: "sandbox", sequence: ["检查测试报告", "核对遗留问题", "确认测试签收"] } :
+          { wfId: "wf-as-orchestrate", wfName: label, runtime: "sandbox", sequence: ["读取输入", "执行作业", "核对结果"] }
         );
         const s = normState(state);
         const hash = [...String(keySeed + label)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9000, 1000);
         const runId = "AS-RUN-" + hash;
-        const doneNodes = s === "done" ? base.nodes : s === "waiting" ? 0 : s === "failed" ? Math.max(1, base.nodes - 2) : Math.max(1, base.nodes - 1);
+        const nodes = base.sequence.length;
+        const doneNodes = s === "done" ? nodes : s === "waiting" ? 0 : s === "failed" ? Math.max(1, nodes - 2) : Math.max(1, nodes - 1);
         return {
-          ...base,
+          ...base, nodes,
           runId,
           doneNodes,
           runtimeLabel: base.runtime === "local" ? "用户本地运行时" : "云上沙箱",
           runtimeHost: base.runtime === "local" ? "Local Runtime · 用户本机守护进程" : "Cloud Sandbox · 云端隔离执行环境",
           syncTime: s === "waiting" ? "未触发" : "10:15 同步",
         };
+      }
+      // Workflow steps within one value point, in execution order.
+      function flowTimeline(steps, cursor) {
+        return `<ol class="flowTimeline" aria-label="执行流程">${steps.map((step, i) => {
+          const state = normState(step.state);
+          const here = cursor === i;
+          return `<li data-ws="${state}"${here ? ' class="here" aria-current="step"' : ""}>
+            ${stepBall(step,i)}<span>${esc(step.label)}</span><small>${STATE_META[state].label}</small></li>`;
+        }).join("")}</ol>`;
+      }
+      function executionFlow(wf, state) {
+        const cursor = wf.doneNodes;
+        return flowTimeline(wf.sequence.map((label,i) => ({
+          label, state: i < cursor ? "done" : i === cursor ? state : "waiting",
+        })), state === "waiting" ? -1 : cursor);
       }
       function runtimeBadgeHtml(rt) {
         return rt === "local"
@@ -3639,38 +3720,36 @@
         return `https://agentspace.internal/workflows/${encodeURIComponent(wfId)}/runs/${encodeURIComponent(runId)}?action=${encodeURIComponent(mode)}&runtime=${encodeURIComponent(runtime)}&ref=${encodeURIComponent(ref || "")}`;
       }
 
-      // Built-in tracked Design & Dev value stream tasks so Personal Inbox showcases all 3 categories
-      // (设计 / 开发 / 测试) and all 4 node states (绿/闪烁黄/静止黄/红) immediately.
       const TRACKED_STREAM_DEFS = [
         {
           id: "VS-DES-001", category: "design", ref: "基础模式", title: "基础模式交互与提示规范设计",
-          owner: 1, watchers: [7, 0, 5, 6, 8, 9], template: "design", cursor: 5, state: "review",
-          note: "TR2 实验设计草案已由 AgentSpace 云上沙箱生成，请前往 AgentSpace 审核兼容性与边界场景。",
+          owner: 1, template: "design", cursor: 5, state: "review",
+          note: "TR2 实验设计草案已生成，兼容性与边界场景待审核。",
         },
         {
           id: "VS-DES-002", category: "design", ref: "IR20250109000109", title: "告警配置升级接口基线澄清",
-          owner: 1, watchers: [7, 0, 5, 8], template: "design", cursor: 1, state: "failed",
-          note: "5W2H 澄清 Workflow 在云上沙箱校验接口契约失败：历史告警级别映射缺失，请前往 AgentSpace 补充输入并重试。",
+          owner: 1, template: "design", cursor: 1, state: "failed",
+          note: "接口契约校验失败，缺少历史告警级别映射。",
         },
         {
           id: "VS-DES-003", category: "design", ref: "密码设置", title: "用户密码策略 AR 架构设计",
-          owner: 1, watchers: [7, 0, 8], template: "design", cursor: 4, state: "running",
-          note: "AgentSpace 正在调用用户本地运行时生成 AR 模块划分与时序图（编排节点 4/5 运行中）。",
+          owner: 1, template: "design", cursor: 4, state: "running",
+          note: "正在生成模块划分和接口时序图。",
         },
         {
           id: "VS-DEV-001", category: "dev", ref: "基础模式", title: "开发活动 004 · 提示文案校验实现",
-          owner: 8, watchers: [7, 2, 0, 1, 6, 9], template: "dev", cursor: 3, state: "review",
-          note: "调测项清单已在用户本地运行时对齐完成，请前往 AgentSpace 人工审核门禁确认后再进入自主编码循环。",
+          owner: 8, template: "dev", cursor: 3, state: "review",
+          note: "调测项清单已对齐，待审核。",
         },
         {
           id: "VS-DEV-002", category: "dev", ref: "密码设置", title: "开发活动 003 · 密码校验核心编码",
-          owner: 8, watchers: [7, 2, 0, 1], template: "dev", cursor: 4, state: "running",
-          note: "AgentSpace 本地运行时正在执行 TSDD 自主编码循环（编排节点 5/6 运行中，请前往 AgentSpace 观测实时进度）。",
+          owner: 8, template: "dev", cursor: 4, state: "running",
+          note: "正在实现密码校验逻辑。",
         },
         {
           id: "VS-DEV-003", category: "dev", ref: "提示信息", title: "开发活动 005 · 客户端提示性能自验证",
-          owner: 8, watchers: [7, 2, 0, 9], template: "dev", cursor: 6, state: "failed",
-          note: "UT 校验 Workflow 在云上沙箱执行失败：断言 TestLegacyPromptMatch 未通过，请前往 AgentSpace 排查日志并重试。",
+          owner: 8, template: "dev", cursor: 6, state: "failed",
+          note: "断言 TestLegacyPromptMatch 未通过。",
         },
       ];
       function vsOverride(id) {
@@ -3693,12 +3772,12 @@
           const stage = isDesign ? phases[i < 4 ? 0 : i < 6 ? 1 : 2] : phases[i < 4 ? 0 : i < 10 ? 1 : 2];
           const wf = stageWorkflowMeta(label, def.id + "-" + i, st);
           const note = i === cursor ? (ov?.note || def.note)
-            : st === "done" ? `${wf.wfName}（${wf.runtimeLabel}）已完成，状态已同步至行云。`
-            : `等待前置价值点「${labels[i - 1]}」在 AgentSpace 完成。`;
+            : st === "done" ? `${wf.wfName}已完成。`
+            : `等待「${labels[i - 1]}」完成。`;
           return { label, state: st, stage, gate: gates[i] || "Agent 编排", note, wf };
         });
         return {
-          name: isDesign ? "设计价值流 · AgentSpace 编排" : "开发价值流 · TSDD 编排",
+          name: isDesign ? "设计" : "开发",
           steps,
           cursor: curState === "done" ? steps.length - 1 : cursor,
           state: curState,
@@ -3707,7 +3786,7 @@
 
       // Interactive Registry for Hover / Click Popover on Value Stream Nodes
       const stepRegistry = new Map();
-      let pinnedVsKey = "", pinnedVsBtn = null;
+      let pinnedVsKey = "", pinnedVsBtn = null, previewPoint = null;
       function hideStepWorkflow() {
         const card = $("vsWorkflowCard");
         if (card) {
@@ -3720,6 +3799,7 @@
           pinnedVsBtn = null;
         }
         pinnedVsKey = "";
+        previewPoint = null;
       }
       function placeVsCard(anchor) {
         const card = $("vsWorkflowCard");
@@ -3737,45 +3817,20 @@
       function renderVsCard(regKey, pin) {
         const item = stepRegistry.get(regKey);
         if (!item) return "";
-        const { step, index, total, title, ref, space, owner, wf, rowKey } = item;
+        const {step, wf} = item;
         const s = normState(step.state);
         const meta = STATE_META[s] || STATE_META.waiting;
-        const pct = Math.round((wf.doneNodes / wf.nodes) * 100);
-        const jumpCall = `openAgentSpace('${esc(regKey)}')`;
         return `<div class="vswc-head">
-          <div>
-            <div class="vswc-title">${String(index + 1).padStart(2, "0")} · ${esc(step.label)}</div>
-            <div class="vswc-meta">${esc(ref)} · ${esc(title)} · ${esc(step.stage)}</div>
+          <div><div class="vswc-title">${esc(step.label)}</div>
+            <div class="vswc-meta">${esc(wf.wfName)} · ${wf.doneNodes}/${wf.nodes}</div>
           </div>
-          <div class="row" style="gap:4px;">
-            <span class="vswc-state ${s}"><i class="vsLegendDot ${s}"></i>${meta.label}</span>
-            ${pin ? `<button type="button" style="padding:2px 6px;font-size:16px;" aria-label="关闭卡片" onclick="hideStepWorkflow()">×</button>` : ""}
-          </div>
+          <span class="vswc-state ${s}"><i class="vsLegendDot ${s}"></i>${meta.label}</span>
+          ${pin ? '<button class="tipClose" aria-label="关闭卡片" onclick="hideStepWorkflow()">×</button>' : ""}
         </div>
-        <div class="vswc-box">
-          <div class="vswc-row" style="margin-bottom:6px;">
-            <span class="vswc-wf">${esc(wf.wfName)}</span>
-            ${runtimeBadgeHtml(wf.runtime)}
-          </div>
-          <div class="vswc-row" style="margin-bottom:6px;">
-            <span class="vswc-id">Workflow: ${esc(wf.wfId)} · ${esc(wf.runId)}</span>
-            <span class="vswc-meta">${esc(wf.syncTime)}</span>
-          </div>
-          <div class="vswc-row" style="font-size:11.5px;color:#475569;margin-bottom:4px;">
-            <span>AgentSpace 编排进度：${wf.doneNodes}/${wf.nodes} 节点</span>
-            <span>${pct}%</span>
-          </div>
-          <div style="height:5px;border-radius:99px;background:#E2E8F0;overflow:hidden;">
-            <div style="height:100%;width:${pct}%;background:${s === "done" ? "#10B981" : s === "failed" ? "#EF4444" : "#F59E0B"};border-radius:99px;"></div>
-          </div>
-        </div>
+        ${executionFlow(wf,s)}
         <div class="vswc-note ${s}">${esc(step.note)}</div>
-        <div class="vswc-foot">
-          ${pin
-            ? `<button type="button" class="${meta.btnCls} tiny wide" onclick="hideStepWorkflow();${jumpCall}">${icon("external")}${meta.cta}</button>
-               <span class="vswc-hint">行云仅同步状态，运行观测与人工审核均在 AgentSpace 处理</span>`
-            : `<span class="vswc-hint">点击节点固定卡片，跳转 AgentSpace ${s === "review" ? "处理审核" : s === "failed" ? "排查失败" : "观测执行"} ↗</span>`}
-        </div>`;
+        <div class="vswc-row">${runtimeBadgeHtml(wf.runtime)}<small>${esc(s==="waiting" ? wf.syncTime : wf.runId)}</small></div>
+        ${pin ? `<div class="vswc-foot">${btn(icon("external")+meta.cta,"hideStepWorkflow();openAgentSpace('"+regKey+"')",meta.btnCls+" tiny wide")}</div>` : ""}`;
       }
       function showStepWorkflow(btnEl, regKey, pin = false) {
         if (pinnedVsKey && !pin) return;
@@ -3787,6 +3842,7 @@
           btnEl.setAttribute("aria-pressed", "true");
         }
         const card = $("vsWorkflowCard");
+        previewPoint = btnEl;
         card.innerHTML = renderVsCard(regKey, pin);
         card.classList.toggle("pinned", pin);
         card.hidden = false;
@@ -3802,9 +3858,7 @@
         const i = stepIdx >= 0 && stepIdx < wfObj.steps.length ? stepIdx : wfObj.cursor;
         const s = wfObj.steps[i];
         openAgentSpace("", {
-          step: s, index: i, total: wfObj.steps.length,
-          title: def.title, ref: def.ref, space: idx, owner: def.owner,
-          wf: s.wf, rowKey: def.id, vsId: def.id,
+          step:s, title:def.title, ref:def.ref, wf:s.wf,
         });
       }
       function openAgentSpace(regKey, customPayload = null) {
@@ -3815,85 +3869,24 @@
         const meta = STATE_META[s] || STATE_META.waiting;
         const wf = item.wf || stageWorkflowMeta(step.label, item.ref || "AS", s);
         const url = agentSpaceUrl(wf.wfId, wf.runId, meta.mode, wf.runtime, item.ref || "");
-        const canSim = item.simAction || (item.vsId && (s === "review" || s === "failed" || s === "running"));
-        const simHtml = canSim ? `<details class="demoCallback">
-          <summary>状态回传同步（手动触发 AgentSpace Webhook 回执）</summary>
-          <p class="dim" style="margin:0 0 8px;">审核与重试均在 AgentSpace 完成；处理结束后，AgentSpace 通过状态回调自动更新行云 Next。</p>
-          <div class="flex">
-            ${item.simAction
-              ? btn(item.simLabel || "同步 AgentSpace 完成回执", item.simAction, "outline tiny")
-              : `${btn("同步审核/执行通过 → 推进下一步", `simulateVsCallback('${esc(item.vsId)}','pass')`, "outline tiny")}
-                 ${s !== "failed" ? btn("同步执行失败状态（红）", `simulateVsCallback('${esc(item.vsId)}','fail')`, "outline tiny") : ""}`}
-          </div>
-        </details>` : "";
-        modal(
-          "前往 AgentSpace · " + meta.cta.replace("前往 AgentSpace ", ""),
-          `<div class="soft" style="border-left:3px solid #0D9488;">
-            <b>平台边界提示</b>
-            <p style="margin-top:4px;">行云 Next 仅跟踪任务状态与价值流进度；所有 <b>Workflow 编排、运行日志观测、失败排查及人工审核</b> 均在 <b>AgentSpace</b> 完成。</p>
-          </div>
-          <div class="vswc-box space">
-            <div class="vswc-row" style="margin-bottom:8px;">
-              <strong style="font-size:14px;">${esc(wf.wfName)}</strong>
-              <span class="vswc-state ${s}"><i class="vsLegendDot ${s}"></i>${meta.label}</span>
-            </div>
-            <p class="dim" style="margin:4px 0;">关联任务：${esc(item.ref || "")} · ${esc(item.title || "")}</p>
-            <p class="dim" style="margin:4px 0;">价值阶段：${esc(step.label)}　·　Workflow ID：<code>${esc(wf.wfId)}</code>　·　Run ID：<code>${esc(wf.runId)}</code></p>
-            <div class="row" style="margin-top:8px;">
-              ${runtimeBadgeHtml(wf.runtime)}
-              <span class="dim">${esc(wf.runtimeHost)}</span>
-            </div>
-          </div>
-          <div class="vswc-note ${s}"><b>当前状态摘要：</b>${esc(step.note || meta.desc)}</div>
-          <small>目标 AgentSpace 深链（自动携带上下文与运行环境）</small>
-          <div class="asDeepLink">${esc(url)}</div>
-          <div class="flex">
-            <button type="button" class="${meta.btnCls}" onclick="launchExternalAgentSpace(${JSON.stringify(url)}, ${JSON.stringify(wf.wfName)}, ${JSON.stringify(wf.runtimeLabel)})">${icon("external")}在新标签页打开 AgentSpace</button>
-            <button type="button" class="outline" onclick="copyAgentSpaceLink(${JSON.stringify(url)})">复制深链</button>
-          </div>
-          ${simHtml}`
-        );
+        modal(step.label, `<div class="vswc-row"><b>${esc(wf.wfName)}</b>${statusTag(step)}</div>
+          <p>${esc(item.ref)} · ${esc(item.title)}</p>
+          ${executionFlow(wf,s)}
+          <div class="vswc-note ${s}">${esc(step.note || meta.label)}</div>
+          <div class="vswc-row">${runtimeBadgeHtml(wf.runtime)}<small>${esc(wf.runId)}</small></div>
+          <div class="flex space">${agentSpaceLink(url,meta)}
+            ${btn("复制链接",`copyAgentSpaceLink(${JSON.stringify(url)})`,"outline")}</div>`);
       }
-      function launchExternalAgentSpace(url, wfName, runtimeLabel) {
-        audit(`跳转 AgentSpace · ${wfName}（${runtimeLabel}）`);
-        closeModal();
-        notify(`已携带任务上下文跳转至 AgentSpace · ${wfName}（${runtimeLabel}）`);
+      function agentSpaceLink(url,meta) {
+        return `<a class="${meta.btnCls} agentLink" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${icon("external")}${meta.cta}</a>`;
       }
-      function copyAgentSpaceLink(url) {
-        if (navigator.clipboard?.writeText) {
-          navigator.clipboard.writeText(url).then(() => notify("已复制 AgentSpace 深链")).catch(() => notify("已选中 AgentSpace 深链"));
-        } else {
-          notify("深链：" + url);
+      async function copyAgentSpaceLink(url) {
+        try {
+          await navigator.clipboard.writeText(url);
+          notify("已复制链接");
+        } catch {
+          modal("复制链接",`<input class="select wide" readonly onfocus="this.select()" value="${esc(url)}">`);
         }
-      }
-      function simulateVsCallback(vsId, action) {
-        const def = TRACKED_STREAM_DEFS.find(d => d.id === vsId);
-        if (!def) return;
-        const wf = buildTrackedStreamWorkflow(def);
-        db.wfOverrides ??= {};
-        if (action === "fail") {
-          db.wfOverrides[vsId] = { cursor: wf.cursor, state: "failed", note: "AgentSpace 回调：当前 Workflow 在沙箱执行异常失败，请前往 AgentSpace 排查。" };
-        } else {
-          if (wf.cursor + 1 >= wf.steps.length) {
-            db.wfOverrides[vsId] = { cursor: wf.steps.length - 1, state: "done", note: "AgentSpace 回调：全部价值流节点已完成并归档。" };
-          } else {
-            const nextIdx = wf.cursor + 1;
-            const nextLabel = wf.steps[nextIdx].label;
-            const nextIsReview = /审核|评审|澄清|TR2|对齐/.test(nextLabel);
-            db.wfOverrides[vsId] = {
-              cursor: nextIdx,
-              state: nextIsReview ? "review" : "running",
-              note: nextIsReview
-                ? `AgentSpace 回调：前置节点已完成，当前「${nextLabel}」进入待审核状态，请前往 AgentSpace 处理审核。`
-                : `AgentSpace 回调：前置节点已完成，当前「${nextLabel}」正在 AgentSpace 执行中。`,
-            };
-          }
-        }
-        audit(`收到 AgentSpace 状态回传 · ${def.title}`);
-        save();
-        closeModal();
-        render();
-        notify("已同步 AgentSpace 最新状态回执");
       }
 
       function openJob(id, step = -1) {
@@ -3912,24 +3905,23 @@
         modal(
           id + " · " + stepNames[j.l][n],
           `<h2>${j.title}</h2><p>${tag(roles[role] + " · " + people[role])}　<span class="vswc-state ${st}"><i class="vsLegendDot ${st}"></i>${meta.label}</span>　${runtimeBadgeHtml(wf.runtime)}</p>
- <div class="soft space"><b>AgentSpace Workflow 状态跟踪</b>
- <p>编排名称：${esc(wf.wfName)}（<code>${esc(wf.wfId)}</code> · <code>${esc(wf.runId)}</code>）</p>
- <p>阶段交付物：${material}</p>
+ <div class="soft space"><b>执行进度</b>
+ <p>${agent ? esc(agent)+" · " : ""}${esc(wf.wfName)}（<code>${esc(wf.wfId)}</code> · <code>${esc(wf.runId)}</code>）</p>
+ ${executionFlow(wf,st)}<p>阶段交付物：${material}</p>
  ${j.l === 2 ? `<p>进度汇总：已执行 ${ratio(...j.tests.slice(0, 2))}　回归 ${ratio(...j.tests.slice(4, 6))}</p>` : ""}
  ${j.spec ? "<p>" + esc(j.spec) + "</p>" : ""}
  ${entries.map((v) => "<p>" + esc(v.time) + " · " + esc(v.note) + "</p>").join("")}</div>
- <p class="dim">行云 Next 仅同步任务状态，执行观测与审核处理请前往 AgentSpace。</p>
  <div class="flex space">
-   <button type="button" class="${meta.btnCls}" onclick="launchExternalAgentSpace(${JSON.stringify(url)}, ${JSON.stringify(wf.wfName)}, ${JSON.stringify(wf.runtimeLabel)})">${icon("external")}${meta.cta}</button>
+                ${agentSpaceLink(url,meta)}
    ${btn("查看需求质量", `reqDetail('${id}')`, "outline")}
  </div>
- ${ready && canEdit ? `<details class="demoCallback"><summary>状态回传同步（接收 AgentSpace 回调）</summary>${btn("同步 AgentSpace 状态回执", `receiveTestReceipt('${id}',${n})`, "outline tiny")}</details>` : ""}`,
+ ${ready && canEdit ? `<details class="receiptAction"><summary>同步进展</summary>${btn("同步状态", `receiveTestReceipt('${id}',${n})`, "outline tiny")}</details>` : ""}`,
         );
       }
       function receiveTestReceipt(id, n) {
         const j = jobFor(id);
         if (validAssignee(j) !== db.role || j.done || j.step !== n || n >= stepNames[j.l].length) return;
-        const note = "已同步 AgentSpace 与测试平台状态回执";
+        const note = "已同步测试结果";
         j.trail.push({ step: n, note, time: stamp() });
         if (j.l === 0) {
           j.l = 1;
@@ -3938,10 +3930,10 @@
           j.spec =
             caseData().modes[1] === "事件"
               ? "基线事件已到达，设计输入已备齐。"
-              : "等待在 AgentSpace 发起设计编排。";
+              : "等待测试设计。";
         } else if (j.l === 1) {
           if (n === 1)
-            j.spec = "测试规格草稿已生成，请前往 AgentSpace 处理评审。";
+            j.spec = "测试规格草稿待评审。";
           if (n === 2) j.spec = "规格已在 AgentSpace 审核通过，待归档文本用例。";
           if (n === 3) {
             j.spec = "文本用例已基线 · " + id + "-V1";
@@ -3973,7 +3965,7 @@
         render();
         modal(
           "状态回执已同步",
-          `<div class="donebar"><b>${j.title} · ${j.done ? "已完成" : "已推进至 " + laneStep(j)}</b><p>${esc(note)}</p></div><div class="flex">${j.done ? btn("查看已完成", "go(1,4)", "primary") : btn("查看当前阶段", `openJob('${id}')`, "primary")}${btn("查看测试团队", `locate('${id}')`, "outline")}</div>`,
+          `<div class="donebar"><b>${j.title} · ${j.done ? "已完成" : "已推进至 " + laneStep(j)}</b><p>${esc(note)}</p></div><div class="flex">${btn("查看作业", `openJob('${id}')`, "primary")}</div>`,
         );
       }
       // Display-only workflow snapshots. Execution, observation and reviews happen on AgentSpace.
@@ -4016,11 +4008,11 @@
         const st = isB12Fail ? "failed" : received ? "done" : waitFor.length ? "waiting" : (e.key === "fix" ? "running" : "review");
         const label = shortEvent(e);
         const wf = stageWorkflowMeta(label, e.key, st);
-        const note = isB12Fail ? "首轮基础模式用例执行失败（提示文案与实际操作不符），已在 AgentSpace 留存失败现场，待下游归因审核。"
+        const note = isB12Fail ? "首轮基础模式用例失败，提示文案与实际操作不符。"
           : received ? [e.output, received.note].filter(Boolean).join("　")
-          : waitFor.length ? "等待前置价值点完成：" + waitFor.join("、")
-          : e.key === "cause" ? "AgentSpace 本地运行时已完成预期与实测差异比对，请前往 AgentSpace 审核归因结论。"
-          : `请前往 AgentSpace（${wf.runtimeLabel}）处理或观测该 Workflow。`;
+          : waitFor.length ? "等待 " + waitFor.join("、")
+          : e.key === "cause" ? "预期与实测结果已比对，归因结论待审核。"
+          : `${e.name} · ${STATE_META[st].label}`;
         return { key: e.key, label, stage, gate: roles[e.owner],
           state: st, note, title: e.name, person: personLabel(e.owner), origin: e.origin, wf };
       }
@@ -4039,12 +4031,12 @@
           const gate = gates[i] || "Agent 编排";
           const stage = design ? phases[i < 4 ? 0 : i < 6 ? 1 : 2] : phases[i < 4 ? 0 : i < 10 ? 1 : 2];
           const wf = stageWorkflowMeta(label, e.key + "-" + i, state);
-          const note = i === cursor ? (i === 3 ? "调测项已在 AgentSpace 对齐完毕，请前往 AgentSpace 审核确认。" : current.note)
+          const note = i === cursor ? (i === 3 ? "调测项已对齐，待审核。" : current.note)
             : i < cursor ? `${wf.wfName} 已完成并同步回执。`
-            : "等待「" + labels[i-1] + "」完成，再触发 AgentSpace 编排。";
+            : "等待「" + labels[i-1] + "」完成。";
           return {label,state,stage,gate,note,wf};
         });
-        return { name: design ? "设计价值流 · AgentSpace 编排" : "开发价值流 · TSDD 编排", steps, cursor };
+        return { name: design ? "设计" : "开发", steps, cursor };
       }
       const defectChain = ["b12", "cause", "dts", "fix", "reg", "close"];
       function workflowFor(r) {
@@ -4063,29 +4055,26 @@
             const note = isExecFailBeforeTriage
               ? `沙箱执行存在 ${j.tests[3]} 条失败用例，已转交下游「失败用例分析」在 AgentSpace 处理归因。`
               : state === "done" ? `${material} · ${record?.note || "AgentSpace 已完成并同步回执"}`
-              : state === "waiting" ? `等待「${labels[i-1]}」完成后自动触发 AgentSpace Workflow。`
-              : state === "running" ? `AgentSpace（${wf.runtimeLabel}）正在执行 ${wf.wfName}${r.measured ? `（${r.value}/${r.total} 用例）` : ""}，观测详情请跳转 AgentSpace。`
-              : `等待前往 AgentSpace 审核「${label}」（${material}）。${j.spec || ""}`;
+              : state === "waiting" ? `等待「${labels[i-1]}」完成。`
+              : state === "running" ? `正在执行${wf.wfName}${r.measured ? `（${r.value}/${r.total} 用例）` : ""}。`
+              : `待审核${material}。${j.spec || ""}`;
             return { label, stage: testStages[j.l][i], gate: testGates[j.l][i], state, note, wf };
           });
-          return { name: laneNames[j.l] + " · 价值流", steps, cursor: j.done ? labels.length-1 : Math.min(j.step, labels.length-1),
+          return { name: laneNames[j.l], steps, cursor: j.done ? labels.length-1 : Math.min(j.step, labels.length-1),
             mode: caseData().modes[j.l] };
         }
         if (r.task) {
           const t = r.task;
           if (t.planKey) {
             const st = normState(r.state);
-            const steps = ["下发任务","测试执行","结果审核"].map((label,i)=>{
-              const s = i<=t.state ? "done" : i===t.state+1 ? st : "waiting";
-              return {
-                label, stage:t.plan, gate:people[i?t.owner:t.by], state:s,
-                wf: stageWorkflowMeta(label, t.id+"-"+i, s),
-                note:[people[t.by]+" 下发 · "+t.plan,
-                  people[t.owner]+" · AgentSpace 沙箱执行 · "+t.start+" 至 "+t.due,
-                  t.outcome || "执行与结果审核请前往 AgentSpace 处理。截止 "+t.due][i],
-              };
+            const steps = ["执行策略","测试执行","回归测试"].map((label,i)=>{
+              const s = t.state===2 || i<t.state ? "done" : i===t.state ? st : "waiting";
+              return {label, stage:t.plan, gate:people[t.owner], state:s,
+                wf:stageWorkflowMeta(label,t.id+"-"+i,s),
+                note:[t.plan+" · "+t.start+" 至 "+t.due,
+                  people[t.owner]+" · "+t.title, t.outcome || "截止 "+t.due][i]};
             });
-            return {name:t.id,steps,cursor:Math.min(t.state+1,2)};
+            return {name:t.plan,steps,cursor:Math.min(t.state,2)};
           }
           const st = normState(r.state);
           const steps = ["发起协作", "AgentSpace 处理", "状态回传"].map((label, i) => {
@@ -4094,8 +4083,8 @@
               label, stage: "协作跟踪", gate: people[i ? t.owner : t.by], state: s,
               wf: stageWorkflowMeta(label, t.id+"-"+i, s),
               note: [people[t.by] + " 发起 · " + (t.note || t.title),
-                people[t.owner] + " · " + STATE_META[st].label + " · " + t.due + " 到期（请前往 AgentSpace 处理）",
-                t.outcome || (t.state === 2 ? "状态已回传完成。" : "等待 AgentSpace 回调。")][i],
+                people[t.owner] + " · " + STATE_META[st].label + " · " + t.due + " 到期",
+                t.outcome || (t.state === 2 ? "状态已回传完成。" : "等待处理结果。")][i],
             };
           });
           return { name: t.id, steps, cursor: t.state === 2 ? 2 : 1 };
@@ -4104,7 +4093,7 @@
         if (/^(dev|design)\d+$/.test(e.key)) return activityWorkflow(e);
         const chain = defectChain;
         if (chain.includes(e.key)) {
-          return { name: "测试 · 缺陷闭环价值流", cursor: chain.indexOf(e.key),
+          return { name: "缺陷闭环", cursor: chain.indexOf(e.key),
             steps: chain.map((key, i) => eventStep(byKey(key), ["首测与归因","登记与修复","回归与关闭"][Math.floor(i/2)])) };
         }
         const steps = [];
@@ -4119,7 +4108,7 @@
         }
         appendGroup(e.needs.map(byKey), "上游依据");
         const cursor = steps.length;
-        steps.push(eventStep(e, "当前价值点"));
+        steps.push(eventStep(e, "当前环节"));
         appendGroup(following(e), "下游交接");
         return { name: stagesIR[e.stage], steps, cursor };
       }
@@ -4139,27 +4128,21 @@
         return `<span class="wfBall">${mark ? icon(mark) : String(i+1).padStart(2,"0")}</span>`;
       }
       function jobFlow(r, source) {
-        const {steps, cursor, name, mode} = r.workflow;
+        const {steps, cursor} = r.workflow;
         const rowUid = r.space + "-" + r.key;
         const curStep = steps[cursor];
         const curState = normState(curStep.state);
         const curMeta = STATE_META[curState] || STATE_META.waiting;
-        const curWf = curStep.wf || stageWorkflowMeta(curStep.label, rowUid + "-" + cursor, curState);
         const curRegKey = rowUid + ":" + cursor;
-        const tags = [...new Set([name, r.ref, curWf.runtimeLabel, personLabel(r.owner), scopeKey(r.space), mode && mode+"触发"].filter(Boolean))];
+        const tags = [personLabel(r.owner), r.ref, r.job?.plan, scopeKey(r.space)].filter(Boolean);
         const points = steps.map((s, i) => {
           const ns = normState(s.state);
           const wf = s.wf || stageWorkflowMeta(s.label, rowUid + "-" + i, ns);
           const regKey = rowUid + ":" + i;
           stepRegistry.set(regKey, {
-            step: { ...s, state: ns }, index: i, total: steps.length,
-            title: r.title, ref: r.ref || r.key, space: r.space, owner: r.owner,
-            wf, rowKey: r.key, vsId: r.vs?.id || "",
-            simAction: r.event && can(r.event) && r.event.owner === db.role ? `useSource(${r.space});applyEvent('${r.event.key}')`
-              : r.job && !r.job.done && validAssignee(r.job) === db.role ? `useSource(${r.space});receiveTestReceipt('${r.job.id}',${r.job.step})` : "",
-            simLabel: "同步 AgentSpace 完成回执",
+            step:{...s,state:ns}, title:r.title, ref:r.ref || r.key, wf,
           });
-          return `<button type="button" class="wfPoint" data-ws="${ns}" data-reg="${esc(regKey)}" aria-pressed="false"
+          return `<button type="button" class="wfPoint" data-ws="${ns}" aria-controls="vsWorkflowCard" data-reg="${esc(regKey)}" aria-pressed="false"
             ${i===cursor?'aria-current="step"':""} aria-label="${esc(s.label+" · "+STATE_META[ns].label+" · "+wf.wfName)}"
             onmouseenter="showStepWorkflow(this,'${esc(regKey)}',false)"
             onfocus="showStepWorkflow(this,'${esc(regKey)}',false)"
@@ -4172,11 +4155,9 @@
           <div class="wfCaption">${tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
           <div class="wfPath${steps.length>8?" longPath":""}">${phaseBands(steps)}<div class="wfPoints">${points}</div></div>
           <div class="wfFooter">
-            <span class="wfBoundaryNote">${icon("route")}悬浮或点击任意价值点查看 AgentSpace Workflow 状态 · 观测与审核均在 AgentSpace 处理</span>
             <div class="wfControls">
               <button type="button" class="${curMeta.btnCls} tiny" onclick="openAgentSpace('${esc(curRegKey)}')">${icon("external")}${curMeta.cta}</button>
-              ${r.team===0 && r.task?.planKey ? btn("查看测试计划",source+`locate('${r.ref}','${r.task.planKey}')`,"outline tiny")
-                : r.team!=null ? btn("查看团队线路",source+`jumpWork(${r.team},'${r.key}')`,"outline tiny") : ""}
+              ${r.event || r.task && !r.task.planKey ? btn("作业详情",source+r.action,"outline tiny") : ""}
               ${r.job ? btn("质量追踪",source+`reqDetail('${r.key}')`,"outline tiny") : ""}
             </div>
           </div>
@@ -4232,8 +4213,8 @@
             const cur = wf.steps[wf.cursor];
             rows.push({
               vs: def, key: def.id, category: def.category, group: VALUE_CATEGORIES.findIndex(c => c.id === def.category),
-              ref: def.ref, owner: def.owner, watchers: def.watchers,
-              title: def.title, origin: "AgentSpace · " + cur.wf.runtimeLabel,
+              ref: def.ref, owner: sourceOwner(def.id, def.owner),
+              title: def.title, origin: def.category === "design" ? "设计平台" : "代码仓 / 流水线",
               state: wf.state, agent: wf.state === "running" ? cur.wf.runId : null,
               progress: cur.label, value: wf.state === "done" ? wf.steps.length : wf.cursor + 1, total: wf.steps.length,
               hint: `${cur.wf.wfName}（${cur.wf.runtimeLabel}）`,
@@ -4277,7 +4258,7 @@
           const st = done ? "done" : agent ? "running" : (j.l === 2 && j.step === 4 && j.tests[4] < j.tests[5]) ? "running" : "review";
           rows.push({
             job: j, measured, key: j.id, category: "test", group: 2, ref: j.id, owner: validAssignee(j),
-            title: j.title, origin: "AgentSpace · 测试编排", agent,
+            title: j.title, origin: "测试管理平台", agent,
             state: st,
             progress: done ? "已完成" : laneStep(j),
             value: measured ? j.tests[metric] : done ? steps.length : j.step + 1,
@@ -4287,13 +4268,14 @@
           });
         }
         for (const t of testTasks()) {
+          if (t.job) continue;
           const st = ["review", "running", "done"][t.state];
           rows.push({
             task:t, key:t.id, category:"test", group:2, ref:t.ref, owner:t.owner,
             title:t.plan+" · "+t.title, origin:testSystem, state:st,
             progress:["待审核排期","沙箱执行中",t.outcome][t.state], value:t.state+1, total:3,
             hint:t.state===2 ? "状态已回传" : md(t.due)+" 到期",
-            action:`openTestTask('${t.id}')`,
+            action:`openPlanTask('${t.id}')`,
           });
         }
         for (const t of all().filter(t => !t.event)) {
@@ -4318,13 +4300,7 @@
         return rows;
       }
       function belongsTo(r, t) {
-        if (r.vs) return t.id === 1 || (t.id === 0 && r.category === "test");
-        if (r.task?.teamId != null) return t.id === r.task.teamId && t.members.includes(r.owner);
-        if (!t.members.includes(r.owner)) return false;
-        if (r.job) return t.id === 0;
-        if (t.id === 0) return !!r.event || r.task.owner === 3 || r.task.source != null;
-        if (t.id === 1) return true;
-        return r.event?.unit < 0 || t.refs.includes(r.ref);
+        return t.members.includes(r.owner);
       }
       function personalWork() {
         const person = db.role;
@@ -4332,16 +4308,9 @@
         const lists = personalFilters.map(() => []);
         for (const i of spacesFor(person)) {
           withSpace(i, () => {
-            const teams = myTeams();
             for (const r of progressRows()) {
-              const mine = r.owner === person;
-              const watched = r.watchers?.includes(person);
-              const issued = r.task?.by === person;
-              const handed = r.event && !mine && r.state !== "done" &&
-                r.event.needs.some(k => byKey(k).owner === person && has(k));
-              if (!mine && !watched && !issued && !handed) continue;
+              if (r.owner !== person) continue;
               r.workflow = workflowFor(r);
-              r.team = teams.find(t => belongsTo(r,t))?.id;
               const s = normState(r.state);
               lists[6].push(r);
               if (s === "failed") { lists[0].push(r); lists[1].push(r); }
@@ -4370,7 +4339,7 @@
         const metrics = j?.l === 2 ? `<div class="wfMetrics">用例执行率 ${ratio(j.tests[0],j.tests[1])}　失败分析率 ${ratio(j.tests[2],j.tests[3])}　回归完成率 ${ratio(j.tests[4],j.tests[5])}</div>` : "";
         const info = [r.title, r.info, scopeKey(r.space), r.hint].join(" · ");
         const unit = r.event ? (ns === "waiting" ? "前置" : "回执") : r.measured ? "用例" : "阶段";
-        return `<article class="todoCard" data-state="${ns}">
+        return `<article class="todoCard" data-state="${ns}" data-task="${esc(r.key)}" data-owner="${r.owner}">
           <button class="personalRow" aria-expanded="${open}" aria-controls="steps-${key}"
             onclick="toggleRun(this,'${key}')" title="${esc(info)}">
             <span class="itemTitle"><i class="chevron"></i><span>${esc(r.title)}</span></span>
@@ -4412,7 +4381,8 @@
           `<button type="button" class="${pc.inboxCat === id ? "on" : ""}" onclick="setInboxCat('${id}')">${label} <small>${catCounts[id]}</small></button>`
         ).join("");
         const visibleCats = VALUE_CATEGORIES.filter(c => pc.inboxCat === "all" || pc.inboxCat === c.id);
-        const blocks = visibleCats.map((cat, idxCat) => {
+        const blocks = visibleCats.map(cat => {
+          const idxCat = VALUE_CATEGORIES.indexOf(cat);
           const rows = activeList.filter(item => item.category === cat.id);
           if (!rows.length && pc.inboxCat === "all") return "";
           const closed = !query && (pc.closed.get(tab + "-" + idxCat) ?? false);
@@ -4428,7 +4398,6 @@
             <button class="blockTitle" aria-expanded="${!closed}" aria-controls="group-${idxCat}" onclick="collapse(this,${idxCat})">
               <i class="chevron"></i><span class="catIcon">${icon(cat.icon)}</span>
               <strong>${cat.name}</strong><span class="catCount">${rows.length}</span>
-              <span class="catDesc">${cat.desc}</span>
               <span class="catSummary">${summaryPills}</span>
             </button>
             <div class="todoRows" id="group-${idxCat}" ${closed?"hidden":""}>
@@ -4438,21 +4407,9 @@
         }).filter(Boolean).join("");
         const empty = query ? "当前筛选下没有匹配的事项。" + btn("清空搜索","searchInbox('')","blue")
           : tab !== 6 && lists[6].length ? "当前状态下暂无任务。" + btn("查看全部任务 ›", "go(1,6)", "blue")
-          : "暂无跟踪任务";
+          : "暂无任务";
         $("main").classList.add("inbox");
-        $("main").innerHTML = `<div class="platformBanner">
-            <div class="pbLeft">
-              <span class="pbBadge">${icon("route")}行云 Next · 任务状态跟踪</span>
-              <span class="pbBadge as">${icon("external")}AgentSpace · Workflow 编排 / 本地运行时 & 云上沙箱 / 观测与审核</span>
-            </div>
-            <div class="vsLegendBar" aria-label="价值流节点状态图例">
-              <span><i class="vsLegendDot done"></i>已完成</span>
-              <span><i class="vsLegendDot running"></i>正在进行</span>
-              <span><i class="vsLegendDot review"></i>待审核</span>
-              <span><i class="vsLegendDot failed"></i>执行失败</span>
-              <span><i class="vsLegendDot waiting"></i>未开始</span>
-            </div>
-          </div>
+        $("main").innerHTML = `
           <div class="inboxToolbar">
             <div class="tabs workTabs" aria-label="状态筛选">${controls}</div>
             <div class="catFilterBar" aria-label="任务大类筛选">${catTabs}</div>
@@ -4554,11 +4511,150 @@
         });
       }
       const allPlans = () => iterations().flatMap(c => c.plans);
-      const testTasks = () => db.release?.assignments || [];
-      const inPlan = p => testTasks().filter(t => t.planKey === p.key);
-      // Keep previously dispatched work visible in its original batch on upgrade.
+      // Project assignees from the source record. No second task or local lifecycle.
+      const sourceOwner = (key, fallback) => db.sourceOwners?.[key] ?? fallback;
+      const planTaskKey = (p,ref) => "plan-" + p.key + "-" + ref;
+      function planTask(p, ref) {
+        const job = jobFor(ref);
+        if (job?.planKey === p.key) return {
+          id:ref, ref, title:job.title, owner:validAssignee(job), job,
+          state:job.done || job.step>=stepNames[job.l].length ? 2 : job.step ? 1 : 0,
+        };
+        const legacy = db.release?.assignments?.find(t => t.planKey===p.key && t.ref===ref);
+        if (legacy) return legacy;
+        const id = planTaskKey(p,ref), owner = sourceOwner(id,null);
+        if (owner == null) return null;
+        return {id, owner, ref, planKey:p.key, plan:p.label, start:p.start, due:p.end,
+          title:job?.title || (ref===irCode ? "客户端用户管理" : find(ref)?.name || ref), state:0};
+      }
+      const inPlan = p => [...planRefs(p)].map(ref=>planTask(p,ref)).filter(Boolean);
       function planRefs(p) {
-        return new Set([...p.refs,...inPlan(p).map(t=>t.ref)]);
+        const legacy = (db.release?.assignments || []).filter(t=>t.planKey===p.key);
+        return new Set([...p.refs, ...legacy.map(t=>t.ref)]);
+      }
+      const testTasks = () => db.release?.assignments?.length || db.sourceOwners || db.lab?.jobs.some(j=>j.planKey)
+        ? allPlans().flatMap(inPlan) : [];
+      function testTarget(p, ref) {
+        const assigned = planTask(p,ref);
+        const j = jobFor(ref);
+        const current = j && !j.planKey && !j.done && j.step<stepNames[j.l].length;
+        const key = assigned?.id ?? (current ? j.id : planTaskKey(p,ref));
+        return {key, ref, category:"test", origin:testSystem, planKey:p.key,
+          owner:assigned?.owner ?? (key===j?.id ? validAssignee(j) : null)};
+      }
+      function teamRows(team) {
+        return progressRows().filter(r=>belongsTo(r,team));
+      }
+      function assignable(r) {
+        if (!r || r.state==="done") return false;
+        const planKey=r.job?.planKey || r.task?.planKey;
+        if (planKey) return canIssue(allPlans().find(p=>p.key===planKey));
+        return !!(r.vs || r.event || r.job || r.task);
+      }
+      function assignmentMembers(team,r) {
+        if (r.task?.teamId!=null && !r.task.planKey) {
+          const sourceTeam=listTeams().find(t=>t.id===r.task.teamId);
+          return team.members.filter(i=>sourceTeam?.members.includes(i));
+        }
+        if (!(r.job?.planKey || r.task?.planKey || (team.id===0 && r.category==="test"))) return team.members;
+        return testers().filter(i=>team.members.includes(i));
+      }
+      function ownerOptions(members, current) {
+        return '<option value="">选择责任人</option>'+members.map(i =>
+          `<option value="${i}" ${current===i ? "disabled" : ""}>${personLabel(i)}</option>`).join("");
+      }
+      function assignTask(key) {
+        const team = activeTeam();
+        if (page!==2 || !team) return;
+        const r = teamRows(team).find(r=>r.key===key);
+        if (!assignable(r)) return notify("任务状态已变化");
+        const members = assignmentMembers(team,r);
+        modal("下发"+taskGroups[r.group]+"任务",`<form class="ownerForm" data-team="${team.id}"
+            data-key="${esc(key)}" data-owner="${r.owner}" onsubmit="submitOwner(event)">
+          <h3 class="break">${esc(r.title)}</h3><p>${esc(r.ref)} · ${esc(r.origin)}</p>
+          <p>当前责任人　${personLabel(r.owner)}</p>
+          <label>新责任人　<select required class="select" name="owner">${ownerOptions(members,r.owner)}</select></label>
+          <p class="dispatchError" role="alert"></p>
+          <div class="flex"><button type="submit" class="primary">确认下发</button>${btn("取消","closeModal()","outline")}</div></form>`);
+      }
+      function submitOwner(e) {
+        e.preventDefault();
+        const form = e.currentTarget, team = activeTeam();
+        const r = team && teamRows(team).find(r=>r.key===form.dataset.key);
+        const owner = +form.elements.owner.value;
+        if (page!==2 || team?.id!==+form.dataset.team || !assignable(r) || r.owner!==+form.dataset.owner ||
+            r.owner===owner || !assignmentMembers(team,r).includes(owner)) {
+          form.querySelector('[role="alert"]').textContent = "任务或成员已变化，请重新选择";
+          return;
+        }
+        updateOwners(form,[{...r,planKey:r.job?.planKey || r.task?.planKey, next:owner}]);
+      }
+      // The standalone fixture echoes the changed records. Configured adapters never
+      // fall back to a local success on an invalid, failed, or incomplete response.
+      async function writeOwners(rows) {
+        if (window.focusDeskSource) return window.focusDeskSource.updateOwners(rows);
+        const endpoint=document.querySelector('meta[name="focus-desk-owner-url"]').content.trim();
+        if (!endpoint) return rows;
+        const response=await fetch(endpoint, {
+          method:"PATCH", mode:"same-origin", credentials:"same-origin",
+          headers:{"Content-Type":"application/json"}, body:JSON.stringify({changes:rows}),
+          signal:AbortSignal.timeout(15000),
+        });
+        if (!response.ok) throw new Error("Update rejected");
+        return response.json();
+      }
+      async function updateOwners(form,changes) {
+        if (form.ariaBusy==="true") return;
+        const space=idx, team=activeTeam(), actor=db.role, model=db;
+        const submit=form.querySelector('[type="submit"]');
+        const error=form.querySelector('[role="alert"]');
+        const requests=changes.map(r=>({
+          space, product:product(), version:version(), team:team.id, actor,
+          source:r.origin, category:r.category, key:r.key, ref:r.ref, planKey:r.planKey || null,
+          previousOwner:r.owner, owner:r.next,
+        }));
+        form.ariaBusy="true";
+        submit.disabled=true;
+        error.textContent="";
+        try {
+          const response=await writeOwners(requests.map(r=>({...r})));
+          if (!Array.isArray(response)) throw new Error("Missing receipt");
+          const confirmed=changes.filter((r,i)=>{
+            const matches=response.filter(v=>v?.key===r.key && (v.planKey??null)===requests[i].planKey);
+            return matches.length===1 && matches[0].owner===r.next && matches[0].ok!==false;
+          });
+          if (!confirmed.length) throw new Error("No confirmed changes");
+          for (const r of confirmed) {
+            const job=model.lab.jobs.find(j=>j.id===r.key);
+            const previous=model.release?.assignments?.find(a=>a.id===r.key) ||
+              model.tasks.find(t=>!t.event && t.id===r.key);
+            if (job) {
+              job.owner=r.next;
+              if (r.planKey) { job.planKey=r.planKey; job.plan=r.plan || job.plan; }
+            } else if (previous) previous.owner=r.next;
+            else (model.sourceOwners ??= {})[r.key]=r.next;
+            if (r.planKey && actor===db.role) pc.picks.get(space+"/"+r.planKey)?.delete(r.ref);
+          }
+          save();
+          if (model!==db || actor!==db.role) return;
+          if (!form.isConnected) { if (!$("modal").open) render(); return; }
+          const failed=changes.filter(r=>!confirmed.includes(r));
+          if (failed.length) {
+            for (const select of form.querySelectorAll("select[data-ref]"))
+              if (confirmed.some(r=>r.ref===select.dataset.ref)) select.closest("label").remove();
+            form.querySelector(".dispatchCount").textContent="剩余 "+failed.length+" 项";
+            error.textContent="部分任务未更新，请重试";
+          } else closeModal();
+          const scroll=$("surface").scrollTop;
+          render();
+          $("surface").scrollTop=scroll;
+          if (!failed.length) notify("已更新 "+confirmed.length+" 项任务的责任人");
+        } catch {
+          error.textContent="责任人更新失败，请核对权限后重试";
+        } finally {
+          form.ariaBusy="false";
+          submit.disabled=false;
+        }
       }
       function planRows(p) {
         if (!p) return [];
@@ -4566,8 +4662,8 @@
         return metricsRows().filter(([id])=>refs.has(id));
       }
       const canSelectTests = p => !!p && !p.draft && canVisit(0);
-      const canIssue = p => canSelectTests(p) && db.role===p.person;
-      const testers = () => builtins()[0].members.filter(n => idx===deliveryIndex ? [7,9].includes(n) : n===3);
+      const canIssue = p => canSelectTests(p) && p.person===db.role;
+      const testers = () => builtins()[0].members.filter(n => idx===deliveryIndex ? [7,9].includes(n) : rolesHere().includes(n));
       function planContext() {
         const cycles = iterations();
         const cycle = cycles.find(c => c.number === pc.cycle) || cycles.at(-1);
@@ -4634,25 +4730,32 @@
         const links = idx===deliveryIndex && p.cycle===cycles.length && !p.draft
           ? testRows().filter(row=>row[0].startsWith(p.name.slice(0,2))).map(row=>eventButton(byKey(row[4]))).join("") : "";
         modal(p.label,`<p>${p.start} — ${p.end}　负责人 ${personLabel(p.person)}</p>${p.draft?"历史计划草稿 · 只读":links}
-          <h3>已下发任务</h3>${inPlan(p).map(t=>btn(esc(t.ref+" · "+t.title+" · "+people[t.owner]),"openTestTask('"+t.id+"')","wide")).join("") || "<p>暂无任务</p>"}`);
+          <h3>测试任务</h3>${inPlan(p).map(t=>btn(esc(t.ref+" · "+t.title+" · "+people[t.owner]),"focusWork('"+t.id+"')","wide")).join("") || "<p>暂无任务</p>"}`);
       }
       function planSummary(p) {
         if (!p) return '<div class="noitems">切换计划视图查看其他批次</div>';
         const tasks = inPlan(p), done = tasks.filter(t=>t.state===2).length;
-        const members = testers();
+        const members = builtins()[0].members;
+        const teamWork = teamRows(builtins()[0]);
         return `<div class="planSummary">
-          <div class="spread"><h3>${icon("spark")} 测试助手</h3>${pcBtn("计划详情 ›","planInfo()")}</div>
+          <div class="spread"><h3>${icon("team")} 测试分工</h3>${pcBtn("计划详情 ›","planInfo()")}</div>
           <strong>${esc(p.label)}</strong>
           <small>${md(p.start)} – ${md(p.end)}　·　${p.end<day?"已结束":p.start>day?"未开始":"进行中"}　·　${people[p.person]} 负责</small>
-          <div class="spread"><b>已下发 ${tasks.length} 项</b><small>已反馈 ${done} 项</small></div>
-          <progress value="${done}" max="${tasks.length||1}" aria-label="测试任务反馈进度"></progress>
-          ${members.map(n=>`<div class="row">${portrait(n)}${personLabel(n)}<small class="push">本计划待处理 ${tasks.filter(t=>t.owner===n && t.state!==2).length} 项</small></div>`).join("")}
+          <div class="spread"><b>已下发 ${tasks.length} 项</b><small>已完成 ${done} 项</small></div>
+          <progress value="${done}" max="${tasks.length||1}" aria-label="测试任务完成进度"></progress>
+          <b>团队成员进展</b>
+          ${members.map(n=>{
+            const owned=teamWork.filter(r=>r.owner===n);
+            return btn(`${portrait(n)}${personLabel(n)}<small class="push">${owned.filter(r=>r.state==="done").length}/${owned.length} 完成</small>`,
+              `memberTasks(${n})`,"row wide");
+          }).join("")}
           </div>`;
       }
       function updatePicks() {
         const {plan} = planContext();
         if (!canSelectTests(plan)) return;
-        const selected = picks(plan);
+        const selected = picks(plan), pending=pendingRefs(plan);
+        for (const ref of selected) if (!pending.has(ref)) selected.delete(ref);
         const boxes = [...document.querySelectorAll("#qualityRows input[data-ref]")];
         for (const box of boxes) box.checked = selected.has(box.dataset.ref);
         const count = boxes.filter(b=>b.checked).length;
@@ -4677,24 +4780,20 @@
       }
       function pendingRefs(plan) {
         const refs = new Set(planRows(plan).map(r=>r[0]));
-        for (const t of inPlan(plan)) refs.delete(t.ref);
+        for (const t of inPlan(plan)) if (t.state===2) refs.delete(t.ref);
         return refs;
       }
-      // The header action also works before any rows are checked. Only the
-      // explicit role switch below carries the user's selection across roles.
       function prepareTests(p) {
         const selected = picks(p), pending = pendingRefs(p);
         const rows = planRows(p).filter(([id])=>pending.has(id));
-        const switchRole = !canIssue(p);
         modal("下发测试任务",`<form data-plan="${esc(p.key)}" onsubmit="confirmTestScope(event)">
           <h3>${esc(p.label)}</h3><p>${scopeKey(idx)}　·　${p.start} 至 ${p.end}</p>
-          ${switchRole ? `<p class="planHint">下发人　${personLabel(p.person)}</p>` : ""}
           <fieldset class="dispatchScope"><legend>选择本计划的需求</legend>
             ${rows.map(([id,name])=>`<label><input type="checkbox" name="requirement" value="${esc(id)}"
               ${selected.has(id)?"checked":""}> ${esc(id)} · ${esc(name)}</label>`).join("")}
           </fieldset>
           <p role="alert" class="dispatchError"></p>
-          <div class="flex"><button class="primary" type="submit">${switchRole?"切换为"+roles[p.person]+"并继续":"下一步，分配人员"}</button>
+          <div class="flex"><button class="primary" type="submit">${canIssue(p)?"下一步，分配人员":"切换为"+roles[p.person]+"并继续"}</button>
             ${btn("取消","closeModal()","outline")}</div></form>`);
       }
       function confirmTestScope(e) {
@@ -4704,11 +4803,11 @@
         const allowed = pendingRefs(p);
         const refs = [...form.querySelectorAll("input:checked")].map(b=>b.value).filter(id=>allowed.has(id));
         if (!refs.length) {
-          form.querySelector(".dispatchError").textContent = "请至少选择一条未下发的需求";
+          form.querySelector(".dispatchError").textContent = "请至少选择一条需求";
           return;
         }
         if (!canIssue(p)) changeRole(p.person);
-        if (planContext().plan?.key!==p.key || !canIssue(p)) return notify("请由测试计划负责人下发");
+        if (planContext().plan?.key!==p.key || !canIssue(p)) return notify("计划或成员已变化");
         const selected = picks(p);
         selected.clear();
         refs.forEach(id=>selected.add(id));
@@ -4723,78 +4822,42 @@
         if (!members.length) return notify("请先添加测试人员");
         if (!pendingRefs(p).size) return notify("本计划暂无可下发的需求");
         if (!canIssue(p) || !picks(p).size) return prepareTests(p);
-        const options = '<option value="">选择测试人员</option>'+members.map(n=>
-          `<option value="${n}">${personLabel(n)}</option>`).join("");
+        const options = ownerOptions(members);
         const rows = planRows(p).filter(([id])=>picks(p).has(id));
-        modal("下发测试任务",`<form onsubmit="issueTestsToTeam(event)" data-plan="${esc(p.key)}">
+        modal("下发测试任务",`<form class="ownerForm" onsubmit="issueTestsToTeam(event)" data-plan="${esc(p.key)}">
           <h3>${esc(p.label)}</h3><p>${scopeKey(idx)}　·　${p.start} 至 ${p.end}</p>
-          ${p.end<day ? '<p class="planHint">计划已结束，任务仍按原截止日期下发。</p>' : ""}
           ${rows.length>1 ? `<label>统一指定　<select class="select" onchange="for(const s of this.form.querySelectorAll('[data-ref]')) s.value=this.value">${options}</select></label>` : ""}
           ${rows.map(([id,name])=>`<label class="topic flex"><span class="grow break">${esc(id)} · ${esc(name)}</span>
             <select required class="select" aria-label="${esc(id)} 测试人员" data-ref="${esc(id)}">${options}</select></label>`).join("")}
-          <p class="dim">共 ${rows.length} 项</p>
+          <p class="dispatchCount">共 ${rows.length} 项</p><p class="dispatchError" role="alert"></p>
           <div class="flex"><button type="submit" class="primary">确认下发</button>${btn("取消","closeModal()","outline")}</div></form>`);
       }
       function issueTestsToTeam(e) {
         e.preventDefault();
         const {plan:p} = planContext(), form = e.currentTarget;
-        const members = testers(), rows = new Map(planRows(p).map(([id,name])=>[id,name]));
+        const members = testers(), pending = p && pendingRefs(p);
         const items = [...form.querySelectorAll("[data-ref]")].map(s=>({ref:s.dataset.ref,owner:s.value===""?-1:+s.value}));
         if (!canIssue(p) || p.key!==form.dataset.plan || !items.length || items.length!==picks(p).size ||
             new Set(items.map(t=>t.ref)).size!==items.length || items.some(t=>!members.includes(t.owner) ||
-              !rows.has(t.ref) || !picks(p).has(t.ref) || inPlan(p).some(a=>a.ref===t.ref))) {
+              !picks(p).has(t.ref) || !pending.has(t.ref))) {
           closeModal();
           render();
           return notify("计划、需求或成员已变化，请重新核对");
         }
-        const records = release().assignments ??= [];
-        for (const {ref,owner} of items) {
-          records.push({id:"TEST-"+idx+"-"+(records.length+1),teamId:0,planKey:p.key,plan:p.label,
-            by:db.role,owner,ref,title:rows.get(ref),start:p.start,due:p.end,state:0});
-        }
-        picks(p).clear();
-        audit(p.label+" 下发测试任务 "+items.length+" 项");
-        closeModal();
-        render();
-        notify("已下发 "+items.length+" 项测试任务至 "+[...new Set(items.map(t=>people[t.owner]))].join("、")+" 的个人待办"+(durable?"":"（仅本次会话）"));
+        updateOwners(form, items.map(({ref,owner})=>({...testTarget(p,ref),plan:p.label,next:owner})));
       }
-      function openTestTask(id) {
-        const t = testTasks().find(t=>t.id===id);
-        if (!t || !(canVisit(0) || [t.by,t.owner].includes(db.role))) return;
-        const st = ["review", "running", "done"][t.state];
-        const meta = STATE_META[st];
-        const wf = stageWorkflowMeta(t.state === 1 ? "测试执行" : "执行策略", t.id, st);
-        const url = agentSpaceUrl(wf.wfId, wf.runId, meta.mode, wf.runtime, t.ref);
-        const demoSim = t.owner!==db.role || t.state===2 ? "" : `<details class="demoCallback">
-          <summary>状态回传同步（接收 AgentSpace 回调）</summary>
-          ${t.state===0
-            ? btn("同步沙箱开始执行状态",`advanceTest('${id}',0)`,"outline tiny")
-            : `<form onsubmit="event.preventDefault();advanceTest('${id}',1)" class="flex">
-              <label>回传结果　<select id="testResult" class="select"><option>通过</option><option>未通过</option></select></label>
-              <button class="outline tiny" type="submit">同步回传至行云</button></form>`}
-        </details>`;
-        modal(t.id+" · 测试任务状态跟踪",`<h3>${esc(t.ref)} · ${esc(t.title)}</h3>
-          <p>${scopeKey(idx)}　·　${esc(t.plan)}　·　${t.start} 至 ${t.due}</p>
-          <p>${personLabel(t.by)} 下发给 ${personLabel(t.owner)}　<span class="vswc-state ${st}"><i class="vsLegendDot ${st}"></i>${meta.label}</span>　${runtimeBadgeHtml(wf.runtime)}</p>
-          <div class="soft space"><b>AgentSpace Workflow 映射</b>
-            <p>${esc(wf.wfName)}（<code>${esc(wf.wfId)}</code> · <code>${esc(wf.runId)}</code>）</p>
-            ${t.outcome ? '<p>已回传结果：<b>'+esc(t.outcome)+'</b></p>' : '<p class="dim">任务执行、运行观测与结果审核均在 AgentSpace 完成。</p>'}
-          </div>
-          <div class="flex space">
-            <button type="button" class="${meta.btnCls}" onclick="launchExternalAgentSpace(${JSON.stringify(url)}, ${JSON.stringify(wf.wfName)}, ${JSON.stringify(wf.runtimeLabel)})">${icon("external")}${meta.cta}</button>
-            ${btn("查看需求质量",`reqDetail('${t.ref}')`,"outline")}
-          </div>
-          ${demoSim}`);
+      function openPlanTask(key) {
+        const r = progressRows().find(row=>row.key===key && row.task?.planKey);
+        if (!r || !(canVisit(0) || r.owner===db.role)) return;
+        const wf = workflowFor(r), step=wf.steps[wf.cursor];
+        openAgentSpace("",{step, title:r.title,ref:r.ref,wf:step.wf});
       }
-      function advanceTest(id,state) {
-        const t = testTasks().find(t=>t.id===id);
-        if (!t || t.owner!==db.role || t.state!==state || state>1) return;
-        if (state===1) t.outcome = $("testResult").value;
-        t.state++;
-        audit(t.id+" · "+(t.outcome || "开始测试"));
-        closeModal();
-        render();
-        notify(t.outcome ? "已向 "+people[t.by]+" 反馈测试结果" : "已开始测试");
+      function memberTasks(owner) {
+        const team=activeTeam();
+        if (!team?.members.includes(owner)) return;
+        const rows=teamRows(team).filter(r=>r.owner===owner);
+        modal(personLabel(owner),rows.map(r=>btn(`<span class="grow break">${esc(r.title)}<small>${esc(r.ref)} · ${esc(r.progress)}</small></span>${statusTag(r)}`,
+          `focusWork('${r.key}')`,"ev wide")).join("") || "<p>暂无任务</p>");
       }
       function planCSV() {
         const lines = ["测试计划,开始日期,结束日期,责任人"];
@@ -4880,22 +4943,11 @@
           });
         return list;
       }
-      function locate(id,planKey="") {
-        if (!canVisit(0)) return notify("你不是测试团队成员");
-        const current = planContext().plan;
-        const p = planKey ? allPlans().find(p=>p.key===planKey)
-          : current && planRefs(current).has(id) ? current
-          : allPlans().reverse().find(p=>!p.draft && planRefs(p).has(id));
-        if (!p) return notify("该需求尚未纳入测试计划");
-        Object.assign(pc,{cycle:p.cycle,planKey:p.key,kind:0,move:0,zoom:1,q:id,stage:"全部阶段"});
-        openTeam(0);
-        $("qualityRows").scrollIntoView({ block: "center" });
-      }
       function reqDetail(id) {
         if (id === "US20250101000101") {
           modal(
             "US20250101000101 · 客户端用户管理",
-            `<p>${overview()}</p><div class="soft">已验证功能单元 ${count(["b11", "b12", "b23"])} / 3，按最新验证结果通过 ${count(["b11", "reg", "b23"])} 项。测试点及完整用例总数尚未回传。</div>${batchTable()}${btn("交付全景", "openDelivery()", "blue")}${btn("缺陷追溯", "defects()", "blue")}`,
+            `<p>${overview()}</p><div class="soft">已验证功能单元 ${count(["b11", "b12", "b23"])} / 3，按最新验证结果通过 ${count(["b11", "reg", "b23"])} 项。测试点及完整用例总数尚未回传。</div>${batchTable()}${page===1 ? "" : btn("交付全景", "openDelivery()", "blue")}${btn("缺陷追溯", "defects()", "blue")}`,
           );
           return;
         }
@@ -4910,7 +4962,7 @@
           )}
  ${j.l === 2 ? `<div class="soft space">执行 ${ratio(j.tests[0], j.tests[1])}　通过 ${ratio(j.tests[6], j.tests[0])}<br>失败分析 ${ratio(j.tests[2], j.tests[3])}　回归 ${ratio(j.tests[4], j.tests[5])}</div>` : ""}
  ${j.trail.map((v) => '<p class="break">' + esc(v.note) + "</p>").join("")}
- <div class="flex space">${btn("查看作业", `openJob('${id}')`, "primary")}${btn("团队中定位", `locate('${id}')`, "blue")}</div>`,
+ <div class="flex space">${btn("查看作业", `openJob('${id}')`, "primary")}</div>`,
         );
       }
       function showMetrics() {
@@ -4919,18 +4971,19 @@
         const rows = planRows(p).filter(r =>
           (pc.stage==="全部阶段" || r[2]===pc.stage) &&
           [...r.slice(0,4),people[assigned.get(r[0])?.owner]].join(" ").toLowerCase().includes(pc.q.trim().toLowerCase()));
-        const head = issue ? ['<input type="checkbox" id="pickVisible" aria-label="全选当前筛选下未下发的需求" onchange="pickTests(this)">'] : [];
+        const head = issue ? ['<input type="checkbox" id="pickVisible" aria-label="全选当前筛选下可分配的需求" onchange="pickTests(this)">'] : [];
         $("qualityRows").innerHTML = table(
           [...head,...metricCols.slice(0,2),"本计划测试任务",...metricCols.slice(2)],
           rows.map(r=>{
-            const t = assigned.get(r[0]);
+            const t = assigned.get(r[0]), job=jobFor(r[0]);
             const pick = `<input type="checkbox" data-ref="${esc(r[0])}" aria-label="选择 ${esc(r[0])}" onchange="pickTests(this)">`;
             return [
-              ...(issue ? [t ? icon("check") : pick] : []),
+              ...(issue ? [t?.state===2 ? icon("check") : pick] : []),
               pcBtn(r[0], `reqDetail('${r[0]}')`), `<span class="reqName">${esc(r[1])}</span>`,
-              t ? pcBtn(people[t.owner]+" · "+(t.outcome || ["已下发","进行中"][t.state]),`openTestTask('${t.id}')`)
+              t ? pcBtn(people[t.owner]+" · "+(t.outcome || ["已下发","进行中","已完成"][t.state]),`focusWork('${t.id}')`)
                 : p ? '<small>未下发</small>' : "—",
-              tag(r[2],r[2]==="已完成"?"ok":"grey"), ...r.slice(3),
+              job && builtins()[0].members.includes(validAssignee(job))
+                ? pcBtn(esc(r[2]),`focusWork('${r[0]}')`) : tag(r[2],r[2]==="已完成"?"ok":"grey"), ...r.slice(3),
             ];
           }),
         );
@@ -4980,9 +5033,8 @@
                 <button id="issueSelected" class="primary" onclick="reviewTests()" hidden></button></div>` :
                 '<small>草稿只读</small>'}</div>` : ""}
             <div id="qualityRows"></div>
-            <div class="spread subtle"><small>— 暂无有效数据　·　通过率按已执行用例计算</small>${btn("指标口径","metricHelp()","blue")}</div>
-          </section>
-          ${idx===deliveryIndex && p && p.cycle===context.cycles.length && p.refs.includes(irCode) ? '<div class="spread space"><h3>US20250101000101 · 批次与验收</h3>'+btn("查看验收与回填","openDelivery()","blue")+"</div>"+batchTable()+traceTable() : ""}`;
+            <div class="spread subtle"><span></span>${btn("指标口径","metricHelp()","blue")}</div>
+          </section>`;
         const selected = document.querySelector('.iterationRail [aria-pressed="true"]');
         if (selected) selected.parentElement.scrollLeft = selected.offsetLeft - selected.parentElement.offsetLeft
           - (selected.parentElement.clientWidth - selected.offsetWidth)/2;
@@ -5138,7 +5190,7 @@
         modal(
           builtin ? "管理成员" : edit ? "编辑团队" : "新建团队",
           `<form id="teamForm" class="stack" oninput="$('teamErr').textContent=''" onsubmit="saveTeam(event,${edit ? t.id : -1})">
- <div class="soft"><b>${scopeKey(idx)}</b><div class="dim">仅团队成员可进入此空间。成员变更不影响原平台权限。</div></div>
+ <div class="soft"><b>${scopeKey(idx)}</b></div>
  <label class="field">团队名称<input id="teamName" ${builtin ? "readonly" : ""} required maxlength="28" value="${esc(t.name)}" placeholder="例如：性能攻关组"></label>
  <label class="field">团队目标（选填）<input id="teamSummary" maxlength="80" value="${esc(t.summary)}" placeholder="例如：在次轮关闭遗留性能问题"></label>
  <div class="spread"><b>选择成员</b>${btn("全选", "allMembers()", "tiny blue")}</div><div class="choices">${memberChoices}</div>
@@ -5236,8 +5288,8 @@
       }
       function scopedTasks(team) {
         return all().filter((t) => {
-          if (t.teamId != null) return t.teamId === team.id;
           if (!team.members.includes(t.owner)) return false;
+          if (t.teamId != null) return t.teamId === team.id;
           if (t.event && byKey(t.event).unit < 0) return true;
           return team.refs.includes(t.ref);
         });
@@ -5277,7 +5329,7 @@
      people[r.owner],
      r.teamId != null ? "团队跟进" : r.type,
      stateBadge(r),
-     btn("查看 ›", `detail('${r.id}')`, "blue"),
+     btn("查看 ›", `focusWork('${r.event || r.id}')`, "blue"),
    ]),
  )}</section></div>`;
       }
@@ -5294,21 +5346,14 @@
           if (!t.refs.includes(o.value)) o.remove();
       }
       // Selection is transient. Edges come only from the existing IPD needs list.
-      let teamPanel = 0, routeKey = "", routeFilter = "open", routeOwner = -1;
+      let teamPanel = 0, routeFilter = "open", routeOwner = -1;
       function resetRoute() {
         teamPanel = 0;
-        routeKey = "";
         routeFilter = "open";
         routeOwner = -1;
       }
-      function jumpWork(id, key) {
-        if (!canVisit(id)) return notify("当前成员未加入这个团队");
-        openTeam(id);
-        selectWork(key);
-        pinRoute();
-      }
       function pinRoute(key) {
-        const map = document.querySelector(".flowMap");
+        const map = $("modal").querySelector(".flowMap");
         const point = key ? map?.querySelector(`[data-key="${key}"]`) : map?.querySelector("[aria-current]");
         if (!point) return false;
         map.open = true;
@@ -5319,31 +5364,36 @@
         return true;
       }
       function locateGap(key, target) {
-        selectWork(target);
+        focusWork(target);
         if (!pinRoute(key)) inspectEvent(key);
       }
       function focusWork(key) {
-        routeKey = key;
-        render();
-        const map = document.querySelector(".flowMap");
-        if (map && (map.getBoundingClientRect().top < 60 || map.querySelector(".mapCanvas").getBoundingClientRect().bottom > innerHeight))
-          map.scrollIntoView({block:"start"});
-      }
-      function selectWork(key) {
         const team = activeTeam();
-        if (page !== 2 || !team) return;
-        const row = progressRows().find(r => r.key === key && belongsTo(r,team));
+        if (page!==2 || !team) return;
+        const rows=teamRows(team);
+        const row=rows.find(r=>r.key===key);
         if (!row) return notify("此事项不在团队范围内");
-        routeFilter = "all";
-        routeOwner = -1;
-        teamPanel = 0;
-        focusWork(key);
+        resetInspector();
+        const nextDiagram=routeDiagram(row,rows);
+        const diagram=mapPanel(row,rows,nextDiagram);
+        modal(row.title,`<div class="taskDialog testApp">
+          <div class="spread taskMeta"><div class="flex">${statusTag(row)}${portrait(row.owner)}
+            <b>${esc(personLabel(row.owner))}</b><span>${esc(row.ref)}</span></div>
+            ${assignmentButton(row,team,"outline tiny")}</div>
+          ${diagram}</div>`);
+        activeDiagram=nextDiagram;
+        $("modal").append($("workflowTip"));
+        bindDiagram();
+      }
+      function assignmentButton(r,team,cls) {
+        if (!assignable(r) || !assignmentMembers(team,r).some(i=>i!==r.owner)) return "";
+        return btn("下发",`assignTask('${r.key}')`,cls);
       }
       function routeLinks(events, rows) {
         return events.map(e => {
           const local = rows.find(r => r.event === e);
           return btn(`<span>${esc(e.name)}<small>${personLabel(e.owner)} · ${has(e.key) ? "已回传" : can(e) ? "可处理" : "等待前置"}${local ? "" : " · 跨团队"}</small></span>›`,
-            local ? `selectWork('${e.key}')` : `inspectEvent('${e.key}')`, "routeLink");
+            local ? `focusWork('${e.key}')` : `inspectEvent('${e.key}')`, "routeLink");
         }).join("");
       }
       // Columns position the graph. Edges come exclusively from the existing dependency list.
@@ -5358,12 +5408,12 @@
         };
         if (!e) {
           const wf = workflowFor(r);
-          title = r.ref + " · " + r.title;
+          title = "执行流程";
           height = 100;
           phases = wf.steps.map(s => s.stage);
           selected = String(wf.cursor);
           wf.steps.forEach((s,i) => nodes.push({ ...s, key:String(i), col:i, y:38, title:s.label,
-            needs:i ? [String(i-1)] : [], person:r.task && !i ? personLabel(r.task.by) : personLabel(r.owner),
+            needs:i ? [String(i-1)] : [], person:r.task?.by!=null && !i && !r.task.planKey ? personLabel(r.task.by) : personLabel(r.owner),
             origin:r.origin, workflow:{...wf,cursor:i}, local:r,
             action:r.job ? `openJob('${r.key}',${i})` : r.vs ? `openVsAgentSpace('${r.vs.id}',${i})` : r.action }));
         } else if (e.unit >= 0) {
@@ -5428,8 +5478,7 @@
           return `<span data-ws="${state}" title="${esc(name)} · ${STATE_META[state].label}"><i>${state==="done"?icon("check"):""}</i>${esc(name)}</span>`;
         }).join("");
       }
-      function mapPanel(r, rows, size) {
-        const diagram = routeDiagram(r,rows);
+      function mapPanel(r, rows, diagram) {
         const {nodes,phases,selected,title,height} = diagram;
         const current = nodes.find(n => n.key === selected);
         const counted = r.event ? flow.filter(e => e.unit === r.event.unit) : nodes;
@@ -5442,13 +5491,12 @@
             ${stepBall({ ...n, state: ns }, n.col)}<span>${esc(n.label)}</span></button>`;
         };
         const mini = miniRoute(r, nodes);
-        activeDiagram = diagram;
-        return `<details ${routeKey===r.key ? "open" : ""} class="pblock flowMap">
+        return `<details open class="pblock flowMap">
           <summary><div class="mapTitle"><span class="expander" aria-hidden="true">›</span><b>${esc(title)}</b>
-            <small>${r.event ? (r.event.unit < 0 ? "需求状态同步" : "功能状态同步") : "价值点已完成"} ${completed}/${counted.length}</small>
+            <small>${r.event ? "已回传" : "已完成"} ${completed}/${counted.length}</small>
             <span class="mapLegend">${["done","running","review","failed","waiting"].filter(s=>nodes.some(n=>normState(n.state)===s))
               .map(s=>`<span data-ws="${s}"><i></i>${STATE_META[s].label}</span>`).join("")}</span>
-            ${size ? `<small class="groupSize">${size} 项</small>` : ""}</div>
+          </div>
             <div class="mapMini">${mini}</div>
           </summary>
           <div class="mapViewport"><div class="mapInner" style="--steps:${phases.length}">
@@ -5457,7 +5505,7 @@
               <svg aria-hidden="true"></svg>${nodes.map(point).join("")}
             </div>
           </div></div>
-          ${handoffPanel(r,rows)}
+          ${r.event ? handoffPanel(r,rows) : taskStatus(r)}
         </details>`;
       }
       let activeDiagram, pinnedPoint, mapObserver;
@@ -5486,6 +5534,7 @@
       function hideWorkflow() {
         const tip = $("workflowTip");
         tip.hidden = true;
+        tip.classList.remove("pinned");
         tip.innerHTML = "";
         pinnedPoint?.setAttribute("aria-pressed",false);
         pinnedPoint = null;
@@ -5502,7 +5551,7 @@
           point.setAttribute("aria-pressed",true);
         }
         const tip = $("workflowTip");
-        const {steps,cursor,name} = node.workflow;
+        const {steps,cursor} = node.workflow;
         const ns = normState(node.state);
         const meta = STATE_META[ns] || STATE_META.waiting;
         const curStep = steps[cursor] || node;
@@ -5513,22 +5562,16 @@
         canvas.classList.add("spotlight");
         for (const el of canvas.querySelectorAll(".mapNode,path[data-from]")) {
           const d = el.dataset;
-          if (d.from === node.key || d.to === node.key || d.key === node.key || affected.some(n => n.key === d.key))
+          if (d.from === node.key || d.to === node.key || d.key === node.key || node.needs.includes(d.key) || affected.some(n => n.key === d.key))
             el.classList.add("related");
         }
-        const chips = steps.map((s,i) => {
-          const sns = normState(s.state);
-          const stage = steps[i-1]?.stage !== s.stage ? `<b>${esc(s.stage)}</b>` : "";
-          return `${stage}<span data-ws="${sns}" title="${STATE_META[sns].label}" class="${i===cursor?"here":""}">${sns==="done"?"✓ ":""}${esc(s.label)}<small>${esc(STATE_META[sns].label)}</small></span>`;
-        }).join("");
+        const nested = node.event && (/^(dev|design)\d+$/.test(node.key) || defectChain.includes(node.key));
+        const timeline = nested ? flowTimeline(steps,cursor) : executionFlow(wf,ns);
         const locate = pin && node.event && node.local && node.key !== activeDiagram.selected;
         const tipRegKey = "map-" + node.key;
         stepRegistry.set(tipRegKey, {
           step: { label: curStep.label || node.label, state: ns, note: curStep.note || node.note },
-          index: cursor, total: steps.length, title: node.title, ref: activeDiagram.title.split(" · ")[0],
-          space: idx, owner: node.event?.owner ?? db.role, wf, rowKey: node.key,
-          simAction: node.event && can(node.event) && node.event.owner === db.role ? `applyEvent('${node.event.key}')` : "",
-          simLabel: "模拟 AgentSpace 完成后回传状态",
+          title:node.local?.title || node.title, ref:node.local?.ref || activeDiagram.title.split(" · ")[0], wf,
         });
         tip.innerHTML = `<div class="spread"><b>${esc(node.title)}</b>
           ${pin?'<button aria-label="关闭工作流详情" onclick="hideWorkflow()">×</button>':""}</div>
@@ -5537,20 +5580,22 @@
             ${runtimeBadgeHtml(wf.runtime)}
             <small>${esc(node.person)}</small>
           </div>
-          <div class="vswc-box" style="margin-bottom:8px;">
-            <div class="vswc-wf">${esc(wf.wfName)}</div>
-            <div class="vswc-id">AgentSpace Workflow: ${esc(wf.wfId)} · ${esc(wf.runId)} · 编排 ${wf.doneNodes}/${wf.nodes}</div>
-          </div>
-          <strong>${esc(name)}　${cursor+1} / ${steps.length}</strong><div class="wfChips">${chips}</div>
+          <div class="vswc-row"><b class="vswc-wf">${esc(nested ? steps[cursor].label : wf.wfName)}</b>
+            <small>${nested ? (cursor+1)+" / "+steps.length : wf.doneNodes+" / "+wf.nodes}</small></div>
+          ${timeline}
           <div class="vswc-note ${ns}" style="margin-top:8px;"><b>${esc(curStep.label)}：</b>${esc(curStep.note)}</div>
           ${impacts.length?`<small style="display:block;margin-bottom:8px;">直接下游　${impacts.map(esc).join("、")}</small>`:""}
           ${pin?`<div class="flex"><button type="button" class="${meta.btnCls} tiny" onclick="hideWorkflow();openAgentSpace('${esc(tipRegKey)}')">${icon("external")}${meta.cta}</button>
-          ${btn("依赖详情","hideWorkflow();"+node.action,"outline tiny")}
-          ${locate?btn("定位到该任务",`selectWork('${node.key}')`,"outline tiny"):""}</div>
-          <small style="display:block;margin-top:6px;">观测与审核均在 AgentSpace 处理，行云仅跟踪状态与依赖。</small>`:""}`;
+          ${node.event ? btn("作业详情","hideWorkflow();"+node.action,"outline tiny") : ""}
+          ${locate ? btn("定位到该任务",`focusWork('${node.key}')`,"outline tiny") : ""}</div>`:""}`;
         tip.classList.toggle("pinned",pin);
         tip.hidden = false;
+        tip.scrollTop=0;
         if (!pin) placeTip(point);
+        else {
+          const viewport=point.closest(".mapViewport");
+          viewport.scrollLeft=point.offsetLeft - (viewport.clientWidth-point.offsetWidth)/2;
+        }
       }
       function placeTip(point) {
         const tip = $("workflowTip");
@@ -5563,7 +5608,7 @@
         tip.style.top = Math.max(8,Math.min(innerHeight-h-10,y)) + "px";
       }
       function bindDiagram() {
-        const map = document.querySelector(".flowMap");
+        const map = $("modal").querySelector(".flowMap");
         if (!map) return;
         const canvas = map.querySelector(".mapCanvas"), diagram = activeDiagram;
         const redraw = () => drawLinks(canvas,diagram);
@@ -5579,7 +5624,8 @@
         });
         const center = () => {
           const viewport = map.querySelector(".mapViewport");
-          viewport.scrollLeft = map.querySelector("[aria-current]").offsetLeft - viewport.clientWidth/2;
+          const point=map.querySelector("[aria-current]");
+          if (point) viewport.scrollLeft=point.offsetLeft-viewport.clientWidth/2;
         };
         if (map.open) center();
         map.ontoggle = () => {
@@ -5593,79 +5639,64 @@
       });
       document.addEventListener("scroll", e => {
         if (!$("vsWorkflowCard")?.hidden && !$("vsWorkflowCard").contains(e.target)) {
-          if (pinnedVsBtn) placeVsCard(pinnedVsBtn);
+          const rect = previewPoint?.getBoundingClientRect();
+          if (rect?.bottom>0 && rect.top<innerHeight && (pinnedVsBtn || previewPoint.matches(":hover, :focus-visible")))
+            placeVsCard(previewPoint);
           else hideStepWorkflow();
         }
         if ($("workflowTip").hidden || $("workflowTip").contains(e.target)) return;
+        if (!pinnedPoint) {
+          const anchor = $("modal").querySelector(".mapNode:hover, .mapNode:focus-visible");
+          if (anchor) return placeTip(anchor);
+        }
         if (pinnedPoint) {
           const bounds = pinnedPoint.getBoundingClientRect();
           const map = pinnedPoint.closest(".mapViewport").getBoundingClientRect();
-          if (bounds.bottom > 62 && bounds.top < innerHeight && bounds.right > map.left && bounds.left < map.right)
-            return placeTip(pinnedPoint);
+          if (bounds.bottom > 0 && bounds.top < innerHeight && bounds.right > map.left && bounds.left < map.right) return;
         }
         hideWorkflow();
       },true);
       window.addEventListener("resize", () => { hideWorkflow(); hideStepWorkflow(); });
+      function taskStatus(r) {
+        const flow=workflowFor(r), step=flow.steps[flow.cursor];
+        return `<div class="spread taskStatus"><div class="grow break"><b>${esc(step.label)}</b>
+          <p>${esc(step.note)}</p></div>${btn(r.job ? "作业详情" : "查看详情",r.action,"outline tiny")}</div>`;
+      }
       function handoffPanel(r, rows) {
-        const e = r.event, j = r.job, t = r.task;
-        let before = "", after = "";
-        if (e) {
-          before = routeLinks(e.needs.map(byKey), rows);
-          after = routeLinks(following(e), rows);
-        } else if (j) {
-          const steps = stepNames[j.l];
-          before = steps.slice(0, j.step).map(s => `<small>✓ ${s}</small>`).join("");
-          after = steps.slice(j.step + 1).map(s => `<small>${s}</small>`).join("");
-        } else if (r.vs) {
-          const wf = buildTrackedStreamWorkflow(r.vs);
-          before = wf.steps.slice(0, wf.cursor).map(s => `<small>✓ ${esc(s.label)}</small>`).join("");
-          after = wf.steps.slice(wf.cursor + 1).map(s => `<small>${esc(s.label)}</small>`).join("");
-        } else if (t) {
-          before = `<small>${personLabel(t.by)} 发起 · ${t.id}</small>`;
-          after = `<small>${t.state === 2 ? "已反馈给" : "处理后反馈给"} ${people[t.by]}</small>`;
-        }
+        const e=r.event, before=routeLinks(e.needs.map(byKey),rows), after=routeLinks(following(e),rows);
         const ns = normState(r.state);
         const meta = STATE_META[ns] || STATE_META.waiting;
-        const hopRegKey = "hop-" + r.key;
-        const wf = stageWorkflowMeta(r.progress || r.title, r.key, ns);
-        stepRegistry.set(hopRegKey, {
-          step: { label: r.progress || r.title, state: ns, note: r.hint },
-          index: 0, total: 1, title: r.title, ref: r.ref, space: idx, owner: r.owner, wf, rowKey: r.key,
-          vsId: r.vs?.id || "",
-          simAction: e && can(e) && e.owner === db.role ? `applyEvent('${e.key}')` : "",
-        });
+        const wf=eventStep(e).wf;
         return `<section class="handoff" aria-label="上下游关系">
           <div class="hop"><strong>上游${e && missing(e).length ? " · 缺 " + missing(e).length + " 项" : ""}</strong>${before || "<small>无前置记录</small>"}</div>
           <div class="hop now"><b>${esc(r.title)}</b><small>${personLabel(r.owner)} · ${meta.label} · ${wf.runtimeLabel}</small>
             <small>${esc(r.origin)} · ${esc(r.ref)}</small>${meter(r)}
             <div class="flex" style="margin-top:6px;">
-              <button type="button" class="${meta.btnCls} tiny" onclick="openAgentSpace('${esc(hopRegKey)}')">${icon("external")}${meta.cta}</button>
               ${btn("状态详情", r.action, "outline tiny")}
             </div></div>
           <div class="hop"><strong>下游</strong>${after || "<small>无后续节点</small>"}</div></section>`;
       }
-      function routeItem(r, focus) {
+      function routeItem(r, team) {
         const ns = normState(r.state);
         const caption = r.job && ns!=="done" ? r.progress + " · " + r.hint : r.progress;
         const badge = `<span class="taskBadge">${STATE_META[ns].label}</span>`;
-        return `<div data-state="${ns}" class="routeRow ${focus===r ? "chosen" : ""}">
+        return `<div data-state="${ns}" class="routeRow" data-task="${esc(r.key)}" data-owner="${r.owner}">
           ${btn(`<div class="workName"><b>${esc(r.title)}</b><small>${personLabel(r.owner)} · ${esc(r.origin)}${r.job || r.task?.planKey ? " · "+r.ref : ""}</small></div>
             <div class="routeProgress" title="${esc(r.hint)}"><span>${esc(caption)}</span>
               <div><progress value="${r.value}" max="${r.total}" aria-label="${esc(r.progress)}"></progress>${r.value}/${r.total}</div>
             </div>${badge}`, `focusWork('${r.key}')`, "routeSelect")}
-          ${pcBtn("跟踪"+icon("next"),r.action)}</div>`;
+          ${assignmentButton(r,team,"blue tiny") || pcBtn("详情",`focusWork('${r.key}')`)}</div>`;
       }
       function filterTeamMember(owner) {
         routeOwner = routeOwner === owner ? -1 : owner;
         routeFilter = "all";
-        routeKey = "";
         render();
         const controls = document.querySelector(".routeTools");
         controls.scrollIntoView({block:"start"});
         controls.querySelector("select").focus({preventScroll:true});
       }
       function routeBoard(t) {
-        const rows = progressRows().filter(r => belongsTo(r,t));
+        const rows = teamRows(t);
         const scoped = rows.filter(r => routeOwner<0 || r.owner===routeOwner);
         const buckets = {
           open: scoped.filter(r => normState(r.state)!=="done"),
@@ -5678,26 +5709,24 @@
         };
         const labels = {open:"未完成", failed:"执行失败", review:"待审核", running:"正在进行", waiting:"未开始", done:"已完成", all:"全部"};
         const buttons = Object.entries(labels).map(([key,label]) =>
-          btn(`${label} <span>${buckets[key].length}</span>`, `routeFilter='${key}';routeKey='';render()`,key===routeFilter?"on":"")).join("");
+          btn(`${label} <span>${buckets[key].length}</span>`, `routeFilter='${key}';render()`,key===routeFilter?"on":"")).join("");
         const visible = buckets[routeFilter] || buckets.open;
         const rank = {failed:0,review:1,running:2,waiting:3,done:4};
         visible.sort((a,b) => (rank[normState(a.state)]??5)-(rank[normState(b.state)]??5));
-        const focus = visible.find(r=>r.key===routeKey) ||
-          visible.find(r=>r.event && can(r.event) && following(r.event).length) || visible[0];
         const groups = new Map();
         for (const r of visible) {
-          const key = r.vs ? (VALUE_CATEGORIES.find(c => c.id === r.category)?.name || "") + "价值流" : r.job ? laneNames[r.job.l] : r.task ? (taskGroups[r.group] || "协作跟进") : r.ref;
+          const key = r.event ? r.ref : taskGroups[r.group];
           if (!groups.has(key)) groups.set(key,[]);
           groups.get(key).push(r);
         }
         const sections = [...groups].map(([key,items]) => {
           const first = items[0], event = first.event;
           const title = event ? key+" · "+(find(key)?.name || "客户端用户管理") : key;
-          const preview = event && event.unit>=0 && event.unit!==focus.event?.unit ?
+          const preview = event && event.unit>=0 ?
             btn(`<span class="mapMini">${miniRoute(first)}</span>查看线路 ›`,`focusWork('${first.key}')`,"routePreview") : "";
           return `<details class="pblock routeSection" open><summary class="routeHeading">
             <span class="expander" aria-hidden="true">›</span><b>${esc(title)}</b><small>${items.length} 项</small>
-            </summary>${preview}${items.map(r=>routeItem(r,focus)).join("")}</details>`;
+            </summary>${preview}${items.map(r=>routeItem(r,t)).join("")}</details>`;
         }).join("");
         const gaps = new Map();
         for (const r of scoped.filter(x=>x.state==="waiting" && x.event)) {
@@ -5719,14 +5748,13 @@
         }).join("");
         const more = coordination.length>5 ? `<details class="moreGaps"><summary>其余 ${coordination.length-5} 项</summary>${coordination.slice(5).join("")}</details>` : "";
         return `<div class="routeTools">${teamTabs(t)}<div class="tabs workTabs" aria-label="任务状态">${buttons}</div>
-          <select aria-label="按团队成员筛选" class="select" onchange="routeOwner=+this.value;routeKey='';render()">
+          <select aria-label="按团队成员筛选" class="select" onchange="routeOwner=+this.value;render()">
           <option value="-1">全部成员</option>${t.members.map(i=>`<option value="${i}" ${routeOwner===i?"selected":""}>${personLabel(i)}</option>`).join("")}</select></div>
           <div class="workGrid">
-            ${focus ? mapPanel(focus, rows, visible.filter(r=>r.event && r.event.unit===focus.event?.unit).length) : ""}
             <div class="routeList">${sections||'<p class="noitems">当前筛选下没有任务</p>'}</div>
             <div class="workRail">
-              ${coordination.length ? `<section class="pblock prerequisites"><h3>待协调的前置事项 <span>${coordination.length}</span></h3>${coordination.slice(0,5).join("")}</section>${more}` : ""}
               <section class="pblock teamProgress"><h3>团队成员进展</h3>${assigned}</section>
+              ${coordination.length ? `<section class="pblock prerequisites"><h3>待协调的前置事项 <span>${coordination.length}</span></h3>${coordination.slice(0,5).join("")}</section>${more}` : ""}
             </div>
           </div>`;
       }
@@ -5741,12 +5769,6 @@
         }
         if (t.id===0) {
           testingSpace();
-          // A direct link from personal work may include one dependency diagram.
-          if (routeKey) {
-            const rows = progressRows().filter(r=>belongsTo(r,t));
-            const focus = rows.find(r=>r.key===routeKey);
-            if (focus) main.insertAdjacentHTML("afterbegin",mapPanel(focus,rows));
-          }
           main.insertAdjacentHTML("afterbegin",teamHeader(t));
           return;
         }
@@ -5852,7 +5874,7 @@
           </section>
           <section class="tile releaseFocus spread ${urgent?"attention":""}">
             <div><span class="tag">${urgent?"阻塞项 · 待 AgentSpace 处理":"交付进展"}</span><b>${catalog[idx][2]}　${headline}</b></div>
-            <div class="flex">${current ? btn(icon("external") + (key==="cause" ? "前往 AgentSpace 处理审核" : "前往 AgentSpace 查看"), `inspectEvent('${key}')`, "asJumpBtn review") : ""}
+            <div class="flex">${current ? btn(icon("external") + (key==="cause" ? "在 AgentSpace 审核" : "前往 AgentSpace 查看"), `inspectEvent('${key}')`, "asJumpBtn review") : ""}
             ${btn("状态与依赖"+icon("next"),action,"outline")}</div>
           </section>
           <section class="releaseTable"><div class="spread"><h2>交付状态</h2>${btn("生成交付看板","launch(0)","outline")}</div>${delivery}</section>
@@ -5952,10 +5974,7 @@
           $("main").className = "testApp";
           return page === 1 ? personalView(lists) : versionSummary();
         }
-        if (page === 2) {
-          teamsView();
-          return bindDiagram();
-        }
+        if (page === 2) return teamsView();
         if (settingsPages.has(page)) {
           $("main").className = "settingsPage";
           return settingsPages.get(page)();
@@ -6070,9 +6089,6 @@
         modal(
           "数据与授权",
           `<h3>当前身份　${scope()}</h3><p>${scopeKey(idx)}</p>
- <div class="soft space"><b>行云 Next 职责（状态跟踪）</b><p>聚合设计、开发、测试三大类价值流状态、个人待办、团队依赖与版本交付视图。行云平台不进行任务实时观测与站内审核。</p>
- <b>AgentSpace 职责（执行、观测与审核）</b><p>支持 Workflow 编排，并可调用用户本地运行时或云上沙箱执行 Agent 任务；所有运行观测、失败排查及人工审核均跳转到 AgentSpace 处理。</p>
- <b>需要本次授权</b><p>创建团队跟进或由测试计划负责人下发测试任务。不可代为审批、合入、改变版本或需求状态。</p></div>
  <h3>数据连接</h3>${durable ? "" : "<p>浏览器存储不可用，数据仅在当前会话有效。</p>"}${btn("管理连接器", "go(CONNECTORS)", "blue") + btn("查看操作记录", "records()", "blue")}${btn("重置所有本机工作区", "resetAsk()", "outline")}`,
         );
       }
@@ -6414,7 +6430,7 @@
         flow.push({
           key,
           stage,
-          owner,
+          get owner() { return sourceOwner(key,owner); },
           name,
           origin,
           output,
@@ -6557,7 +6573,7 @@
         "修复变更已合入，进入次轮验证。单测覆盖基础模式的提示信息，等待 TE 回归。",
         ["dts"],
         1,
-        "AgentSpace 负责执行与观测，修复结果以代码仓为准",
+        "修复版本构建验证",
       );
       eventDef(
         "reg",
@@ -6887,24 +6903,24 @@
                   <span class="vswc-wf">${esc(wf.wfName)}</span>
                   ${runtimeBadgeHtml(wf.runtime)}
                 </div>
-                <p class="dim" style="margin:2px 0 8px;">Workflow: <code>${esc(wf.wfId)}</code> · Run: <code>${esc(wf.runId)}</code> · 观测与审核请跳转 AgentSpace</p>
+                <p class="dim" style="margin:2px 0 8px;">Workflow: <code>${esc(wf.wfId)}</code> · Run: <code>${esc(wf.runId)}</code></p>
                 <div class="flex">
-                  <button type="button" class="${meta.btnCls}" onclick="launchExternalAgentSpace(${JSON.stringify(url)}, ${JSON.stringify(wf.wfName)}, ${JSON.stringify(wf.runtimeLabel)})">${icon("external")}${meta.cta}</button>
+                ${agentSpaceLink(url,meta)}
                   ${!own && !record ? btn("切换为" + roles[e.owner] + "视角", `changeRole(${e.owner});inspectEvent('${k}')`, "outline") : ""}
                 </div>
               </div>
-              ${own && !record ? `<details class="demoCallback"><summary>状态回传同步（接收 AgentSpace 审核/执行回执）</summary>
+              ${own && !record ? `<details class="receiptAction"><summary>交接记录</summary>
                 <label class="field">交接备注（可选）<textarea id="handover" rows="2" maxlength="300" oninput="handovers.set(handoverKey('${k}'),this.value)">${esc(handovers.get(handoverKey(k)))}</textarea></label>
-                <div style="margin-top:8px;">${btn("同步 AgentSpace 状态回执", `applyEvent('${k}')`, "outline tiny")}</div>
+                <div style="margin-top:8px;">${btn("同步状态", `applyEvent('${k}')`, "outline tiny")}</div>
               </details>` : ""}`;
         modal(
           e.name,
           `<div class="row" style="flex-wrap:wrap;">${tag(stagesIR[e.stage])}${tag(e.unit < 0 ? "US20250101000101" : units[e.unit].id, "grey")}<span class="vswc-state ${ns}"><i class="vsLegendDot ${ns}"></i>${meta.label}</span>${runtimeBadgeHtml(wf.runtime)}</div>
- ${fieldsFor(e)}<h3>责任人　${roles[e.owner]} · ${people[e.owner]}</h3><p>${e.origin} · AgentSpace 编排（${wf.runtimeLabel}）</p>
+ ${fieldsFor(e)}<h3>责任人　${roles[e.owner]} · ${people[e.owner]}</h3><p>${e.origin}</p>
  ${deps.length ? "<h3>前置依据</h3>" + deps.map(eventButton).join("") : ""}
  <h3>${record ? "已回传状态摘要" : "预期交付物"}</h3><p>${e.output}</p>${action}
  ${out.length ? "<h3>下游接收方</h3>" + out.map(eventButton).join("") : ""}
- ${btn("返回交付全景", "openDelivery()", "blue")}`,
+ ${page===1 ? "" : btn("交付全景", "openDelivery()", "blue")}`,
         );
       }
       function applyEvent(k) {
@@ -6918,13 +6934,6 @@
         handovers.delete(handoverKey(k));
         session().trail.unshift(k);
         refreshProjection();
-        if (page===2 && !teamPanel && (activeTeam()?.id!==0 || routeKey)) {
-          const team = activeTeam();
-          const next = progressRows().find(r => r.event?.needs.includes(k) && r.state === "ready" && team && belongsTo(r,team));
-          routeKey = next?.key || k;
-          routeFilter = "all";
-          routeOwner = -1;
-        }
         audit("US20250101000101 · " + e.name + " · 收到回执");
         render();
         const added = nextEvents().filter((x) => !previous.includes(x.key));
@@ -6933,7 +6942,7 @@
         );
         modal(
           "交接结果",
-          `<div class="donebar"><b>✓　${e.name}</b><p>${e.output}</p></div><h3>${added.length ? "新到达的待办" : has("version") ? "US20250101000101 已完成版本回填" : "等待其他并行活动"}</h3>${added.map(eventButton).join("")}${same.length ? "<h3>同一对象的其他待办</h3>" + same.map(eventButton).join("") : ""}<div class="flex space">${focusKey() ? btn("查看下一步", "inspectEvent('" + focusKey() + "')", "ghost") : ""}${btn("交付全景", "openDelivery()", "primary")}${btn("新对话", "enter()", "outline")}</div>`,
+          `<div class="donebar"><b>✓　${e.name}</b><p>${e.output}</p></div><h3>${added.length ? "新到达的待办" : has("version") ? "US20250101000101 已完成版本回填" : "等待其他并行活动"}</h3>${added.map(eventButton).join("")}${same.length ? "<h3>同一对象的其他待办</h3>" + same.map(eventButton).join("") : ""}<div class="flex space">${focusKey() ? btn("查看下一步", "inspectEvent('" + focusKey() + "')", "ghost") : ""}${page===1 ? "" : btn("交付全景", "openDelivery()", "primary")}${btn("新对话", "enter()", "outline")}</div>`,
         );
       }
       function testRows() {
@@ -7042,7 +7051,7 @@
         return `<div class="spread">${tag(roles[db.role], "grey")}${canVisit(1) ? btn("交付全景", "openDelivery()", "blue") : ""}</div>
  <div class="irHome"><div class="spread"><div class="row">${tag(phase(), "statusDot " + (has("version") ? "ok" : has("b12") && !has("close") ? "warn" : ""))}${tag("已验收 " + totals()[2] + "/3", "grey")}<b>${irCode} · 客户端用户管理</b></div>${btn("切换时点" + icon("next"), "sceneMenu()", "blue")}</div>
  ${personal.length ? `<div class="prior">${personal.slice(0, 2).map(eventButton).join("")}</div>` : `<p>${mine().length ? "另有 " + mine().length + " 项个人跟进。" : "本岗位暂无待办。"}${overview()}</p>`}
- <div class="line"></div><b>✦　白小泽 · 工作建议</b><p>${overview()}</p>${units.map((u, i) => btn(u.id + "　" + outcome(i) + "　›", `unitPanel(${i})`, "blue")).join("")}<div class="soft">${defectState()}　·　开发活动签收 ${totals()[0]}/6　·　测试活动签收 ${totals()[1]}/7</div>${btn("查看全部待办", "go(1)", "blue")}${canVisit(0) ? btn("测试团队", "openTeam(0)", "blue") : ""}</div>`;
+ <div class="line"></div><b>工作建议</b><p>${overview()}</p>${units.map((u, i) => btn(u.id + "　" + outcome(i) + "　›", `unitPanel(${i})`, "blue")).join("")}<div class="soft">${defectState()}　·　开发活动签收 ${totals()[0]}/6　·　测试活动签收 ${totals()[1]}/7</div>${page===2 ? "" : btn("查看全部待办", "go(1)", "blue")}${canVisit(0) ? btn("测试团队", "openTeam(0)", "blue") : ""}</div>`;
       }
       function stepsView() {
         return (
@@ -7139,7 +7148,7 @@
         const own = flow.filter((e) => e.owner === n);
         modal(
           roles[n] + " · " + people[n],
-          `<div class="soft">${["版本计划、US 交付与版本确认", "制定测试节奏、接收转测包、功能单元验收和发布评审", "风险策略、AI 辅助设计评审、归因与测试活动签收", "功能单元设计与活动分解", "开发自验证、整体打包、修复缺陷与开发签收", "版本测试执行、缺陷登记、验证与回归"][participants.indexOf(n)]}</div><div class="space">${btn("进入该角色", `changeRole(${n});go(1)`, "primary")}</div>${[...own.filter(can), ...own.filter((e) => !can(e))].map(eventButton).join("")}`,
+          `<div class="soft">${["版本计划、US 交付与版本确认", "制定测试节奏、接收转测包、功能单元验收和发布评审", "风险策略、AI 辅助设计评审、归因与测试活动签收", "功能单元设计与活动分解", "开发自验证、整体打包、修复缺陷与开发签收", "版本测试执行、缺陷登记、验证与回归"][participants.indexOf(n)]}</div><div class="space">${btn("进入该角色", `changeRole(${n});closeModal()`, "primary")}</div>${[...own.filter(can), ...own.filter((e) => !can(e))].map(eventButton).join("")}`,
         );
       }
       function batchTable() {
@@ -7526,7 +7535,7 @@
           ][i];
           return `<div class="topic row"><div class="grow"><b>${w.name}　${tag(w.gate, "warn")}</b><p>${sentence.replace(/。$/, "")}。 ${w.next}</p><small>${w.ref} · ${open.length} 项待跟进 · ${[...new Set(open.map((t) => people[t.owner]))].join("、") || "待外部确认"}</small></div>${btn("查看依据", `evidence(${i})`, "blue")}</div>`;
         });
-        return `<article class="panel inset space"><div class="spread"><b class="blue">✦　白小泽 · 工作建议</b><small>${scopeKey(idx)}　${stamp()}</small></div>
+        return `<article class="panel inset space"><div class="spread"><b class="blue">工作建议</b><small>${scopeKey(idx)}　${stamp()}</small></div>
  <p class="space">排期剩余 ${days} 天。${overdue.length ? "你有 " + overdue.length + " 项逾期。" : ""}${top ? "建议先处理「" + esc(top.title) + "」。" : ""}</p>
  <div class="soft space"><b>给${roles[db.role]}的建议</b><p>${roleAdvice()}</p>${btn(icon("clock") + "定时生成工作建议", "scheduleForm(4)", "blue")}</div><h3>优先顺序与协作</h3>${[...first, ...mine().filter((t) => !first.includes(t))].map(taskLine).join("")}
  <div class="line"></div><h3>版本风险与行动建议</h3>${signals.join("")}
@@ -7569,7 +7578,7 @@
  <h3>关联工作　${tag(w.gate, "warn")}</h3><p>${w.next}</p>
  ${btn("查看需求与验证依据", `evidence(${work.indexOf(w)})`, "blue")}
  <div class="line"></div>
- ${own && t.state === 1 ? `<label class="field">处理结论（选填）<textarea id="outcome" rows="3" maxlength="300" placeholder="记录已协调的事项和仍需确认的结果"></textarea></label><p class="dim">仅完成本人跟进，不变更需求、审批和验证结果。</p>` : ""}
+ ${own && t.state === 1 ? `<label class="field">处理结论（选填）<textarea id="outcome" rows="3" maxlength="300" placeholder="记录已协调的事项和仍需确认的结果"></textarea></label>` : ""}
  <p class="dim">${esc(t.type)}</p><div class="flex">${buttons}${t.source && t.by === db.role && t.state === 0 ? btn("撤回跟进", `undo('${id}')`, "outline") : ""}${own && t.closedOn && t.state === 2 ? btn("撤销完成", `reopen('${id}')`, "outline") : ""}${btn(icon("clock") + "定时查看进展", `scheduleForm(0,0,'${id}')`, "outline")}</div>`,
         );
       }
@@ -7599,7 +7608,7 @@
           "跟进回执",
           `<div class="donebar"><h2>✓ 跟进已完成</h2><p class="break">${esc(t.title)}</p><b>待我处理　${before} → ${personalWork()[0].length}　 ·　 已移至「我已处理」</b></div><h3>处理结论</h3><p class="break">${esc(t.outcome)}</p><div class="line"></div>
  <h3>${w.ref}　${w.name}　${tag(w.gate, "warn")}</h3><p>关联业务状态未变。${w.next}</p>${rest.map(taskLine).join("") || "<small>暂无其他未完成跟进</small>"}
- <div class="flex space">${btn("查看我已处理", "go(1,2)", "primary")}${btn("新对话", "enter()", "outline")}${btn("撤销完成", `reopen('${id}')`, "blue")}</div>`,
+ <div class="flex space">${page===1 ? btn("查看已完成", "go(1,4)", "primary") : ""}${btn("新对话", "enter()", "outline")}${btn("撤销完成", `reopen('${id}')`, "blue")}</div>`,
         );
       }
       function reopen(id) {
@@ -7641,14 +7650,13 @@
         const asCard = `<div class="topic row" style="background:linear-gradient(100deg,#F3FCFA 0%,#FFFFFF 65%);border-bottom:1px solid #CBEFE6;">
           <div class="sym" style="background:#EDFBF8;color:#0D9488;">${icon("route")}</div>
           <div class="grow">
-            <b>AgentSpace · Workflow 编排与执行平台</b>　${tag("核心执行引擎 · 已连接", "ok")}
-            <p class="dim">承接所有设计/开发/测试价值流节点的 Workflow 编排、任务执行、运行观测与人工审核；支持 <b>用户本地运行时（Local Runtime）</b> 与 <b>云上沙箱（Cloud Sandbox）</b> 双运行环境。</p>
+            <b>AgentSpace</b>　${tag("已连接", "ok")}
             <div class="row" style="margin-top:6px;gap:8px;flex-wrap:wrap;">
               ${runtimeBadgeHtml("local")} <small class="dim">本地守护进程在线</small>
               ${runtimeBadgeHtml("sandbox")} <small class="dim">云上隔离沙箱就绪</small>
             </div>
           </div>
-          <div class="flex"><button type="button" class="asJumpBtn tiny" onclick="launchExternalAgentSpace('https://agentspace.internal/console','AgentSpace 控制台','本地运行时 / 云上沙箱')">${icon("external")}打开 AgentSpace</button></div>
+          <div class="flex"><a href="https://agentspace.internal/console" class="asJumpBtn agentLink tiny" target="_blank" rel="noopener noreferrer">${icon("external")}打开 AgentSpace</a></div>
         </div>`;
         const rows = providers.map(([name, mode, perm, ic], k) => {
           const c = connection(k);
@@ -7662,7 +7670,7 @@
             <div class="grow"><b>${name}</b>　${tag(state, c.granted ? "ok" : "grey")}
             <p class="dim">${mode} · ${perm}</p></div><div class="flex">${actions}</div></div>`;
         }).join("");
-        settingsView(`${scope()} · ${product()} · 行云 Next 负责状态跟踪，AgentSpace 承接 Workflow 编排、执行观测与人工审核。`,
+        settingsView(`${scope()} · ${product()}`,
           `<div class="tile">${asCard}${rows}</div>`);
       }
       function openSource(k) {
@@ -8789,7 +8797,7 @@
             break;
           case "created":
             html = `<h2>${t.state === 3 ? "跟进已撤回" : "已创建跟进 " + t.id}</h2><p class="break">${esc(t.title)}</p><div class="soft"><b class="tick">✓　已读取 ${t.ref} 的需求与版本信息</b><br>✓　已使用一次授权 · ${t.id} · 责任人 ${people[t.owner]} · ${t.due} 到期<br>✓　个人发起记录、团队分工及版本关联已更新</div>
- <div class="flex">${stateBadge(t)}${btn("查看回执", `detail('${t.id}')`, "blue")}${t.state === 3 ? "" : btn("我发起的", "go(1,1)", "ghost") + btn("团队分工", `openTeam(1,'${t.id}')`, "ghost") + btn("版本关联", `evidence(${work.findIndex((w) => w.ref === t.ref)})`, "ghost")}${t.state === 0 ? btn("撤回", `undo('${t.id}')`, "dim") : ""}</div>`;
+ <div class="flex">${stateBadge(t)}${btn("查看回执", `detail('${t.id}')`, "blue")}${t.state === 3 ? "" : btn("团队分工", `openTeam(1,'${t.id}')`, "ghost") + btn("版本关联", `evidence(${work.findIndex((w) => w.ref === t.ref)})`, "ghost")}${t.state === 0 ? btn("撤回", `undo('${t.id}')`, "dim") : ""}</div>`;
             break;
           case "cancel":
             html = "已取消本次授权，未创建任务。";
@@ -8956,7 +8964,7 @@
         else if (group != null) {
           openTeam(group);
           notify("已创建 " + id + "，同步至责任人待办");
-        } else go(1, 1);
+        } else { closeModal(); render(); notify("已创建跟进 · "+people[owner]); }
         if (!durable) notify("已保存在当前会话，浏览器存储不可用或空间不足");
       }
 
@@ -9160,6 +9168,12 @@
           return;
         }
         if (e.key === "Escape") {
+          if (pinnedPoint || pinnedVsKey) {
+            e.preventDefault();
+            hideStepWorkflow();
+            hideWorkflow();
+            return;
+          }
           $("side").classList.remove("visible");
           if (menuItems.length && $("commands") && !$("modal").open) hideCommands();
           hideWorkflow();
