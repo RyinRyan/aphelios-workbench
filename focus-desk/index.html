@@ -3344,6 +3344,64 @@
         .personalRow .itemTitle{flex-basis:100%}
       }
 
+      #modal:has(#debugDesk){width:min(788px,calc(100vw - 24px));height:fit-content;max-height:91dvh;margin:auto;border-radius:16px;animation:v2FadeUp .18s ease-out;overscroll-behavior:contain}
+      #modal:has(#debugDesk) .head{padding:13px 22px}
+      #modal:has(#debugDesk) #detail{padding:16px 22px 22px}
+      #debugDesk{font-size:13px;overflow-wrap:anywhere}
+      #debugDesk small{display:block;font-size:12px;color:var(--dim);font-weight:400}
+      .debugLine,.debugLine label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+      .debugLine{margin:14px 0}
+      .debugLine strong{font-size:15px}
+      .debugLine small{margin-left:auto}
+      .debugHeading{margin:0}
+      .debugStrip,.debugInfo,.debugSources{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+      .debugStrip{margin:17px 0 10px;gap:5px}
+      .debugStrip span{display:flex;align-items:center;gap:7px;color:#64748b;font-size:13px}
+      .debugStrip i{font-weight:600;font-size:12px;display:grid;place-items:center;font-style:normal;border-radius:50%;width:22px;height:22px;background:#eef2f7}
+      .debugStrip span:not(:last-child):after{content:"";height:1px;background:#dce5f1;flex:1}
+      .debugStrip [data-ws=done] i{background:#dff6ed;color:#00765e}
+      .debugStrip [data-ws=running] i{background:var(--blue);color:white}
+      .debugStrip [data-ws=running]{color:var(--blue);font-weight:600}
+      .debugStrip [data-ws=failed] i{background:#ffe2de;color:#b0382f}
+      #debugDesk nav{display:flex;gap:20px;border-bottom:1px solid var(--line);margin-top:13px}
+      #debugDesk nav button{font-weight:500;border-radius:0;border-bottom:2px solid transparent;color:var(--dim);padding:9px 2px}
+      #debugDesk nav [aria-pressed=true]{color:var(--blue);border-color:var(--blue);font-weight:600}
+      .debugInfo{background:#f4f7fb;border-radius:11px;padding:13px 15px}
+      .debugInfo b{display:block;margin-top:3px;font-size:14px}
+      .debugSources{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0}
+      .debugSource{display:grid;grid-template-columns:1fr auto;text-align:left;border:1px solid var(--line);padding:13px;gap:3px 10px;border-radius:11px}
+      .debugSource small{grid-row:2}
+      .debugSource strong{grid-column:2;grid-row:1/3;color:var(--blue);font-weight:500}
+      .debugButtons{justify-content:flex-end;margin:20px 0 0}
+      .debugLine .select,.debugLine input{border:1px solid #d7e1eb;border-radius:8px;padding:7px 10px;max-width:100%;background:#fff}
+      .debugLine label{gap:7px;min-width:0}
+      .debugCase{display:grid;align-items:center;grid-template-columns:56px 1fr 1.2fr 66px;gap:10px;padding:11px 4px}
+      .debugLog{padding:9px 0}
+      .debugFilter{display:flex;gap:3px;margin:12px 0 4px;font-size:12px}
+      .debugFilter button{padding:4px 9px;color:var(--dim)}
+      .debugFilter [aria-pressed=true]{background:#edf4ff;color:var(--blue)}
+      .debugCase+.debugCase,.debugLog+.debugLog{border-top:1px solid var(--line)}
+      .debugCase>span,.debugCase>b{font-size:12px;color:#63718b}
+      .debugCase>b{text-align:right}
+      .debugCase[data-ws=done]>b,.debugOk{color:#007662}
+      .debugDecision,.debugCase[data-ws=failed]>b,.debugFail,#debugWarning{color:#af3327}
+      .debugDecision{line-height:1.9;background:#fff5f2;padding:9px 12px;border-radius:10px}
+      #debugWarning{text-align:right}
+      @media(max-width:680px){
+        #modal:has(#debugDesk) .head,#modal:has(#debugDesk) #detail{padding:12px}
+        .debugInfo,.debugStrip{grid-template-columns:repeat(2,minmax(0,1fr))}
+        .debugSources{grid-template-columns:1fr}
+        .debugStrip span:nth-child(2):after{display:none}
+        #debugDesk nav{justify-content:space-between;gap:2px}
+        #debugDesk nav button{font-size:12px;padding:8px 0}
+        .debugLine small{margin-left:0}
+        .debugButtons{justify-content:start}
+        .debugCase{grid-template-columns:1fr auto;gap:4px}
+        .debugCase>span{grid-column:1;grid-row:1}
+        .debugCase>b{grid-column:2;grid-row:1}
+        .debugCase>div{grid-column:1/-1}
+        .debugSource{padding:9px;gap:2px}
+      }
     </style>
   </head>
   <body class="desk">
@@ -3353,7 +3411,7 @@
       <main id="main"></main>
     </div>
     <div id="workflowTip" role="region" aria-label="工作流详情" hidden></div>
-    <div id="vsWorkflowCard" role="dialog" aria-label="AgentSpace Workflow 执行情况" hidden></div>
+    <div id="vsWorkflowCard" role="dialog" aria-label="价值点执行情况" hidden></div>
     <dialog id="modal" aria-labelledby="caption">
       <div class="head spread">
         <h2 id="caption"></h2>
@@ -3843,7 +3901,7 @@
       }
       // =====================================================================
       // Platform Architecture v2.1:
-      //   - 行云 Next: 专注任务状态跟踪、设计/开发/测试三大类价值流与跨团队依赖
+      //   - 行云 Next: 跟踪个人与团队的价值流，直接承接本地构建调测
       //   - AgentSpace: 承接 Workflow 编排、用户本地运行时/云上沙箱执行、任务观测与人工审核
       //   - Four-State Visuals: done(绿) / running(闪烁黄) / review(静止黄) / failed(红) / waiting(灰)
       // =====================================================================
@@ -3870,7 +3928,7 @@
         ["实现设计",0,4,"implementation-design","local"],
         ["编码与DT",4,5,"coding-dt","local"],
         ["门禁检查与代码检视",5,7,"gate-review","sandbox"],
-        ["本地构建调测",7,8,"build-debug","local"],
+        ["本地构建调测",7,8,null,"xingyun"],
         ["入库审核",8,11,"merge-review","sandbox"],
       ];
       const arSteps = [
@@ -3895,8 +3953,8 @@
         "AR 软件设计": { wfId: "wf-design-ar-arch", wfName: "AR 架构与接口设计生成", runtime: "local", sequence: ["识别模块边界", "梳理依赖", "定义接口", "划分模块", "生成时序图"] },
         "实验设计 / TR2": { wfId: "wf-design-tr2-review", wfName: "TR2 实验设计与兼容性门禁", runtime: "sandbox", sequence: ["提取设计约束", "设计实验场景", "生成评审材料", "评审兼容性与边界"] },
         "交付件归档": { wfId: "wf-design-archive", wfName: "设计交付件自动基线归档", runtime: "sandbox", sequence: ["核验交付件", "归档设计基线"] },
-        // Each development value point owns one AgentSpace workflow definition.
-        ...Object.fromEntries(devPhases.map(([label,lo,hi,id,runtime]) => [
+        // The workbench handles local verification without an AgentSpace run.
+        ...Object.fromEntries(devPhases.filter(p=>p[3]).map(([label,lo,hi,id,runtime]) => [
           label, { wfId:"wf-dev-"+id, wfName:label+" Workflow", runtime,
             sequence:arSteps.slice(lo,hi).map(([name])=>name) }
         ])),
@@ -3966,6 +4024,7 @@
         })), state === "waiting" ? -1 : cursor);
       }
       function runtimeBadgeHtml(rt) {
+        if(rt==="xingyun")return `<span class="rtBadge local">${icon("laptop")}行云 Next</span>`;
         return rt === "local"
           ? `<span class="rtBadge local">${icon("laptop")}本地运行时</span>`
           : `<span class="rtBadge sandbox">${icon("cloud")}云上沙箱</span>`;
@@ -4077,13 +4136,15 @@
           <span class="vswc-state ${s}"><i class="vsLegendDot ${s}"></i>${meta.label}</span>
           ${pin ? '<button class="tipClose" aria-label="关闭卡片" onclick="hideStepWorkflow()">×</button>' : ""}
         </div>
-        <small class="asWorkflowId">AgentSpace　${esc(wf.wfId)}</small>
+        ${wf.native?"":`<small class="asWorkflowId">AgentSpace　${esc(wf.wfId)}</small>`}
         ${executionFlow(wf,s)}
         <div class="vswc-note ${s}">${esc(step.note)}</div>
-        <div class="vswc-row">${runtimeBadgeHtml(wf.runtime)}<small>${esc(s==="waiting" ? wf.syncTime : wf.runId)}</small></div>
-        ${pin ? `<div class="vswc-foot">${btn(icon("external")+meta.cta,"hideStepWorkflow();openAgentSpace('"+regKey+"')",meta.btnCls+" tiny wide")}</div>` : ""}`;
+        <div class="vswc-row">${runtimeBadgeHtml(wf.runtime)}<small>${wf.native?"执行历史 "+(wf.ctx.d?.runs.length||0):esc(s==="waiting" ? wf.syncTime : wf.runId)}</small></div>
+        ${pin ? `<div class="vswc-foot">${btn(icon("external")+meta.cta,"hideStepWorkflow();openWorkflow('"+regKey+"')",meta.btnCls+" tiny wide")}</div>` : ""}`;
       }
       function showStepWorkflow(btnEl, regKey, pin = false) {
+        const wf=stepRegistry.get(regKey)?.wf;
+        if(pin && wf?.native)return openDebug(wf);
         if (pinnedVsKey && !pin) return;
         if (pin && pinnedVsKey === regKey) return hideStepWorkflow();
         if (pin) {
@@ -4108,17 +4169,18 @@
         const wfObj = buildTrackedStreamWorkflow(def);
         const i = stepIdx >= 0 && stepIdx < wfObj.steps.length ? stepIdx : wfObj.cursor;
         const s = wfObj.steps[i];
-        openAgentSpace("", {
+        openWorkflow("", {
           step:s, title:def.title, ref:def.objectId || def.ref, wf:s.wf,
         });
       }
-      function openAgentSpace(regKey, customPayload = null) {
+      function openWorkflow(regKey, customPayload = null) {
         const item = customPayload || stepRegistry.get(regKey);
         if (!item) return;
         const step = item.step || { label: item.stageLabel || item.title, state: item.state || "review", note: item.note || "" };
         const s = normState(step.state);
         const meta = STATE_META[s] || STATE_META.waiting;
         const wf = item.wf || stageWorkflowMeta(step.label, item.ref || "AS", s);
+        if(wf.native)return openDebug(wf);
         const url = agentSpaceUrl(wf.wfId, wf.runId, meta.mode, wf.runtime, item.ref || "");
         modal(step.label, `<div class="vswc-row"><b>${esc(wf.wfName)}</b>${statusTag(step)}</div>
           <p>${esc(item.ref)} · ${esc(item.title)}</p>
@@ -4322,6 +4384,11 @@
           const t = r.task;
           if(r.category==="dev" && !t.planKey) {
             const offset=t.type==="CodeHub"?5:/性能/.test(t.type)?7:4;
+            const d=t.debug;
+            if(offset===7 && t.state!==2){
+              const summary=d?debugSummary(d):null;
+              return developmentWorkflow(t.id,d?.offset||offset,d?.offset?"review":summary?.state||"review",d?.note||summary?.note||t.title);
+            }
             return developmentWorkflow(t.id,offset,normState(r.state),t.title);
           }
           if (t.planKey) {
@@ -4401,22 +4468,22 @@
           stepRegistry.set(regKey, {
             step:{...s,state:ns}, title:r.title, ref:objectCode(r), wf,
           });
-          return `<button type="button" class="wfPoint" data-ws="${ns}" aria-controls="vsWorkflowCard" data-reg="${esc(regKey)}" data-workflow="${esc(wf.wfId)}" aria-pressed="false"
+          return `<button type="button" class="wfPoint" data-ws="${ns}" aria-controls="vsWorkflowCard" data-reg="${esc(regKey)}" ${wf.native?'data-platform="xingyun"':`data-workflow="${esc(wf.wfId)}"`} aria-pressed="false"
             ${i===cursor?'aria-current="step"':""} aria-label="${esc(s.label+" · "+STATE_META[ns].label+" · "+wf.wfName)}"
             onmouseenter="showStepWorkflow(this,'${esc(regKey)}',false)"
             onfocus="showStepWorkflow(this,'${esc(regKey)}',false)"
             onmouseleave="leaveStepWorkflow()"
             onblur="leaveStepWorkflow()"
             onclick="showStepWorkflow(this,'${esc(regKey)}',true)">
-            ${stepBall({ ...s, state: ns }, i)}<strong>${esc(s.label)}</strong><span class="wfRtMicro ${wf.runtime}">${wf.runtime==="local"?"本地":"沙箱"}</span></button>`;
+            ${stepBall({ ...s, state: ns }, i)}<strong>${esc(s.label)}</strong><span class="wfRtMicro ${wf.runtime}">${wf.native?"行云 Next":wf.runtime==="local"?"本地":"沙箱"}</span></button>`;
         }).join("");
         return `<div class="jobFlow" data-cursor="${cursor}" style="--steps:${steps.length}">
           <div class="wfCaption">${tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
           <div class="wfPath${steps.length>8?" longPath":""}">${steps[0].evidence?"":phaseBands(steps)}<div class="wfPoints">${points}</div></div>
           <div class="wfFooter">
             <div class="wfControls">
-              <button type="button" class="${curMeta.btnCls} tiny" onclick="openAgentSpace('${esc(curRegKey)}')">${icon("external")}${curMeta.cta}</button>
-              ${r.event || r.task && !r.task.planKey ? btn("作业详情",source+r.action,"outline tiny") : ""}
+              <button type="button" class="${curMeta.btnCls} tiny" onclick="openWorkflow('${esc(curRegKey)}')">${curStep.wf?.native?"进入调测环境":icon("external")+curMeta.cta}</button>
+              ${!curStep.wf?.native && (r.event || r.task && !r.task.planKey) ? btn("作业详情",source+r.action,"outline tiny") : ""}
               ${r.job ? btn("质量追踪",source+`reqDetail('${r.key}')`,"outline tiny") : ""}
             </div>
           </div>
@@ -4561,7 +4628,7 @@
           row.category = categoryOf(row);
           if(row.category==="dev") {
             const wf=workflowFor(row);
-            Object.assign(row,{progress:wf.steps[wf.cursor].label,total:wf.steps.length,
+            Object.assign(row,{state:wf.state,progress:wf.steps[wf.cursor].label,total:wf.steps.length,
               value:wf.state==="done"?wf.steps.length:wf.cursor+1});
           }
           row.group = VALUE_CATEGORIES.findIndex(c => c.id === row.category);
@@ -4637,7 +4704,7 @@
           <button class="personalRow" aria-expanded="${open}" aria-controls="steps-${key}"
             onclick="toggleRun(this,'${key}')" title="${esc(info)}">
             <span class="itemTitle"><i class="chevron"></i><span><b class="objectCode">${esc(objectCode(r))}</b> ${esc(r.title)}</span></span>
-            <span class="itemStep clip">${esc(steps[cursor].label)} · ${curWf.runtime === "local" ? "本地运行时" : "云上沙箱"}</span>
+            <span class="itemStep clip">${esc(steps[cursor].label)} · ${curWf.native?"行云 Next":curWf.runtime === "local" ? "本地运行时" : "云上沙箱"}</span>
             <span class="itemProgress"><progress aria-label="${esc(r.progress)}" value="${r.value}" max="${r.total}"></progress>
               <span class="itemCount">${r.value}/${r.total} ${unit}</span></span>
             <span class="itemStatus">${STATE_META[ns].label}</span>
@@ -5148,7 +5215,7 @@
         const r = progressRows().find(row=>row.key===key && row.task?.planKey);
         if (!r || !(canVisit(0) || r.owner===db.role)) return;
         const wf = workflowFor(r), step=wf.steps[wf.cursor];
-        openAgentSpace("",{step, title:r.title,ref:r.ref,wf:step.wf});
+        openWorkflow("",{step, title:r.title,ref:r.ref,wf:step.wf});
       }
       function memberTasks(owner) {
         const team=activeTeam();
@@ -5855,7 +5922,7 @@
         const stageAction=pin && nested && curStep.evidence ? i=>{
           const step=steps[i], reg="map-"+node.key+"-"+i;
           stepRegistry.set(reg,{step,wf:step.wf,title:node.title,ref:objectCode({event:node.event})});
-          return "hideWorkflow();openAgentSpace('"+reg+"')";
+          return "hideWorkflow();openWorkflow('"+reg+"')";
         } : null;
         const timeline = nested ? flowTimeline(steps,cursor,stageAction) : executionFlow(wf,ns);
         const locate = pin && node.event && node.local && node.key !== activeDiagram.selected;
@@ -5874,10 +5941,10 @@
           <div class="vswc-row"><b class="vswc-wf">${esc(nested ? steps[cursor].label : wf.wfName)}</b>
             <small>${nested ? (cursor+1)+" / "+steps.length : wf.doneNodes+" / "+wf.nodes}</small></div>
           ${timeline}
-          ${nested && curStep.evidence?`<small>AgentSpace · ${esc(wf.wfId)}　${wf.doneNodes}/${wf.nodes}</small>${executionFlow(wf,ns)}`:""}
+          ${nested && curStep.evidence?`<small>${wf.native?"行云 Next":"AgentSpace · "+esc(wf.wfId)}　${wf.doneNodes}/${wf.nodes}</small>${executionFlow(wf,ns)}`:""}
           <div class="vswc-note ${ns}" style="margin-top:8px;"><b>${esc(curStep.label)}：</b>${esc(curStep.note)}</div>
           ${impacts.length?`<small style="display:block;margin-bottom:8px;">直接下游　${impacts.map(esc).join("、")}</small>`:""}
-          ${pin?`<div class="flex"><button type="button" class="${meta.btnCls} tiny" onclick="hideWorkflow();openAgentSpace('${esc(tipRegKey)}')">${icon("external")}${meta.cta}</button>
+          ${pin?`<div class="flex"><button type="button" class="${meta.btnCls} tiny" onclick="hideWorkflow();openWorkflow('${esc(tipRegKey)}')">${wf.native?"进入调测环境":icon("external")+meta.cta}</button>
           ${node.event ? btn("作业详情","hideWorkflow();"+node.action,"outline tiny") : ""}
           ${locate ? btn("定位到该任务",`focusWork('${node.key}')`,"outline tiny") : ""}</div>`:""}`;
         tip.classList.toggle("pinned",pin);
@@ -6147,6 +6214,7 @@
         const tasks = all(), done = tasks.filter(t=>t.state===2).length, pending = tasks.length-done;
         const ir = idx===deliveryIndex;
         const key = ir && focusKey(), current = key && byKey(key);
+        const localDebug=current && devKey(key) && arStatus(+key.slice(3)).phase===3;
         const blocked = work.filter(w=>w.dependencies.length);
         const teams = myTeams().map(t => btn(`<b class="break">${esc(t.name)}</b>
           <small><span class="faces">${t.members.slice(0,4).map(portrait).join("")}</span>
@@ -6171,8 +6239,8 @@
             ${versionMetric("未完成事项",pending,tasks.length,"pending",percent(pending,tasks.length),pending/(tasks.length||1))}
           </section>
           <section class="tile releaseFocus spread ${urgent?"attention":""}">
-            <div><span class="tag">${urgent?"阻塞项 · 待 AgentSpace 处理":"交付进展"}</span><b>${catalog[idx][2]}　${headline}</b></div>
-            <div class="flex">${current ? btn(icon("external") + (key==="cause" ? "在 AgentSpace 审核" : "前往 AgentSpace 查看"), `inspectEvent('${key}')`, "asJumpBtn review") : ""}
+            <div><span class="tag">${localDebug?"本地构建调测 · 行云 Next":urgent?"阻塞项 · 待 AgentSpace 处理":"交付进展"}</span><b>${catalog[idx][2]}　${headline}</b></div>
+            <div class="flex">${current ? btn(localDebug?"进入调测环境":icon("external") + (key==="cause" ? "在 AgentSpace 审核" : "前往 AgentSpace 查看"), `inspectEvent('${key}')`, "asJumpBtn review") : ""}
             ${btn("状态与依赖"+icon("next"),action,"outline")}</div>
           </section>
           <section class="releaseTable"><div class="spread"><h2>交付状态</h2>${btn("生成交付看板","launch(0)","outline")}</div>${delivery}</section>
@@ -6786,7 +6854,7 @@
             "代码变更 · 实现、UT、检视、构建、MR、自验证均完成。",
             ["design" + i],
             i,
-            "AgentSpace 执行开发工作流，SWE 核对交付证据",
+            "本地构建调测由行云 Next 执行，其余开发工作流由 AgentSpace 执行",
           );
         eventDef(
           "pack" + i,
@@ -6991,8 +7059,8 @@
             1:["设计 Agent 已整理兼容方案与验证范围"],
             2:["修订 2 · 补充 DT 通过，已提交检视","修订 1 · 门禁发现旧模板缺失值，自动退回编码与 DT"],
             3:["合入记录与验证报告已归档，收到开发自验证回执"],
-            4:["原联调窗口被占用，环境 Agent 推荐 LAB-02","检视通过，UT 与代码变更范围一致"],
-            5:["验证 Agent 已提交第 1 轮自验证报告"],
+            4:["LAB-01 占用中，可改用 LAB-02","检视通过，UT 与代码变更范围一致"],
+            5:["第 1 轮调测通过，待确认报告"],
             6:["开发 Agent 与 DT Agent 已完成重试分支和异常样本验证"]
           }[n];
           entries[n]={step,action,rev:n===2?2:1,round:1,seq:0,log,env:n===5?"SIM-01":n===3?"LAB-01":"",due:0};
@@ -7002,34 +7070,43 @@
       // An AR remains visible to its delivery owner while a separate party handles the current gate.
       function arStatus(n) {
         const a=arStore(n), owner=arOwner(n), unit=arUnit(n), phase=arPhase(a.step);
-        const handler=a.due || a.action==="done" ? null : a.action==="review" ? 2 : a.action==="merge" ? 4 : owner;
         const stage=devPhases[phase][0];
+        if(phase===3){
+          // Resume older snapshots with an unfinished verification at environment selection.
+          if(a.due && a.next==="report"){
+            a.seq++;a.due=0;a.env="";a.action="resource";delete a.next;
+          }
+          const d=a.debug??=debugSeed(n,a);
+          const {state,title,note}=debugSummary(d), handler=debugBusy(d)?null:owner;
+          return {n,a,unit,phase,stage,title,description:note,owner,handler,state,
+            handlerLabel:handler===null?"行云 Next":people[handler],agent:"行云 Next"};
+        }
+        const handler=a.due || a.action==="done" ? null : a.action==="review" ? 2 : a.action==="merge" ? 4 : owner;
         const [title,description]={
-          design:["设计文档审核","旧模板缺省值可能被覆盖。建议保留原值，单独校验新增字段。"],
-          review:["代码检视",n===2?"兼容分支已修复，补充 DT 通过。请核对旧字段映射和默认值。":"重试上限与异常恢复路径已覆盖，请检查重复通知的处理。"],
-          resource:["调测环境冲突",(n===4?"AR-003 已就绪。":"")+"LAB-01 已被占用，建议改用 LAB-02 和三路并行的 SIM-02。"],
-          reserved:["确认启动验证",a.env+" 已预约，等待启动自验证与联调。"],
-          report:["自验证报告审核","测新 3/3、自动化回归 12/12。"+(a.env.includes("LAB")?"联调通过，待确认剩余风险。":"当前仅覆盖虚拟环境，实体设备仍需验证。")],
+          design:["设计文档审核",a.reason || "旧模板缺省值可能被覆盖。建议保留原值，单独校验新增字段。"],
+          review:["代码检视",n===2?"兼容分支已修复，补充 DT 通过。请核对旧字段映射和默认值。":n===6?"重试上限与异常恢复路径已覆盖，请检查重复通知的处理。":arNames[n]+"已完成编码与 DT，请核对本次修订和用例覆盖。"],
           merge:["MR 入库审核","MR !"+(220+n)+" 已关联本次修订的代码变更、检视、构建与自验证报告。"],
           repair:["修改并重新提交",a.reason || "请按检视意见修正本次变更。"],
           done:["已归档","交付证据已归档，开发自验证结果已回传。"],
           run:[arSteps[a.step]?.[0] || stage,a.log[0]]
         }[a.action];
-        const state=a.action==="done"?"done":a.due?"running":a.action==="resource"||a.action==="repair"?"failed":"review";
-        const agent=["设计 Agent","开发 / DT Agent","检视 Agent","验证 Agent","交付 Agent"][phase];
+        const state=a.action==="done"?"done":a.due?"running":a.action==="repair"?"failed":"review";
+        const agent=["设计 Agent","开发 / DT Agent","检视 Agent","行云 Next","交付 Agent"][phase];
         const handlerLabel=handler===null ? (a.due?agent:"已归档") : people[handler];
         return {n,a,unit,phase,stage,title,description,owner,handler,state,handlerLabel,agent};
       }
-      function developmentWorkflow(key,offset,state,description,revision="") {
+      function developmentWorkflow(key,offset,state,description,revision="",n=0) {
         const position=state==="done"?arSteps.length:Math.min(offset,arSteps.length-1);
         const cursor=arPhase(position);
         const steps=devPhases.map(([label,lo,hi],p)=>{
           const status=hi<=position?"done":p===cursor?state:"waiting";
-          const wf=stageWorkflowMeta(label,key+revision,status);
-          wf.doneNodes=Math.max(0,Math.min(wf.nodes,position-lo));
-          wf.runId="AS-"+key+"-"+(p+1)+revision;
+          const wf=p===3?debugWorkflow(key,status,n,devPhases[cursor][0]):stageWorkflowMeta(label,key+revision,status);
+          if(!wf.native){
+            wf.doneNodes=Math.max(0,Math.min(wf.nodes,position-lo));
+            wf.runId="AS-"+key+"-"+(p+1)+revision;
+          }
           const evidence=arSteps.slice(lo,hi).map(([name,file,note],i)=>({
-            label:name,file,note,state:i<wf.doneNodes?"done":lo+i===position?status:"waiting"
+            label:name,file,note,state:lo+i<position?"done":lo+i===position?status:"waiting"
           }));
           const note=p===cursor && description ? description : status==="done"
             ? evidence.map(x=>x.file).join(" · ") : p ? "等待「"+devPhases[p-1][0]+"」完成。" : "等待设计基线。";
@@ -7039,7 +7116,7 @@
       }
       function arWorkflow(n) {
         const d=arStatus(n);
-        return developmentWorkflow(storyNo(n),d.a.step,d.state,d.description,"-R"+d.a.rev+"-"+d.a.round);
+        return developmentWorkflow(storyNo(n),d.a.step,d.state,d.description,"-R"+d.a.rev+"-"+d.a.round,n);
       }
       function storyWorkflow(e) {
         const n=+e.key.slice(3);
@@ -7049,6 +7126,305 @@
         const note=state==="done"?e.output:state==="waiting"?"等待设计与分解确认。":offset?"调测项已对齐，待审核。":"待确认实现计划。";
         return developmentWorkflow(storyNo(n),offset,state,note);
       }
+      // Local verification is owned by the workbench. Keep the evidence on its source task.
+      const debugSteps=["环境协调","本地包部署","调测用例执行","结果获取"];
+      const debugProgress={idle:0,reserved:1,deploying:1,ready:2,running:2,collecting:3,failed:3,passed:4};
+      const debugTitles={idle:"待协调环境",reserved:"待部署本地包",deploying:"本地包部署中",ready:"待执行用例",
+        running:"用例执行中",collecting:"正在获取结果",failed:"调测未通过",passed:"调测通过"};
+      const debugClock=()=>new Date().toLocaleString("zh-CN",{hour12:false});
+      const debugPackage=v=>"C"+String(v).padStart(2,"0");
+      const debugCaseId=i=>"TC-"+String(i+1).padStart(2,"0");
+      const debugCount=r=>r.cases.filter(c=>c.pass).length+"/"+r.cases.length;
+      const debugReturns=d=>d.runs.filter(r=>r.decision).length;
+      const debugBusy=d=>!!d.due;
+      const debugPassed=d=>d.status==="passed" && d.runs.at(-1)?.pkg===d.pkg &&
+        d.runs.at(-1).cases.length>0 && d.runs.at(-1).cases.every(c=>c.pass);
+      function debugCases(n,failures=[]) {
+        const design=n===4?[["批量上限校验","超限请求被拒绝"],["重复请求去重","仅创建一个任务"],["设备配置下发","设备在 5 秒内确认"]]:
+          !n?[["采集进程启动","启动耗时 ≤ 2 秒"],["采集进程停止","停止耗时 ≤ 1 秒"],["连续启停","无残留进程"]]:
+          [[arNames[n],"输出符合设计约束"],["参数边界","边界输入正常处理"],["异常恢复","重试后状态一致"]];
+        const dt=n?[["单实例计数","计数增加 1"],["跨实例并发","无重复记录"],["配额释放","配额恢复"],
+          ["超限拒绝","返回超限错误"],["任务取消","状态更新为已取消"],["历史模板导入","旧字段保留"],
+          ["空字段兼容","默认值有效"],["旧版配置解析","解析成功"],["分页查询","分页无重复"],
+          ["任务状态查询","返回最新状态"],["导入失败重试","重试成功"],["设备状态回读","状态与配置一致"]]:
+          [["首次启动","进程就绪"],["重复启动","仅一个实例"],["并发启动","无死锁"],["空配置启动","返回配置错误"],
+          ["异常退出","释放进程锁"],["采集中停止","缓冲区清空"],["重复停止","无异常"],["强制重启","采集恢复"],
+          ["超时中断","返回超时错误"],["资源回收","无残留句柄"],["负载下启停","满足耗时约束"],["停止后回读","无残留进程"]];
+        return [...design,...dt].map(([name,expected],i)=>{
+          const pass=!failures.includes(i+1);
+          return {id:debugCaseId(i),name,expected,pass,source:i<design.length?"设计文档":"DT",
+            file:i<design.length?"delta-debugcases.md":(arFunctions[n]||"collector")+"DT",
+            actual:pass?expected:({3:"设备应答超时（5 秒）",15:"回读超时（10 秒）"}[i+1]||"断言未通过")};
+        });
+      }
+      function debugSeed(n,a) {
+        const runs=[];
+        const passed=a.step>7 || a.action==="report";
+        if(n===4) {
+          [[1,11,18,[1,2,3,15]],[2,12,20,[3]],[3,14,22,[3]],[3,15,31,[3,15]]].forEach(([v,h,m,fail],i)=>{
+            runs.push({round:i+1,time:"2026/12/17 "+h+":00",env:"LAB-01",base:i===3?"B121":"B120",
+              device:"NE-07",pkg:debugPackage(v),duration:m+" 分钟",actor:people[8],cases:debugCases(n,fail)});
+          });
+        }
+        const pkg=debugPackage((n===4?2:0)+a.rev);
+        if(passed)runs.push({round:runs.length+1,time:"2026/12/18 09:10",env:a.env||"LAB-02",base:"B121",
+          device:"NE-07",pkg,duration:"19 分钟",actor:people[n?8:2],cases:debugCases(n)});
+        const reserved=a.action==="reserved";
+        return {status:passed?"passed":reserved?"reserved":"idle",env:reserved?"LAB-02":"",pkg,base:"B121",
+          device:"NE-07",conflict:n===4 && !passed && !reserved,runs,logs:[],due:0};
+      }
+      function debugSummary(d) {
+        const r=d.runs.at(-1);
+        const state=debugBusy(d)?"running":(d.status==="failed"||d.conflict)?"failed":"review";
+        const title=d.conflict?"调测环境冲突":debugTitles[d.status];
+        const note=d.status==="idle"?(d.conflict?"LAB-01 占用中，":"")+"选择共享环境或独立容器，部署 "+d.pkg+" 后执行调测。":
+          d.status==="failed"||d.status==="passed"?"第 "+r.round+" 轮 · "+debugCount(r)+" 通过 · "+(d.status==="passed"?"待确认报告并提交 MR":"待选择回退阶段"):
+          [d.env,d.pkg,title].join(" · ");
+        return {state,title,note};
+      }
+      function debugWorkflow(key,status,n,currentPhase) {
+        const t=n?arStore(n):task(key);
+        const d=t?(t.debug??=debugSeed(n,n?t:{step:t.state===2?11:0,rev:1})):null;
+        const stream=TRACKED_STREAM_DEFS.find(def=>def.id===key);
+        const ar=n||arNames.findIndex((name,i)=>storyNo(i)===key);
+        const title=ar>0?arNo(ar)+" · "+arNames[ar]:stream?stream.objectId+" · "+stream.title:t?.title||key;
+        const ctx={space:idx,key,n,title,currentPhase,complete:status==="done",active:status!=="waiting"&&status!=="done",d};
+        return {native:true,ctx,wfName:"行云 Next",runtime:"xingyun",runtimeLabel:"行云 Next",
+          sequence:debugSteps,nodes:4,doneNodes:status==="done"?4:ctx.active&&d?debugProgress[d.status]:0};
+      }
+      let debugView=null;
+      function openDebug(wf,tab="live") {
+        const ctx=wf.ctx;
+        if(ctx.n && idx!==ctx.space)useSource(ctx.space);
+        debugView={...ctx,tab,
+          left:Math.max(0,(ctx.d?.runs.length||0)-2),right:Math.max(0,(ctx.d?.runs.length||0)-1)};
+        drawDebug();
+      }
+      function arDebug(n,tab="live") { openDebug(arWorkflow(n).steps[3].wf,tab); }
+      function debugSource(v) {
+        const space=root.spaces[v.space];
+        if(!space)return null;
+        if(v.n)return space.paths[DEV_SCENE]?.development[v.n];
+        return space.tasks.find(t=>t.id===v.key);
+      }
+      function debugOwner(v) {
+        return v.n?root.spaces[v.space].paths[DEV_SCENE].owners["dev"+v.n]??8:debugSource(v)?.owner;
+      }
+      function debugActive(v) {
+        const a=debugSource(v);
+        if(!a || a.debug!==v.d || !v.active)return false;
+        if(v.n)return devMode() && !a.due && a.step===7 && can(byKey("dev"+v.n));
+        return a.state<2 && !v.d.offset && /性能/.test(a.type);
+      }
+      function labHolder(d) {
+        for(const space of Object.values(root.spaces)) {
+          const holdsLab=t=>t.debug!==d && t.debug?.env==="LAB-02";
+          const busy=space.tasks.find(holdsLab);
+          if(busy)return busy.id;
+          for(const [n,a] of Object.entries(space.paths?.[DEV_SCENE]?.development||{})){
+            if(holdsLab(a))return arNo(+n);
+          }
+        }
+        return "";
+      }
+      function debugLog(d,text) { d.logs.push(debugClock()+" · "+text); }
+      function debugRefresh(v) {
+        if(v.n)devPanels.delete(v.n);
+        if(idx===deliveryIndex)refreshProjection();
+        save();
+        if([1,2,3].includes(page))render();
+        if($("debugDesk") && debugView?.d===v.d)drawDebug();
+      }
+      function debugAct(action) {
+        if(!$("debugDesk"))return;
+        const v=debugView, {d,n}=v;
+        if(!debugActive(v)||debugOwner(v)!==db.role||debugBusy(d))return;
+        const a=debugSource(v), actor=people[db.role], r=d.runs.at(-1);
+        const warn=msg=>{$("debugWarning").textContent=msg;};
+        if(action==="reserve" && d.status==="idle"){
+          const env=$("debugLab").value;
+          if(!["LAB-02","Docker"].includes(env))return;
+          if(env==="LAB-02"&&labHolder(d))return warn("LAB-02 已被占用，请选择独立容器。");
+          Object.assign(d,{env,conflict:false,device:env==="Docker"?"SIM-02":"NE-07",status:"reserved"});
+          debugLog(d,actor+" · 已分配 "+env+" / "+d.device);
+        } else if(action==="release" && ["reserved","ready"].includes(d.status)){
+          debugLog(d,actor+" · 已释放 "+d.env);
+          d.env="";d.status="idle";
+        } else if(action==="deploy" && d.status==="reserved"){
+          debugLog(d,actor+" · 部署 "+d.pkg+" 至 "+d.env+" · 依赖 "+d.base);
+          d.status="deploying"; d.due=Date.now()+900;
+        } else if(action==="execute" && d.status==="ready"){
+          d.actor=actor;d.started=Date.now();
+          d.status="running";d.due=d.started+1300;
+          debugLog(d,actor+" · 第 "+(d.runs.length+1)+" 轮 · 执行设计文档和 DT 用例");
+        } else if(action==="return" && d.status==="failed" && !r.decision){
+          const target=$("debugTarget").value, reason=$("debugReason").value.trim();
+          if(!["design","repair"].includes(target))return warn("请选择回退阶段");
+          if(!reason)return warn("请填写回退原因");
+          const label=target==="design"?"实现设计":"编码与DT";
+          r.decision={label,actor,reason,time:debugClock()};
+          const note=actor+" · 第 "+r.round+" 轮退回"+label+" · "+reason;
+          debugLog(d,note);
+          d.status="idle";d.pkg=debugPackage(Number(d.pkg.slice(1))+1);
+          if(n){
+            a.seq++;a.rev++;a.action=target;a.step=target==="design"?3:4;
+            a.reason=reason;a.env="";logDev(n,note);
+          }else{d.offset=target==="design"?3:4;d.note=note;}
+          closeModal();debugRefresh(v);
+          return n?devDesk(n):notify("已回退至"+label);
+        } else if(action==="submit" && debugPassed(d)){
+          if(n)return devAct(n,a.seq,"ok");
+          d.offset=8;d.note="第 "+r.round+" 轮调测通过，等待入库审核。";
+          closeModal();debugRefresh(v);return notify(d.note);
+        } else return;
+        if(n){a.seq++;a.env=d.env;a.action=d.status==="idle"?"resource":"debug";}
+        debugRefresh(v);
+        if(debugBusy(d))scheduleDebug(v);
+      }
+      // Each callback must still belong to the source, package and pending operation.
+      function scheduleDebug(v) {
+        const {n,d}=v, {due,pkg,status}=d;
+        setTimeout(()=>{
+          const a=debugSource(v);
+          if(!due||a?.debug!==d||d.due!==due||d.status!==status||d.pkg!==pkg)return;
+          d.due=0;
+          if(status==="deploying"){
+            d.status="ready";debugLog(d,"健康检查通过 · 已连接 "+d.device);
+          }else if(status==="running"){
+            debugLog(d,"15 条用例已执行，正在获取结果");
+            d.status="collecting";d.due=Date.now()+600;scheduleDebug(v);
+          }else if(status==="collecting"){
+            // The C03 fixture reproduces the device errors until the next revision.
+            const failures=n===4 && pkg==="C03"?[3,15]:[];
+            const r={round:d.runs.length+1,pkg,env:d.env,base:d.base,device:d.device,actor:d.actor,
+              time:debugClock(),duration:Math.ceil((Date.now()-d.started)/1000)+" 秒",cases:debugCases(n,failures)};
+            d.runs.push(r);
+            d.status=failures.length?"failed":"passed";
+            const note="第 "+r.round+" 轮 · "+r.pkg+" · "+debugCount(r)+" 通过，已释放 "+d.env;
+            debugLog(d,note);d.env="";
+            if(n){
+              a.action=failures.length?"debug":"report";a.round=r.round;a.env="";
+              a.log.unshift(note);
+            }
+            if(debugView?.d===d){debugView.right=d.runs.length-1;debugView.left=Math.max(0,debugView.right-1);}
+          }
+          if(n)a.seq++;
+          debugRefresh(v);
+        },Math.max(0,due-Date.now()));
+      }
+      function resumeDebugRuns(){
+        for(const [i,space] of Object.entries(root.spaces)){
+          const resume=(key,n,d)=>{if(d?.due)scheduleDebug({space:+i,key,n,d});};
+          for(const t of space.tasks)resume(t.id,0,t.debug);
+          for(const [n,a] of Object.entries(space.paths?.[DEV_SCENE]?.development||{}))resume(storyNo(+n),+n,a.debug);
+        }
+      }
+
+      function debugTab(tab,filter="全部") {
+        debugView.tab=tab;debugView.filter=filter;drawDebug();
+      }
+      function debugInfo(items) {
+        return '<div class="debugInfo">'+items.map(([label,value])=>`<div><small>${label}</small><b>${esc(value)}</b></div>`).join("")+'</div>';
+      }
+      function debugStrip(d,active,complete=false) {
+        const count=complete?4:active&&d?debugProgress[d.status]:0;
+        return '<div class="debugStrip">'+debugSteps.map((s,i)=>`<span data-ws="${i<count?"done":i===count&&active?((d.status==="failed"||d.conflict)?"failed":"running"):"waiting"}"><i>${i<count?"✓":i+1}</i>${s}</span>`).join("")+'</div>';
+      }
+      function debugTable(cases,show,prior) {
+        const filter=debugView.filter||"全部";
+        const options=["全部","设计文档","DT",...(show?["失败"]:[])];
+        const filtered=cases.filter(c=>filter==="全部"||c.source===filter||filter==="失败"&&!c.pass);
+        return `<div class="debugFilter">${options.map(option=>`<button aria-pressed="${option===filter}" onclick="debugTab('${debugView.tab}','${option}')">${option}</button>`).join("")}</div>
+        <div class="debugTable">${!filtered.length?'<p class="noitems">没有失败用例</p>':filtered.map(c=>{
+          const prev=prior?.cases.find(x=>x.id===c.id);
+          const diff=prev && prev.pass!==c.pass;
+          return `<div class="debugCase" data-ws="${!show?"waiting":c.pass?"done":"failed"}">
+            <span>${c.id}</span><div><b>${esc(c.name)}</b><small>${c.source} · ${esc(c.file)}</small></div>
+            <div><small>预期　${esc(c.expected)}</small>${show?"实际　"+esc(c.actual):""}</div>
+            <b>${!show?"待执行":c.pass?diff?"恢复通过":"通过":diff?"新增失败":"失败"}</b></div>`;
+        }).join("")}</div>`;
+      }
+      function debugHistory(v) {
+        const runs=v.d?.runs;
+        if(!runs?.length)return '<p class="noitems">暂无执行记录</p>';
+        const r=runs[v.right], prev=runs[v.left], decision=r.decision;
+        const pick=(label,key)=>`<label>${label}<select class="select" id="debug-${key}" onchange="debugView.${key}=+this.value;drawDebug()">
+          ${runs.map((run,i)=>`<option value="${i}" ${i===v[key]?"selected":""}>R${run.round} · ${run.pkg} · ${debugCount(run)}</option>`).join("")}</select></label>`;
+        const compare=r!==prev;
+        const delta=key=>compare&&r[key]!==prev[key]?prev[key]+" → "+r[key]:r[key];
+        const changes=r.cases.filter(c=>compare && prev.cases.some(x=>x.id===c.id&&x.pass!==c.pass));
+        const group=pass=>changes.filter(c=>c.pass===pass).map(c=>c.id).join("、")||"无";
+        return `<div class="debugLine">${runs.length>1?pick("基准轮次","left"):""}${pick("查看轮次","right")}
+          <small>${esc(r.time)} · ${esc(r.actor)}</small></div>
+          ${debugInfo([["环境",delta("env")],["本地包",delta("pkg")],["依赖版本",delta("base")],["耗时",delta("duration")]])}
+          <div class="debugLine"><strong>R${r.round} · ${debugCount(r)} 通过</strong>
+          ${compare?`<span class="debugFail">新增失败　${group(false)}</span><span class="debugOk">恢复通过　${group(true)}</span>`:""}</div>
+          ${decision?`<div class="debugDecision"><b>${esc(decision.actor)} 退回${decision.label}</b>　${esc(decision.reason)}<small>${esc(decision.time)}</small></div>`:""}
+          ${debugTable(r.cases,true,compare?prev:null)}`;
+      }
+      function debugActions(v) {
+        const {d,n}=v;
+        if(!debugActive(v))return "";
+        const owner=debugOwner(v);
+        if(owner!==db.role)return n?btn("切换为 "+people[owner]+" 处理","changeRole("+owner+");arDebug("+n+")","outline"):"";
+        const act=(label,action,cls="primary")=>btn(label,"debugAct('"+action+"')",cls);
+        const busy=labHolder(d);
+        switch(d.status){
+          case "idle":return `<label>调测环境<select class="select" id="debugLab">
+            <option disabled>LAB-01 · 占用中</option>
+            <option value="LAB-02" ${busy?"disabled":"selected"}>LAB-02 · ${busy?esc(busy)+" 占用":"共享环境"}</option>
+            <option value="Docker" ${busy?"selected":""}>Docker · 独立容器</option></select></label>${act("预约环境","reserve")}`;
+          case "reserved":return act("部署本地包","deploy")+act("释放环境","release","outline");
+          case "ready":return act("执行调测用例","execute")+act("释放环境","release","outline");
+          case "failed":return `<label>回退阶段<select class="select" id="debugTarget"><option value="">请选择</option>
+            <option value="repair">编码与DT</option><option value="design">实现设计</option></select></label>
+            <label>回退原因<input id="debugReason" placeholder="填写需要修改的内容" maxlength="160"></label>${act("确认回退","return")}`;
+          case "passed":return act("确认报告并提交 MR","submit");
+          default:return '<span class="arRunning">'+debugTitles[d.status]+'</span>';
+        }
+      }
+      function debugLive(v) {
+        const {d}=v, active=debugActive(v);
+        const r=d.runs.at(-1), result=["failed","passed"].includes(d.status);
+        const title=active?debugSummary(d).title:(d.offset===8||result)?"调测已结束":"等待前置阶段完成";
+        const cases=result?r.cases:debugCases(v.n);
+        const failures=result?r.cases.filter(c=>!c.pass):[];
+        const sources=["设计文档","DT"].map(source=>{
+          const group=cases.filter(c=>c.source===source);
+          return `<button class="debugSource" onclick="debugTab('cases','${source}')"><b>${source} · ${group.length} 条</b>
+            <small>${esc(group[0].file)}</small><strong>${result?debugCount({cases:group})+" 通过":"查看用例"}　›</strong></button>`;
+        }).join("");
+        return `<div class="debugLine"><strong class="${failures.length?"debugFail":result?"debugOk":""}">${title}</strong>
+          <small>${result?"第 "+r.round+" 轮 · "+debugCount(r)+" 通过 · 环境已释放":debugBusy(d)?"行云 Next 正在执行":d.status==="ready"?"健康检查通过":d.status==="idle"&&active?"LAB-01 占用中":""}</small></div>
+          ${debugInfo([["环境",result?r.env:d.env||"待分配"],["本地包",d.pkg],["依赖版本",d.base],["设备",result?r.device:d.env?d.device:"待连接"]])}
+          <div class="debugSources">${sources}</div>
+          ${failures.length?`<div class="debugDecision">${failures.map(c=>`<div><b>${c.id}　${esc(c.name)}</b>　${esc(c.actual)}</div>`).join("")}</div>`:""}
+          <div class="debugLine debugButtons">${debugActions(v)}</div><div role="alert" id="debugWarning"></div>`;
+      }
+      function drawDebug() {
+        const v=debugView,{d,tab}=v;
+        const total=d?.runs.length||0, running=d&&["running","collecting"].includes(d.status);
+        const tabs=[["live","调测现场"],["cases","用例明细"],["log","执行日志"],["history","执行历史 "+total]];
+        let body="";
+        if(tab==="history")body=debugHistory(v);
+        else if(!d){
+          const note=v.complete?"本地构建调测已完成，当前交付时点未提供执行明细。":
+            "当前阶段 · "+v.currentPhase+"。门禁检查与代码检视通过后可进入调测。";
+          body='<p class="noitems">'+esc(note)+'</p>';
+        }
+        else if(tab==="log")body=d.logs.length?d.logs.map(l=>'<div class="debugLog">'+esc(l)+'</div>').join(""):'<p class="noitems">暂无本次执行日志</p>';
+        else if(tab==="cases"){
+          const show=["passed","failed"].includes(d.status);
+          body=debugTable(show?d.runs.at(-1).cases:debugCases(v.n),show);
+        }else body=debugLive(v);
+        modal("本地构建调测",`<section id="debugDesk">
+          <div class="debugLine debugHeading">${runtimeBadgeHtml("xingyun")}<strong>${esc(v.title)}</strong>
+            <small>调测 ${total+(running?1:0)} 轮　回退 ${d?debugReturns(d):0} 次</small></div>
+          ${debugStrip(d,debugActive(v),v.complete)}
+          <nav>${tabs.map(([id,label])=>`<button aria-pressed="${tab===id}" onclick="debugTab('${id}')">${label}</button>`).join("")}</nav>
+          <div class="debugBody">${body}</div></section>`);
+      }
+
       const devPanels = new Map();
       const devTimers = new Map();
       let devPerspective="task";
@@ -7098,14 +7474,15 @@
           a.step=11;
           session().rows["dev"+n]={time:stamp(),note:"MR !"+(220+n)+" · 修订 "+rev+" · 已归档",revision:rev,receipt:arNo(n)+"-"+rev+"-"+seq};
           session().trail.unshift("dev"+n);
-        } else a.step={design:3,review:5,resource:7,report:7,merge:9}[next];
-        logDev(n,({design:"设计修改完成，请复核方案",review:"编码与 DT 通过，已通知检视人",resource:"UT 校验通过，等待选择联调窗口",report:"第 "+a.round+" 轮验证结束，报告待审核",merge:"MR 已提交，等待 Committer 复核",done:"合入证据已归档，开发自验证回执已同步"})[next]);
+        } else a.step={design:3,review:5,resource:7,merge:9}[next];
+        logDev(n,({design:"设计修改完成，请复核方案",review:"编码与 DT 通过，已通知检视人",resource:"UT 校验通过，等待协调调测环境",merge:"MR 已提交，等待 Committer 复核",done:"合入证据已归档，开发自验证回执已同步"})[next]);
         return true;
       }
       function devAct(n,seq,action) {
         if(!devMode())return;
         const d=arStatus(n), a=d.a;
         if(a.seq!==seq || d.handler!==db.role || !can(byKey("dev"+n)))return notify("处理人或修订已变化，请重新查看");
+        if(d.phase===3 && (a.action!=="report" || action!=="ok" || !debugPassed(a.debug)))return;
         const reason=$("arReason")?.value.trim();
         if(reason) a.log.unshift(stamp()+" · "+people[db.role]+" · "+reason);
         const run=(step,next,message)=>{
@@ -7113,38 +7490,20 @@
           logDev(n,message);scheduleDev(n);
         };
         a.seq++;
-        if(action==="release" && a.action==="reserved"){
-          a.action="resource";a.env="";logDev(n,"已释放联调环境");
-        } else if(action==="return" && ["review","merge","design","report"].includes(a.action)){
-          if(a.action==="report"){
-            a.round++;run(7,"report","按退回意见补测，复核异常恢复场景");
-          } else if(a.action==="design"){
-            a.rev++;run(0,"design",reason || "重新核对旧模板兼容策略");
+        if(action==="return" && ["review","merge","design"].includes(a.action)){
+          if(a.action==="design"){
+            a.rev++;a.reason=reason || "重新核对设计和调测项";run(0,"design",a.reason);
           } else {
             a.rev++;a.step=4;a.action="repair";
+            if(a.debug){a.debug.status="idle";a.debug.pkg=debugPackage(Number(a.debug.pkg.slice(1))+1);a.env="";}
             a.reason=reason || "补充边界场景，重新执行 DT 与门禁";
             logDev(n,people[db.role]+" 退回 · "+a.reason);
           }
         } else {
           switch(a.action) {
-            case "design": run(4,"review",($("arStrategy")?.value||"保留原值")+"，开发与 DT 并行执行");break;
+            case "design": run(4,"review",($("arStrategy")?.value||"已确认设计修订")+"，开发与 DT 并行执行");break;
             case "repair": run(4,"review","修订 "+a.rev+" · 重新执行编码、DT 和门禁");break;
             case "review": run(6,"resource",people[db.role]+" 检视通过，正在校验 UT");break;
-            case "resource": {
-              const env=$("arLab")?.value;
-              if(!["LAB-02 + SIM-02","LAB-02 + SIM-03"].includes(env))return notify("请选择可用的联调环境");
-              const occupied=units.flatMap(u=>u.dev).find(id=>{
-                const other=arStore(id);
-                return id!==n && other.env.startsWith("LAB-02") && (other.action==="reserved" || (other.due && other.step===7));
-              });
-              if(occupied) {
-                a.seq--;
-                $("arConflict").textContent="LAB-02 被 "+arNo(occupied)+" 占用，请等待该任务完成验证或释放环境。";
-                return;
-              }
-              a.env=env; a.action="reserved";logDev(n,env+" 预约成功");break;
-            }
-            case "reserved":run(7,"report","验证 Agent 正在执行构建、测新、回归与联调");break;
             case "report":run(8,"merge","报告已确认，正在关联验证证据并提交 MR");break;
             case "merge":run(10,"done",people[db.role]+" 审核通过，正在合入并归档");break;
             default:return;
@@ -7156,7 +7515,7 @@
         return '<div class="arPath">'+flow.steps.map((step,p)=>{
           const {label,state,wf}=step, reg=key+"-"+p;
           stepRegistry.set(reg,{wf,step,title,ref});
-          return `<button type="button" class="arPoint" data-ws="${state}" data-reg="${reg}" data-workflow="${wf.wfId}"
+          return `<button type="button" class="arPoint" data-ws="${state}" data-reg="${reg}" ${wf.native?'data-platform="xingyun"':`data-workflow="${esc(wf.wfId)}"`}
             aria-controls="vsWorkflowCard" aria-pressed="false" aria-label="${label} · ${STATE_META[state].label}"
             ${p===flow.cursor?'aria-current="step"':""} onmouseenter="showStepWorkflow(this,'${reg}')" onfocus="showStepWorkflow(this,'${reg}')"
             onmouseleave="leaveStepWorkflow()" onblur="leaveStepWorkflow()"
@@ -7180,17 +7539,26 @@
       }
       function developmentLink(n,p) {
         const {state,wf}=arWorkflow(n).steps[p], meta=STATE_META[state];
+        if(wf.native)return btn("进入调测环境","arDebug("+n+")","primary");
         return agentSpaceLink(agentSpaceUrl(wf.wfId,wf.runId,meta.mode,wf.runtime,storyNo(n)),meta);
       }
       function arDetail(n,p) {
         const d=arStatus(n),a=d.a,u=units[d.unit],active=p===d.phase;
         const point=arWorkflow(n).steps[p], note=point.note;
+        if(point.wf.native){
+          const debug=point.wf.ctx.d;
+          return `<div class="arDetail"><div class="arMeta"><strong>本地构建调测</strong>${runtimeBadgeHtml("xingyun")}
+            <span>${people[d.owner]}</span><span>调测 ${debug.runs.length} 轮　回退 ${debugReturns(debug)} 次</span></div>
+            ${debugStrip(debug,active,point.state==="done")}
+            <div class="arFoot"><div>${esc(note)}</div>${btn("执行历史 "+debug.runs.length,"arDebug("+n+",'history')","outline")}
+            ${developmentLink(n,p)}</div></div>`;
+        }
         return `<div class="arDetail">
           <div class="arMeta"><strong>${devPhases[p][0]}</strong><span>修订 ${a.rev}</span><span>交付 · ${people[d.owner]}</span><span>当前 · ${d.handlerLabel}</span><span>AgentSpace · ${point.wf.wfId}</span>${runtimeBadgeHtml(point.wf.runtime)}</div>
           ${arEvidence(n,p)}
           <div class="arFoot"><div><p>${esc(note)}</p><small>上游 · ${u.id}设计已确认　 /　下游 · ${u.batch}　开发齐套 ${completeD(u)}/${u.dev.length}</small></div>
           ${developmentLink(n,p)}
-          ${btn(d.handler===db.role && active?({resource:"协调环境",reserved:"启动验证",design:"审核方案",report:"审核报告",review:"检视代码",merge:"审核 MR",repair:"处理退回"}[a.action]||d.title)+"　›":"作业详情　›","devDesk("+n+","+p+")",d.handler===db.role&&active?"primary":"outline")}</div>
+          ${btn(d.handler===db.role && active?({design:"审核方案",review:"检视代码",merge:"审核 MR",repair:"处理退回"}[a.action]||d.title)+"　›":"作业详情　›","devDesk("+n+","+p+")",d.handler===db.role&&active?"primary":"outline")}</div>
         </div>`;
       }
       function arCard(r,first) {
@@ -7211,23 +7579,23 @@
       function devDesk(n,p) {
         if(!devMode())return;
         const d=arStatus(n),{a,owner,handler,phase}=d;
-        const confirm={design:"确认方案并开发",review:"检视通过",resource:"预约环境",reserved:"确认并启动验证",report:"通过，准备 MR",merge:"审核通过并合入",repair:"提交修订并重跑"};
-        const canReturn=["review","merge","design","report"].includes(a.action);
+        if(phase===3 || p===3)return arDebug(n);
+        const confirm={design:"确认方案并开发",review:"检视通过",merge:"审核通过并合入",repair:"提交修订并重跑"};
+        const canReturn=["review","merge","design"].includes(a.action);
         const here=arSteps[Math.min(a.step,10)];
-        const platform=a.action==="merge"?"CodeHub":a.action==="resource"||a.action==="reserved"?"环境管理":"AgentSpace";
+        const platform=a.action==="merge"?"CodeHub":"AgentSpace";
         const acting=handler===db.role;
         const act=op=>"devAct("+n+","+a.seq+",'"+op+"')";
         const decision=handler===null?"":!acting?
           btn("切换为 "+d.handlerLabel+" 处理","changeRole("+handler+");devDesk("+n+")","outline"):
-          `${a.action==="resource"?'<label>联调资源<select class="select" id="arLab"><option disabled>LAB-01 · 其他团队占用</option><option selected value="LAB-02 + SIM-02">LAB-02 + SIM-02 · 30 分钟</option><option value="LAB-02 + SIM-03">LAB-02 + SIM-03 · 90 分钟</option></select></label>':""}
-          ${a.action==="design"?'<label>字段策略<select class="select" id="arStrategy"><option>保留旧值并补充兼容用例</option><option>使用新默认值并补充迁移说明</option></select></label>':""}
+          `${a.action==="design"&&n===1?'<label>字段策略<select class="select" id="arStrategy"><option>保留旧值并补充兼容用例</option><option>使用新默认值并补充迁移说明</option></select></label>':""}
           ${canReturn?'<label>审核意见<input id="arReason" maxlength="160" placeholder="可填写修改建议或补测范围"></label>':""}
-          <div class="arButtons">${btn(confirm[a.action],act("ok"),"primary")}${canReturn?btn(a.action==="report"?"退回补测":"退回修改",act("return"),"outline"):a.action==="reserved"?btn("释放环境",act("release"),"outline"):""}</div><small role="alert" id="arConflict"></small>`;
+          <div class="arButtons">${btn(confirm[a.action],act("ok"),"primary")}${canReturn?btn("退回修改",act("return"),"outline"):""}</div>`;
         modal(arNo(n)+" · "+arNames[n],`<section id="arDesk" data-ar="${n}">
           <div class="arMeta">${tag(platform)}<span>修订 ${a.rev}</span><span>交付 · ${people[owner]}</span><span>当前 · ${d.handlerLabel}</span></div>
           <section class="arDecision" data-state="${d.state}"><h3>${d.title}</h3><p>${esc(d.description)}</p>
           <small>${arFunctions[n]}()　·　${here[1]}　·　${a.env || d.agent}</small>
-          ${a.action==="report"?`<p>第 ${a.round} 轮　·　DS-${pad(n)} / KB-${pad(n)}<br>历史兼容 5 项，异常回归 4 项，历史缺陷 3 项。未覆盖全量系统测试。</p>`:""}
+          ${a.debug?.runs.length?btn("调测历史 "+a.debug.runs.length+" 轮 · 回退 "+debugReturns(a.debug)+" 次","arDebug("+n+",'history')","blue tiny"):""}
           ${a.due?'<div class="arRunning">正在执行</div>':decision}</section>
           ${a.action==="done"?arHandoffs(n):""}
           <details class="arLog" open><summary>执行与决策记录</summary>${a.log.map(s=>"<p>"+esc(s)+"</p>").join("")}</details>
@@ -7254,10 +7622,10 @@
         const data=units.flatMap(u=>u.dev).map(arStatus);
         const decisions=data.filter(d=>d.handler===db.role).length;
         const pending=nextEvents().filter(e=>e.owner===db.role&&!devKey(e.key)&&eventStep(e).state==="review"&&categoryOf({event:e})==="dev").length;
-        const running=data.filter(d=>d.owner===db.role&&d.a.due).length+nextEvents().filter(e=>e.key==="fix"&&e.owner===db.role).length;
+        const running=data.filter(d=>d.owner===db.role&&d.state==="running").length+nextEvents().filter(e=>e.key==="fix"&&e.owner===db.role).length;
         const waiting=data.filter(d=>d.owner===db.role&&d.handler!==null&&d.handler!==db.role).length;
         return `<div class="arBanner"><div><b>开发协同</b><small>${deliveryIR}　客户端用户管理</small></div>
-          <div class="arMetrics"><button onclick="filterDev(8)">待我处理 <b>${decisions+pending}</b></button><button onclick="filterDev(3)">Agent 执行 <b>${running}</b></button><button onclick="filterDev(7)">等待协作 <b>${waiting}</b></button></div>
+          <div class="arMetrics"><button onclick="filterDev(8)">待我处理 <b>${decisions+pending}</b></button><button onclick="filterDev(3)">执行中 <b>${running}</b></button><button onclick="filterDev(7)">等待协作 <b>${waiting}</b></button></div>
           ${btn("交付时点"+icon("next"),"sceneMenu()","blue tiny")}</div>`;
       }
       function devMatrix(t) {
@@ -7275,7 +7643,7 @@
         const peopleGrid=t.members.filter(i=>routeOwner<0||i===routeOwner).map(i=>{
           const owned=data.filter(d=>d.owner===i), pending=data.filter(d=>d.handler===i);
           const items=[...new Set([...pending,...owned])];
-          return `<div class="arMember"><strong>${people[i]}</strong><span>交付 ${owned.length}　待处理 ${pending.length}　执行中 ${owned.filter(d=>d.a.due).length}</span><div>${items.map(d=>btn(arNo(d.n)+" · "+d.title,"devDesk("+d.n+")","blue tiny")).join("")||"—"}</div></div>`;
+          return `<div class="arMember"><strong>${people[i]}</strong><span>交付 ${owned.length}　待处理 ${pending.length}　执行中 ${owned.filter(d=>d.state==="running").length}</span><div>${items.map(d=>btn(arNo(d.n)+" · "+d.title,"devDesk("+d.n+")","blue tiny")).join("")||"—"}</div></div>`;
         }).join("");
         const taskGrid=units.map((u,i)=>{
           const selected=shown.filter(d=>d.unit===i);
@@ -7673,7 +8041,7 @@
         );
       }
       const focusKey = () =>
-        (devMode() && can(byKey("dev4")) && arStore(4).action==="resource" ? "dev4":null) || ["cause", "dts", "fix", "reg", "close", "b23", "ir", "version"].find(
+        (devMode() && can(byKey("dev4")) && arStore(4).step===7 ? "dev4":null) || ["cause", "dts", "fix", "reg", "close", "b23", "ir", "version"].find(
           (k) => can(byKey(k)),
         ) || nextEvents()[0]?.key;
       function overview() {
@@ -8296,6 +8664,10 @@
       function detail(id) {
         if (task(id)?.event) return inspectEvent(task(id).event);
         if (!task(id)) return notify("请返回原交付时点");
+        const sourceTask=task(id);
+        if(sourceTask.debug && /性能/.test(sourceTask.type) && sourceTask.state<2 && !sourceTask.debug.offset){
+          return openDebug(debugWorkflow(id,"review",0));
+        }
         const t = task(id),
           own = t.owner === db.role,
           w = find(t.ref);
@@ -8324,6 +8696,7 @@
         const t = task(id);
         if (!t || t.event) return;
         if (t.owner !== db.role || t.state >= 2) return;
+        if(t.debug && /性能/.test(t.type) && t.debug.offset!==8)return;
         const before = personalWork()[0].length;
         if (!t.state) {
           t.state = 1;
@@ -9730,6 +10103,7 @@
         if (location.hash !== currentRoute()) restoreRoute();
       });
       restoreRoute();
+      resumeDebugRuns();
       resumeDevRuns();
       for (const [space, records] of Object.entries(root.spaces)) {
         for (const m of (records.thread || [])) {
