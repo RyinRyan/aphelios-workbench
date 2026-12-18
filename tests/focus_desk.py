@@ -472,7 +472,7 @@ def check_assignees(page):
     page.locator("#teamChoice").select_option("1")
     role = page.get_by_label("切换角色", exact=True)
     dialog = page.locator("#modal")
-    for key, member, count in (("VS-DES-002", "1", 7), ("VS-DEV-002", "8", 5), ("cause", "7", 6)):
+    for key, member, count in (("VS-DES-002", "1", 11), ("VS-DEV-002", "8", 5), ("cause", "7", 6)):
         row = page.locator(f'#main [data-task="{key}"]')
         expect(row).to_have_attribute("data-owner", member)
         row.locator(".routeSelect").click()
@@ -501,7 +501,7 @@ def check_assignees(page):
         page.get_by_role("button", name=re.compile("^全部任务")).click()
         expect(page.locator(f'[data-task="{key}"]')).to_have_count(0)
     role.select_option("9")
-    for key, count in (("VS-DES-002", 7), ("VS-DEV-002", 5), ("cause", 6)):
+    for key, count in (("VS-DES-002", 11), ("VS-DEV-002", 5), ("cause", 6)):
         row = page.locator(f'[data-task="{key}"]')
         expect(row.locator(".wfPoint")).to_have_count(count)
         if row.locator(".personalRow").get_attribute("aria-expanded") == "false":
@@ -869,6 +869,153 @@ def check_debug(page):
     assert not errors, errors
 
 
+def check_design(page):
+    """设计工作从范围选择、逐项确认到按人评审、完成回看。"""
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(4500)
+    url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
+    page.goto(url + "#/inbox")
+    main = page.locator("#main")
+    role = page.get_by_label("切换角色", exact=True)
+    role.select_option("1")
+
+    def open_row(key):
+        row = main.locator(f'[data-task="{key}"]')
+        toggle = row.locator(".personalRow")
+        if toggle.get_attribute("aria-expanded") == "false":
+            toggle.click()
+        return row
+
+    def click(parent, name):
+        parent.get_by_role("button", name=name, exact=True).click()
+
+    def design_filter():
+        main.locator(".catFilterBar button").filter(has_text="设计").click()
+
+    design_filter()
+    expect(main.locator(".workTabs button span")).to_have_text(["9","1","3","5"])
+    main.locator(".workTabs button").filter(has_text="待分析").click()
+    row = open_row("W-102")
+    labels = ["IR整理","特性影响分析","场景分析","用例分析","UCD设计","功能分析",
+              "安全功能规范分析","可靠性分析","可服务性分析","定义分解SR","需求分析说明书"]
+    expect(row.locator(".wfPoint strong")).to_have_text(labels)
+    click(row,"启动分析")
+    boxes = row.get_by_role("checkbox")
+    expect(boxes).to_have_count(11)
+    click(row,"清空")
+    expect(row.get_by_text("执行设计", exact=True)).to_be_disabled()
+    click(row,"全选")
+    expect(row.locator("input:checked")).to_have_count(11)
+    click(row,"清空")
+    for i in (0,9,10):
+        boxes.nth(i).check()
+    click(row,"执行设计")
+    expect(row.locator(".itemStatus")).to_have_text("分析中")
+    expect(row.locator(".designFields")).to_contain_text("Who")
+    expect(row.locator("[data-skipped]")).to_have_count(8)
+    expect(row.locator(".itemCount")).to_have_text("0/3 已确认")
+    expect(main.locator(".workTabs .on")).to_contain_text("分析中")
+    check_workspace_copy(page)
+    for width in (320,390,820,1024,1280,1360,1440,2040):
+        page.set_viewport_size({"width":width, "height":900})
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && surface.scrollWidth<=surface.clientWidth"), width
+    page.set_viewport_size({"width":1440, "height":960})
+    row.get_by_label("选择评审人").select_option("2")
+    click(row,"添加并发送")
+    role.select_option("2")
+    invitation = open_row("review-W-102")
+    click(invitation,"查看结果")
+    expect(invitation.get_by_text("确认无误，继续下一步")).to_have_count(0)
+    invitation.get_by_label("评审意见").fill("补充异常路径 <链路中断>")
+    click(invitation,"发送")
+    expect(invitation.locator(".designComment")).to_contain_text("<链路中断>")
+    role.select_option("1")
+    row = open_row("W-102")
+    click(row,"查看结果")
+    expect(row.locator(".designComment")).to_contain_text("陆嘉言")
+    click(row,"确认无误，继续下一步")
+    expect(row.locator(".designFields")).to_contain_text("SR-")
+    page.reload()
+    row = open_row("W-102")
+    click(row,"查看结果")
+    expect(row.locator(".designBody")).to_have_attribute("data-step","9")
+    expect(row.locator(".designComment")).to_have_count(0)
+    row.locator(".wfPoint").first.click()
+    expect(row.locator(".designComment")).to_contain_text("补充异常路径")
+    click(row,"返回当前步骤")
+    click(row,"确认无误，继续下一步")
+    expect(row.locator(".designReport details")).to_have_count(2)
+    click(row,"确认无误，完成分析")
+    expect(row.locator(".itemStatus")).to_have_text("已分析")
+    expect(row.locator(".itemCount")).to_have_text("3/3 已确认")
+    page.reload()
+    row = open_row("W-102")
+    click(row,"查看结果")
+    expect(row.locator(".designReport")).to_contain_text("需求分析说明书")
+    expect(row.locator(".designBody input")).to_have_count(0)
+    design_filter()
+    failed = open_row("VS-DES-002")
+    click(failed,"查看原因")
+    click(failed,"重新执行")
+    expect(failed.locator(".designBody")).to_contain_text("影响类型")
+    assert not errors, errors
+
+
+def check_progress_links(page):
+    """拦截跳转，验证点击进度不会再打开作业抽屉。"""
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(4000)
+    inbox_url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()+"#/inbox"
+    page.goto(inbox_url)
+    page.get_by_label("切换角色", exact=True).select_option("8")
+    row = page.locator('#main [data-task="VS-DEV-002"]')
+    toggle = row.locator(".personalRow")
+    if toggle.get_attribute("aria-expanded") == "false":
+        toggle.click()
+    progress = "在 AgentSpace 中查看进度"
+    row.get_by_role("button",name=progress).click()
+    expect(page.locator("#toast")).to_contain_text("执行中")
+    expect(page.locator("#modal")).to_be_hidden()
+    row.locator('[aria-current="step"]').click()
+    page.locator("#vsWorkflowCard").get_by_role("button",name=progress).click()
+    expect(page.locator("#vsWorkflowCard")).to_be_hidden()
+    expect(page.locator("#modal")).to_be_hidden()
+    expect(page).to_have_url(inbox_url)
+    assert len(page.context.pages)==1
+    page.context.route("https://progress.example.test/**", lambda route: route.fulfill(body="progress"))
+    page.add_init_script("""window.focusDeskSource={agentSpaceUrl:({wfId,runId,mode,runtime,ref})=>
+        'https://progress.example.test/'+wfId+'/runs/'+runId+'?action='+mode+'&runtime='+runtime+'&ref='+ref}""")
+    page.reload()
+    role = page.get_by_label("切换角色", exact=True)
+    for person, key in [("1","VS-DES-003"),("8","VS-DEV-002"),("9","IR20250105000105")]:
+        role.select_option(person)
+        row = page.locator(f'#main [data-task="{key}"]')
+        toggle = row.locator(".personalRow")
+        if toggle.get_attribute("aria-expanded") == "false":
+            toggle.click()
+        link = row.get_by_role("link", name="在 AgentSpace 中查看进度")
+        expect(link).to_have_attribute("href", re.compile(r"^https://progress.example.test/wf-.+/runs/.+action=observe&runtime=.+&ref=.+"))
+        expected = link.get_attribute("href")
+        with page.expect_popup() as opened:
+            link.click()
+        expect(opened.value).to_have_url(expected)
+        opened.value.close()
+        expect(page.locator("#modal")).to_be_hidden()
+        if person=="8":
+            row.locator('[aria-current="step"]').click()
+            card = page.locator("#vsWorkflowCard")
+            expect(card.get_by_role("link")).to_have_attribute("href", expected)
+            with page.expect_popup() as opened:
+                card.get_by_role("link").click()
+            expect(opened.value).to_have_url(expected)
+            opened.value.close()
+            expect(page.locator("#modal")).to_be_hidden()
+            page.keyboard.press("Escape")
+    assert not errors, errors
+
+
 def check_dialogue(page):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -952,6 +1099,8 @@ if __name__ == "__main__":
             check_continuity(browser.new_page(viewport={"width": 1280, "height": 800}))
             check_development(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_debug(browser.new_page(viewport={"width": 1440, "height": 960}))
+            check_design(browser.new_page(viewport={"width": 1440, "height": 960}))
+            check_progress_links(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_dialogue(browser.new_page(viewport={"width": 1280, "height": 800}))
         finally:
             browser.close()
