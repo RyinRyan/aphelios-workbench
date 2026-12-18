@@ -19,7 +19,7 @@ def check(page):
     page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri())
     main = page.locator("#main")
     dialog = page.locator("#modal")
-    role = page.get_by_label("切换角色", exact=True)
+    role = page.get_by_label("岗位视角", exact=True)
     team = page.get_by_label("切换团队", exact=True)
 
     def navigate(name):
@@ -146,8 +146,8 @@ def check(page):
     expect(dialog.get_by_text("接收测试平台回执")).to_have_count(0)
     page.keyboard.press("Escape")
 
-    # 研发团队仍保留任务流转、前置事项与成员筛选。
-    team.select_option(label="研发团队")
+    # 开发团队仍保留任务流转、前置事项与成员筛选。
+    page.locator(".teamSwitch").get_by_text("开发团队", exact=True).click()
     expect(main.locator(".routeTools .workTabs span")).to_have_text(["48", "3", "20", "8", "17", "19", "67"])
     expect(main.locator(".flowMap")).to_have_count(0)
     expect(main.locator(".routeSection").first.locator(".routeRow")).to_have_count(3)
@@ -164,12 +164,12 @@ def check(page):
     expect(dialog).to_be_visible()
     page.keyboard.press("Escape")
     expect(dialog).to_be_hidden()
-    main.locator(".teamProgress .routeLink").filter(has_text="沈墨").click()
+    main.locator(".teamProgress .routeLink").filter(has_text="阴若岩").click()
     member = page.get_by_label("按团队成员筛选")
     expect(member).to_have_value("7")
     expect(member).to_be_focused()
     expect(member).to_be_in_viewport(ratio=1)
-    expect(main.locator(".routeSelect .workName small").first).to_contain_text("沈墨")
+    expect(main.locator(".routeSelect .workName small").first).to_contain_text("阴若岩")
     main.locator(".workTabs button").filter(has_text="正在进行").click()
     expect(main.locator(".routeRow")).to_have_count(3)
     expect(main.locator('.routeRow:not([data-owner="7"])')).to_have_count(0)
@@ -177,7 +177,7 @@ def check(page):
     expect(main.locator(".noitems")).to_be_visible()
     member.select_option("-1")
     expect(main.locator(".routeRow")).to_have_count(3)
-    team.select_option(label="测试团队")
+    page.locator(".teamSwitch").get_by_text("测试团队", exact=True).click()
     expect(main.locator(".teamTabs")).to_have_count(0)
     for title in ("新对话", "团队空间", "版本空间", *settings):
         navigate(title)
@@ -200,7 +200,7 @@ def check(page):
     expect(main.locator(".itemStatus")).to_have_text(["待审核"] * 7 + ["正在进行"] * 3)
     expect(current.locator("progress")).to_have_attribute("value", "6")
     expect(current.locator("progress")).to_have_attribute("max", "17")
-    expect(panel.locator(".wfCaption span")).to_have_text(["沈墨", "基础模式", "Orbit NetManager V100R025C00"])
+    expect(panel.locator(".wfCaption span")).to_have_text(["阴若岩", "基础模式", "Orbit NetManager V100R025C00"])
     group = main.locator(".blockTitle").filter(has_text="测试")
     expect(group).to_have_attribute("aria-expanded", "true")
     group.click()
@@ -244,7 +244,7 @@ def check(page):
     current.click()
     expect(main.locator('[onclick*="openTeam"], [onclick*="jumpWork"], [onclick*="locate("]')).to_have_count(0)
     navigate("团队空间")
-    team.select_option(label="研发团队")
+    page.locator(".teamSwitch").get_by_text("开发团队", exact=True).click()
     task = main.locator('[data-task="cause"] .routeSelect')
     task.scroll_into_view_if_needed()
     scroll = page.locator("#surface").evaluate("el => el.scrollTop")
@@ -317,7 +317,7 @@ def check(page):
     page.keyboard.press("Escape")
     role.select_option("7")
     navigate("团队空间")
-    team.select_option(label="测试团队")
+    page.locator(".teamSwitch").get_by_text("测试团队", exact=True).click()
     for ref in ("IR20250105000105", "IR20250108000108"):
         expect(main.locator("#qualityRows tr").filter(has_text=ref)).to_contain_text("失败用例分析")
     expect(main.locator(".teamTabs")).to_have_count(0)
@@ -325,12 +325,13 @@ def check(page):
     expect(main.get_by_text("创建测试计划")).to_have_count(0)
 
     # 切换至转测前。两项前置齐套后，仅出现转测待办。
-    team.select_option(label="研发团队")
+    page.locator(".teamSwitch").get_by_text("开发团队", exact=True).click()
     click("需求交付")
     click("切换时点")
     dialog.get_by_text("转测前", exact=False).click()
     click("任务流转")
-    expect(team.locator("option")).to_have_text(["研发团队"])
+    expect(team.locator("option")).to_have_text(["开发团队", "测试团队", "设计团队"])
+    expect(page.locator("#head .inboxRole")).to_have_text("阴若岩")
     expect(page.locator("#side")).not_to_contain_text("测试团队")
     main.locator(".routeSelect").filter(has_text="汇总 基础模式").first.click()
     expect(dialog.locator(".hop").first).to_contain_text("缺 1 项")
@@ -356,6 +357,107 @@ def check(page):
     assert not errors, errors
 
 
+def check_team_switching(page):
+    """三种内置团队与岗位选择独立。验证入口、任务范围、旧状态和自定义团队。"""
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(4000)
+    url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
+    page.goto(url)
+    account = page.locator("#head .inboxRole")
+    team = page.get_by_label("切换团队", exact=True)
+    title = page.locator(".teamHead h1")
+    main = page.locator("#main")
+    dialog = page.locator("#modal")
+
+    def navigate(name):
+        page.locator("#side button").filter(has_text=name).first.click()
+
+    def switch(name):
+        before = page.evaluate("[db.role, root.role, idx]")
+        if team.is_visible():
+            team.select_option(label=name)
+        elif name == "接口评审组":
+            page.get_by_label("自定义团队", exact=True).select_option(label=name)
+        else:
+            shortcut = page.locator(".teamSwitch").get_by_role("button", name=name, exact=True)
+            shortcut.click()
+            expect(shortcut).to_have_attribute("aria-pressed", "true")
+        expect(title).to_have_text(name)
+        expect(account).to_have_text("阴若岩")
+        expect(page.locator("#head .inboxRole select, #head [aria-label=切换角色]")).to_have_count(0)
+        assert page.evaluate("[db.role, root.role, idx]") == before
+        check_workspace_copy(page)
+
+    expect(account).to_have_text("阴若岩")
+    expect(main.locator(".welcome h1")).to_contain_text("阴若岩")
+    expect(page.locator("#head select")).to_have_count(0)
+    navigate("团队空间")
+    expect(team.locator("option")).to_have_text(["开发团队", "测试团队", "设计团队"])
+    expect(page.locator(".teamSwitch button")).to_have_text(["开发团队", "测试团队", "设计团队"])
+    switch("开发团队")
+    expect(main.locator(".routeHeading b").first).to_have_text("开发")
+    main.get_by_text("需求交付", exact=True).click()
+    expect(main.locator(".deliveryIR").first).to_be_visible()
+    switch("设计团队")
+    expect(main.locator(".routeRow")).to_have_count(3)
+    expect(main.locator(".gantt, .deliveryIR, .arMatrix")).to_have_count(0)
+    expect(main.locator('[data-task="VS-DES-002"]')).to_be_visible()
+    main.locator('[data-task="VS-DES-002"] .routeSelect').click()
+    expect(dialog.locator(".mapNode")).to_have_count(11)
+    page.keyboard.press("Escape")
+    main.get_by_label("按团队成员筛选").select_option("7")
+    expect(main.locator(".noitems")).to_be_visible()
+    switch("测试团队")
+    expect(main.locator(".gantt")).to_be_visible()
+    switch("设计团队")
+    expect(main.get_by_label("按团队成员筛选")).to_have_value("-1")
+    page.reload()
+    expect(title).to_have_text("设计团队")
+    expect(account).to_have_text("阴若岩")
+    expect(page).to_have_url(url + "#/team")
+    for width in (320, 390, 820, 1024, 1100, 1280, 1440):
+        page.set_viewport_size({"width":width, "height":900})
+        assert team.is_visible() == (width < 1100)
+        for name in ("开发团队", "测试团队", "设计团队"):
+            switch(name)
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && surface.scrollWidth<=surface.clientWidth"), (width,name)
+    navigate("个人待办")
+    role = page.get_by_label("岗位视角", exact=True)
+    expect(role).to_have_value("7")
+    expect(role).not_to_contain_text("阴若岩")
+    role.select_option(label="SE")
+    navigate("新对话")
+    expect(main.locator(".welcome h1")).to_contain_text("阴若岩")
+    navigate("团队空间")
+    switch("测试团队")
+    switch("开发团队")
+    switch("设计团队")
+    main.get_by_text("管理成员", exact=True).click()
+    expect(dialog.locator("#teamName")).to_have_value("设计团队")
+    dialog.get_by_text("保存修改", exact=True).click()
+    expect(title).to_have_text("设计团队")
+    main.get_by_text("新建团队", exact=True).click()
+    dialog.locator("#teamName").fill("接口评审组")
+    dialog.get_by_text("创建团队", exact=True).click()
+    expect(title).to_have_text("接口评审组")
+    expect(team).to_have_value("2")
+    switch("设计团队")
+    page.reload()
+    switch("接口评审组")
+    navigate("个人待办")
+    role.select_option(label="SWE")
+    navigate("团队空间")
+    expect(team.locator("option")).to_have_text(["开发团队", "测试团队", "设计团队"])
+    switch("测试团队")
+    switch("设计团队")
+    navigate("版本空间")
+    expect(main.locator(".teamShortcut b")).to_have_text(["开发团队", "测试团队", "设计团队"])
+    main.get_by_role("button", name="设计团队", exact=True).click()
+    expect(title).to_have_text("设计团队")
+    assert not errors, errors
+
+
 def check_test_dispatch(page):
     """在同一浏览器中切换经理、TSE、TE，核对计划范围与收件人。"""
     errors = []
@@ -363,14 +465,15 @@ def check_test_dispatch(page):
     page.set_default_timeout(4000)
     page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri() + "#/team/details")
     main = page.locator("#main")
-    role = page.get_by_label("切换角色", exact=True)
+    role = page.get_by_label("岗位视角", exact=True)
     dialog = page.locator("#modal")
     issue = main.get_by_role("button", name="下发测试任务", exact=True)
     rail = main.locator(".iterationRail button")
     bars = main.locator(".period")
     rows = main.locator("#qualityRows tbody tr")
     expect(main.locator(".teamTabs, .routeTools")).to_have_count(0)
-    expect(role).to_have_value("7")
+    expect(page.locator("#head .inboxRole")).to_have_text("阴若岩")
+    assert page.evaluate("db.role") == 7
     expect(rail).to_have_count(4)
     expect(bars).to_have_count(3)
     expect(issue).to_be_enabled()
@@ -385,7 +488,8 @@ def check_test_dispatch(page):
     issue.click()
     expect(dialog.locator('input[name="requirement"]')).to_have_count(7)
     dialog.get_by_text("取消", exact=True).click()
-    expect(role).to_have_value("7")
+    expect(page.locator("#head .inboxRole")).to_have_text("阴若岩")
+    assert page.evaluate("db.role") == 7
     first = main.get_by_label("选择 IR20250101000101", exact=True)
     first.check()
     expect(main.locator("#issueSelected")).to_be_visible()
@@ -412,7 +516,8 @@ def check_test_dispatch(page):
     main.locator("#issueSelected").click()
     expect(dialog.locator("input:checked")).to_have_count(2)
     dialog.get_by_text("切换为测试经理并继续", exact=True).click()
-    expect(role).to_have_value("6")
+    expect(page.locator("#head .inboxRole")).to_have_text("阴若岩")
+    assert page.evaluate("db.role") == 6
     expect(dialog.locator("select[data-ref]")).to_have_count(2)
     check_workspace_copy(page)
     dialog.get_by_text("取消", exact=True).click()
@@ -460,7 +565,7 @@ def check_test_dispatch(page):
     dialog.get_by_label("IR20250102000102 测试人员").select_option("7")
     dialog.get_by_text("确认下发", exact=True).click()
     expect(main.locator(".planSummary")).to_contain_text("已下发 2 项")
-    expect(target.locator("td").nth(5)).to_have_text("沈墨")
+    expect(target.locator("td").nth(5)).to_have_text("阴若岩")
     assert not errors, errors
 
 
@@ -469,8 +574,8 @@ def check_assignees(page):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(4000)
     page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri() + "#/team")
-    page.locator("#teamChoice").select_option("1")
-    role = page.get_by_label("切换角色", exact=True)
+    page.locator(".teamSwitch").get_by_text("开发团队", exact=True).click()
+    role = page.get_by_label("岗位视角", exact=True)
     dialog = page.locator("#modal")
     for key, member, count in (("VS-DES-002", "1", 11), ("VS-DEV-002", "8", 5), ("cause", "7", 6)):
         row = page.locator(f'#main [data-task="{key}"]')
@@ -535,8 +640,9 @@ def check_owner_api(page):
 
     page.route(url, lambda route: route.fulfill(body=html, content_type="text/html"))
     page.route(url + "owner", update)
-    page.goto(url + "#/team")
-    page.get_by_label("切换角色", exact=True).select_option("6")
+    page.goto(url + "#/inbox")
+    page.get_by_label("岗位视角", exact=True).select_option("6")
+    page.locator("#side button").filter(has_text="团队空间").first.click()
     first, second = "IR20250101000101", "IR20250102000102"
     for ref in (first, second):
         page.get_by_label("选择 " + ref, exact=True).check()
@@ -666,7 +772,7 @@ def check_development(page):
     url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
     page.goto(url + "#/inbox")
     main = page.locator("#main")
-    role = page.get_by_label("切换角色", exact=True)
+    role = page.get_by_label("岗位视角", exact=True)
     role.select_option("2")
     row = main.locator('[data-task="W-107"]')
     expect(row.locator(".itemTitle")).to_have_text("IR20250103000103 采集进程启动和停止耗时")
@@ -744,7 +850,7 @@ def check_development(page):
     # A rejected review reopens coding, while the other US remains in design.
     features.first.locator(".storyState").nth(1).click()
     dialog = page.locator("#modal")
-    dialog.get_by_role("button", name="切换为 陆嘉言 处理").click()
+    dialog.get_by_role("button", name="切换为 开发工程师 处理").click()
     dialog.locator("#arReason").fill("补充兼容用例")
     dialog.get_by_text("退回修改", exact=True).click()
     page.keyboard.press("Escape")
@@ -825,12 +931,12 @@ def check_debug(page):
     expect(item.locator("[aria-current=step] span")).to_have_text("编码与DT")
     expect(dialog).to_contain_text("修复设备应答超时")
     click("提交修订并重跑")
-    click("切换为 陆嘉言 处理")
+    click("切换为 开发工程师 处理")
     click("检视通过")
     expect(desk).to_contain_text("调测 5 轮")
     expect(desk).to_contain_text("回退 1 次")
     expect(desk).not_to_contain_text("预约环境")
-    click("切换为 林溪 处理")
+    click("切换为 SWE 处理")
     expect(desk).to_contain_text("C04")
     desk.locator("#debugLab").select_option("Docker")
     run()
@@ -877,7 +983,7 @@ def check_design(page):
     url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
     page.goto(url + "#/inbox")
     main = page.locator("#main")
-    role = page.get_by_label("切换角色", exact=True)
+    role = page.get_by_label("岗位视角", exact=True)
     role.select_option("1")
 
     def open_row(key):
@@ -969,7 +1075,7 @@ def check_progress_links(page):
     page.set_default_timeout(4000)
     inbox_url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()+"#/inbox"
     page.goto(inbox_url)
-    page.get_by_label("切换角色", exact=True).select_option("8")
+    page.get_by_label("岗位视角", exact=True).select_option("8")
     row = page.locator('#main [data-task="VS-DEV-002"]')
     toggle = row.locator(".personalRow")
     if toggle.get_attribute("aria-expanded") == "false":
@@ -988,7 +1094,7 @@ def check_progress_links(page):
     page.add_init_script("""window.focusDeskSource={agentSpaceUrl:({wfId,runId,mode,runtime,ref})=>
         'https://progress.example.test/'+wfId+'/runs/'+runId+'?action='+mode+'&runtime='+runtime+'&ref='+ref}""")
     page.reload()
-    role = page.get_by_label("切换角色", exact=True)
+    role = page.get_by_label("岗位视角", exact=True)
     for person, key in [("1","VS-DES-003"),("8","VS-DEV-002"),("9","IR20250105000105")]:
         role.select_option(person)
         row = page.locator(f'#main [data-task="{key}"]')
@@ -1093,6 +1199,7 @@ if __name__ == "__main__":
         browser = playwright.chromium.launch(**options, headless=True)
         try:
             check(browser.new_page(viewport={"width": 1440, "height": 960}))
+            check_team_switching(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_test_dispatch(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_assignees(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_owner_api(browser.new_page(viewport={"width": 1440, "height": 960}))

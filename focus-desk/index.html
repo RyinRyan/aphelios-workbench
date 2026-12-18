@@ -1125,21 +1125,16 @@
         padding:0 .74em; gap:.45em; font-size:.92em;
       }
       .inboxSearch { width:13.2em; color:#65758d; }
-      .inboxSearch:focus-within, .inboxRole:focus-within { border-color:#6681e4; box-shadow:0 0 0 3px #637bde1a; }
+      .inboxSearch:focus-within { border-color:#6681e4; box-shadow:0 0 0 3px #637bde1a; }
       .inboxSearch input {
         background:transparent; color:#253352; font:inherit; border:0; width:100%; padding:0; min-width:0; outline:none;
       }
       .inboxSearch input::placeholder { color:#748198; }
       .inboxSearch svg { width:1.12em; height:1.12em; }
       .inboxRole {
-        background:none; border-color:transparent; padding:0 .76em 0 .52em;
+        background:none; border-color:transparent; padding:0 .76em 0 .52em; flex:none; white-space:nowrap;
       }
       .inboxRole svg { width:1.68em; height:1.68em; }
-      .desk #head .inboxRole select {
-        appearance:none; font-size:1em; color:inherit; border:0; cursor:pointer;
-        background:none; margin-left:-2.65em; padding:.45em .1em .45em 2.65em; outline:none;
-        max-width:none; width:calc(var(--name-width, 8em) + 2.65em);
-      }
       .personal #head .outline { background:transparent; border-color:#8795ae8c; white-space:nowrap; }
       .personal #head .outline:hover { background:#ffffff8a; }
       .inboxToolbar { margin:1.29em 0 .12em; }
@@ -1320,7 +1315,6 @@
         .inboxSearch { order:4; width:100%; height:2.8em; }
         .personal #head { gap:.64em; }
         .personal #head .outline,.inboxRole { padding-inline:.5em; font-size:.89em; gap:.23em; }
-        .personal #head .inboxRole select { width:calc(var(--name-width,8em) + 2.65em); }
         .inboxToolbar { margin-top:.8em; }
         .inbox .workTabs { width:100%; gap:.28em .05em; }
         .inbox .workTabs button { flex:auto; padding-inline:.5em; gap:.33em; min-height:2.5em; }
@@ -1345,7 +1339,6 @@
       }
       @media(max-width:385px) {
         .personal .inboxRole svg { display:none; }
-        .personal #head .inboxRole select { margin:0; padding-inline:0; width:var(--name-width,7em); }
         .inboxHeading h1 { font-size:1.18em; }
         .jobFlow .wfBands { display:none; }
         .jobFlow .wfPoints { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:.55em; }
@@ -1872,10 +1865,26 @@
         font-size:inherit; color:#485569; cursor:pointer; max-width:11em;
       }
       .glass .breadcrumbs .select:hover { color:var(--blue); }
+      .teamSwitch { display:none; }
+      @media (min-width:1100px) {
+        #teamChoice { display:none; }
+        .teamSwitch {
+          display:inline-flex; flex:none; gap:3px; padding:3px;
+          background:#f0f4f9; border-radius:10px;
+        }
+        .teamSwitch button { color:#4e5d78; padding:5px 10px; border-radius:7px; line-height:1.4; }
+        .teamSwitch button:hover { color:#2f66f6; background:#f8fbff; }
+        .teamSwitch button[aria-pressed=true], .glass #head .teamSwitch .select.active {
+          color:#245de2; font-weight:600; background-color:#fff; box-shadow:0 1px 4px #1822341a;
+        }
+        .glass #head .breadcrumbs .teamSwitch .select {
+          max-width:10em; text-overflow:ellipsis; border-radius:7px;
+        }
+      }
       .glass #head .breadcrumbs #teamChoice { font-weight:600; color:#101928; }
       .glass .breadcrumbs:has(#teamChoice) b { color:#4c566a; font-weight:400; }
       .glass .breadcrumbs span { color:#64708680; }
-      .glass #head .inboxRole { border-radius:2em; gap:.42em; height:2.45em; padding:0 .48em 0 .32em; }
+      .glass #head .inboxRole { border-radius:2em; gap:.42em; height:2.45em; padding:0 .85em 0 .32em; }
       .glass .globalSearch {
         color:#59677e; padding:0 12px; border:var(--line-soft); border-radius:2em; background:#fff;
         gap:.44em; width:auto; justify-content:flex-start; white-space:nowrap;
@@ -2124,6 +2133,8 @@
         .glass #main .teamHead .flex { margin-left:0; }
         .versionTitle { flex-wrap:wrap; }
         .versionTitle h1 { font-size:1.42em; }
+        .versionPage .versionTitle .flex { gap:6px; }
+        .versionPage .versionTitle .flex button { padding:7px 8px; font-size:12px; }
         .versionPage .releaseTable,.versionMetrics { margin-block:1.1em; }
         .versionPage .releaseTable :is(td,th) { font-size:.85em; padding-inline:.4em; }
       }
@@ -2413,11 +2424,6 @@
         border: 1px solid #EAEEF5;
         border-radius: 99px;
         box-shadow: 0 1px 3px rgba(24, 34, 52, 0.04);
-      }
-      .desk #head .inboxRole select {
-        padding-right: 22px;
-        width: calc(var(--name-width, 6em) + 3.6em);
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236E7D95' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 6px center;
       }
       .glass .globalSearch {
         background: #F4F6FA;
@@ -3036,6 +3042,10 @@
       .vswc-state { flex:none; }
       .agentLink { display:inline-flex; align-items:center; gap:6px; text-decoration:none; padding:8px 12px; border-radius:9px; }
       .agentLink svg { width:16px; height:16px; }
+      .inboxFilters, .roleView { display:flex; align-items:center; gap:9px; }
+      .inboxFilters { flex-wrap:wrap; min-width:0; }
+      .roleView { gap:5px; font-size:12px; color:#4E5D78; }
+      .roleView select { padding:6px 8px; font-size:13px; cursor:pointer; }
       .inboxToolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
       .ownerForm .flex:last-child { margin-top:18px; justify-content:flex-end; }
       #detail .ownerForm h3 { margin-top:0; }
@@ -3208,7 +3218,6 @@
         .arUnit summary span{display:block;margin-top:4px}
       }
       @media(prefers-reduced-motion:reduce){.arPoint i,.arRunning:before{animation:none!important}}
-      .desk #head .inboxRole select { width:calc(var(--name-width,7em) + 5em) }
       .glass #head .breadcrumbs #teamChoice {padding-right:22px;min-width:6.3em}
       .arMatrix .arHeading{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;padding-bottom:12px}
       .arMatrix .arHeading b{font-size:16px}
@@ -3239,7 +3248,6 @@
         .arBanner>div:first-child small {padding-top:5px}
       }
       @media(max-width:370px){
-        .personal #head .inboxRole select {width:calc(var(--name-width,7em) + 2em)}
         .arGridRow .arPoint,.arPoint{font-size:10.5px}
       }
       .glass #head .breadcrumbs #teamChoice{min-width:7.2em}
@@ -3580,11 +3588,13 @@
         "宋思齐",
         "秦明月",
         "许安然",
-        "沈墨",
+        "阴若岩",
         "林溪",
         "梁星河",
       ];
-      // Synthetic data for the public demo. Simulation state is stored separately.
+      // The account stays fixed while a role can be selected to review its work.
+      const accountId = 7;
+      const accountName = people[accountId];
       const requirements = [
         ["IR20250101000101", "光纤路由优化", "PI2_B"],
         ["IR20250102000102", "终端接入区域校验", "PI1_A"],
@@ -3681,7 +3691,7 @@
         openTasks = () => all().filter((t) => t.state < 2);
       const related = (w) => all().filter((t) => t.ref === w.ref);
       const mine = () => openTasks().filter((t) => t.owner === db.role);
-      const scope = () => roles[db.role] + " · " + people[db.role];
+      const scope = () => roles[db.role] + " · " + accountName;
       let page = 0,
         tab = 0,
         filter = "",
@@ -3819,7 +3829,7 @@
           }
           if (n === 2) {
             resetRoute();
-            teamPanel = activeTeam()?.id!==0 && sub==="details" ? 1 : 0;
+            teamPanel = hasTeamDetails(activeTeam()?.id) && sub==="details" ? 1 : 0;
           }
           go(n, n === 1 && (progressTabs.includes(+sub) || devMode()&&["7","8"].includes(sub)) ? +sub : 0);
         } finally {
@@ -4978,7 +4988,7 @@
         return rows;
       }
       function belongsTo(r, t) {
-        return t.members.includes(r.owner);
+        return t.members.includes(r.owner) && (t.id !== DESIGN_TEAM || r.workflow?.design);
       }
       function personalWork() {
         const person = db.role;
@@ -5082,6 +5092,12 @@
         }
         personalView(personalWork());
       }
+      function roleView() {
+        const options = roles.map((role, i) =>
+          `<option value="${i}" ${i===db.role?"selected":""}>${role}</option>`).join("");
+        return `<label class="roleView">岗位视角<select class="select" aria-label="岗位视角"
+          onchange="changeRole(+this.value)">${options}</select></label>`;
+      }
       function personalView(lists) {
         stepRegistry.clear();
         hideStepWorkflow();
@@ -5142,7 +5158,10 @@
           ${devMode()&&!designOnly?arHeader():""}
           <div class="inboxToolbar">
             <div class="tabs workTabs" aria-label="状态筛选">${controls}</div>
-            <div class="catFilterBar" aria-label="任务大类筛选">${catTabs}${!devMode() && idx===deliveryIndex?btn("开发协同","beginDevelopment()","blue"):""}</div>
+            <div class="inboxFilters">
+              <div class="catFilterBar" aria-label="任务大类筛选">${catTabs}${!devMode() && idx===deliveryIndex?btn("开发协同","beginDevelopment()","blue"):""}</div>
+              ${roleView()}
+            </div>
           </div>
           <div class="inboxList">${blocks || `<div class="noitems">${empty}</div>`}</div>`;
       }
@@ -5781,6 +5800,8 @@
       }
 
       // A team is a saved member and work filter in the selected product/version.
+      // IDs 0 and 1 are test and development. Saved custom teams start at 2.
+      const DESIGN_TEAM = -1;
       function teamList() {
         const list = (db.customTeams ??= []);
         for (const [i, t] of list.entries()) {
@@ -5803,19 +5824,31 @@
           },
           {
             id: 1,
-            name: "研发团队",
+            name: "开发团队",
             members: rolesHere(),
             owner: isIR ? 5 : 0,
             summary: "交付进展与协作依赖",
           },
+          {
+            id: DESIGN_TEAM,
+            name: "设计团队",
+            members: isIR ? [1, 7, 8] : [1, 2, 0],
+            owner: 1,
+            summary: "需求分析、设计评审与分解",
+          },
         ].map(t => ({ ...t, ...db.teamSettings?.[t.id] }));
       }
-      const listTeams = () => [...builtins(), ...teamList()];
-      const myTeams = () => listTeams().filter(t => t.members.includes(db.role));
+      function listTeams() {
+        const [test, development, design] = builtins();
+        return [development, test, design, ...teamList()];
+      }
+      // Built-in boards are shared. Only custom teams depend on the selected role.
+      const myTeams = () => listTeams().filter(t => t.id < 2 || t.members.includes(db.role));
+      const hasTeamDetails = id => id === 1 || id >= 2;
       const canVisit = id => myTeams().some(t => t.id === id);
       function activeTeam() {
         const teams = myTeams();
-        return teams.find(t => t.id === db.teamId) || teams[0];
+        return teams.find(t => t.id === db.teamId) || teams.find(t => t.id === 0);
       }
       let memberFilter = -1,
         workView = "全部";
@@ -5824,10 +5857,15 @@
         resetRoute();
         memberFilter = -1;
         workView = "全部";
-        teamPanel = id===0 ? 0 : panel;
+        teamPanel = hasTeamDetails(id) ? panel : 0;
+        const fromHeader = document.activeElement.closest("#teamChoice, .teamSwitch");
         db.teamId = id;
         save();
         go(2, 0, query);
+        if (fromHeader) {
+          document.querySelector(fromHeader.id === "teamChoice" ? "#teamChoice" :
+            ".teamSwitch [aria-pressed=true], .teamSwitch .active")?.focus({preventScroll:true});
+        }
       }
       function openDelivery() {
         openTeam(1, "", 1);
@@ -5835,14 +5873,21 @@
       function teamSelector() {
         const t = activeTeam();
         if (!t) return "";
-        return `<select class="select" aria-label="切换团队" id="teamChoice" onchange="openTeam(+this.value)">${myTeams()
-          .map(a => `<option value="${a.id}" ${a.id === t.id ? "selected" : ""}>${esc(a.name)}</option>`)
-          .join("")}</select>`;
+        const teams = myTeams();
+        const option = a => `<option value="${a.id}" ${a.id===t.id?"selected":""}>${esc(a.name)}</option>`;
+        const shortcuts = teams.filter(a=>a.id<2).map(a =>
+          `<button type="button" aria-pressed="${a.id===t.id}" onclick="openTeam(${a.id})">${esc(a.name)}</button>`
+        ).join("");
+        const custom = teams.filter(a=>a.id>=2);
+        const more = custom.length ? `<select class="select ${t.id>=2?"active":""}" aria-label="自定义团队"
+          onchange="openTeam(+this.value)"><option disabled ${t.id<2?"selected":""}>自定义团队</option>${custom.map(option).join("")}</select>` : "";
+        return `<div class="teamSwitch" role="group" aria-label="团队选择">${shortcuts}${more}</div>
+          <select class="select" aria-label="切换团队" id="teamChoice" onchange="openTeam(+this.value)">${teams.map(option).join("")}</select>`;
       }
       function teamHeader(t) {
         const manage = t.owner===db.role ? btn(t.id<2 ? "管理成员" : "编辑团队","teamEditor(true)","outline") : "";
         return `<section class="teamHead">
-          <span class="teamIcon">${icon(t.id===0 ? "shield" : "team")}</span>
+          <span class="teamIcon">${icon(t.id===0 ? "shield" : t.id===DESIGN_TEAM ? "design" : "team")}</span>
           <div class="grow"><h1 class="break">${esc(t.name)}</h1>
             <div class="teamMeta">${btn(t.members.length + " 位成员","showMembers()","flat")}
               <span>负责人 ${people[t.owner]}</span><span class="break">${esc(t.summary||"自定义团队")}</span>
@@ -5858,6 +5903,7 @@
         </section>`;
       }
       function teamTabs(t) {
+        if (t.id===DESIGN_TEAM) return "<h3>设计任务</h3>";
         const label = t.id===1 ? "需求交付" : "专项分工";
         return `<div class="tabs teamTabs">${["任务流转",label].map((s,i) =>
           btn(s,"teamPanel="+i+";go(2)",teamPanel===i?"on":"")).join("")}</div>`;
@@ -5922,7 +5968,7 @@
           .join("");
         modal(
           builtin ? "管理成员" : edit ? "编辑团队" : "新建团队",
-          `<form id="teamForm" class="stack" oninput="$('teamErr').textContent=''" onsubmit="saveTeam(event,${edit ? t.id : -1})">
+          `<form id="teamForm" class="stack" oninput="$('teamErr').textContent=''" onsubmit="saveTeam(event,${edit ? t.id : "null"})">
  <div class="soft"><b>${scopeKey(idx)}</b></div>
  <label class="field">团队名称<input id="teamName" ${builtin ? "readonly" : ""} required maxlength="28" value="${esc(t.name)}" placeholder="例如：性能攻关组"></label>
  <label class="field">团队目标（选填）<input id="teamSummary" maxlength="80" value="${esc(t.summary)}" placeholder="例如：在次轮关闭遗留性能问题"></label>
@@ -5966,7 +6012,7 @@
           refs = pickedValues("refs"),
           owner = +$("teamOwner").value;
         const bad = (s) => ($("teamErr").textContent = s);
-        if (id >= 0 && (activeTeam()?.id !== id || activeTeam().owner !== db.role))
+        if (id !== null && (activeTeam()?.id !== id || activeTeam().owner !== db.role))
           return bad("仅负责人可以管理本团队");
         if (!name) return bad("请填写团队名称");
         if (
@@ -5981,7 +6027,7 @@
           return bad("请至少选择一位成员并指定负责人");
         if (!refs.length) return bad("请至少选择一项关注范围");
         const entry = {
-          id: id < 0 ? 2 + teamList().length : id,
+          id: id === null ? 2 + teamList().length : id,
           name,
           summary,
           members,
@@ -6001,7 +6047,7 @@
           );
         if (id===0 && testTasks().some(t=>t.state!==2 && !members.includes(t.owner)))
           return bad("该成员仍有未完成的测试任务，请先处理任务。");
-        if (id < 0) teamList().push(entry);
+        if (id === null) teamList().push(entry);
         else if (id < 2) {
           db.teamSettings ??= {};
           db.teamSettings[id] = { members, owner, summary };
@@ -6010,12 +6056,12 @@
             teamList().find((t) => t.id === id),
             entry,
           );
-        audit((id < 0 ? "创建团队 · " : "修改团队 · ") + name);
+        audit((id === null ? "创建团队 · " : "修改团队 · ") + name);
         if (canVisit(entry.id)) openTeam(entry.id);
         else go(2);
         notify(
           durable
-            ? (id < 0 ? "已创建 · " : "已更新 · ") + name
+            ? (id === null ? "已创建 · " : "已更新 · ") + name
             : "浏览器存储不可用，团队仅在本次会话有效",
         );
       }
@@ -6447,7 +6493,10 @@
           if (!groups.has(key)) groups.set(key,[]);
           groups.get(key).push(r);
         }
-        const sections = [...groups].map(([key,items]) => {
+        // Lead with development tasks and retain the cross-team dependencies below.
+        const ordered = [...groups];
+        if (t.id===1) ordered.sort(([a],[b]) => Number(b===taskGroups[1])-Number(a===taskGroups[1]));
+        const sections = ordered.map(([key,items]) => {
           const first = items[0], event = first.event;
           const title = event ? key+" · "+(find(key)?.name || "客户端用户管理") : key;
           const preview = event && event.unit>=0 ?
@@ -6596,7 +6645,8 @@
           work.map((w,i)=>[w.ref,w.name,people[w.lead],tag(w.gate),w.rate+"%",btn("查看依据",`evidence(${i})`,"blue flat")]));
         $("main").classList.add("versionPage");
         $("main").innerHTML = `<div class="spread versionTitle"><div class="row"><h1>版本空间</h1>${tag(scopeKey(idx))}</div>
-          <div class="flex">${canVisit(1) ? btn("研发团队","openDelivery()","outline") : ""}
+          <div class="flex">${canVisit(1) ? btn("开发团队","openDelivery()","outline") : ""}
+          ${btn("设计团队", "openTeam("+DESIGN_TEAM+")", "outline")}
           ${canVisit(0) ? btn("进入测试团队"+icon("arrow"),"openTeam(0)","primary") : ""}</div></div>
           ${devMode()?devRisks():""}
           ${snapshotPanel()}
@@ -6627,7 +6677,7 @@
         }
       }
 
-      // Local illustrations keep the role selector and member badges usable offline.
+      // Local illustrations for the account and team members.
       function portrait(i) {
         const colors = ["#cde4fa","#f5dad0","#e7daf8","#c6e7da","#fddbc5"];
         return `<svg class="portrait" viewBox="0 0 32 32" aria-hidden="true">
@@ -6682,10 +6732,7 @@
         const activeNav = !page && !sid ? "#side .primary" : "#side .on";
         document.querySelector(activeNav)?.setAttribute("aria-current","page");
         const menu = `<button class="mobile" aria-label="展开或收起导航" aria-controls="side" onclick="$('side').classList.toggle('visible')">${icon("menu")}</button>`;
-        const roleOptions = roles.map((_,i)=>i).map(i=>
-          `<option value="${i}" ${i===db.role?"selected":""}>${people[i]}</option>`).join("");
-        const rolePicker = `<select aria-label="切换角色" class="select" onchange="changeRole(+this.value)">${roleOptions}</select>`;
-        const account = `<label class="inboxRole" style="--name-width:3.6em">${portrait(db.role)}${rolePicker}</label>`;
+        const account = `<span class="inboxRole">${portrait(accountId)}${accountName}</span>`;
         if (page === 1) {
           $("head").innerHTML = `<div class="inboxHeading">${menu}<h1>个人待办</h1></div>
             <label class="inboxSearch">${icon("search")}<input id="inboxSearch" type="search" aria-label="搜索待办或编号"
@@ -7734,7 +7781,7 @@
         const {d,n}=v;
         if(!debugActive(v))return "";
         const owner=debugOwner(v);
-        if(owner!==db.role)return n?btn("切换为 "+people[owner]+" 处理","changeRole("+owner+");arDebug("+n+")","outline"):"";
+        if(owner!==db.role)return n?btn("切换为 "+roles[owner]+" 处理","changeRole("+owner+");arDebug("+n+")","outline"):"";
         const act=(label,action,cls="primary")=>btn(label,"debugAct('"+action+"')",cls);
         const busy=labHolder(d);
         switch(d.status){
@@ -7955,7 +8002,7 @@
         const acting=handler===db.role;
         const act=op=>"devAct("+n+","+a.seq+",'"+op+"')";
         const decision=handler===null?"":!acting?
-          btn("切换为 "+d.handlerLabel+" 处理","changeRole("+handler+");devDesk("+n+")","outline"):
+          btn("切换为 "+roles[handler]+" 处理","changeRole("+handler+");devDesk("+n+")","outline"):
           `${a.action==="design"&&n===1?'<label>字段策略<select class="select" id="arStrategy"><option>保留旧值并补充兼容用例</option><option>使用新默认值并补充迁移说明</option></select></label>':""}
           ${canReturn?'<label>审核意见<input id="arReason" maxlength="160" placeholder="可填写修改建议或补测范围"></label>':""}
           <div class="arButtons">${btn(confirm[a.action],act("ok"),"primary")}${canReturn?btn("退回修改",act("return"),"outline"):""}</div>`;
@@ -8853,7 +8900,7 @@
       const blank = () => ({
         spaces: {},
         index: 4,
-        role: 7,
+        role: accountId,
         tpl: [],
         pref: {},
         auth: {},
@@ -8896,7 +8943,7 @@
         headlines = i
           ? roles.map(() => work.map((w) => w.name + " · " + w.gate))
           : baseHeadlines;
-        db.role = rolesHere().includes(root.role) ? root.role : i === 4 ? 7 : 0;
+        db.role = rolesHere().includes(root.role) ? root.role : i === 4 ? accountId : 0;
         db.pref = root.pref;
         db.tpl = root.tpl;
         initChat();
@@ -9649,7 +9696,7 @@
             idx === 4 ? ["version","首轮到次轮有哪些变化？","quick('首轮到次轮有哪些变化？')"]
               : ["pipeline","查看流水线执行情况","suggest(queries[3])"],
           ];
-          $("main").innerHTML = `<div class="welcome"><span class="spark"><svg class="stars" viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="starFill" x2=".9" y2=".55"><stop stop-color="#52a3ff"/><stop offset=".55" stop-color="#577ce8"/><stop offset="1" stop-color="#a066f5"/></linearGradient></defs><g fill="url(#starFill)"><path id="star" d="M23 12Q25 9 27 13C30 25 31 26 42 29Q47 31 42 33C31 36 30 36 27 48Q25 54 23 48C20 36 19 36 8 33Q3 31 8 29C19 26 20 25 23 12Z"/><use href="#star" transform="translate(30 -4) scale(.46)"/><use href="#star" transform="translate(-1 5) scale(.35)"/></g></svg></span><h1>${people[db.role]}，想先处理什么？</h1></div>
+          $("main").innerHTML = `<div class="welcome"><span class="spark"><svg class="stars" viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="starFill" x2=".9" y2=".55"><stop stop-color="#52a3ff"/><stop offset=".55" stop-color="#577ce8"/><stop offset="1" stop-color="#a066f5"/></linearGradient></defs><g fill="url(#starFill)"><path id="star" d="M23 12Q25 9 27 13C30 25 31 26 42 29Q47 31 42 33C31 36 30 36 27 48Q25 54 23 48C20 36 19 36 8 33Q3 31 8 29C19 26 20 25 23 12Z"/><use href="#star" transform="translate(30 -4) scale(.46)"/><use href="#star" transform="translate(-1 5) scale(.35)"/></g></svg></span><h1>${accountName}，想先处理什么？</h1></div>
           ${composer()}
           <div class="flex suggestions">${suggestions.map(([symbol,label,action]) =>
             btn(icon(symbol) + esc(label), action)).join("")}</div>`;
@@ -9914,7 +9961,7 @@
           case "noText": return ["我来检查附件里的待办文本。","没有读到可提取的条目。","请附加含有待办的 TXT、MD 或 CSV 文件，再发送一次。"];
           default:
             return /^(你好|您好|hi|hello|嗨)[！!。\s]*$/i.test(m.q)
-              ? [`你好，${people[db.role]}。`, `你目前在 ${here}，我可以帮你核对任务、测试和交付进展。`, "可以从「我的待办」开始，也可以直接告诉我想查的需求编号。"]
+              ? [`你好，${accountName}。`, `你目前在 ${here}，我可以帮你核对任务、测试和交付进展。`, "可以从「我的待办」开始，也可以直接告诉我想查的需求编号。"]
               : ["暂时无法处理这条请求。", "我可以查询待办和交付进展、整理周报或提取附件待办。", "请提供需求编号或具体事项。"];
         }
       }
