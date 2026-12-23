@@ -667,6 +667,12 @@ def check_requirement_rooms(page):
     expect(page).to_have_url(route)
     expect(page.locator("#modal")).to_be_hidden()
     expect(page.locator(".roomTitle h1")).to_have_text("进程启停时延优化")
+    expect(page.locator("#roomTimeline")).to_be_visible()
+    expect(page.locator("#roomTasks")).to_be_hidden()
+    expect(page.locator("#roomTimeline")).not_to_contain_text("测试设计")
+    expect(page.locator(".hubRail .passed")).to_have_count(4)
+    expect(page.locator(".hubRail .future")).to_have_count(3)
+    page.locator("#tasksTab").click()
     expect(page.locator(".workFocus")).to_have_text("优化采集进程启停时延")
     expect(page.locator(".requirementOverview .hubRail span")).to_have_text(
         ["RR","IR","SR","US","开发","测试","签收","验收"])
@@ -727,6 +733,7 @@ def check_requirement_rooms(page):
         if width <= 980:
             toggle.click()
             expect(editor).to_be_hidden()
+        page.locator("#tasksTab").click()
         expect(meter).to_be_visible()
         assert page.locator("#roomProgress").evaluate("el => el.scrollWidth <= el.clientWidth"), width
         if width <= 980:
@@ -762,6 +769,7 @@ def check_requirement_rooms(page):
     batch_route = url+"#/team/requirement/4/1/"+ref
     expect(page).to_have_url(batch_route)
     def select_batch(key):
+        page.locator("#tasksTab").click()
         page.locator('[data-band="测试"] summary').click()
         page.locator(f'.deliveryItem[data-item="{key}"]').click()
     select_batch(ids[0])
@@ -806,6 +814,7 @@ def check_shared_requirement(page):
     editor = page.locator("#roomText")
     expect(page.locator(".roomTitle h1")).to_have_text("客户端用户管理")
     expect(page.locator(".taskChoice[aria-current]")).to_have_attribute("data-room",ref)
+    page.locator("#tasksTab").click()
     expect(page.locator(".deliveryBand summary b")).to_have_text(["交付计划","设计","开发","测试","签收","验收"])
     expect(page.locator(".deliveryItem")).to_have_count(page.evaluate("hubGroups[0].rows.length"))
     expect(page.locator(".roomPeople")).to_contain_text("林溪")
@@ -870,6 +879,7 @@ def check_task_chat_source(page):
     log = page.locator("#roomLog")
     expect(log).to_contain_text("收到 IR20250103000103")
     expect(log).not_to_contain_text("补测高负载")
+    page.locator("#tasksTab").click()
     page.locator('[data-band="测试"] summary').click()
     page.locator('[data-item="IR20250103000103"]').click()
     assert page.evaluate("window.events.length") == 1
@@ -978,6 +988,19 @@ def check_delivery_team(page):
     click("确认解决")
     page.reload()
     expect(log.locator(".helpCard")).to_contain_text("已解决")
+    trace = page.locator("#roomTimeline")
+    expect(trace.locator(".trackEvent").first).to_contain_text("阴若岩完成协助")
+    expect(trace.locator(".trackEvent").first).to_contain_text("确认叶知夏的答复已解决问题")
+    expect(trace).to_contain_text("接手阴若岩的求助")
+    expect(trace).to_contain_text("叶知夏提交答复")
+    expect(trace).to_contain_text("AB12 已补齐")
+    trace.locator(".trackEvent").first.click()
+    click("追溯协助",dialog.locator(".traceEntry").first)
+    expect(dialog.locator(".traceEntry")).to_have_count(4)
+    expect(dialog.locator(".traceEntry > div > span")).to_have_text(
+        ["完成协助", "提交答复", "已接手协助", "请求协助"])
+    expect(dialog.locator(".traceEntry").last).to_contain_text("叶知夏")
+    page.keyboard.press("Escape")
     click("操作记录")
     dialog.locator(".traceTools select").select_option("help")
     dialog.locator(".traceTools input").fill("AB12")
@@ -989,6 +1012,79 @@ def check_delivery_team(page):
     click("返回团队")
     expect(row.locator(".hubMembers .portrait")).to_have_count(1)
     expect(main.locator(".helpTodo")).to_have_count(1)
+    assert not errors, errors
+
+
+def check_delivery_path(page):
+    """两条轨道遵守相同顺序，工具按钮不打开抽屉，轨迹还原失败步骤和调测申请。"""
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(4500)
+    url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
+    page.goto(url + "#/team")
+    page.evaluate("()=>{db.scene=0;db.paths[0]=initialState(0);render()}")
+    rows = page.locator(".hubRow")
+    states = rows.evaluate_all("""rows=>rows.map(row=>
+        [...row.querySelectorAll('.journeyRail [data-status]')].map(s=>s.dataset.status))""")
+    assert states[:3] == [["done","failed","waiting","waiting"],
+                          ["done","review","waiting","waiting"],
+                          ["failed","waiting","waiting","waiting"]]
+    for row in states:
+        active = next((i for i,s in enumerate(row) if s != "done"), len(row))
+        assert all(s=="waiting" for s in row[active+1:]), row
+    assert page.evaluate("""()=>admittedGroups().every(g=>{
+      const {nodes,phase,stages,journey}=deliveryPath(g);
+      return nodes.slice(0,phase).every(s=>s==="done") &&
+        nodes[phase]===stages[journey] && nodes.slice(phase+1).every(s=>s==="waiting");
+    })""")
+    rows.first.click()
+    dialog = page.locator("#modal")
+    card = page.locator(".liveStatus")
+    history = page.locator("#roomTimeline")
+    expect(page.locator(".hubRail .passed")).to_have_text(["RR","IR","SR","US"])
+    expect(page.locator(".hubRail .current")).to_have_text("开发")
+    expect(page.locator(".hubRail .future")).to_have_text(["测试","签收","验收"])
+    expect(card).not_to_contain_text("查看当前环节")
+    card.get_by_role("button",name="在 AgentSpace 查看执行详情").click()
+    expect(page.locator("#toast")).to_contain_text("AS-VS-DEV-003-3")
+    expect(dialog).to_be_hidden()
+    assert history.evaluate("e=>{e.scrollTop=e.scrollHeight;return e.scrollTop>0}")
+    history.locator(".trackEvent").first.click()
+    expect(dialog.locator(".roomRun[open]")).to_contain_text("UT 一致性校验")
+    expect(dialog.locator(".roomRun[open]")).to_contain_text("AS-VS-DEV-003-3")
+    expect(dialog.locator('.traceEntry:has(.roomRun[open]) > div > span')).to_have_css("color","rgb(186, 45, 65)")
+    dialog.locator(".traceEntry").first.get_by_text("定位消息").click()
+    expect(card).to_have_class(re.compile("traceTarget"))
+    for width in (320,390,820,1024,1280,1360,1440,2040):
+        page.set_viewport_size({"width":width,"height":844})
+        if width<=980:
+            page.locator("#progressToggle").click()
+        expect(history).to_be_visible()
+        page.locator("#expandTrace").click()
+        assert page.evaluate("""()=>['html','#surface','#roomProgress','#roomTimeline','#modal','.traceList']
+            .every(s=>{const e=document.querySelector(s);return e.scrollWidth<=e.clientWidth})"""),width
+        page.keyboard.press("Escape")
+        if width<=980:
+            page.locator(".closeRoomSide").click()
+    page.locator('.taskChoice[data-room="IR20250103000103"]').click()
+    card.get_by_role("button",name="在磐石查看环境申请").click()
+    expect(page.locator("#toast")).to_contain_text("磐石")
+    expect(dialog).to_be_hidden()
+    assert len(page.context.pages)==1
+    page.locator("#tasksTab").click()
+    page.locator('[data-band="测试"] summary').click()
+    page.locator('[data-item="IR20250103000103"]').click()
+    expect(card).to_contain_text("等待转测")
+    expect(card.locator(".executionButton")).to_have_count(0)
+    card.get_by_text("查看前置任务").click()
+    page.locator("#timelineTab").click()
+    card.locator("#roomDebugLab").select_option("Docker")
+    card.get_by_text("预约环境").click()
+    expect(history).to_contain_text("磐石 · 调测环境申请 · Docker")
+    expect(history).to_contain_text("通过磐石预约环境 Docker")
+    page.reload()
+    expect(history.get_by_text("通过磐石预约环境 Docker")).to_have_count(1)
+    check_workspace_copy(page)
     assert not errors, errors
 
 
@@ -1024,6 +1120,7 @@ def check_delivery_actions(page):
     dialog.locator(".traceTools select").select_option("action")
     expect(dialog.locator(".traceEntry:visible").first).to_contain_text("确认产品问题")
     page.keyboard.press("Escape")
+    page.locator("#tasksTab").click()
     page.locator('[data-band="测试"] summary').click()
     page.locator('[data-item="cause"]').click()
     click("继续处理 · 登记问题单")
@@ -1762,6 +1859,7 @@ if __name__ == "__main__":
             check_shared_requirement(browser.new_page(viewport={"width":1440,"height":960}))
             check_task_chat_source(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_delivery_team(browser.new_page(viewport={"width":1440,"height":960}))
+            check_delivery_path(browser.new_page(viewport={"width":1440,"height":960}))
             check_delivery_actions(browser.new_page(viewport={"width":1440,"height":960}))
             check_source_owners(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_conversation_schedule(browser.new_page(viewport={"width": 1440, "height": 960}))
