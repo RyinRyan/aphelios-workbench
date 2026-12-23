@@ -1249,6 +1249,7 @@ def check_recent_conversations(page):
     rows.last.click()
     expect(rows.last).to_have_attribute("aria-current", "page")
     expect(page.locator(".groupTitle h2")).to_have_text(first)
+    expect(page.locator(".groupTitle").get_by_role("button", name="新对话")).to_have_count(0)
     expect(modal).to_be_hidden()
     assert recent.evaluate("el => el.scrollTop > 0")
     page.reload()

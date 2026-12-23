@@ -9924,7 +9924,7 @@
         }
         const h = historyRows().find((x) => x.sid === sid);
         $("main").innerHTML =
-          `<div class="spread groupTitle"><h2 class="clip grow">${esc(h?.q)}</h2>${btn("＋ 新对话", "enter()", "outline")}</div><div class="chat">${active()
+          `<div class="groupTitle"><h2 class="clip">${esc(h?.q)}</h2></div><div class="chat">${active()
             .map(turn).join("")}</div>${composer()}`;
         active().forEach(m=>{ if (m.snapshot && !m.playAt) mount(m); });
       }
