@@ -3691,7 +3691,7 @@
       .deliveryTable th:nth-child(3){ width:17%; }
       .deliveryTable tr { border-bottom:1px solid #edf1f6; }
       .deliveryTable tr:last-child { border-bottom:0; }
-      .deliveryTable .hubRow { cursor:pointer; --pin:#326af0; --tint:#ecf3ff; --shade:#2459cf; }
+      .deliveryTable .hubRow { cursor:pointer; --pin:#0d9488; --tint:#edfbf8; --shade:#0f766e; }
       .deliveryTable .hubRow:is(:hover,:focus-within){ background:#f8fbff; }
       .hubRow[data-state=blocked] { --pin:#e9584e; --tint:#fff1ef; --shade:#c73a32; }
       .hubRow[data-state=decision] { --pin:#ed9f14; --tint:#fff6e0; --shade:#965a04; }
@@ -3810,7 +3810,9 @@
       #modal .hubForm .select { width:100%; max-width:100%; text-overflow:ellipsis; }
       .hubRow .hubRail .passed:not(:last-child):after { z-index:0; }
       .hubPanel .hubRow .hubNow { line-height:1.4; }
-      .roomCard .activityActs .primary { color:#fff; }
+      .roomCard .activityActs .primary { color:#fff; background:linear-gradient(135deg,#3b76ff,#2b60f0); font-size:14px; }
+      .executionButton { gap:6px; }
+      .executionButton svg { width:14px; height:14px; }
       .roomAsks .requestHelp { font-weight:550; }
       /* Requirement progress remains visible while reading the shared transcript. */
       @media(min-width:981px) {
@@ -3835,24 +3837,38 @@
       .jumpActivity svg { width:14px; }
       .liveStatus .spread>b { overflow-wrap:anywhere; }
       .liveStatus .spread>small { flex:none; }
-      .requirementOverview { --pin:#326af0; --tint:#ecf3ff; --shade:#2459cf; margin:15px 0; }
+      .requirementOverview { --pin:#0D9488; --tint:#edfbf8; --shade:#0f766e; margin:14px 0 20px; }
       .requirementOverview[data-state=blocked] { --pin:#e9584e; --tint:#fff1ef; --shade:#c73a32; }
       .requirementOverview[data-state=decision] { --pin:#ed9f14; --tint:#fff6e0; --shade:#965a04; }
       .requirementOverview[data-state=done] { --pin:#0d9488; --tint:#e6f8f3; --shade:#0f766e; }
-      .requirementOverview .spread>b { font-size:22px; font-variant-numeric:tabular-nums; }
-      .requirementOverview small { font-size:13px; font-weight:500; color:#62728e; }
-      .requirementOverview .spread>span { border-radius:6px; font-size:12px; font-weight:550; color:var(--shade); background:var(--tint); padding:3px 8px; }
+      .requirementOverview .spread>b { font-size:14px; font-weight:550; color:#4e5d78; }
+      .requirementOverview .spread>span { flex:none; border-radius:6px; font-size:12px; font-weight:550; color:var(--shade); background:var(--tint); padding:3px 8px; }
       .requirementOverview .hubRail { margin:16px -5px 0; }
       .requirementOverview .hubRail span { font-size:12px; }
-      .hubRail .parallel i { background:#e6efff; border-color:#7aa5eb; }
-      .hubRail .attention i { background:#fff2ec; border-color:#e77958; }
-      .deliveryBands { padding:6px 0 9px; border-block:var(--line-soft); }
+      .roomPanels { display:flex; align-items:center; gap:15px; border-bottom:var(--line-soft); }
+      .roomPanels button { font-size:13px; white-space:nowrap; padding:9px 0; color:#4e5d78; border-radius:0; }
+      .roomPanels button[aria-pressed=true] { color:#2f66f6; box-shadow:inset 0 -2px; font-weight:600; }
+      .roomPanels .blue { margin-left:auto; font-size:12px; }
+      #roomTimeline { overflow-y:auto; scrollbar-width:thin; scrollbar-color:#d5dfeb transparent; max-height:max(220px,calc(100dvh - 300px)); padding:14px 3px 0 0; }
+      .trackEvent { position:relative; display:grid; grid-template-columns:28px minmax(0,1fr); width:100%; padding:6px 4px 14px 0; gap:10px; text-align:left; align-items:start; }
+      .trackEvent:not(:last-child):before { content:""; position:absolute; left:13px; top:36px; bottom:-4px; width:1px; background:#e0e7f0; }
+      .trackEvent:hover { background:#f6f8fb; }
+      .trackEvent:focus-visible { outline-offset:-2px; }
+      .trackEvent .portrait,.trackBot { width:28px; height:28px; }
+      .trackBot { display:grid; place-items:center; font-size:12px; font-weight:600; color:#0f766e; background:#edfbf8; border:1px solid #beefe3; border-radius:50%; }
+      .trackEvent .trackWho { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 7px; font-size:13px; line-height:24px; }
+      .trackWho b { color:#182234; }
+      .trackWho em { font-style:normal; color:#4e5d78; }
+      .trackWho time { margin-left:auto; font-size:11px; color:#6a7b96; }
+      .trackEvent small { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; line-height:1.6; font-size:12px; color:#4e5d78; }
+      .trackEvent[data-type=card] em { color:#0f766e; }
+      .trackEvent[data-state=failed] em { color:#c42a45; }
+      .trackEvent[data-type=help] em { color:#a35b08; }
+      .deliveryBands { padding:8px 0; border-block:var(--line-soft); margin-bottom:16px; }
       .deliveryBand summary { display:flex; align-items:center; font-size:13px; gap:8px; cursor:pointer; padding:8px 4px; color:var(--ink); border-radius:6px; }
       .deliveryBand summary::-webkit-details-marker { display:none; }
       .deliveryBand summary b { color:#22334b; font-weight:550; }
-      .deliveryBand summary span { margin-left:auto; font-size:12px; }
-      .deliveryBand summary small { color:#637691; width:38px; text-align:right; font-size:12px; font-variant-numeric:tabular-nums; }
-      .deliveryBand summary i { border-radius:50%; width:8px; height:8px; background:var(--dot); }
+      .deliveryBand summary small { margin-left:auto; color:#637691; font-size:12px; font-variant-numeric:tabular-nums; }
       .deliveryBand summary svg { width:13px; height:13px; color:#7284a0; }
       .deliveryBand[open] summary svg { transform:rotate(90deg); }
       .deliveryItem { display:grid; grid-template-columns:minmax(0,1fr) auto; width:100%; padding:9px 10px; text-align:left; gap:3px 6px; font-size:13px; line-height:1.45; border-radius:8px; }
@@ -3891,11 +3907,11 @@
       .stageDot { flex:none; display:inline-block; border-radius:50%; width:12px; height:12px; position:relative; z-index:1; background:#fefefe; border:2px solid #d4deea; box-shadow:0 0 0 4px #fff; }
       .stageDot[data-state=done] { background:#13ab7c; border-color:#13ab7c; }
       .stageDot[data-state=failed] { background:#ef4244; border-color:#ef4244; }
-      .stageDot:is([data-state=review],[data-state=running]) { background:#f5b410; border-color:#f5b410; }
-      .stageDot[data-state=running] { animation:journeyPulse 1.55s ease-in-out infinite; }
+      .stageDot[data-state=review] { background:#ed9f14; border-color:#ed9f14; }
+      .stageDot[data-state=running] { border-color:#0d9488; background:#edfbf8; animation:journeyPulse 1.55s ease-in-out infinite; }
       .journeyLegend .stageDot { width:9px; height:9px; }
-      @keyframes journeyPulse { 0%,100% { opacity:1; box-shadow:0 0 0 4px #ffefba; } 50% { opacity:.36; box-shadow:0 0 0 1px #fff8e8; } }
-      @media(prefers-reduced-motion:reduce) { .stageDot[data-state=running] { animation:none; outline:2px solid #fbe4a0; outline-offset:2px; } }
+      @keyframes journeyPulse { 0%,100% { box-shadow:0 0 0 4px #d5f5ed; } 50% { box-shadow:0 0 0 1px #edfbf8; } }
+      @media(prefers-reduced-motion:reduce) { .stageDot[data-state=running] { animation:none; } }
       .helpInbox { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:10px; margin:0 0 16px; }
       .helpInbox .helpTodo { display:flex; align-items:center; gap:12px; border:1px solid #f1dbb5; background:#fffaf1; padding:13px 18px; border-radius:12px; color:#844708; width:100%; text-align:left; min-width:0; }
       .helpTodo>.portrait { width:34px; height:34px; flex:none; }
@@ -3948,9 +3964,17 @@
       .traceTools select { min-width:140px; }
       .traceList { overflow:auto; scrollbar-width:thin; max-height:54dvh; padding-right:6px; }
       .traceEntry { padding:14px 0; border-top:1px solid #e6ebf2; display:grid; gap:6px; overflow-wrap:anywhere; }
-      .traceEntry span { font-size:12px; color:#12786b; background:#e8f8f3; padding:2px 6px; border-radius:6px; }
-      .traceEntry[data-type=action] span { background:#edf3ff; color:#2859c6; }
-      .traceEntry[data-type=help] span { background:#fff3db; color:#96530c; }
+      .traceEntry>div>span { font-size:12px; color:#12786b; background:#e8f8f3; padding:2px 6px; border-radius:6px; }
+      .traceEntry[data-type=action]>div>span { background:#edf3ff; color:#2859c6; }
+      .traceEntry[data-type=help]>div>span { background:#fff3db; color:#96530c; }
+      .traceEntry[data-state=review]>div>span { background:#fff3d9; color:#945704; }
+      .traceEntry[data-state=failed]>div>span { background:#feeaed; color:#ba2d41; }
+      .traceEntry .roomRun { margin:0; }
+      .traceEntry:focus { outline:none; background:#f6f9ff; }
+      .traceEntry blockquote { margin:0; padding-left:10px; border-left:2px solid #dbe3ed; font-size:13px; color:#657791; }
+      .traceEntry .executionButton { justify-self:start; padding:0; font-size:13px; }
+      .traceEntry p { white-space:pre-wrap; }
+      @media(max-width:450px){ .roomPanels { gap:10px; } .traceTools .select { width:100%; } }
       .traceEntry time { margin-left:auto; }
       .traceEntry p { font-size:13px; color:#41526c; margin:0; }
       .traceEntry footer { justify-content:space-between; }
@@ -5211,6 +5235,10 @@
       }
       const defectChain = ["b12", "cause", "dts", "fix", "reg", "close"];
       function workflowFor(r) {
+        if(r.waitForStage){
+          const labels=r.job?stepNames[r.job.l]:["执行策略","测试执行","回归测试"];
+          return {name:"测试",cursor:0,steps:labels.map(label=>({label,state:"waiting",note:r.hint}))};
+        }
         if(r.workflow?.design)return r.workflow;
         if (r.vs) return buildTrackedStreamWorkflow(r.vs);
         if (r.job) {
@@ -5565,6 +5593,7 @@
         return lists;
       }
       function deliveryCount(r) {
+        if(r.waitForStage)return "未开始";
         const size=r.value+"/"+r.total;
         if (r.workflow?.design) return "已确认 "+size;
         if (r.event && !/^dev\d+$/.test(r.key)) return (missing(r.event).length?"前置齐套 ":"交付回执 ")+size;
@@ -6575,6 +6604,12 @@
         }
         const data=collab();
         return [...groups.values()].map(g=>{
+          // A standalone test plan can be prepared before handoff. Its queue
+          // position is not execution on the requirement's development path.
+          const upstream=g.rows.find(r=>r.vs && taskPhase(r)<5 && r.state!=="done");
+          if(upstream)g.rows=g.rows.map(r=>(r.job || r.task?.planKey) && r.state!=="done"
+            ? {...r,waitForStage:upstream.key,state:"waiting",value:0,progress:"等待转测",hint:"等待「"+workLabel(upstream)+"」完成后转测。"}
+            : r);
           const pending=g.rows.filter(r=>r.state!=="done");
           // Keep the nearest actionable cause ahead of the downstream tasks waiting on it.
           const current=pending.find(r=>["cause","dts","fix","reg","close"].includes(r.key) && can(r.event)) ||
@@ -6596,13 +6631,22 @@
         const byRef=new Map(deliveryGroups().map(g=>[g.ref,g]));
         return collab().included.map(ref=>byRef.get(ref)).filter(Boolean);
       }
-      function groupRail(g){
-        return `<div class="hubRail" aria-label="当前节点 ${hubStages[g.phase]}">${hubStages.map((label,i)=>{
-          const rows=g.rows.filter(r=>taskPhase(r)===i);
-          const state=i===g.phase?"current":!rows.length?"future":rows.every(r=>r.state==="done")?"passed":
-            rows.some(r=>r.state==="failed")?"attention":rows.some(r=>r.state!=="waiting")?"parallel":"future";
-          const info=rows.length?rows.filter(r=>r.state==="done").length+"/"+rows.length+" 项完成":"暂无交付记录";
-          return `<span class="${state}" title="${label} · ${info}" ${i===g.phase?'aria-current="step"':""}><i>${state==="passed"?icon("check"):""}</i>${label}</span>`;
+      // Both rails describe one delivery path. Parallel source records retain their
+      // own status in the task list and never light up another node on this path.
+      function deliveryPath(g){
+        const complete=!g.pending.length;
+        const phase=complete?hubStages.length-1:taskPhase(g.current);
+        const state=complete?"done":g.state==="blocked"?"failed":g.state==="decision"?"review":"running";
+        const journey=journeyPhase(phase);
+        const at=(i,current)=>i<current?"done":i===current?state:"waiting";
+        return {phase,journey,nodes:hubStages.map((_,i)=>at(i,phase)),
+          stages:journeyNames.map((_,i)=>at(i,journey))};
+      }
+      function groupRail(path){
+        return `<div class="hubRail" aria-label="${path.nodes.at(-1)==="done"?"已交付":"当前节点 "+hubStages[path.phase]}">${hubStages.map((label,i)=>{
+          const status=path.nodes[i], active=i===path.phase && status!=="done";
+          const state=active?"current":status==="done"?"passed":"future";
+          return `<span class="${state}" data-status="${status}" title="${label} · ${stageNames[status]}" ${active?'aria-current="step"':""}><i>${state==="passed"?icon("check"):""}</i>${label}</span>`;
         }).join("")}</div>`;
       }
       function faceStack(ids){
@@ -6611,40 +6655,28 @@
       const hubStateName={blocked:"有阻塞",decision:"待人工介入",active:"运行中",done:"已完成"};
       const journeyNames=["需求分析与设计","软件实现","测试","完成"];
       const stageNames={done:"已完成",running:"运行中",failed:"执行失败",review:"待人工介入",waiting:"未开始"};
-      function journeyPhase(r){
-        const p=taskPhase(r);
+      function journeyPhase(p){
         return p<4?0:Math.min(p-3,3);
       }
-      function journeyStage(g,i){
-        const items=g.rows.filter(r=>journeyPhase(r)===i);
-        const done=items.filter(r=>r.state==="done").length;
-        const pending=items.filter(r=>r.state!=="done");
-        const failed=pending.filter(r=>r.state==="failed");
-        const review=pending.filter(r=>signal(r)==="decision");
-        const running=pending.filter(r=>r.state==="running" && !review.includes(r));
-        const state=failed.length?"failed":review.length?"review":running.length?"running":
-          pending.length || i===3 && g.pending.length?"waiting":done || i===3?"done":"waiting";
-        const info=!items.length?(state==="done"?"已完成":"暂无记录"):
-          [done+"/"+items.length+" 已完成",failed.length?failed.length+" 失败":"",
-            running.length?running.length+" 运行中":"",review.length?review.length+" 待介入":""].filter(Boolean).join(" · ");
-        return {state,info,done,total:items.length};
+      function journeyStage(g,i,path=deliveryPath(g)){
+        return {state:path.stages[i],total:g.rows.filter(r=>journeyPhase(taskPhase(r))===i).length};
       }
       function stageDot(state){
         return `<i class="stageDot" data-state="${state}" aria-hidden="true"></i>`;
       }
       function journeyRail(g){
+        const path=deliveryPath(g);
         return `<div class="journeyRail">${journeyNames.map((name,i)=>{
-          const {state,info,done,total}=journeyStage(g,i);
-          const label=name+" · "+stageNames[state]+(total?" · "+info:"");
+          const {state,total}=journeyStage(g,i,path);
+          const label=name+" · "+stageNames[state]+(total?" · 关联任务 "+total+" 项":"");
           return `<span data-stage="${name}" data-status="${state}" role="img" title="${label}" aria-label="${label}"
-            ${i===(!g.pending.length?3:journeyPhase(g.current))?'aria-current="step"':""}>
-            <b>${name}</b>${stageDot(state)}<small>${total>1?done+"/"+total:!total&&state==="waiting"?"—":stageNames[state]}</small>
+            ${i===path.journey && g.pending.length?'aria-current="step"':""}>
+            <b>${name}</b>${stageDot(state)}<small>${stageNames[state]}</small>
           </span>`;
         }).join("")}</div>`;
       }
       function hubEntry(g,n){
-        const r=focusedTask(g);
-        const state=r===g.current?g.state:signal(r);
+        const {current:r,state}=g;
         return `<tr class="hubRow" data-ref="${esc(g.ref)}" data-state="${state}" onclick="openHubRow(${n})">
           <td class="hubInfo"><div><button class="hubTitle" aria-label="进入${esc(g.ref+" "+g.title)}需求会话"><small>${esc(g.ref)}</small><b>${esc(g.title)}</b></button></div></td>
           <td class="hubMembers">${faceStack(g.members)}</td>
@@ -6773,22 +6805,35 @@
         const review=signal(row)==="decision";
         const kind=local?"native":state==="done"?"result":state==="failed"?"failure":
           review?"review":state==="waiting"?"waiting":"progress";
-        const label=local?({idle:"环境协调",reserved:"本地包部署",deploying:"部署进度",ready:"调测用例执行",
+        const label=local?({idle:"待申请环境",reserved:"环境已分配",deploying:"部署中",ready:"部署完成",
           running:"用例执行",collecting:"调测结果",passed:"调测报告审核",failed:"调测回退决策"}[d?.status]||"本地构建调测"):
           ({result:"执行完成",review:"待审核",failure:"执行失败",waiting:"等待前置",progress:"运行中"})[kind];
-        const run=agent && {name:agent.wfName,runId:agent.runId,id:agent.wfId,host:agent.runtimeLabel,
+        const environment=local && ["idle","reserved"].includes(d?.status);
+        const run=agent && {name:local?"行云 Next · 本地构建调测":agent.wfName,runId:agent.runId,id:agent.wfId,host:agent.runtimeLabel,
           steps:[...agent.sequence],done:state==="done"?agent.nodes:agent.doneNodes};
         const note=state==="done"?step.note||row.event?.output||"已完成":guideMessage({row,wf});
         return {title:workLabel(row),stage:step.label,band:workBand(row),owner:row.owner,kind,
-          service:local?"行云 Next":agent?"AgentSpace":row.origin,label,run,state,note};
+          service:environment?"磐石":local?"行云 Next":agent?"AgentSpace":row.origin,label,run,state,note,
+          tool:local?({idle:"调测环境申请",reserved:"调测环境申请",deploying:"本地包部署",ready:"本地包部署",
+            running:"调测用例执行",collecting:"获取调测结果",passed:"调测报告",failed:"调测报告"})[d?.status]:undefined,
+          environment:d?.env};
       }
-      function snapshotFlow(card){
+      function executionButton(c,key,style){
+        if(c.state==="waiting")return "";
+        const environment=c.kind==="native" || c.service==="磐石";
+        const service=environment?"磐石":c.service;
+        const label=environment?"在磐石查看环境申请":"在 "+service+" 查看执行详情";
+        const info=environment?["环境申请",c.environment,key]:[c.run?.name,c.run?.runId||key];
+        const summary=[service,...info].filter(Boolean).join(" · ");
+        return btn(esc(label)+icon("external"),"notify("+JSON.stringify(summary)+")","executionButton "+style);
+      }
+      function snapshotFlow(card,withNote=true){
         const run=card.run;
         if(!run)return "";
         return `<details class="roomRun"><summary>${esc(run.name)}<span>${run.done} / ${run.steps.length} 步</span></summary>
           <div class="runMeta">${[run.runId,run.id,run.host].filter(Boolean).map(esc).join(" · ")}</div>
           ${executionFlow({sequence:run.steps,doneNodes:run.done},card.state)}
-          <p>${esc(card.note)}</p></details>`;
+          ${withNote?`<p>${esc(card.note)}</p>`:""}</details>`;
       }
       function cardTitle(c){
         return `<div class="cardSource"><b>${esc(c.service)}</b><span>${esc(c.label)}</span>
@@ -6797,7 +6842,7 @@
       function historicalCard(m,index,row,active){
         const c=m.card;
         const label=c.kind==="review"?"查看待办":c.kind==="native"?"查看并处理":"查看进展";
-        const jump=active && row && c.state!=="done"?`<button class="jumpActivity" data-target="${esc(row.key)}" onclick="focusActivity(this.dataset.target)">${label} ${icon("next")}</button>`:"";
+        const jump=active && row && !row.waitForStage && c.state!=="done"?`<button class="jumpActivity" data-target="${esc(row.key)}" onclick="focusActivity(this.dataset.target)">${label} ${icon("next")}</button>`:"";
         return `<article class="taskMsg historyEntry" data-index="${index}" data-task-key="${esc(m.task)}">
           <span class="roomRobot">${icon("cloud")}</span><div>
             <div class="roomBy"><b>行云助手</b><span>AI</span><em>${esc(c.band)}</em><time>${esc(m.time)}</time>
@@ -6807,32 +6852,84 @@
               <p class="receiptCopy">${esc(m.text.split("\n")[0])}</p>${snapshotFlow(c)}${jump}
             </div></div></article>`;
       }
-      function showTrace(){
+      function traceEvents(v){
+        const requests=new Map(v.source?[]:groupHelp(v).map(h=>[h.id,h]));
+        return v.log.map((m,index)=>{
+          const c=m.card, run=c?.run, h=requests.get(m.aid||m.request);
+          const actor=m.aid?m.from??h?.from??m.author:m.author;
+          const type=m.action?"action":m.aid?"help":c||m.pulse?"card":"message";
+          let label,detail=m.text;
+          if(m.aid){
+            label="请求协助";
+            const to=people[c?.owner??h?.to]||"成员";
+            const question=m.question||h?.text||c?.note||m.text;
+            detail=question.includes("@"+to)?question:"请 "+to+" 协助 · "+question;
+          }else if(m.request){
+            label=m.helpAction || (m.text.startsWith("协助答复")?"提交答复":m.text==="已确认求助解决"?"完成协助":m.text);
+            if(label==="提交答复")detail=m.text.replace(/^协助答复 · /,"");
+            else if(h && label==="已接手协助")detail="接手"+people[h.from]+"的求助 · "+h.title;
+            else if(h && label==="完成协助")detail="确认"+people[h.to]+"的答复已解决问题";
+            else detail=m.action||m.text;
+          }else if(m.action){
+            label="处理任务";
+          }else if(c){
+            label=c.label||"执行记录";
+            const step=run && c.state!=="done"?run.steps[run.done]:"";
+            detail=[c.service,c.tool||run?.name||c.stage,c.tool?c.environment:step].filter(Boolean).join(" · ");
+          }else if(m.pulse)label="同步进展";
+          else if(m.author==="ai" || m.quote)label="答复";
+          else label=/@行云助手|@AI\b/.test(m.text)?"提问":"发言";
+          return {m,index,actor,type,label,detail};
+        }).filter(({m,index})=>!m.mentions?.length || !v.log[index+1]?.aid).reverse();
+      }
+      function drawTimeline(v){
+        const timeline=$("roomTimeline");
+        if(!timeline)return;
+        const top=timeline.scrollTop;
+        timeline.innerHTML=traceEvents(v).map(({m,index,actor,type,label,detail})=>{
+          const ai=actor==="ai", when=m.at?new Date(m.at).toLocaleString("zh-CN",{
+            month:"long",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}):m.time;
+          return `<button class="trackEvent" data-type="${type}" data-state="${esc(m.card?.state)}" onclick="showTrace(${index})">
+            ${ai?'<span class="trackBot">AI</span>':portrait(actor)}
+            <span><span class="trackWho"><b>${esc(roomAuthor(actor))}</b><em>${esc(label)}</em><time>${esc(when)}</time></span>
+            <small>${esc(detail)}</small></span></button>`;
+        }).join("")||"<small>暂无历史记录</small>";
+        timeline.scrollTop=top;
+      }
+      function showTrace(selected=-1,request=""){
         const v=roomView;
         if(!v)return;
-        const events=v.log.map((m,index)=>({m,index})).filter(({m})=>m.card||m.action||m.pulse||m.aid);
-        const entries=events.reverse().map(({m,index})=>{
+        const events=traceEvents(v).filter(({m})=>!request || m.aid===request || m.request===request);
+        const entries=events.map(({m,index,actor,type,label,detail})=>{
           const c=m.card, row=v.rows.find(r=>r.key===m.task);
-          const type=m.action?"action":c?.kind==="help"||m.aid?"help":"card";
-          const label=m.action?"操作":c?.label||"历史记录";
           const when=m.at?new Date(m.at).toLocaleString("zh-CN",{hour12:false}):m.time;
           const context=c?.title||m.action||(row?workLabel(row):m.task);
-          const target=c?.owner!=null?" · "+people[c.owner]:"";
-          return `<article class="traceEntry" data-type="${type}">
-            <div><b>${esc(roomAuthor(m.author))}</b><span>${esc(label)}</span><time>${esc(when)}</time></div>
-            <strong>${esc(context)}${c?.stage?" · "+esc(c.stage):""}</strong>
-            <small>${[c?.service,c?.run?.name,c?.run?.runId].filter(Boolean).map(esc).join(" · ")}${esc(target)}</small>
-            <p>${esc(c?.note||m.text)}</p>
+          const help=m.aid||m.request;
+          return `<article class="traceEntry" data-type="${type}" data-state="${esc(c?.state)}" data-index="${index}" tabindex="-1">
+            <div><b>${actor==="ai"?"AI · ":""}${esc(roomAuthor(actor))}</b><span>${esc(label)}</span><time>${esc(when)}</time></div>
+            ${context?`<strong>${esc(context)}${c?.stage?" · "+esc(c.stage):""}</strong>`:""}
+            ${m.quote||m.requestQuote?`<blockquote>${esc(m.quote||m.requestQuote)}</blockquote>`:""}
+            ${c?.run?`<small>${esc(detail)} · ${esc(people[c.owner])}</small>${snapshotFlow(c,false)}${executionButton(c,m.task,"blue")}`:""}
+            <p>${esc(m.aid?detail:m.text)}</p>
             <footer><small>${esc(m.traceId||"记录 "+(index+1))}${m.replyTo?" · 关联 "+esc(m.replyTo):""}</small>
+            ${help && !request?btn("追溯协助","showTrace(-1,"+JSON.stringify(help)+")","blue tiny"):""}
             ${btn("定位消息","locateTrace("+index+")","blue tiny")}</footer>
           </article>`;
         }).join("");
-        modal("操作记录",`<section class="tracePanel"><div class="traceHead"><b>${esc(v.group.title)}</b><small>${esc(v.group.ref)}</small></div>
+        modal(request?"协助过程":"完整追溯",`<section class="tracePanel"><div class="traceHead"><b>${esc(v.group.title)}</b><small>${esc(v.group.ref)}</small>
+          ${request?btn("返回全部记录","showTrace()","blue tiny"):""}</div>
           <div class="traceTools"><input class="select" type="search" placeholder="搜索工作流、运行号或成员" oninput="filterTrace()">
           <select class="select" aria-label="记录类型" onchange="filterTrace()"><option value="">全部记录</option>
-          <option value="card">执行与审核卡片</option><option value="help">协助待办</option><option value="action">成员操作</option></select></div>
+          <option value="card">执行与审核卡片</option><option value="help">协助待办</option><option value="action">成员操作</option><option value="message">讨论与答复</option></select></div>
           <div class="traceList">${entries}<p id="emptyTrace" hidden>暂无匹配的记录</p></div></section>`);
         filterTrace();
+        const entry=$("modal").querySelector('.traceEntry[data-index="'+selected+'"]');
+        if(entry){
+          const run=entry.querySelector(".roomRun");
+          if(run)run.open=true;
+          entry.focus({preventScroll:true});
+          entry.scrollIntoView({block:"start"});
+        }
       }
       function filterTrace(){
         const panel=document.querySelector(".tracePanel"), q=panel.querySelector("input").value.trim().toLowerCase();
@@ -6854,8 +6951,8 @@
       }
       function appendReceipt(log,row,pulse,initial=false,card=cardSnapshot(row)){
         const text=(card.kind==="result"?"任务完成":activityLabel(row))+" · "+card.stage+" · "+deliveryCount(row)+"\n"+card.note;
-        const message={author:"ai",task:row.key,time:initial&&card.state==="done"?"历史回执":stamp(),at:Date.now(),pulse,text,card};
-        if(initial && card.state==="done")delete message.at;
+        const message={author:"ai",task:row.key,time:initial?"历史回执":stamp(),pulse,text,card};
+        if(!initial)message.at=Date.now();
         log.push(message);
       }
       function receiveActivity(v){
@@ -6867,6 +6964,7 @@
           const previous=log.findLast(m=>m.task===row.key && m.pulse);
           const first=!v.states || !(row.key in v.states);
           if(!first && v.states[row.key]===pulse && previous?.card)continue;
+          if((first || v.states[row.key]===pulse) && !previous && row.state!=="done" && taskPhase(row)>taskPhase(group.current))continue;
           if(row!==group.current && row.state==="waiting" && signal(row)!=="decision")continue;
           if(previous?.pulse===pulse){
             if(!previous.card){previous.card=cardSnapshot(row);changed=true}
@@ -6883,7 +6981,7 @@
             appendReceipt(updates,row,previous.pulse+"|done",false,ended);
           }
           const target=first && row!==group.current?history:updates;
-          appendReceipt(target,row,pulse,first,card);
+          appendReceipt(target,row,pulse,first && (target===history || card.state==="done"),card);
         }
         if(history.length){
           if(!v.states)log.unshift(...history);
@@ -6900,6 +6998,7 @@
         return changed;
       }
       function activityLabel(r){
+        if(r.waitForStage)return "等待转测";
         if(r.state==="done")return "任务完成";
         if(r.key==="cause" && can(r.event))return "阻塞 · 待决策";
         if(signal(r)==="blocked")return "执行阻塞";
@@ -6908,6 +7007,7 @@
       }
       function roomControls(v){
         const {row:r,wf}=v, agent=wf.steps[wf.cursor].wf;
+        if(r.waitForStage)return btn("查看前置任务","focusActivity("+JSON.stringify(r.waitForStage)+")","outline");
         const active=collabActor()===r.owner;
         if(v.source || !active || r.state==="done" || r.blocked)return "";
         const act=(title,op)=>btn(title,"handleReceipt('"+op+"')","primary");
@@ -6931,7 +7031,7 @@
       }
       function handleReceipt(action){
         const v=roomView;
-        if(!v || v.source)return;
+        if(!v || v.source || v.row.waitForStage)return;
         const r=teamRows(v.team).find(r=>r.key===v.row.key);
         if(!r || r.owner!==collabActor() || r.state==="done" || r.blocked)return;
         const wf=workflowFor(r);
@@ -6980,11 +7080,11 @@
       }
       function addMentions(v,author,message,log){
         const {row,team}=v, time=stamp();
-        log.push({author,time,...message});
+        log.push({author,time,at:Date.now(),...message});
         const requests=message.mentions.map(to=>({
           id:Date.now().toString(36)+"-"+to+"-"+Math.random().toString(36).slice(2,8),
           key:row.key,team:team.id,title:workLabel(row),from:author,to,state:"open",
-          text:message.text,time,at:Date.now()
+          text:message.text,quote:message.quote,time,at:Date.now()
         }));
         for(const h of requests){
           collab().help.unshift(h);
@@ -6993,7 +7093,7 @@
         return requests.length;
       }
       function helpNotice(h){
-        return {author:"ai",task:h.key,aid:h.id,time:h.time,at:h.at,
+        return {author:"ai",task:h.key,aid:h.id,from:h.from,question:h.text,requestQuote:h.quote,time:h.time,at:h.at,
           text:h.at?"已向 "+people[h.to]+" 发送协助待办。":"@"+people[h.to]+" "+h.text,
           card:{kind:"help",label:"协助待办",title:h.title,owner:h.to,state:"review",
             note:people[h.from]+" → "+people[h.to]+" · "+h.text}};
@@ -7038,7 +7138,8 @@
         if(state==="answered"){h.reply=reply;delete v.draft[id]}
         const copy={accepted:actor===h.from?"申请继续协助":"已接手协助",answered:"协助答复 · "+reply,closed:"已确认求助解决",withdrawn:"已撤回求助"};
         h.state=state;storeCollab();
-        postActivity(v.team,v.rows.find(r=>r.key===h.key),actor,copy[state],{request:h.id});
+        const helpAction=({answered:"提交答复",closed:"完成协助"})[state]||copy[state];
+        postActivity(v.team,v.rows.find(r=>r.key===h.key),actor,copy[state],{request:h.id,helpAction});
         render();
         if(state==="accepted" && actor===h.to)$("roomLog").querySelector('[data-aid="'+id+'"] textarea')?.focus();
       }
@@ -7354,18 +7455,18 @@
           ${m.quote?'<blockquote>'+esc(m.quote)+'</blockquote>':""}<p>${copy}</p>${m.aid?helpCard(m):""}${jump}</div></article>`;
       }
       function roomStatus(v,index=-1) {
-        const {row:r,wf}=v, stage=wf.steps[wf.cursor], agent=stage.wf;
-        const card=v.log[index]?.card||cardSnapshot(r,wf);
+        const {row:r,wf}=v, stage=wf.steps[wf.cursor];
+        const stored=v.log[index]?.card;
+        const card=!stored || stored.kind==="native" && !stored.tool?cardSnapshot(r,wf):stored;
         const stepDetails=snapshotFlow(card);
-        const main=agent?.native ? btn("进入调测环境","openWorkflow('room-"+wf.cursor+"')","primary") :
-          btn(r.event?"状态详情":r.job?"作业详情":"查看当前环节",r.action,"primary");
         const controls=roomControls(v);
+        const main=executionButton(card,r.key,controls?"outline":"primary");
         return `<article class="taskMsg liveStatus" data-index="${index}" data-signal="${signal(r)}" data-current="${esc(r.key)}"><span class="roomRobot">${icon("cloud")}</span>
           <div><div class="roomBy"><b>行云助手</b><span>AI</span><em>${workBand(r)}</em><time>${esc(v.log.findLast(m=>m.pulse && m.task===r.key)?.time||"")}</time><b class="activityTag">${activityLabel(r)}</b></div>
             <p>${esc(guideMessage(v))}</p>
             <div class="roomCard" data-kind="${card.kind}">${cardTitle(card)}<div class="spread"><b>${esc(workLabel(r))} · ${esc(stage.label)}</b><small>${deliveryCount(r)}</small></div>
             ${stepDetails}
-            <div class="flex activityActs">${controls}${controls?main.replace('class="primary"','class="outline"'):main}${btn("完整流程","inspectTeamFlow(roomKey)","outline")}</div>
+            <div class="flex activityActs">${controls}${main}${btn("完整流程","inspectTeamFlow(roomKey)","outline")}</div>
             ${r.key==="cause" && r.state==="done" && !has("dts")?btn("继续处理 · 登记问题单","focusWork('dts')","blue"):""}</div>
           </div></article>`;
       }
@@ -7376,7 +7477,7 @@
         const open=[...feed.querySelectorAll(".roomRun[open]")].map(el=>el.closest(".taskMsg").dataset.index);
         const latest=new Map();
         v.log.forEach((m,i)=>{if(m.pulse && m.task)latest.set(m.task,i)});
-        const pulse=latest.get(v.row.key);
+        const pulse=v.row.waitForStage?undefined:latest.get(v.row.key);
         const preview=pulse===undefined?roomStatus(v):"";
         if(preview && v.previewAt==null)v.previewAt=v.log.length;
         const messages=v.log.map((m,i)=>{
@@ -7393,6 +7494,7 @@
           if(details)details.open=true;
         }
         if(force || atEnd)feed.scrollTop=feed.scrollHeight;
+        drawTimeline(v);
         updateRoomNav(v);
       }
 
@@ -7504,7 +7606,7 @@
           } else {
             const log=[...loadRoomLog(v.id)];
             const helped=addMentions(v,collabActor(),message,log);
-            if (/@行云助手|@AI\b/i.test(text)) log.push({author:"ai",text:roomAnswer(v,text),time:stamp()});
+            if (/@行云助手|@AI\b/i.test(text)) log.push({author:"ai",text:roomAnswer(v,text),time:stamp(),at:Date.now(),task:v.row.key});
             saveRoomLog(v,log);
             if(helped)storeCollab();
             drawRoomLog(v,true);
@@ -7553,6 +7655,16 @@
         $("main").classList.toggle("withProgress",open);
         $("progressToggle").setAttribute("aria-expanded",String(open));
       }
+      function roomPanel(tasks){
+        hideStepWorkflow();
+        roomView.draft.tasksOpen=tasks;
+        $("roomTasks").hidden=!tasks;
+        $("roomTimeline").hidden=tasks;
+        $("expandTrace").hidden=tasks;
+        $("timelineTab").setAttribute("aria-pressed",String(!tasks));
+        $("tasksTab").setAttribute("aria-pressed",String(tasks));
+        $("roomProgress").scrollTop=0;
+      }
       function roomProgress(v) {
         const {row:r,wf,members,team}=v;
         const code=objectCode(r);
@@ -7560,9 +7672,9 @@
           const ns=normState(step.state), key="room-"+i;
           const agent=step.wf || stageWorkflowMeta(step.label,r.key+"-"+i,ns);
           stepRegistry.set(key,{step,title:r.title,ref:code,wf:agent});
-          const active=i===wf.cursor && r.state!=="done";
+          const active=i===wf.cursor && r.state!=="done" && !r.waitForStage;
           return `<button class="roomStep" data-reg="${key}" data-ws="${ns}" aria-pressed="false"
-            ${active?'aria-current="step"':""} ${step.skipped?"disabled":""}
+            ${active?'aria-current="step"':""} ${step.skipped||r.waitForStage?"disabled":""}
             onmouseenter="showStepWorkflow(this,'${key}')" onfocus="showStepWorkflow(this,'${key}')"
             onmouseleave="leaveStepWorkflow()" onblur="leaveStepWorkflow()" onclick="showStepWorkflow(this,'${key}',true)">
             <i>${ns==="done"?icon("check"):ns==="failed"?"!":""}</i>
@@ -7577,20 +7689,30 @@
           ...evidence.slice(-2)];
         if (debug?.wf.ctx?.d) docs.push(btn(icon("clock")+"调测执行历史"+icon("next"),
           `openDebug(stepRegistry.get('room-${wf.steps.indexOf(debug)}').wf,'history')`));
+        const tasks=!!v.draft.tasksOpen;
         return `<section class="roomSide" id="roomProgress" aria-label="交付进度">
           <div class="spread"><h2>交付进度</h2><div class="flex">
+            ${btn("完整流程 "+icon("diagonal"),"inspectTeamFlow(roomKey)","blue")}
             <button class="closeRoomSide" aria-label="收起交付进度" onclick="showRoomSide(false)">×</button></div></div>
           ${groupSummary(v.group)}
-          <div class="deliveryBands">${requirementStages(v)}</div>
+          <div class="roomPanels">
+            <button id="timelineTab" aria-pressed="${!tasks}" aria-controls="roomTimeline" onclick="roomPanel(false)">历史轨迹</button>
+            <button id="tasksTab" aria-pressed="${tasks}" aria-controls="roomTasks" onclick="roomPanel(true)">关联任务 ${v.rows.length}</button>
+            <button id="expandTrace" ${tasks?"hidden":""} class="blue" onclick="showTrace()">完整追溯 ${icon("diagonal")}</button>
+          </div>
+          <div id="roomTimeline" role="region" aria-label="历史轨迹" tabindex="0" ${tasks?"hidden":""}></div>
+          <div id="roomTasks" ${tasks?"":"hidden"}>
           <div class="spread selectedWork"><b>${workBand(r)} · ${personLabel(r.owner)}</b>
-            ${btn("完整流程 "+icon("diagonal"),"inspectTeamFlow(roomKey)","blue")}</div>
+            <small>已完成 ${v.rows.length-v.group.pending.length} / ${v.rows.length} 项</small></div>
           <h3 class="workFocus">${esc(workLabel(r))}</h3>
           <div class="roomMeter">${meter(r)}</div>
+          <div class="deliveryBands">${requirementStages(v)}</div>
+          <h3>任务步骤</h3>
           <div class="roomSteps">${path}</div>
           <div class="roomFiles"><h3>关联交付物</h3>${docs.join("")}</div>
           <div class="roomPeople"><div class="spread"><h3>需求参与人 · ${members.length}</h3></div>
             ${members.map(i=>`<button onclick="showRoomSide(false);mentionRoom(${i})" title="提及${personLabel(i)}">${portrait(i)}${personLabel(i)}<small>${[...new Set(v.rows.filter(x=>taskOwners(x,team.id).includes(i)).map(workBand))].join("、")||"协助"}</small></button>`).join("")}
-          </div>
+          </div></div>
         </section>`;
       }
       function workBand(r){
@@ -7604,23 +7726,18 @@
         return (batch?batch+" · ":"")+r.title;
       }
       function groupSummary(g){
-        const done=g.rows.length-g.pending.length;
+        const path=deliveryPath(g);
         return `<div class="requirementOverview" data-state="${g.state}">
-          <div class="spread"><b>${done}<small> / ${g.rows.length} 项已完成</small></b><span>${hubStateName[g.state]}</span></div>
-          ${groupRail({phase:taskPhase(g.current),rows:g.rows})}
+          <div class="spread"><b>${g.pending.length?hubStages[path.phase]+" · "+esc(g.current.progress):"交付完成"}</b><span>${hubStateName[g.state]}</span></div>
+          ${groupRail(path)}
         </div>`;
       }
       function requirementStages(v){
         return ["交付计划","设计","开发","测试","签收","验收"].map(name=>{
           const items=v.rows.filter(r=>workBand(r)===name);
           if(!items.length)return "";
-          const done=items.filter(r=>r.state==="done").length;
-          const risks=items.filter(r=>r.state==="failed").length;
-          const pending=items.filter(r=>signal(r)==="decision").length;
-          const state=done===items.length?"done":risks?"failed":pending?"review":items.some(r=>r.state==="running")?"running":"waiting";
-          const label=({done:"已完成",failed:risks+" 项失败",review:pending+" 项待决策",running:"进行中",waiting:"待开始"})[state];
-          return `<details class="deliveryBand" data-band="${name}" data-ws="${state}">
-            <summary><i></i><b>${name}</b><span>${label}</span><small>${done}/${items.length}</small>${icon("next")}</summary>
+          return `<details class="deliveryBand" data-band="${name}">
+            <summary><b>${name}</b><small>${items.length} 项任务</small>${icon("next")}</summary>
             ${items.map(r=>`<button class="deliveryItem" data-item="${esc(r.key)}" aria-pressed="${v.row.key===r.key}"
               onclick="focusActivity(this.dataset.item)">
               <b>${esc(workLabel(r))}</b><span>${esc(taskOwners(r,v.team.id).map(i=>people[i]).join("、"))} · ${esc(r.progress)} · ${esc(deliveryCount(r))}</span>
@@ -7664,7 +7781,7 @@
               <button class="traceButton" aria-label="操作记录" title="操作记录" onclick="showTrace()">${icon("clock")}<b>操作记录</b></button>
               <button id="progressToggle" aria-expanded="false" aria-controls="roomProgress" onclick="showRoomSide(true)">${icon("route")}交付进度</button></div>
             <div class="roomTitle"><h1>${esc(group.title)}</h1>${tag(hubStateName[group.state],{blocked:"failed",decision:"review",done:"ok",active:"running"}[group.state])}
-              <button class="roomFaces" aria-label="查看全部参与人" onclick="showRoomSide(true);document.querySelector('.roomPeople').scrollIntoView({block:'start'})">${faceStack(members)}<span>${members.length} 人</span></button></div>
+              <button class="roomFaces" aria-label="查看全部参与人" onclick="showRoomSide(true);roomPanel(true);document.querySelector('.roomPeople').scrollIntoView({block:'start'})">${faceStack(members)}<span>${members.length} 人</span></button></div>
             <button class="roomPin" onclick="focusCurrent()">
               ${icon("route")}<b>${workBand(current)} · ${esc(current.progress)}</b>
               <span>${esc(workLabel(current))}　${people[current.owner]}</span>${icon("next")}</button>
@@ -9250,7 +9367,7 @@
         const warn=msg=>{control("Warning").textContent=msg;};
         const logged=()=>{
           if(!inline || !roomView)return;
-          const actionName={reserve:"预约环境 "+d.env,release:"释放调测环境",deploy:"部署 "+d.pkg,execute:"执行调测用例",
+          const actionName={reserve:"通过磐石预约环境 "+d.env,release:"释放磐石调测环境",deploy:"部署 "+d.pkg,execute:"执行调测用例",
             return:"退回"+r?.decision?.label+" · "+r?.decision?.reason,submit:"确认调测报告并提交 MR"}[action];
           postActivity(roomView.team,roomView.row,by,actionName);
         };
