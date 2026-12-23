@@ -1075,11 +1075,54 @@
         background:#fff; border-right:var(--line-soft);
         scrollbar-width:thin; overscroll-behavior:contain;
       }
-      .desk #side .examples { margin-top:12px; }
+      .desk #side .sideNav {
+        display:flex; flex-direction:column; flex:1; min-height:8em; overflow:auto; scrollbar-width:thin;
+      }
+      .desk #side .examples { flex:none; margin-top:12px; }
       .desk #side .examples summary { cursor:pointer; color:#606a7a; padding:7px 10px; font-size:12px; }
       .desk #side .examples summary:hover { color:var(--blue); }
       .desk #side .examples button { font-size:13px; }
-      .desk #side .navList { min-height:8em; flex:1; overflow:auto; scrollbar-width:thin; }
+      .desk #side .historyHead {
+        display:flex; flex:none; align-items:center; gap:2px; margin:14px 2px 3px 0;
+      }
+      .desk #side .historyHead button {
+        width:30px; min-height:30px; padding:0; justify-content:center; color:#69778E;
+      }
+      .desk #side .historyHead button svg { color:inherit; }
+      .desk #side .historyHead button:is(:hover,[aria-pressed="true"]) { color:var(--blue); background:#EEF4FF; }
+      .desk #side #historyToggle {
+        width:auto; padding:0 8px 0 10px; margin-right:auto; gap:5px; font-size:13px; font-weight:500;
+      }
+      .desk #side #historyToggle svg { width:13px; height:13px; }
+      .desk #side #historyToggle[aria-expanded="true"] svg { transform:rotate(90deg); }
+      .desk #side .historySearch {
+        display:flex; flex:none; align-items:center; gap:6px; margin:2px 3px 6px; padding:0 8px;
+        border:1px solid #DDE5F0; background:white; border-radius:9px; color:#7C8AA6;
+      }
+      .desk #side .historySearch:focus-within { border-color:#7FA8FA; box-shadow:0 0 0 2px #2F66F615; }
+      .desk #side .historySearch svg { width:15px; height:15px; }
+      .desk #side #histSearch {
+        width:100%; min-width:0; height:32px; border:0; outline:0; padding:0; background:none; color:#182234; font-size:13px;
+      }
+      .desk #side .navList {
+        min-height:34px; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#DCE2EC transparent;
+        scroll-padding-block:8px;
+        mask-image:linear-gradient(transparent,black 9px,black calc(100% - 9px),transparent);
+      }
+      .desk #side .navList button { gap:6px; outline-offset:-2px; }
+      .desk #side .navList button:not(.on) { color:#38465C; }
+      .desk #side .navList .clip {
+        display:block; text-overflow:clip;
+        mask-image:linear-gradient(to right,black calc(100% - 14px),transparent);
+      }
+      .desk #side .navList small { display:block; font-size:11px; line-height:16px; color:#69778E; }
+      .desk #side .historySearch[hidden] + .navList small { display:none; }
+      .desk #side .navList svg { width:15px; height:15px; color:#7C8AA6; }
+      .desk #side .replyProgress {
+        width:13px; height:13px; flex:none; margin:0 1px; border-radius:50%; border:2px solid #BEEFE3;
+        border-top-color:#0D9488; border-right-color:#0D9488; animation:v2TealPulse 1.6s ease-in-out infinite;
+      }
+      .desk #side .historyEmpty { padding:7px 10px; font-size:13px; color:#7C8AA6; }
       .desk #side .brand {
         flex:none; height:56px; gap:8px; margin:0 0 4px; padding:0 10px;
         font-size:17px; font-weight:600; letter-spacing:-.02em;
@@ -1095,14 +1138,13 @@
       .desk #side button svg { width:17px; height:17px; color:#505c70; }
       .desk #side button:hover { background:#f4f5f8; }
       .desk #side button[aria-current="page"] { color:#344eb2; font-weight:550; background:#edf1fc; }
-      .desk #side [aria-current="page"] svg { color:inherit; }
+      .desk #side [aria-current="page"] svg, .desk #side button.primary svg { color:inherit; }
       .desk #side button.primary { justify-content:flex-start; box-shadow:none; font-weight:500; }
       .inbox .wfControls .primary {
         background:var(--accent); color:white; border:1px solid transparent; font-weight:500;
       }
       .inbox .wfControls .primary:hover { background:#4559c9; }
       .desk #side label { color:#697485; font-size:12px; margin:18px 0 5px; padding:0 10px; }
-      .desk #side label ~ label ~ button { font-size:13px; min-height:32px; }
       .desk #side .blue { color:#526391; font-size:13px; }
       .desk #side .bottom { flex:none; padding-top:6px; }
       .desk #side .bottom label { margin-top:8px; }
@@ -1947,7 +1989,8 @@
       }
 
       @media(max-height:520px) {
-        .desk #side .navList { flex:none; overflow:visible; }
+        .desk #side .sideNav { flex:none; overflow:visible; }
+        .desk #side .navList { max-height:50vh; }
       }
 
       /* Keep the start screen centered, independently of the workspace width. */
@@ -3543,6 +3586,8 @@
         shield: "M12 2Q8 5 3 5v6q0 8 9 11 9-3 9-11V5q-5 0-9-3Z",
         arrow: "M4 12h16m-7-7 7 7-7 7",
         next: "M9 5l7 7-7 7",
+        sliders: "M3 6h9m6 0h3M3 18h3m6 0h9M18 6a3 3 0 1 1-6 0 3 3 0 1 1 6 0M12 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+        compose: "M11 4H7a4 4 0 0 0-4 4v9a4 4 0 0 0 4 4h9a4 4 0 0 0 4-4v-4M18 3a2.12 2.12 0 0 1 3 3l-9 9-4 1 1-4Z",
         diagonal: "M5 19 19 5M7 5h12v12",
         calendar: "M4 5h16v16H4z M4 10h16M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2",
         clipboard: "M8 5H4v16h16V5h-4 M9 3h6v4H9z M8 14l3 3 5-6",
@@ -3693,7 +3738,6 @@
             state,
           })),
           apps: [],
-          events: [],
           seq: 114,
           role: 0,
           muted: [],
@@ -3789,16 +3833,6 @@
         if (pinnedVsKey) return hideStepWorkflow();
         dismissModal();
       });
-      function audit(text, id = "") {
-        db.events.unshift({
-          text,
-          id,
-          role: db.role,
-          date: day,
-          time: new Date().toLocaleTimeString("zh-CN", { hour12: false }),
-        });
-        save();
-      }
       const chatDrafts = new Map();
       const chatKey = () => [idx, db.role, sid].join(":");
       function parkConversation() {
@@ -4334,7 +4368,7 @@
         // 缺陷与交付节点映射
         "首轮测试": { wfId: "wf-defect-b1-run", wfName: "首轮构建沙箱冒烟与验收", runtime: "sandbox", sequence: ["读取构建版本", "准备环境", "执行冒烟用例", "核对预期结果", "汇总首测报告"] },
         "次轮首测": { wfId: "wf-defect-b2-first", wfName: "次轮新增特性首测", runtime: "sandbox", sequence: ["识别新增特性", "匹配用例", "准备环境", "执行首测", "汇总缺陷"] },
-        "失败归因": { wfId: "wf-defect-root-cause", wfName: "失败用例差异比对与归因审核", runtime: "local", sequence: ["读取失败用例", "核对操作记录", "比对预期结果", "审核归因结论"] },
+        "失败归因": { wfId: "wf-defect-root-cause", wfName: "失败用例差异比对与归因审核", runtime: "local", sequence: ["读取失败用例", "核对实际执行步骤", "比对预期结果", "审核归因结论"] },
         "缺陷登记": { wfId: "wf-defect-dts-create", wfName: "DTS 问题单自动关联与登记", runtime: "sandbox", sequence: ["汇总证据", "检查重复问题", "登记问题单"] },
         "修复交付": { wfId: "wf-defect-fix-build", wfName: "缺陷修复编码与构建验证", runtime: "local", sequence: ["复现问题", "定位原因", "实现修复", "运行单测", "构建修复版本", "提交验证"] },
         "次轮回归": { wfId: "wf-defect-b2-reg", wfName: "修复版本定向回归", runtime: "sandbox", sequence: ["关联修复版本", "选择用例", "部署版本", "执行定向回归", "核对报告"] },
@@ -4691,7 +4725,7 @@
           j.step++;
           if (j.step === 5) j.done = true;
         }
-        audit(id + " · " + (j.done ? "已完成" : laneStep(j)));
+        save();
         render();
         modal(
           "状态回执已同步",
@@ -6179,7 +6213,7 @@
             teamList().find((t) => t.id === id),
             entry,
           );
-        audit((id === null ? "创建团队 · " : "修改团队 · ") + name);
+        save();
         if (canVisit(entry.id)) openTeam(entry.id);
         else go(2);
         notify(
@@ -6843,9 +6877,16 @@
         document.body.classList.toggle("personal",page===1);
         document.body.dataset.view = pagePaths[page];
         document.title = "行云 Next · " + (!page && sid ? "对话" : names[page]);
-        const hasHistory = historyRows().length > 0;
-        const showExamples = document.querySelector("#side .examples")?.open ?? !hasHistory;
-        const navScroll = document.querySelector("#side .navList")?.scrollTop || 0;
+        const rows = historyRows();
+        const sameScope = $("histRows")?.dataset.scope === idx + ":" + db.role;
+        const firstChat = sameScope && rows.length && !$("histRows").querySelector("button");
+        const showExamples = sameScope ? !firstChat && document.querySelector("#side .examples").open : !rows.length;
+        const expanded = !sameScope || !$("histRows").hidden;
+        const searching = sameScope && !$("historySearch").hidden;
+        const query = searching ? $("histSearch").value : "";
+        const navScroll = sameScope ? $("histRows").scrollTop : 0;
+        const selection = searching && document.activeElement === $("histSearch")
+          ? [$("histSearch").selectionStart, $("histSearch").selectionEnd] : null;
         const nav = (i) =>
           btn(
             icon(symbols[i]) +
@@ -6859,16 +6900,31 @@
         $("side").innerHTML =
           `<div class="brand row"><svg viewBox="0 0 36 36"><defs><linearGradient id="logo" x2=".9" y2="1"><stop stop-color="#55c7ff"/><stop offset="1" stop-color="#3851ed"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#logo)"/><path d="M10 26a6.7 6.7 0 0 1-.3-13.4 8.9 8.9 0 0 1 17 .7A6.6 6.6 0 0 1 25 26Z" fill="white"/><path fill="url(#logo)" opacity=".6" d="M9 24q6 1 10-6t11-2a6.3 6.3 0 0 1-5 10H10Z"/></svg>行云 <i>Next</i></div>
           ${btn(icon("plus") + "新对话", "enter()", "primary")}
-          <div class="navList"><label>工作台</label>${[1,2,3,...db.apps].map(nav).join("")}
-          ${hasHistory ? `<label>最近对话</label>${historyNav()}` : ""}
-          ${btn("全部历史 ›", "historyPanel()", "blue")}
+          <div class="sideNav"><label>工作台</label>${[1,2,3,...db.apps].map(nav).join("")}
+          <div class="historyHead">
+            <button id="historyToggle" aria-expanded="${expanded}" aria-controls="histRows" onclick="setHistoryView($('histRows').hidden)">最近对话${icon("next")}</button>
+            <button id="historyFilter" title="筛选对话" aria-label="筛选对话" aria-controls="historySearch" aria-pressed="${searching}" onclick="setHistoryView(true, $('historySearch').hidden)">${icon("sliders")}</button>
+            <button title="新建对话" aria-label="新建对话" onclick="enter()">${icon("compose")}</button>
+          </div>
+          <div class="historySearch" id="historySearch" ${searching ? "" : "hidden"}>${icon("search")}
+            <input type="search" id="histSearch" aria-label="搜索对话" placeholder="搜索对话" value="${esc(query)}" oninput="filterHistory()">
+          </div>
+          <div class="navList" id="histRows" data-scope="${idx}:${db.role}" ${expanded ? "" : "hidden"}>
+            ${historyNav(rows)}<p class="historyEmpty" role="status" hidden></p>
+          </div>
           <details class="examples" ${showExamples ? "open" : ""}><summary>快捷提问</summary>
             ${[queries[0],"/待办","定时 · 需求交付进展",queries[1]]
               .map(q=>btn(`<span class="clip">${esc(q)}</span>`,`runPreset(${JSON.stringify(q)})`)).join("")}
           </details></div>
           <div class="bottom"><label>个人配置</label>${[...settingsPages.keys()].map(nav).join("")}
-          <div class="utilities">${btn(icon("lightbulb") + "工作记忆", "memory()")}${btn(icon("clock") + "操作记录", "records()")}${btn(icon("lock") + "数据与授权", "permissions()")}</div></div>`;
-        document.querySelector("#side .navList").scrollTop = navScroll;
+          <div class="utilities">${btn(icon("lightbulb") + "工作记忆", "memory()")}${btn(icon("lock") + "数据与授权", "permissions()")}</div></div>`;
+        filterHistory();
+        $("histRows").scrollTop = navScroll;
+        if (selection) {
+          $("histSearch").focus({preventScroll:true});
+          $("histSearch").setSelectionRange(...selection);
+        }
+        if (restoringRoute) revealCurrentChat();
         const activeNav = !page && !sid ? "#side .primary" : "#side .on";
         document.querySelector(activeNav)?.setAttribute("aria-current","page");
         const menu = `<button class="mobile" aria-label="展开或收起导航" aria-controls="side" onclick="$('side').classList.toggle('visible')">${icon("menu")}</button>`;
@@ -6952,8 +7008,6 @@
       }
       function evidence(i) {
         if (idx === 4) return unitPanel(i);
-        (db.lastViewed ??= {})[db.role] = i;
-        save();
         const w = work[i];
         modal(
           w.ref + "　" + w.name,
@@ -6977,7 +7031,7 @@
         if (!t.source || t.by !== db.role || t.state) return;
         t.state = 3;
         t.files = [];
-        audit(id + " · 已撤回", id);
+        save();
         closeModal();
         render();
         notify(id + " 已从看板撤回");
@@ -6991,26 +7045,15 @@
       function toggleApp(i) {
         const added = !db.apps.includes(i);
         db.apps = added ? [...db.apps, i] : db.apps.filter((k) => k !== i);
-        audit((added ? "安装" : "移除") + names[i]);
+        save();
         go(added ? i : 0);
         notify(names[i] + (added ? " 已安装" : " 已移除"));
-      }
-      function records() {
-        modal(
-          "操作记录",
-          db.events
-            .map(
-              (e) =>
-                `<div class="topic row"><div class="grow"><b>${esc(e.text)}</b><br><small>${people[e.role]} · ${roles[e.role]} · ${e.time}</small></div>${e.id ? btn("查看", `detail('${e.id}')`, "blue") : ""}</div>`,
-            )
-            .join("") || "<p>暂无操作</p>",
-        );
       }
       function permissions() {
         modal(
           "数据与授权",
           `<h3>当前身份　${scope()}</h3><p>${scopeKey(idx)}</p>
- <h3>数据连接</h3>${durable ? "" : "<p>浏览器存储不可用，数据仅在当前会话有效。</p>"}${btn("管理连接器", "go(CONNECTORS)", "blue") + btn("查看操作记录", "records()", "blue")}${btn("重置所有本机工作区", "resetAsk()", "outline")}`,
+ <h3>数据连接</h3>${durable ? "" : "<p>浏览器存储不可用，数据仅在当前会话有效。</p>"}${btn("管理连接器", "go(CONNECTORS)", "blue")}${btn("重置所有本机工作区", "resetAsk()", "outline")}`,
         );
       }
       function resetAsk() {
@@ -8020,7 +8063,7 @@
       function logDev(n,note) {
         const a=arStore(n);
         a.log.unshift(stamp()+" · "+note);
-        audit(arNo(n)+" · "+note);
+        save();
       }
       // A callback belongs to exactly one scene instance, revision and attempt.
       function scheduleDev(n) {
@@ -8521,7 +8564,7 @@
         handovers.delete(handoverKey(k));
         session().trail.unshift(k);
         refreshProjection();
-        audit(deliveryIR+" · " + e.name + " · 收到回执");
+        save();
         render();
         const added = nextEvents().filter((x) => !previous.includes(x.key));
         const same = nextEvents().filter(
@@ -9231,6 +9274,8 @@
       }
       // Local extractive briefing: rank linked evidence above unrelated signals.
       function brief(first) {
+        const today = new Date().toLocaleDateString("sv-SE");
+        const conversations = historyRows().filter(h => h.date === today).slice(0, 4);
         const overdue = mine().filter((t) => t.due < day);
         const days = catalog[idx][3] - 17;
         const top = first[0];
@@ -9247,22 +9292,12 @@
         });
         return `<article class="panel inset space"><div class="spread"><b class="blue">工作建议</b><small>${scopeKey(idx)}　${stamp()}</small></div>
  <p class="space">排期剩余 ${days} 天。${overdue.length ? "你有 " + overdue.length + " 项逾期。" : ""}${top ? "建议先处理「" + esc(top.title) + "」。" : ""}</p>
- <div class="soft space"><b>给${roles[db.role]}的建议</b><p>${roleAdvice()}</p>${btn(icon("clock") + "定时生成工作建议", "scheduleForm(4)", "blue")}</div><h3>优先顺序与协作</h3>${[...first, ...mine().filter((t) => !first.includes(t))].map(taskLine).join("")}
+ <div class="soft space"><b>给${roles[db.role]}的建议</b><p>${roleAdvice()}</p>${btn(icon("clock") + "定时生成工作建议", "scheduleForm(4)", "blue")}</div>
+ <div class="spread"><h3>优先顺序与协作</h3>${btn("筛选依据", "reasons()", "blue")}</div>${[...first, ...mine().filter((t) => !first.includes(t))].map(taskLine).join("")}
  <div class="line"></div><h3>版本风险与行动建议</h3>${signals.join("")}
  <div class="soft space">${allowed(2) ? "验证通过 " + tests.reduce((a, x) => a + x[1], 0) + " / " + tests.reduce((a, x) => a + x[2], 0) : "测试平台未连接"}　·　${allowed(3) ? "流水线失败 " + pipelines.filter((p) => p[3] === "失败").length + " 次" : "流水线未连接"}　${btn("管理连接", "go(CONNECTORS)", "blue")}</div>
- <div class="spread"><h3>工作记录</h3>${btn("筛选依据", "reasons()", "blue")}</div>
- ${
-   db.events
-     .filter((e) => e.role === db.role && e.date === day)
-     .slice(0, 5)
-     .map((e) => '<p class="dim">' + e.time + "　" + esc(e.text) + "</p>")
-     .join("") || '<p class="dim">今天还没有操作记录。</p>'
- }
- ${historyRows()
-   .filter((h) => h.date === day)
-   .slice(0, 4)
-   .map((h) => btn(esc(h.time + "　" + h.q), `enter('${h.sid}')`, "blue"))
-   .join("")}
+ ${conversations.length ? "<h3>今日对话</h3>" + conversations.map(h =>
+   btn(esc(h.time + "　" + h.q), `enter('${h.sid}')`, "blue")).join("") : ""}
  </article>`;
       }
       function detail(id) {
@@ -9304,7 +9339,7 @@
         const before = personalWork()[0].length;
         if (!t.state) {
           t.state = 1;
-          audit(id + " · 开始处理", id);
+          save();
           render();
           detail(id);
           return;
@@ -9315,7 +9350,7 @@
         t.state = 2;
         t.closedAt = Date.now();
         t.closedOn = day;
-        audit(id + " · 已完成跟进", id);
+        save();
         render();
         const w = find(t.ref),
           rest = related(w).filter((x) => x.state < 2);
@@ -9333,7 +9368,7 @@
         if(db.designRuns)delete db.designRuns[id];
         delete t.closedOn;
         delete t.outcome;
-        audit(id + " · 已恢复进行中", id);
+        save();
         render();
         detail(id);
       }
@@ -9413,7 +9448,7 @@
       }
       function install(k, resume = false) {
         connection(k).installed = true;
-        audit("安装连接器 · " + providers[k][0]);
+        save();
         if (page === CONNECTORS) connectors();
         grantForm(k, resume);
       }
@@ -9434,7 +9469,7 @@
       }
       function disconnect(k) {
         connection(k).granted = false;
-        audit("断开 · " + providers[k][0]);
+        save();
         closeModal();
         connectors();
       }
@@ -9465,7 +9500,7 @@
           return;
         }
         connection(k).granted = true;
-        audit("授权连接 · " + providers[k][0]);
+        save();
         closeModal();
         if (resume) queryDash(k, queries[k]);
         else if (page === CONNECTORS || page === SCHEDULES) render();
@@ -9667,7 +9702,6 @@
       const historyRows = () => db.history.filter((x) => x.role === db.role);
       const active = () =>
         db.thread.filter((m) => m.role === db.role && m.sid === sid);
-      const busy = (id) => !!pending(id);
       const stamp = () =>
         new Date().toLocaleTimeString("zh-CN", {
           hour12: false,
@@ -9675,17 +9709,18 @@
           minute: "2-digit",
         });
       function start(q) {
-        if (!sid) {
+        const index = db.history.findIndex(h => h.role === db.role && h.sid === sid);
+        if (index < 0) {
           sid = "s" + ++db.n;
           syncRoute();
-          db.history.unshift({
-            sid,
-            q,
-            role: db.role,
-            date: new Date().toLocaleDateString("sv-SE"),
-            time: stamp(),
-          });
+          db.history.unshift({ sid, q, role: db.role });
+          if ($("histSearch")) $("histSearch").value = "";
+        } else if (index > 0) {
+          db.history.unshift(db.history.splice(index, 1)[0]);
         }
+        db.history[0].date = new Date().toLocaleDateString("sv-SE");
+        db.history[0].time = stamp();
+        if ($("histRows")) $("histRows").scrollTop = 0;
       }
       function enter(id = "") {
         parkConversation();
@@ -9704,48 +9739,44 @@
         go(0);
         send();
       }
-      function historyNav() {
-        return historyRows()
-          .slice(0, 5)
-          .map((h) =>
-            btn(
-              '<span class="clip">' +
-                esc(h.q) +
-                "</span>" +
-                (busy(h.sid)
-                  ? '<span class="blue">•••</span>'
-                  : ""),
-              `enter('${h.sid}')`,
-              h.sid === sid && !page ? "on" : "",
-            ),
-          )
-          .join("");
+      function historyNav(rows) {
+        const marks = new Map();
+        for (const m of db.thread) {
+          if (m.role !== db.role) continue;
+          if (m.playAt) marks.set(m.sid, '<span class="replyProgress" role="img" aria-label="正在生成"></span>');
+          else if (m.kind === "extracted") marks.set(m.sid, icon("paper"));
+          else if (m.kind === "report" || m.snapshot) marks.set(m.sid, icon("file"));
+        }
+        return rows.map(h => {
+          const time = esc(h.date + " " + h.time);
+          return `<button data-sid="${esc(h.sid)}" onclick="enter(this.dataset.sid)" title="${esc(h.q)} · ${time}"
+            class="${h.sid === sid && !page ? "on" : ""}">
+            <span class="grow"><span class="clip">${esc(h.q)}</span><small>${time}</small></span>${marks.get(h.sid) || ""}
+          </button>`;
+        }).join("");
       }
-      function historyPanel() {
-        modal(
-          "历史对话",
-          '<input class="search" id="histSearch" placeholder="搜索对话" oninput="historyFilter()"><div id="histRows"></div>',
-        );
-        historyFilter();
+      function filterHistory() {
+        const query = $("histSearch").value.trim().toLowerCase();
+        const list = $("histRows");
+        const buttons = list.querySelectorAll("button");
+        for (const button of buttons) button.hidden = !button.title.toLowerCase().includes(query);
+        const empty = list.querySelector(".historyEmpty");
+        empty.hidden = !!list.querySelector("button:not([hidden])");
+        empty.textContent = buttons.length ? "没有匹配的对话" : "暂无对话";
+        list.scrollTop = 0;
       }
-      function historyFilter() {
-        $("histRows").innerHTML =
-          historyRows()
-            .filter((h) => h.q.includes($("histSearch").value))
-            .map((h) =>
-              btn(
-                '<div class="grow clip">' +
-                  esc(h.q) +
-                  "</div><small>" +
-                  h.date +
-                  " " +
-                  h.time +
-                  "</small>",
-                `enter('${h.sid}')`,
-                "wide",
-              ),
-            )
-            .join("") || "<p>暂无对话</p>";
+      function revealCurrentChat() {
+        $("histRows").querySelector("button.on:not([hidden])")?.scrollIntoView({block:"nearest"});
+      }
+      function setHistoryView(expanded, searching = false) {
+        $("histRows").hidden = !expanded;
+        $("historyToggle").setAttribute("aria-expanded", String(expanded));
+        $("historySearch").hidden = !searching;
+        $("historyFilter").setAttribute("aria-pressed", String(searching));
+        $("histSearch").value = "";
+        filterHistory();
+        if (searching) $("histSearch").focus();
+        else if (expanded) revealCurrentChat();
       }
       function period() {
         const h = new Date().getHours();
@@ -9837,7 +9868,7 @@
           public: false,
         };
         db.tpl.unshift(t);
-        audit("保存模板 · " + t.name);
+        save();
         render();
         modal(
           "已保存到个人应用",
@@ -9872,7 +9903,7 @@
         const t = db.tpl.find((x) => x.id === id && x.owner === db.role);
         if (!t) return;
         t.public = true;
-        audit("发布应用 · " + t.name);
+        save();
         go(APPS);
       }
       function conversation() {
@@ -10015,15 +10046,6 @@
         playReply({q,k,kind:"dash",id:++db.n,snapshot:snapshot(k)});
       }
 
-      function recent() {
-        const e = db.events.find(
-          (x) => x.role === db.role && x.id && task(x.id)?.state < 3,
-        );
-        if (e) return taskLine(task(e.id));
-        const i = db.lastViewed?.[db.role] ?? rank[db.role][1],
-          w = work[i];
-        return `<div class="topic row"><span class="sym">${icon("file")}</span><div class="grow"><b>${w.ref}　${w.name}</b><div class="dim">上次查看 · ${w.facts[1][0]}　｜　${w.facts[2][1]}</div></div>${btn("继续查看 ›", `evidence(${i})`, "blue")}</div>`;
-      }
       function priority(i) {
         if (idx === 4) return { value: 1, reason: "按交付回执" };
         const w = work[i],
@@ -10675,6 +10697,12 @@
           return;
         }
         if (e.key === "Escape") {
+          if (!$("modal").open && !$("historySearch").hidden && ($("side").contains(e.target) || e.target === document.body)) {
+            e.preventDefault();
+            setHistoryView(true);
+            $("historyFilter").focus();
+            return;
+          }
           if (pinnedPoint || pinnedVsKey) {
             e.preventDefault();
             hideStepWorkflow();
