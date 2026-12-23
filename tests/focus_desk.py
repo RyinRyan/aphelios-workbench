@@ -172,7 +172,7 @@ def check(page):
     expect(team).to_have_value("0")
     expect(main.locator(".teamTabs, .routeTools")).to_have_count(0)
     expect(main.locator(".gantt")).to_be_visible()
-    expect(main.locator("#issueTests")).to_be_enabled()
+    expect(main.locator("#issueTests, #issueSelected, #pickVisible")).to_have_count(0)
     check_workspace_copy(page)
     main.locator("#qualityRows").get_by_text("IR20250105000105", exact=True).click()
     dialog.get_by_text("查看作业", exact=True).click()
@@ -603,8 +603,8 @@ def check_team_switching(page):
     assert not errors, errors
 
 
-def check_test_dispatch(page):
-    """在同一浏览器中切换经理、TSE、TE，核对计划范围与收件人。"""
+def check_test_plans(page):
+    """测试计划只展示来源记录，切换批次和迭代时重新计算范围。"""
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(4000)
@@ -620,25 +620,14 @@ def check_test_dispatch(page):
     assert page.evaluate("db.role") == 7
     expect(rail).to_have_count(4)
     expect(bars).to_have_count(3)
-    expect(issue).to_be_enabled()
+    expect(issue).to_have_count(0)
     for width in (390, 820, 1280, 1440):
         page.set_viewport_size({"width": width, "height": 960})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
         assert page.evaluate("surface.scrollWidth <= surface.clientWidth"), width
         expect(bars.nth(1)).to_be_visible()
-        expect(issue).to_be_in_viewport()
-
-    # 默认的 TSE 也可以从页首开始选需求。取消不切换角色、不派单。
-    issue.click()
-    expect(dialog.locator('input[name="requirement"]')).to_have_count(7)
-    dialog.get_by_text("取消", exact=True).click()
-    expect(page.locator("#head .inboxRole")).to_have_text("阴若岩")
-    assert page.evaluate("db.role") == 7
-    first = main.get_by_label("选择 IR20250101000101", exact=True)
-    first.check()
-    expect(main.locator("#issueSelected")).to_be_visible()
+        expect(main.locator('#qualityRows input, #issueSelected')).to_have_count(0)
     bars.nth(2).click()
-    expect(first).not_to_be_checked()
     expect(rows).to_have_count(5)
     expect(rows.filter(has_text="IR20250114000114")).to_have_count(0)
     search = main.get_by_placeholder("查需求编号、名称或责任人")
@@ -652,66 +641,15 @@ def check_test_dispatch(page):
         rail.nth(i).click()
         expect(search).to_have_value("")
         expect(main.locator("#qualityCount")).to_have_text(str(len(expected)))
-        expect(rows.locator("td:nth-child(2) button")).to_have_text(expected)
-    expect(first).to_be_checked()
+        expect(rows.locator("td:first-child button")).to_have_text(expected)
     search.fill("IR20250102000102")
-    main.locator("#pickVisible").check()
-    expect(main.locator("#pickCount")).to_contain_text("含筛选外 1 项")
-    main.locator("#issueSelected").click()
-    expect(dialog.locator("input:checked")).to_have_count(2)
-    dialog.get_by_text("切换为测试经理并继续", exact=True).click()
-    expect(page.locator("#head .inboxRole")).to_have_text("阴若岩")
-    assert page.evaluate("db.role") == 6
-    expect(dialog.locator("select[data-ref]")).to_have_count(2)
-    check_workspace_copy(page)
-    dialog.get_by_text("取消", exact=True).click()
-    expect(main.locator("#pickCount")).to_contain_text("已选 2 项")
-    issue.click()
-    dialog.get_by_label("IR20250101000101 测试人员").select_option("7")
-    dialog.get_by_label("IR20250102000102 测试人员").select_option("9")
-    dialog.get_by_text("确认下发", exact=True).click()
-    search.fill("")
-    # 可重新分配，同一需求不额外生成任务。
-    expect(first).not_to_be_checked()
-    expect(main.locator("#issueSelected")).to_be_hidden()
-    expect(main.locator(".planSummary")).to_contain_text("已下发 2 项")
-    issue.click()
-    expect(dialog.locator('input[name="requirement"]')).to_have_count(7)
-    expect(dialog.locator('input[value="IR20250101000101"]')).not_to_be_checked()
-    dialog.get_by_text("取消", exact=True).click()
-    bars.nth(2).click()
-    expect(first).not_to_be_checked()
-    expect(main.locator(".planSummary")).to_contain_text("已下发 0 项")
-    page.reload()
-    expect(main.locator(".planSummary")).to_contain_text("已下发 2 项")
-    expect(main.locator(".teamTabs")).to_have_count(0)
-    expect(main).not_to_contain_text("批次与验收")
-    expect(main).not_to_contain_text("功能单元")
-    target = rows.filter(has_text="IR20250102000102")
-    expect(target.locator("td").nth(5)).to_have_text("梁星河")
-    target.locator("td").nth(3).get_by_role("button").click()
-    open_delivery_flow(page)
-    expect(dialog.locator(".mapNode")).to_have_count(1)
-    dialog.locator(".mapNode").hover()
-    expect(page.locator("#workflowTip .flowTimeline li")).to_have_count(3)
+    expect(rows).to_have_count(1)
+    rows.locator("td:first-child button").click()
+    expect(dialog).to_contain_text("IR20250102000102")
     page.keyboard.press("Escape")
-    page.locator("#side button").filter(has_text="个人待办").first.click()
-    for i,expected in (("6", []), ("7", ["IR20250101000101"]), ("9", ["IR20250102000102"])):
-        set_test_role(page, i)
-        main.locator(".workTabs button").filter(has_text="全部任务").click()
-        expect(main.locator(f'.todoCard:not([data-owner="{i}"])')).to_have_count(0)
-        for ref in ["IR20250101000101", "IR20250102000102"]:
-            expect(main.locator(f'[data-task="{ref}"]')).to_have_count(int(ref in expected))
-        check_workspace_copy(page)
-    set_test_role(page, 6)
-    page.locator("#side button").filter(has_text="团队空间").first.click()
-    open_specialty(page)
-    main.get_by_label("选择 IR20250102000102", exact=True).check()
-    main.locator("#issueSelected").click()
-    dialog.get_by_label("IR20250102000102 测试人员").select_option("7")
-    dialog.get_by_text("确认下发", exact=True).click()
-    expect(main.locator(".planSummary")).to_contain_text("已下发 2 项")
-    expect(target.locator("td").nth(5)).to_have_text("阴若岩")
+    expect(main.locator("button").filter(has_text=re.compile("指派|下发|改派"))).to_have_count(0)
+    expect(page.locator('meta[name="focus-desk-owner-url"]')).to_have_count(0)
+    assert page.evaluate("typeof writeOwners === 'undefined' && typeof issueTests === 'undefined'")
     assert not errors, errors
 
 
@@ -751,7 +689,7 @@ def check_requirement_rooms(page):
 
     log = page.locator("#roomLog")
     editor = page.locator("#roomText")
-    log.locator(".roomBy button").first.click()
+    log.locator(".taskMsg").filter(has_text="这轮请分别记录").locator(".roomBy button").first.click()
     editor.fill("@")
     page.locator("#roomMentions").get_by_text("秦明月", exact=True).click()
     expect(editor).to_have_value("@秦明月 ")
@@ -760,7 +698,7 @@ def check_requirement_rooms(page):
     editor.press_sequentially("<b>case-42</b>")
     editor.press("Enter")
     expect(log.locator("blockquote").last).to_contain_text("采集进程")
-    expect(log.locator(".taskMsg").last).to_contain_text("<b>case-42</b>")
+    expect(log.locator(".helpCard")).to_contain_text("<b>case-42</b>")
     expect(log.locator(".taskMsg p b")).to_have_count(0)
     page.locator(".roomAsks").get_by_text("总结讨论").click()
     expect(log.locator(".taskMsg").last).to_contain_text("行云助手")
@@ -873,11 +811,11 @@ def check_shared_requirement(page):
     expect(page.locator(".roomPeople")).to_contain_text("林溪")
     expect(page.locator(".roomPeople")).to_contain_text("叶知夏")
     expect(page.locator(".roomPeople")).to_contain_text("梁星河")
-    expect(log.locator(".taskMsg p").first).to_have_text("交互规范已确认")
+    expect(log.get_by_text("交互规范已确认",exact=True)).to_have_count(1)
     expect(log).to_contain_text("开发保留兼容逻辑")
     expect(log).to_contain_text("失败截图已上传")
     expect(log).not_to_contain_text("其他需求不应出现")
-    log.locator(".roomBy button").first.click()
+    log.locator(".taskMsg").filter(has_text="交互规范已确认").locator(".roomBy button").first.click()
     editor.fill("请一起核对")
     for band,key in [("设计","VS-DES-001"),("开发","VS-DEV-003"),("测试","cause")]:
         page.locator(f'[data-band="{band}"] summary').click()
@@ -959,7 +897,7 @@ def check_task_chat_source(page):
 
 
 def check_delivery_team(page):
-    """同一张表管理跨阶段交付、共同责任人与协助，保留已有需求会话。"""
+    """同一张表查看跨阶段交付，直接在会话中求助，保留已有需求会话。"""
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(5000)
@@ -977,45 +915,47 @@ def check_delivery_team(page):
 
     expect(main.locator("h1")).to_have_text("需求交付")
     expect(page.locator(".teamSwitch, .routeSection, .teamTabs")).to_have_count(0)
-    expect(rows).to_have_count(10)
+    expect(rows).to_have_count(11)
     check_workspace_copy(page)
     for width in (2040,1440,1360,1280,1024,820,390,320):
         page.set_viewport_size({"width":width,"height":844})
         assert page.evaluate("""()=> document.documentElement.scrollWidth<=innerWidth &&
           surface.scrollWidth<=surface.clientWidth && main.scrollWidth<=main.clientWidth &&
-          [...document.querySelectorAll('.hubRail')].every(el=>el.getBoundingClientRect().right<=innerWidth)"""), width
+          [...document.querySelectorAll('.journeyRail')].every(el=>el.getBoundingClientRect().right<=innerWidth)"""), width
     page.set_viewport_size({"width":1440,"height":960})
-    expect(rows.first.locator(".hubRail span")).to_have_text(["RR","IR","SR","US","开发","测试","签收","验收"])
-    expect(rows.first.locator('[aria-current="step"]')).to_have_text("测试")
+    expect(main.locator(".journeyHead span")).to_have_text(["需求分析与设计","软件实现","测试","完成"])
+    expect(rows.first.locator(".journeyRail span b")).to_have_text(["需求分析与设计","软件实现","测试","完成"])
+    expect(rows.first.locator('[aria-current="step"]')).to_have_attribute("data-stage","测试")
+    assert page.evaluate("""() => admittedGroups().every(g=>
+        journeyNames.reduce((n,label,i)=>n+journeyStage(g,i).total,0)===g.rows.length &&
+        (journeyStage(g,3).state==="done")===!g.pending.length)""")
+    expect(main.locator(".hubExpand, .hubItems, .hubRow details")).to_have_count(0)
+    expect(main.locator("button").filter(has_text=re.compile("指派|下发|改派"))).to_have_count(0)
+    for key in ("done","running","review","failed","waiting"):
+        dot = main.locator(f'.hubRow .stageDot[data-state="{key}"]').first
+        expect(dot).to_be_visible()
+        expect(dot).to_have_css("animation-name","journeyPulse" if key=="running" else "none")
     expect(rows.first.locator(".hubMembers")).to_have_text("")
     assert rows.first.locator(".hubMembers .portrait").count() > 1
-    expect(main.locator(".assistStrip")).to_contain_text("梁星河")
+    expect(main.locator(".helpInbox")).to_contain_text("梁星河")
     click("纳入需求")
     ref = "IR20250112000112"
     box = dialog.locator('input[name="ref"][value="'+ref+'"]')
     box.check()
     click("确认纳入",dialog)
-    expect(rows).to_have_count(11)
+    expect(rows).to_have_count(12)
     row = requirement(ref)
     expect(row).to_be_visible()
-    click("指派",row)
-    for i in (7,8):
-        dialog.locator('input[name="member"][value="'+str(i)+'"]').check()
-    click("确认指派",dialog)
-    expect(row.locator(".hubMembers .portrait")).to_have_count(3)
+    expect(row.locator(".hubMembers .portrait")).to_have_count(1)
     page.reload()
-    expect(row.locator(".hubMembers .portrait")).to_have_count(3)
+    expect(row.locator(".hubMembers .portrait")).to_have_count(1)
     main.get_by_label("搜索需求、编号或参与人").fill(ref)
     expect(rows).to_have_count(1)
-    row.locator(".hubTitle").click()
-    expect(log).to_contain_text("共同责任人")
-    expect(log).to_contain_text("阴若岩")
-    expect(log).to_contain_text("林溪")
+    row.locator(".journeyRail").click()
     expect(page).to_have_url(url + "#/team/requirement/4/1/" + ref)
-    click("发起协助")
-    dialog.locator('[name="to"]').select_option("1")
-    dialog.locator('[name="reason"]').fill("请核对异常输入覆盖范围 <b>AB12</b>")
-    click("发送求助", dialog)
+    expect(main.locator("button").filter(has_text=re.compile("指派|下发|改派"))).to_have_count(0)
+    page.locator("#roomText").fill("@叶知夏 请核对异常输入覆盖范围 <b>AB12</b>")
+    page.locator("#roomText").press("Enter")
     expect(log.locator(".helpCard")).to_contain_text("待响应")
     expect(log.locator("p b")).to_have_count(0)
     click("返回团队")
@@ -1025,7 +965,7 @@ def check_delivery_team(page):
     expect(page.locator("#helpBadge")).to_contain_text("求助 1")
     expect(main.get_by_text("纳入需求")).to_have_count(0)
     expect(main.get_by_text("指派",exact=True)).to_have_count(0)
-    main.locator(".assistStrip button").click()
+    main.locator(".helpTodo").click()
     expect(log).to_contain_text("请核对异常输入覆盖范围")
     click("接受协助")
     log.get_by_label("协助答复").fill("AB12 已补齐")
@@ -1033,13 +973,22 @@ def check_delivery_team(page):
     expect(page.locator("#helpBadge")).to_be_hidden()
     click("返回团队")
     actor.select_option("7")
-    main.locator(".assistStrip button").filter(has_text="确认结果").click()
+    main.locator(".helpTodo").filter(has_text="确认结果").click()
     expect(log.locator(".helpCard")).to_contain_text("AB12 已补齐")
     click("确认解决")
     page.reload()
     expect(log.locator(".helpCard")).to_contain_text("已解决")
+    click("操作记录")
+    dialog.locator(".traceTools select").select_option("help")
+    dialog.locator(".traceTools input").fill("AB12")
+    entry = dialog.locator(".traceEntry:visible")
+    expect(entry).to_have_count(1)
+    expect(entry).to_contain_text("叶知夏")
+    click("定位消息",entry)
+    expect(log.locator(".traceTarget")).to_be_visible()
     click("返回团队")
-    expect(main.locator(".assistStrip button")).to_have_count(1)
+    expect(row.locator(".hubMembers .portrait")).to_have_count(1)
+    expect(main.locator(".helpTodo")).to_have_count(1)
     assert not errors, errors
 
 
@@ -1056,7 +1005,7 @@ def check_delivery_actions(page):
     def click(text):
         card.get_by_role("button", name=text, exact=True).click()
         expect(dialog).to_be_hidden()
-    page.locator(".assistStrip button").first.click()
+    page.locator(".helpTodo").first.click()
     expect(card).to_contain_text("阻塞 · 待决策")
     click("确认产品问题")
     assert page.evaluate("has('cause') && can(byKey('dts'))")
@@ -1067,6 +1016,14 @@ def check_delivery_actions(page):
     expect(log.locator(".taskMsg")).to_have_count(count)
     expect(log).to_contain_text("任务完成")
     expect(card).to_contain_text("登记问题单")
+    receipt = log.locator('.historyCard[data-kind="result"] .roomRun').first
+    receipt.locator("summary").click()
+    expect(receipt.locator(".runMeta")).to_contain_text("AS-RUN-")
+    expect(log.locator('.historyCard[data-kind="result"]').first).to_contain_text("AgentSpace")
+    page.get_by_role("button", name="操作记录").click()
+    dialog.locator(".traceTools select").select_option("action")
+    expect(dialog.locator(".traceEntry:visible").first).to_contain_text("确认产品问题")
+    page.keyboard.press("Escape")
     page.locator('[data-band="测试"] summary').click()
     page.locator('[data-item="cause"]').click()
     click("继续处理 · 登记问题单")
@@ -1091,6 +1048,7 @@ def check_delivery_actions(page):
     page.locator('.hubRow[data-ref="IR20250103000103"] .hubTitle').click()
     card.locator("#roomDebugLab").select_option("Docker")
     click("预约环境")
+    expect(log.locator('.historyCard[data-kind="native"]').first).to_contain_text("行云")
     click("部署本地包")
     click("执行调测用例")
     expect(card).to_contain_text("15/15 通过",timeout=6000)
@@ -1110,7 +1068,7 @@ def check_delivery_actions(page):
 
 
 
-def check_assignees(page):
+def check_source_owners(page):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(4000)
@@ -1131,29 +1089,17 @@ def check_assignees(page):
             dialog.locator(".mapNode").first.hover()
             expect(dialog.locator(".flowTimeline li").first).to_be_visible()
         check_workspace_copy(page)
-        dialog.get_by_text("下发", exact=True).click()
-        dialog.get_by_label("新责任人").select_option("9")
-        if key == "VS-DES-002":
-            page.evaluate("window.focusDeskSource={updateOwners:async()=>{throw Error('denied')}}")
-            dialog.get_by_text("确认下发", exact=True).click()
-            expect(dialog.get_by_role("alert")).to_contain_text("更新失败")
-            expect(row).to_have_attribute("data-owner", member)
-            page.evaluate("window.focusDeskSource={updateOwners:async rows=>rows}")
-        dialog.get_by_text("确认下发", exact=True).click()
-        expect(dialog).to_be_hidden()
+        expect(dialog.locator("button").filter(has_text=re.compile("指派|下发|改派"))).to_have_count(0)
+        page.keyboard.press("Escape")
         expect(page.locator("#roomLog")).to_contain_text("交接记录 "+key)
-        expect(row).to_have_attribute("data-owner", "9")
         page.locator(".roomBack").click()
-        expect(row).to_have_attribute("data-owner","9")
+        expect(row).to_have_attribute("data-owner",member)
         page.reload()
-        expect(row).to_have_attribute("data-owner","9")
+        expect(row).to_have_attribute("data-owner",member)
     page.locator("#side button").filter(has_text="个人待办").first.click()
-    for key, member in (("VS-DES-002", "1"), ("VS-DEV-002", "8"), ("cause", "7")):
+    for key, member, count in (("VS-DES-002","1",11), ("VS-DEV-002","8",5), ("cause","7",6)):
         set_test_role(page, member)
         page.get_by_role("button", name=re.compile("^全部任务")).click()
-        expect(page.locator(f'[data-task="{key}"]')).to_have_count(0)
-    set_test_role(page, 9)
-    for key, count in (("VS-DES-002", 11), ("VS-DEV-002", 5), ("cause", 6)):
         row = page.locator(f'#main [data-task="{key}"]')
         row.locator(".personalRow").click()
         expect(dialog.locator(".wfPoint")).to_have_count(count)
@@ -1165,51 +1111,38 @@ def check_assignees(page):
     assert not errors, errors
 
 
-def check_owner_api(page):
-    """拦截同源 PATCH，逐项核对部分成功、失败与重试。"""
-    calls, errors = [], []
+def check_conversation_schedule(page):
+    """保存当前请求，手动触发与自动触发都将快照追加至原会话。"""
+    errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
+    page.clock.install()
     page.set_default_timeout(4000)
-    html = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").read_text(encoding="utf-8")
-    url = "https://desk.example.test/"
-    html = html.replace('name="focus-desk-owner-url" content=""', 'name="focus-desk-owner-url" content="/owner"')
-
-    def update(route):
-        assert route.request.method == "PATCH"
-        changes = route.request.post_data_json["changes"]
-        calls.append(changes)
-        if len(calls) == 1:
-            route.fulfill(json=[changes[0], {**changes[1], "ok": False}])
-        elif len(calls) == 2:
-            route.fulfill(status=403, json=[])
-        else:
-            route.fulfill(json=changes)
-
-    page.route(url, lambda route: route.fulfill(body=html, content_type="text/html"))
-    page.route(url + "owner", update)
-    page.goto(url + "#/inbox")
-    set_test_role(page, 6)
-    page.locator("#side button").filter(has_text="团队空间").first.click()
-    open_specialty(page)
-    first, second = "IR20250101000101", "IR20250102000102"
-    for ref in (first, second):
-        page.get_by_label("选择 " + ref, exact=True).check()
-    page.locator("#issueSelected").click()
-    dialog = page.locator("#modal")
-    dialog.get_by_label("统一指定").select_option("9")
-    submit = dialog.get_by_text("确认下发", exact=True)
-    submit.click()
-    expect(dialog.get_by_role("alert")).to_contain_text("部分任务未更新")
-    expect(dialog.locator("select[data-ref]")).to_have_count(1)
-    expect(page.locator(".planSummary")).to_contain_text("已下发 1 项")
-    submit.click()
-    expect(dialog.get_by_role("alert")).to_contain_text("更新失败")
-    expect(page.locator(".planSummary")).to_contain_text("已下发 1 项")
-    submit.click()
-    expect(dialog).to_be_hidden()
-    expect(page.locator(".planSummary")).to_contain_text("已下发 2 项")
-    assert [[r["key"] for r in batch] for batch in calls] == [[first, second], [second], [second]]
-    assert all(r["previousOwner"] == 7 and r["owner"] == 9 and r["planKey"] for r in calls[0])
+    page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri())
+    prompt = page.locator("#prompt")
+    q = "执行交付检查，生成需求全景看板"
+    prompt.fill(q)
+    prompt.press("Enter")
+    page.clock.fast_forward(6500)
+    last = page.locator(".chat > .reply").last
+    expect(last).to_contain_text("行云 Connector")
+    expect(last).to_contain_text("已执行团队交付检查")
+    expect(last.locator("iframe")).to_be_visible()
+    original = page.evaluate("sid")
+    last.get_by_text("设为定时任务",exact=True).click()
+    expect(page.locator("#modal")).to_contain_text(q)
+    page.get_by_text("保存定时任务",exact=True).click()
+    expect(page.locator("#main")).to_contain_text(q)
+    page.get_by_text("立即执行",exact=True).click()
+    expect(page.locator(".chat > .reply")).to_have_count(2)
+    expect(page.locator(".chat .me").last).to_contain_text("定时执行")
+    assert page.evaluate("sid") == original
+    assert page.evaluate("active()[0].id !== active()[1].id && active()[1].snapshot.audit")
+    page.reload()
+    prompt.fill("尚未发送的草稿")
+    page.clock.fast_forward(130000)
+    expect(page.locator(".chat > .reply")).to_have_count(3)
+    expect(prompt).to_have_value("尚未发送的草稿")
+    assert page.evaluate("sid") == original
     assert not errors, errors
 
 
@@ -1824,14 +1757,14 @@ if __name__ == "__main__":
             check(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_unified_inbox(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_team_switching(browser.new_page(viewport={"width": 1440, "height": 960}))
-            check_test_dispatch(browser.new_page(viewport={"width": 1440, "height": 960}))
+            check_test_plans(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_requirement_rooms(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_shared_requirement(browser.new_page(viewport={"width":1440,"height":960}))
             check_task_chat_source(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_delivery_team(browser.new_page(viewport={"width":1440,"height":960}))
             check_delivery_actions(browser.new_page(viewport={"width":1440,"height":960}))
-            check_assignees(browser.new_page(viewport={"width": 1440, "height": 960}))
-            check_owner_api(browser.new_page(viewport={"width": 1440, "height": 960}))
+            check_source_owners(browser.new_page(viewport={"width": 1440, "height": 960}))
+            check_conversation_schedule(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_continuity(browser.new_page(viewport={"width": 1280, "height": 800}))
             check_development(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_debug(browser.new_page(viewport={"width": 1440, "height": 960}))

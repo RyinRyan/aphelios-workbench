@@ -4,7 +4,6 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>行云 Next · 新对话</title>
-    <meta name="focus-desk-owner-url" content="" />
     <style>
       * {
         box-sizing: border-box;
@@ -2290,8 +2289,6 @@
       .planSummary .row > :first-child { width:26px; height:26px; flex:none; }
       .planHint { background:#f2f5ff; border-radius:8px; padding:10px 12px; color:#465792; font-size:13px; line-height:1.65; margin-top:auto; }
       .issueBar { background:#f7f8ff; padding:9px 16px; gap:8px; flex-wrap:wrap; }
-      #qualityRows input { accent-color:#5857df; width:16px; height:16px; cursor:pointer; vertical-align:middle; }
-      #qualityRows tr:has(input:checked) { background:#f1f4ff; }
       #qualityRows td svg { color:#198b74; width:16px; height:16px; }
       #qualityRows .tableWrap { max-height:57vh; }
       #qualityRows th { position:sticky; top:0; z-index:1; }
@@ -2316,15 +2313,6 @@
       .qualityPanel .blockhead { flex-wrap:wrap; }
       .qualityPanel .blockhead .flex { gap:6px; }
       .qualityPanel input[type=search] { max-width:100%; }
-      #issueSelected[hidden] { display:none; }
-      .dispatchScope { display:grid; gap:3px; min-width:0; margin:14px 0; padding:10px; border:1px solid var(--line); border-radius:10px; }
-      .dispatchScope label { display:flex; align-items:center; gap:9px; padding:8px; border-radius:6px; cursor:pointer; overflow-wrap:anywhere; }
-      .dispatchScope label:hover,.dispatchScope label:has(:checked) { background:#f1f4ff; }
-      .dispatchScope input { flex:none; accent-color:#5857df; width:16px; height:16px; }
-      .dispatchError { color:#bc382c; }
-      .dispatchError:empty { display:none; }
-      #qualityRows tr:has(input[data-ref]) { cursor:pointer; }
-      #qualityRows tr:has(input[data-ref]):hover { background:#eef2ff; }
       .pivals{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:12px;color:#536783;margin:0 0 12px;border-bottom:1px solid #e6ebf3;padding-bottom:12px}
       .sourcePanel .road{padding-bottom:6px}
       .sourcePanel .dot{align-items:center}
@@ -2588,7 +2576,6 @@
       .planGrid .period:hover { outline: 2px solid #93B4FD; }
       .period.c2 { background: #EDFBF8; color: #0F766E; border-color: #0D9488; }
       .planSummary h3 svg { color: #2F66F6; }
-      #qualityRows input, .dispatchScope input { accent-color: #2F66F6; }
       .dot.elapsed i, .dot.elapsed i:before { background: #2F66F6; }
 
       /* Personal Inbox — Stable Progress Anchor + Human vs AI Autonomous Loop Coding */
@@ -3096,8 +3083,6 @@
       .vswc-state { flex:none; }
       .agentLink { display:inline-flex; align-items:center; gap:6px; text-decoration:none; padding:8px 12px; border-radius:9px; }
       .agentLink svg { width:16px; height:16px; }
-      .ownerForm .flex:last-child { margin-top:18px; justify-content:flex-end; }
-      #detail .ownerForm h3 { margin-top:0; }
       .routeTools select.select { min-width:9.5em; padding-right:24px; }
       #modal:has(.taskDialog) .taskStatus p { margin:5px 0 0; }
       .taskDialog .taskStatus > button { flex-shrink:0; }
@@ -3105,7 +3090,7 @@
       .taskGroup[data-cat] .blockTitle .catSummary { margin-left:auto; }
       .routeRow > .tiny { min-width:3.5em; }
       .routeList,.workRail { grid-template-columns:minmax(0,1fr); }
-      #modal:has(.taskDialog),#modal:has(.inboxDialog),#modal:has(.deliveryDialog),#modal:has(.ownerForm),#modal:has(.dispatchScope) {
+      #modal:has(.taskDialog),#modal:has(.inboxDialog),#modal:has(.deliveryDialog) {
         width:min(540px,calc(100vw - 28px)); height:fit-content; max-height:calc(100dvh - 32px);
         border:1px solid #eaeef5; border-radius:18px; margin:auto;
         animation:v2FadeUp .18s ease-out; overscroll-behavior:contain;
@@ -3160,8 +3145,6 @@
         .taskDialog .mapTitle { padding:8px; gap:6px; }
         .taskDialog .mapLegend { gap:8px; }
         .taskDialog .flowMap .handoff { padding:12px; gap:24px; }
-        .ownerForm .topic { align-items:flex-start; flex-direction:column; }
-        .ownerForm select { max-width:100%; }
         .catFilterBar button { padding:5px 7px; }
         .glass #head .breadcrumbs .scopeName { display:block; max-width:32vw; text-overflow:ellipsis; }
         .glass #head .breadcrumbs .scopeName b { display:none; }
@@ -3679,8 +3662,8 @@
       #head .specialty { padding:5px 8px; color:#536681; font-size:13px; white-space:nowrap; flex:none; }
       #head .specialty svg { width:13px; height:13px; }
       #main.deliveryHub { font-size:14px; color:#182234; }
-      .hubHead,.hubHead>div,.hubTools,.hubTools label,.assistStrip,.assistStrip>div,.assistStrip button,.assistStrip strong,
-      .hubInfo>div,.hubOps>div,.hubItems td>div,.hubFormFoot,.hubOption,.hubSearch,.hubForm #assigneeList label,.viewAs { display:flex; align-items:center; gap:10px; }
+      .hubHead,.hubHead>div,.hubTools,.hubTools label,
+      .hubInfo>div,.hubFormFoot,.hubOption,.hubSearch,.viewAs { display:flex; align-items:center; gap:10px; }
       .hubHead,.hubTools { justify-content:space-between; flex-wrap:wrap; }
       .hubHead { margin:4px 0 18px; }
       .hubHead h1 { font-size:23px; letter-spacing:-.5px; line-height:1.5; margin:0; }
@@ -3689,12 +3672,6 @@
       .viewAs { background:white; border:1px solid #dfe6f1; border-radius:10px; padding:0 10px; height:36px; gap:6px; color:#52627e; }
       .viewAs svg { width:16px; height:16px; }
       .viewAs select { font:inherit; font-size:13px; border:none; color:inherit; background:transparent; width:auto; padding:0 4px; height:32px; cursor:pointer; }
-      .assistStrip { margin-bottom:16px; border:1px solid #f5deb9; border-radius:12px; background:#fffbf3; padding:9px 15px; color:#974407; flex-wrap:wrap; gap:2px 18px; }
-      .assistStrip>div { font-size:13px; white-space:nowrap; gap:7px; }
-      .assistStrip button { flex:1 1 65%; min-width:0; padding:5px 0 5px 16px; border-radius:0; border-left:1px solid #eedac0; color:#664d34; justify-content:space-between; font-size:13px; }
-      .assistStrip button span { text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-      .assistStrip strong { color:#9c4d0a; gap:4px; font-weight:550; flex:none; }
-      .assistStrip strong svg { width:14px; height:14px; }
       .hubPanel { overflow:hidden; background:white; border:1px solid #e3e9f3; border-radius:15px; box-shadow:0 4px 16px #273e6705; }
       .hubTools { padding:15px 21px 0; border-bottom:1px solid #e9eef5; }
       .hubTools label,.hubSearch { padding:0 12px; font-size:13px; height:35px; border:1px solid #e3e9f1; border-radius:9px; gap:7px; color:#6b7e98; }
@@ -3709,10 +3686,9 @@
       table.deliveryTable { width:100%; table-layout:fixed; border-collapse:collapse; min-width:0; font-size:14px; text-align:left; }
       .deliveryTable th,.deliveryTable td { text-align:left; border:0; padding:0 10px; white-space:normal; overflow-wrap:anywhere; color:inherit; }
       .deliveryTable th { height:42px; background:#f8fafc; font-size:12px; font-weight:500; color:#657590; }
-      .deliveryTable th:nth-child(1){ width:23%; padding-left:29px; }
+      .deliveryTable th:nth-child(1){ width:24%; padding-left:22px; }
       .deliveryTable th:nth-child(2){ width:14%; }
       .deliveryTable th:nth-child(3){ width:17%; }
-      .deliveryTable th:nth-child(5){ width:128px; text-align:center; }
       .deliveryTable tr { border-bottom:1px solid #edf1f6; }
       .deliveryTable tr:last-child { border-bottom:0; }
       .deliveryTable .hubRow { cursor:pointer; --pin:#326af0; --tint:#ecf3ff; --shade:#2459cf; }
@@ -3722,13 +3698,10 @@
       .hubRow[data-state=done] { --pin:#0d9488; --tint:#e6f8f3; --shade:#0f766e; }
       .deliveryTable .hubRow td { height:86px; vertical-align:middle; }
       .hubInfo>div { gap:4px; }
-      .hubExpand { flex:none; width:24px; height:28px; padding:3px; color:#8594ac; }
-      .hubExpand svg { width:14px; height:14px; }
-      .hubExpand[aria-expanded=true] svg { transform:rotate(90deg); }
       .hubInfo .hubTitle { display:grid; min-width:0; gap:4px; padding:5px 0; text-align:left; justify-content:start; justify-items:start; line-height:1.45; }
       .hubTitle small,.hubAssignHead small,.hubOption small { font-size:12px; color:#466593; font-variant-numeric:tabular-nums; }
       .hubTitle b { font-size:14px; font-weight:600; }
-      .hubTitle:hover b, .hubOps button:hover,.hubItems .subTask:hover { color:#2f66f6; }
+      .hubTitle:hover b { color:#2f66f6; }
       .hubFaces { display:flex; align-items:center; isolation:isolate; padding-left:5px; }
       .hubFaces>span { display:block; width:30px; height:30px; margin-left:-6px; border:2px solid white; border-radius:50%; background:white; }
       .hubFaces>span:hover { z-index:1; transform:translateY(-2px); }
@@ -3749,27 +3722,14 @@
       .hubRail .current { color:var(--shade); font-weight:700; }
       .hubRail .current i { border:3px solid var(--pin); box-shadow:0 0 0 4px var(--tint); }
       .hubRail .current i:before { content:""; width:4px; height:4px; border-radius:50%; background:var(--pin); }
-      .hubOps>div { justify-content:flex-end; padding-right:7px; gap:3px; }
-      .hubOps button { color:#486189; padding:6px 5px; font-size:13px; white-space:nowrap; }
-      .hubOps .blue { color:#245ede; }
-      .hubOps .helpLink { color:#a84b08; gap:2px; }
-      .hubOps .helpLink svg { display:none; }
-      .deliveryTable .hubItems td { padding:5px 22px 10px 40px; background:#f8fafd; }
-      .hubItems td>div { padding:6px 0; border-bottom:1px solid #e8edf6; }
-      .hubItems td>div:last-child { border:none; }
-      .hubItems .subTask { margin-right:auto; text-align:left; justify-content:start; padding-left:0; }
       .deliveryTable .noitems { padding:46px 15px; text-align:center; color:#72819a; }
       .hubForm,.hubForm>label:not(.hubSearch),.hubSelectList { display:grid; gap:13px; margin:10px 0; }
       .hubForm { gap:16px; }
       .hubForm>label:not(.hubSearch) { gap:6px; margin:0; font-weight:550; }
       .hubForm .select,.hubForm textarea,.helpActions textarea { width:100%; margin:0; max-width:100%; font:inherit; border:1px solid #d7e1ed; padding:9px 10px; border-radius:9px; font-weight:400; }
-      .hubForm fieldset { margin:0; padding:0; border:none; min-width:0; }
-      .hubForm legend { margin-bottom:9px; font-weight:550; }
-      #assigneeList { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
       .hubForm input[type=checkbox] { accent-color:#2f66f6; height:16px; width:16px; flex:none; }
-      .hubForm #assigneeList label,.hubOption { cursor:pointer; padding:12px; border:1px solid #e1e8f2; border-radius:10px; font-size:14px; }
-      .hubForm #assigneeList label:has(:checked),.hubOption:has(:checked) { background:#f4f8ff; border-color:#aec8ff; }
-      .hubForm #assigneeList .portrait { width:26px; height:26px; }
+      .hubOption { cursor:pointer; padding:12px; border:1px solid #e1e8f2; border-radius:10px; font-size:14px; }
+      .hubOption:has(:checked) { background:#f4f8ff; border-color:#aec8ff; }
       .hubSelectList { overflow:auto; max-height:46vh; margin:0; gap:7px; }
       .hubOption>span:first-of-type { display:grid; gap:3px; margin-right:auto; }
       .hubFormFoot { justify-content:flex-end; }
@@ -3795,11 +3755,8 @@
         .deliveryTable th:nth-child(1) { width:24%; }
         .deliveryTable th:nth-child(2) { width:13%; }
         .deliveryTable th:nth-child(3) { width:15%; }
-        .deliveryTable th:nth-child(5) { width:108px; }
-        .hubOps>div { padding-right:0; gap:0; }
         .hubFaces>span { width:27px; height:27px; margin-left:-9px; }
         .hubRail span { font-size:11px; }
-        .hubOps button { padding:4px; font-size:12px; }
       }
       @media(max-width:1070px) {
         .deliveryTable td,.deliveryTable th { padding:0 5px; }
@@ -3813,7 +3770,7 @@
         .hubTools label { order:-1; width:100%; margin-bottom:2px; }
         #hubTabs { width:100%; justify-content:space-between; gap:3px; }
         .deliveryTable thead { display:none; }
-        table.deliveryTable,.deliveryTable tbody,.deliveryTable td,.deliveryTable .hubItems { display:block; width:100%; }
+        table.deliveryTable,.deliveryTable tbody,.deliveryTable td { display:block; width:100%; }
         .deliveryTable .hubRow { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; padding:16px; }
         .deliveryTable .hubRow td { padding:0; height:auto; }
         .hubMembers { align-self:center; }
@@ -3821,13 +3778,7 @@
         .hubRail span { font-size:12px; }
         .hubNow { grid-row:3; display:flex!important; gap:6px; align-items:center; flex-wrap:wrap; }
         .hubNow span:nth-child(2) { margin:0; }
-        .hubOps { grid-row:3; grid-column:2; align-self:center; }
-        .hubInfo>div { margin-left:-6px; }
-        .deliveryTable .hubItems td { padding:2px 15px; }
-        .hubItems td>div { flex-wrap:wrap; }
-        .hubItems .subTask { width:100%; }
-        .assistStrip { gap:6px; }
-        .assistStrip button { padding:0; border:0; }
+        .hubInfo>div { margin-left:0; }
       }
       @media(max-width:650px) {
         #main.deliveryHub { padding-inline:10px; }
@@ -3847,14 +3798,11 @@
         #head .viewAs { font-size:11px; padding:0; gap:2px; max-width:125px; }
         #head .viewAs select { font-size:11px; width:100%; min-width:0; }
         #head .viewAs svg { display:none; }
-        .assistStrip { padding:10px; }
-        .assistStrip button { font-size:12px; width:100%; }
         .roomAsks { gap:3px; }
         .roomAsks button { padding:3px 5px; font-size:11px; }
         .roomAsks .requestHelp { margin:0; }
         .roomCard .activityActs { gap:4px; }
         .activityActs button { font-size:12px; }
-        #assigneeList { grid-template-columns:1fr; }
       }
 
       #modal[open]:has(.hubForm) { inset:0; margin:auto; width:min(540px,calc(100vw - 24px)); height:fit-content; max-height:88dvh; border-radius:18px; }
@@ -3926,6 +3874,88 @@
         .roomTitle .tag { font-size:11px; }
         .roomBy { gap:5px; }
       }
+      /* Shared four-stage axis across the requirement list. */
+      .deliveryTable .hubInfo { padding-left:22px; }
+      .deliveryTable .hubRow td { height:82px; }
+      .journeyHead,.journeyRail { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); text-align:center; }
+      .journeyHead { color:#526780; }
+      .journeyRail>span { position:relative; display:flex; flex-direction:column; align-items:center; gap:9px; font-size:12px; color:#637890; }
+      .journeyRail>span:after { content:""; position:absolute; top:5px; left:50%; width:100%; background:#e2e8f0; height:2px; }
+      .journeyRail>span[data-status=done]:after { background:#93d6c7; }
+      .journeyRail>span:last-child:after { display:none; }
+      .journeyRail b { display:none; }
+      .journeyRail small { font-size:12px; line-height:1.25; font-variant-numeric:tabular-nums; }
+      .journeyRail span[aria-current] small { color:#263e61; font-weight:600; }
+      .journeyLegend { display:flex; flex-wrap:wrap; align-items:center; gap:7px 20px; padding:12px 21px; font-size:12px; color:#5c6c85; }
+      .journeyLegend span { display:flex; gap:7px; align-items:center; }
+      .stageDot { flex:none; display:inline-block; border-radius:50%; width:12px; height:12px; position:relative; z-index:1; background:#fefefe; border:2px solid #d4deea; box-shadow:0 0 0 4px #fff; }
+      .stageDot[data-state=done] { background:#13ab7c; border-color:#13ab7c; }
+      .stageDot[data-state=failed] { background:#ef4244; border-color:#ef4244; }
+      .stageDot:is([data-state=review],[data-state=running]) { background:#f5b410; border-color:#f5b410; }
+      .stageDot[data-state=running] { animation:journeyPulse 1.55s ease-in-out infinite; }
+      .journeyLegend .stageDot { width:9px; height:9px; }
+      @keyframes journeyPulse { 0%,100% { opacity:1; box-shadow:0 0 0 4px #ffefba; } 50% { opacity:.36; box-shadow:0 0 0 1px #fff8e8; } }
+      @media(prefers-reduced-motion:reduce) { .stageDot[data-state=running] { animation:none; outline:2px solid #fbe4a0; outline-offset:2px; } }
+      .helpInbox { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:10px; margin:0 0 16px; }
+      .helpInbox .helpTodo { display:flex; align-items:center; gap:12px; border:1px solid #f1dbb5; background:#fffaf1; padding:13px 18px; border-radius:12px; color:#844708; width:100%; text-align:left; min-width:0; }
+      .helpTodo>.portrait { width:34px; height:34px; flex:none; }
+      .helpTodo>span { flex:1; min-width:0; font-size:14px; line-height:1.6; }
+      .helpTodo small { margin-left:12px; font-size:12px; font-weight:400; color:#87684a; }
+      .helpTodo>span span { display:block; text-overflow:ellipsis; white-space:nowrap; overflow:hidden; color:#594c40; font-weight:400; font-size:13px; }
+      .helpTodo strong { display:flex; align-items:center; gap:4px; font-size:13px; color:#9b4d06; }
+      .helpTodo strong svg { width:14px; }
+      @media(max-width:950px) {
+        .deliveryTable .hubRow td { height:auto; }
+        .journeyRail b { display:block; font-weight:500; color:#435876; line-height:16px; font-size:12px; }
+        .journeyRail>span:after { top:30px; }
+        .journeyRail>span { gap:9px; }
+        .journeyRail small { font-size:11px; }
+        .hubNow { grid-column:1/-1; }
+        .journeyLegend { gap:8px 14px; border-bottom:1px solid #e8edf3; }
+      }
+      @media(max-width:610px){
+        .helpInbox .helpTodo { padding:9px 11px; gap:8px; }
+        .helpTodo small { margin:0; display:block; }
+        .helpTodo>.portrait { width:27px; height:27px; }
+        .helpTodo strong { font-size:12px; }
+        .helpTodo>span span { white-space:normal; overflow-wrap:anywhere; }
+        .journeyLegend { padding:10px; font-size:11px; gap:5px 12px; }
+        .journeyLegend span { gap:4px; }
+        .journeyRail b { font-size:10px; white-space:nowrap; }
+        .journeyRail { grid-template-columns:1.25fr 1fr 1fr .95fr; }
+        .journeyRail>span:nth-child(3):after { width:98%; }
+      }
+      .roomTop .traceButton { margin-left:auto; color:#476184; gap:5px; white-space:nowrap; }
+      .traceButton b { font-weight:500; }
+      .roomCard .cardSource { display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:12px; color:#0b7f74; }
+      .cardSource span { background:#e5f7f1; padding:1px 7px; border-radius:6px; font-weight:550; }
+      .cardSource small { margin-left:auto; font-size:12px; color:#657790; }
+      .roomCard[data-kind=review] .cardSource span,.roomCard[data-kind=native] .cardSource span { color:#945704; background:#fff3d9; }
+      .roomCard[data-kind=failure] .cardSource span { color:#ba2d41; background:#feeaed; }
+      .roomCard[data-kind=review] { border-color:#eed6a9; background:#fffdf9; }
+      .roomCard[data-kind=native] { border-color:#c5d9fa; background:#f7faff; }
+      .roomRun .runMeta { font-size:12px; color:#5f7290; padding-top:11px; overflow-wrap:anywhere; }
+      .roomRun p,.historyCard .receiptCopy { font-size:13px; color:#536987; }
+      .historyCard .roomRun:not([open]) { margin-bottom:2px; }
+      .historyEntry .historyCard { box-shadow:none; margin-top:5px; }
+      .taskMsg.traceTarget { outline:2px solid #bed6ff; outline-offset:2px; border-radius:10px; }
+      #modal[open]:has(.tracePanel) { width:min(690px,calc(100vw - 20px)); height:fit-content; margin:auto; inset:0; border-radius:16px; }
+      .tracePanel { min-width:0; font-size:14px; }
+      .traceHead,.traceTools,.traceEntry>div,.traceEntry footer { display:flex; gap:9px; align-items:center; flex-wrap:wrap; }
+      .tracePanel small,.traceEntry time { font-size:12px; color:#657791; }
+      .traceTools { margin:14px 0; }
+      .traceTools input { flex:1; min-width:140px; }
+      .traceTools select { min-width:140px; }
+      .traceList { overflow:auto; scrollbar-width:thin; max-height:54dvh; padding-right:6px; }
+      .traceEntry { padding:14px 0; border-top:1px solid #e6ebf2; display:grid; gap:6px; overflow-wrap:anywhere; }
+      .traceEntry span { font-size:12px; color:#12786b; background:#e8f8f3; padding:2px 6px; border-radius:6px; }
+      .traceEntry[data-type=action] span { background:#edf3ff; color:#2859c6; }
+      .traceEntry[data-type=help] span { background:#fff3db; color:#96530c; }
+      .traceEntry time { margin-left:auto; }
+      .traceEntry p { font-size:13px; color:#41526c; margin:0; }
+      .traceEntry footer { justify-content:space-between; }
+      @media(max-width:600px){ .traceButton b { display:none; } .cardSource { flex-wrap:wrap; } }
+
     </style>
   </head>
   <body class="desk">
@@ -4322,7 +4352,7 @@
         rows: new Map(),
         inboxQuery: "",
         inboxTab: 0, designView:new Map(), designOrder:new Map(), designPhase:-1,
-        cycle: 0, planKey: "", picks: new Map(),
+        cycle: 0, planKey: "",
         milestone: 7,
         move: 0,
         zoom: 1,
@@ -4337,7 +4367,7 @@
           rows: new Map(),
           inboxQuery: "",
           inboxTab: 0, inboxCat: "all", designView:new Map(), designOrder:new Map(), designPhase:-1,
-          cycle: 0, planKey: "", picks: new Map(),
+          cycle: 0, planKey: "",
           milestone: 7,
           move: 0,
           zoom: 1,
@@ -5331,7 +5361,6 @@
         if (pts?.[index]) showStepWorkflow(pts[index], pts[index].dataset.reg, true);
       }
       // Personal Inbox organized strictly into 3 major value-stream categories: 设计 / 开发 / 测试
-      const taskGroups = VALUE_CATEGORIES.map(c => c.name);
       const personalFilters = ["需关注", "执行失败", "待审核", "正在进行", "已完成", "未开始", "全部任务"];
       const progressTabs = [0, 1, 2, 3, 4, 5, 6];
       const eventObject = e => e.unit < 0 ? deliveryIR : units[e.unit].id;
@@ -5825,139 +5854,14 @@
       }
       const testTasks = () => db.release?.assignments?.length || db.sourceOwners || db.lab?.jobs.some(j=>j.planKey)
         ? allPlans().flatMap(inPlan) : [];
-      function testTarget(p, ref) {
-        const assigned = planTask(p,ref);
-        const j = jobFor(ref);
-        const current = j && !j.planKey && !j.done && j.step<stepNames[j.l].length;
-        const key = assigned?.id ?? (current ? j.id : planTaskKey(p,ref));
-        return {key, ref, category:"test", origin:testSystem, planKey:p.key,
-          owner:assigned?.owner ?? (key===j?.id ? validAssignee(j) : null)};
-      }
       function teamRows(team) {
         return progressRows().filter(r=>belongsTo(r,team));
-      }
-      function assignable(r) {
-        if (!r || r.state==="done" || (devMode() && r.key.startsWith("signD"))) return false;
-        const planKey=r.job?.planKey || r.task?.planKey;
-        if (planKey) return canIssue(allPlans().find(p=>p.key===planKey));
-        return !!(r.vs || r.event || r.job || r.task);
-      }
-      function assignmentMembers(team,r) {
-        if(r.dev)return team.members.filter(i=>![2,4].includes(i));
-        if (r.task?.teamId!=null && !r.task.planKey) {
-          const sourceTeam=listTeams().find(t=>t.id===r.task.teamId);
-          return team.members.filter(i=>sourceTeam?.members.includes(i));
-        }
-        if (!(r.job?.planKey || r.task?.planKey || (team.id===0 && r.category==="test"))) return team.members;
-        return testers().filter(i=>team.members.includes(i));
-      }
-      function ownerOptions(members, current) {
-        return '<option value="">选择责任人</option>'+members.map(i =>
-          `<option value="${i}" ${current===i ? "disabled" : ""}>${personLabel(i)}</option>`).join("");
-      }
-      function assignTask(key) {
-        const team = activeTeam();
-        if (page!==2 || !team) return;
-        const r = teamRows(team).find(r=>r.key===key);
-        if (!assignable(r)) return notify("任务状态已变化");
-        const members = assignmentMembers(team,r);
-        modal("下发"+taskGroups[r.group]+"任务",`<form class="ownerForm" data-team="${team.id}"
-            data-key="${esc(key)}" data-owner="${r.owner}" onsubmit="submitOwner(event)">
-          <h3 class="break">${esc(r.title)}</h3><p>${esc(r.ref)} · ${esc(r.origin)}</p>
-          <p>当前责任人　${personLabel(r.owner)}</p>
-          <label>新责任人　<select required class="select" name="owner">${ownerOptions(members,r.owner)}</select></label>
-          <p class="dispatchError" role="alert"></p>
-          <div class="flex"><button type="submit" class="primary">确认下发</button>${btn("取消","closeModal()","outline")}</div></form>`);
-      }
-      function submitOwner(e) {
-        e.preventDefault();
-        const form = e.currentTarget, team = activeTeam();
-        const r = team && teamRows(team).find(r=>r.key===form.dataset.key);
-        const owner = +form.elements.owner.value;
-        if (page!==2 || team?.id!==+form.dataset.team || !assignable(r) || r.owner!==+form.dataset.owner ||
-            r.owner===owner || !assignmentMembers(team,r).includes(owner)) {
-          form.querySelector('[role="alert"]').textContent = "任务或成员已变化，请重新选择";
-          return;
-        }
-        updateOwners(form,[{...r,planKey:r.job?.planKey || r.task?.planKey, next:owner}]);
-      }
-      // The standalone fixture echoes the changed records. Configured adapters never
-      // fall back to a local success on an invalid, failed, or incomplete response.
-      async function writeOwners(rows) {
-        if (window.focusDeskSource?.updateOwners) return window.focusDeskSource.updateOwners(rows);
-        const endpoint=document.querySelector('meta[name="focus-desk-owner-url"]').content.trim();
-        if (!endpoint) return rows;
-        const response=await fetch(endpoint, {
-          method:"PATCH", mode:"same-origin", credentials:"same-origin",
-          headers:{"Content-Type":"application/json"}, body:JSON.stringify({changes:rows}),
-          signal:AbortSignal.timeout(15000),
-        });
-        if (!response.ok) throw new Error("Update rejected");
-        return response.json();
-      }
-      async function updateOwners(form,changes) {
-        if (form.ariaBusy==="true") return;
-        const space=idx, team=activeTeam(), actor=db.role, model=db;
-        const devScope=devMode()?session():null;
-        const submit=form.querySelector('[type="submit"]');
-        const error=form.querySelector('[role="alert"]');
-        const requests=changes.map(r=>({
-          space, product:product(), version:version(), team:team.id, actor,
-          source:r.origin, category:r.category, key:r.key, ref:r.ref, planKey:r.planKey || null,
-          previousOwner:r.owner, owner:r.next,
-        }));
-        form.ariaBusy="true";
-        submit.disabled=true;
-        error.textContent="";
-        try {
-          const response=await writeOwners(requests.map(r=>({...r})));
-          if (!Array.isArray(response)) throw new Error("Missing receipt");
-          const confirmed=changes.filter((r,i)=>{
-            const matches=response.filter(v=>v?.key===r.key && (v.planKey??null)===requests[i].planKey);
-            return matches.length===1 && matches[0].owner===r.next && matches[0].ok!==false;
-          });
-          if (!confirmed.length) throw new Error("No confirmed changes");
-          for (const r of confirmed) {
-            const job=model.lab.jobs.find(j=>j.id===r.key);
-            const previous=model.release?.assignments?.find(a=>a.id===r.key) ||
-              model.tasks.find(t=>!t.event && t.id===r.key);
-            if (job) {
-              job.owner=r.next;
-              if (r.planKey) { job.planKey=r.planKey; job.plan=r.plan || job.plan; }
-            } else if (previous) previous.owner=r.next;
-            else if(devScope && r.event) devScope.owners[r.key]=r.next;
-            else (model.sourceOwners ??= {})[r.key]=r.next;
-            if (r.planKey && actor===db.role) pc.picks.get(space+"/"+r.planKey)?.delete(r.ref);
-          }
-          save();
-          if (model!==db || actor!==db.role) return;
-          if (!form.isConnected) { if (!$("modal").open) render(); return; }
-          const failed=changes.filter(r=>!confirmed.includes(r));
-          if (failed.length) {
-            for (const select of form.querySelectorAll("select[data-ref]"))
-              if (confirmed.some(r=>r.ref===select.dataset.ref)) select.closest("label").remove();
-            form.querySelector(".dispatchCount").textContent="剩余 "+failed.length+" 项";
-            error.textContent="部分任务未更新，请重试";
-          } else closeModal();
-          const scroll=$("surface").scrollTop;
-          render();
-          $("surface").scrollTop=scroll;
-          if (!failed.length) notify("已更新 "+confirmed.length+" 项任务的责任人");
-        } catch {
-          error.textContent="责任人更新失败，请核对权限后重试";
-        } finally {
-          form.ariaBusy="false";
-          submit.disabled=false;
-        }
       }
       function planRows(p) {
         if (!p) return [];
         const refs = planRefs(p);
         return metricsRows().filter(([id])=>refs.has(id));
       }
-      const canSelectTests = p => !!p && !p.draft && canVisit(0);
-      const canIssue = p => canSelectTests(p) && p.person===db.role;
-      const testers = () => builtins()[0].members.filter(n => idx===deliveryIndex ? [7,9].includes(n) : rolesHere().includes(n));
       function planContext() {
         const cycles = iterations();
         const cycle = cycles.find(c => c.number === pc.cycle) || cycles.at(-1);
@@ -5965,11 +5869,6 @@
         const plan = shown.find(p => p.key===pc.planKey) || shown.find(p => p.start<=day && day<=p.end)
           || shown.find(p => p.end>=day) || shown.at(-1);
         return {cycles, cycle, shown, plan};
-      }
-      function picks(p) {
-        const key = idx + "/" + p.key;
-        if (!pc.picks.has(key)) pc.picks.set(key,new Set());
-        return pc.picks.get(key);
       }
       function changeTestScope(changes) {
         resetRoute();
@@ -6039,7 +5938,7 @@
           <div class="spread"><h3>${icon("team")} 测试分工</h3>${pcBtn("计划详情 ›","planInfo()")}</div>
           <strong>${esc(p.label)}</strong>
           <small>${md(p.start)} – ${md(p.end)}　·　${p.end<day?"已结束":p.start>day?"未开始":"进行中"}　·　${people[p.person]} 负责</small>
-          <div class="spread"><b>已下发 ${tasks.length} 项</b><small>已完成 ${done} 项</small></div>
+          <div class="spread"><b>计划任务 ${tasks.length} 项</b><small>已完成 ${done} 项</small></div>
           <progress value="${done}" max="${tasks.length||1}" aria-label="测试任务完成进度"></progress>
           <div class="spread"><b>团队成员进展</b>${entry ? btn(icon("messages")+" 需求会话",`focusWork('${entry.key}')`,"blue tiny") : ""}</div>
           ${members.map(n=>{
@@ -6048,101 +5947,6 @@
               `memberTasks(${n})`,"row wide");
           }).join("")}
           </div>`;
-      }
-      function updatePicks() {
-        const {plan} = planContext();
-        if (!canSelectTests(plan)) return;
-        const selected = picks(plan), pending=pendingRefs(plan);
-        for (const ref of selected) if (!pending.has(ref)) selected.delete(ref);
-        const boxes = [...document.querySelectorAll("#qualityRows input[data-ref]")];
-        for (const box of boxes) box.checked = selected.has(box.dataset.ref);
-        const count = boxes.filter(b=>b.checked).length;
-        const all = $("pickVisible");
-        all.disabled = !boxes.length;
-        all.checked = count>0 && count===boxes.length;
-        all.indeterminate = count>0 && count<boxes.length;
-        $("pickCount").textContent = "已选 "+selected.size+" 项"+(selected.size>count?"（含筛选外 "+(selected.size-count)+" 项）":"");
-        $("clearPicks").disabled = !selected.size;
-        $("issueSelected").hidden = !selected.size;
-        $("issueSelected").textContent = "下发已选 "+selected.size+" 项";
-      }
-      function pickTests(box) {
-        const {plan} = planContext();
-        if (!canSelectTests(plan)) return;
-        const selected = picks(plan), allowed = pendingRefs(plan);
-        for (const item of box.dataset.ref ? [box] : document.querySelectorAll("#qualityRows input[data-ref]")) {
-          if (box.checked && allowed.has(item.dataset.ref)) selected.add(item.dataset.ref);
-          else selected.delete(item.dataset.ref);
-        }
-        updatePicks();
-      }
-      function pendingRefs(plan) {
-        const refs = new Set(planRows(plan).map(r=>r[0]));
-        for (const t of inPlan(plan)) if (t.state===2) refs.delete(t.ref);
-        return refs;
-      }
-      function prepareTests(p) {
-        const selected = picks(p), pending = pendingRefs(p);
-        const rows = planRows(p).filter(([id])=>pending.has(id));
-        modal("下发测试任务",`<form data-plan="${esc(p.key)}" onsubmit="confirmTestScope(event)">
-          <h3>${esc(p.label)}</h3><p>${scopeKey(idx)}　·　${p.start} 至 ${p.end}</p>
-          <fieldset class="dispatchScope"><legend>选择本计划的需求</legend>
-            ${rows.map(([id,name])=>`<label><input type="checkbox" name="requirement" value="${esc(id)}"
-              ${selected.has(id)?"checked":""}> ${esc(id)} · ${esc(name)}</label>`).join("")}
-          </fieldset>
-          <p role="alert" class="dispatchError"></p>
-          <div class="flex"><button class="primary" type="submit">${canIssue(p)?"下一步，分配人员":"切换为"+roles[p.person]+"并继续"}</button>
-            ${btn("取消","closeModal()","outline")}</div></form>`);
-      }
-      function confirmTestScope(e) {
-        e.preventDefault();
-        const form = e.currentTarget, {plan:p} = planContext();
-        if (!canSelectTests(p) || form.dataset.plan!==p.key) return closeModal();
-        const allowed = pendingRefs(p);
-        const refs = [...form.querySelectorAll("input:checked")].map(b=>b.value).filter(id=>allowed.has(id));
-        if (!refs.length) {
-          form.querySelector(".dispatchError").textContent = "请至少选择一条需求";
-          return;
-        }
-        if (!canIssue(p)) changeRole(p.person);
-        if (planContext().plan?.key!==p.key || !canIssue(p)) return notify("计划或成员已变化");
-        const selected = picks(p);
-        selected.clear();
-        refs.forEach(id=>selected.add(id));
-        updatePicks();
-        reviewTests();
-      }
-      function reviewTests() {
-        const {plan:p} = planContext();
-        if (!canSelectTests(p)) return notify("请先选择可下发的测试计划");
-        if (!builtins()[0].members.includes(p.person)) return notify("请先将计划负责人加入测试团队");
-        const members = testers();
-        if (!members.length) return notify("请先添加测试人员");
-        if (!pendingRefs(p).size) return notify("本计划暂无可下发的需求");
-        if (!canIssue(p) || !picks(p).size) return prepareTests(p);
-        const options = ownerOptions(members);
-        const rows = planRows(p).filter(([id])=>picks(p).has(id));
-        modal("下发测试任务",`<form class="ownerForm" onsubmit="issueTestsToTeam(event)" data-plan="${esc(p.key)}">
-          <h3>${esc(p.label)}</h3><p>${scopeKey(idx)}　·　${p.start} 至 ${p.end}</p>
-          ${rows.length>1 ? `<label>统一指定　<select class="select" onchange="for(const s of this.form.querySelectorAll('[data-ref]')) s.value=this.value">${options}</select></label>` : ""}
-          ${rows.map(([id,name])=>`<label class="topic flex"><span class="grow break">${esc(id)} · ${esc(name)}</span>
-            <select required class="select" aria-label="${esc(id)} 测试人员" data-ref="${esc(id)}">${options}</select></label>`).join("")}
-          <p class="dispatchCount">共 ${rows.length} 项</p><p class="dispatchError" role="alert"></p>
-          <div class="flex"><button type="submit" class="primary">确认下发</button>${btn("取消","closeModal()","outline")}</div></form>`);
-      }
-      function issueTestsToTeam(e) {
-        e.preventDefault();
-        const {plan:p} = planContext(), form = e.currentTarget;
-        const members = testers(), pending = p && pendingRefs(p);
-        const items = [...form.querySelectorAll("[data-ref]")].map(s=>({ref:s.dataset.ref,owner:s.value===""?-1:+s.value}));
-        if (!canIssue(p) || p.key!==form.dataset.plan || !items.length || items.length!==picks(p).size ||
-            new Set(items.map(t=>t.ref)).size!==items.length || items.some(t=>!members.includes(t.owner) ||
-              !picks(p).has(t.ref) || !pending.has(t.ref))) {
-          closeModal();
-          render();
-          return notify("计划、需求或成员已变化，请重新核对");
-        }
-        updateOwners(form, items.map(({ref,owner})=>({...testTarget(p,ref),plan:p.label,next:owner})));
       }
       function openPlanTask(key) {
         const r = progressRows().find(row=>row.key===key && row.task?.planKey);
@@ -6264,33 +6068,26 @@
         );
       }
       function showMetrics() {
-        const {plan:p} = planContext(), issue = canSelectTests(p);
+        const {plan:p} = planContext();
         const assigned = new Map((p ? inPlan(p) : []).map(t=>[t.ref,t]));
         const rows = planRows(p).filter(r =>
           (pc.stage==="全部阶段" || r[2]===pc.stage) &&
           [...r.slice(0,4),people[assigned.get(r[0])?.owner]].join(" ").toLowerCase().includes(pc.q.trim().toLowerCase()));
-        const head = issue ? ['<input type="checkbox" id="pickVisible" aria-label="全选当前筛选下可分配的需求" onchange="pickTests(this)">'] : [];
         $("qualityRows").innerHTML = table(
-          [...head,...metricCols.slice(0,2),"本计划测试任务",...metricCols.slice(2)],
+          [...metricCols.slice(0,2),"本计划测试任务",...metricCols.slice(2)],
           rows.map(r=>{
             const t = assigned.get(r[0]), job=jobFor(r[0]);
             const chatKey=t?.id || (job && !job.planKey && builtins()[0].members.includes(validAssignee(job)) && job.id);
-            const pick = `<input type="checkbox" data-ref="${esc(r[0])}" aria-label="选择 ${esc(r[0])}" onchange="pickTests(this)">`;
             return [
-              ...(issue ? [t?.state===2 ? icon("check") : pick] : []),
               pcBtn(r[0], `reqDetail('${r[0]}')`), `<span class="reqName">${chatKey?btn(esc(r[1]),`focusWork('${chatKey}')`,"flat"):esc(r[1])}</span>`,
-              t ? pcBtn(people[t.owner]+" · "+(t.outcome || ["已下发","进行中","已完成"][t.state]),`focusWork('${t.id}')`)
-                : p ? '<small>未下发</small>' : "—",
+              t ? pcBtn(people[t.owner]+" · "+(t.outcome || ["待开始","进行中","已完成"][t.state]),`focusWork('${t.id}')`)
+                : p ? '<small>暂无记录</small>' : "—",
               job && builtins()[0].members.includes(validAssignee(job))
                 ? pcBtn(esc(r[2]),`focusWork('${r[0]}')`) : tag(r[2],r[2]==="已完成"?"ok":"grey"), ...r.slice(3),
             ];
           }),
         );
-        if (issue) $("qualityRows").onclick = e => {
-          if (!e.target.closest("button,input")) e.target.closest("tr")?.querySelector("input[data-ref]")?.click();
-        };
         $("qualityCount").textContent = rows.length;
-        updatePicks();
       }
       function syncQuality() {
         release().sync = stamp();
@@ -6327,10 +6124,7 @@
                   ${stages.map(n=>`<option ${n===pc.stage?"selected":""}>${n}</option>`).join("")}</select>
                 ${btn("刷新","syncQuality()","blue tiny")}</div></div>
             ${p ? `<div class="spread issueBar"><b>${esc(p.label)}　<small>${md(p.start)} – ${md(p.end)}</small></b>
-              ${canSelectTests(p) ? `<div class="flex"><span id="pickCount" aria-live="polite"></span>
-                <button id="clearPicks" class="blue tiny" onclick="picks(planContext().plan).clear();updatePicks()">清空</button>
-                <button id="issueSelected" class="primary" onclick="reviewTests()" hidden></button></div>` :
-                '<small>草稿只读</small>'}</div>` : ""}
+              ${p.draft?"<small>草稿只读</small>":""}</div>` : ""}
             <div id="qualityRows"></div>
             <div class="spread subtle"><span></span>${btn("指标口径","metricHelp()","blue")}</div>
           </section>`;
@@ -6446,7 +6240,6 @@
             ${t.id===0 && idx===deliveryIndex && canVisit(1) ? btn("交付全景"+icon("next"),"openDelivery()","outline") : ""}
             ${t.id===0 ? btn("生成看板","launch(1)","outline") : ""}${manage}
             ${btn(icon("plus")+"新建团队","teamEditor()",t.id===0?"outline":"primary")}
-            ${t.id===0 ? '<button class="primary" id="issueTests" onclick="reviewTests()">下发测试任务</button>' : ""}
           </div>
         </section>`;
       }
@@ -6686,7 +6479,7 @@
       // A delivery team combines source tasks under the same requirement.
       // Source keys are used only to address the work attached to the requirement.
       const hubStages=["RR","IR","SR","US","开发","测试","签收","验收"];
-      let hubFilter="all", hubQuery="", hubExpanded=new Set(), hubGroups=[];
+      let hubFilter="all", hubQuery="", hubGroups=[];
       const hubPage=()=>page===2 && teamPanel===-1;
       function hubTeam(){
         const [test,t,design]=builtins();
@@ -6696,7 +6489,7 @@
       function openHub(){
         resetRoute();
         teamPanel=-1;
-        hubFilter="all";hubQuery="";hubExpanded.clear();
+        hubFilter="all";hubQuery="";
         go(2);
       }
       function hubRef(r){
@@ -6711,11 +6504,9 @@
         let data;
         try{data=JSON.parse(localStorage.getItem(key))}catch{}
         if(!data) {
-          data={included:[],owners:{},help:[]};
+          data={included:[],help:[]};
           if(idx===deliveryIndex && !roomSource()) {
-            data.included=[deliveryIR,...[3,9,2,10,5,8,1,4,7].map(i=>requirements[i-1][0])];
-            data.owners={"VS-DEV-005":[8,9],"VS-DES-002":[7,8],"VS-DES-005":[1],
-              "VS-DEV-004":[8],cause:[9,8],[requirements[4][0]]:[6],[requirements[7][0]]:[9]};
+            data.included=[deliveryIR,...[3,9,2,10,5,8,1,4,7,6].map(i=>requirements[i-1][0])];
             data.help.push({id:"initial",team:1,key:"cause",from:9,to:7,state:"open",time:"09:28",
               title:"复核基础模式用例失败原因",text:"实际提示与预期不一致，请帮忙确认是产品问题还是用例需要更新。"});
           } else data.included=[...new Set(teamRows(hubTeam()).map(hubRef))];
@@ -6740,8 +6531,7 @@
         return db.role;
       }
       const isLead=()=>collabActor()===hubTeam().owner;
-      const taskOwners=(r,team=1)=>[...new Set([r.owner,...(team===1?collab().owners[r.key]||[]:[])])]
-        .filter(i=>people[i] && (i===r.owner || hubTeam().members.includes(i)));
+      const taskOwners=r=>[r.owner];
       const helpLive=h=>!["closed","withdrawn"].includes(h.state);
       const helpMine=h=>helpLive(h) && (h.state==="answered"?h.from:h.to)===collabActor();
       const inboxHelp=()=>collab().help.filter(helpMine);
@@ -6818,28 +6608,64 @@
       function faceStack(ids){
         return `<span class="hubFaces" aria-label="${ids.map(i=>people[i]).join("、")}">${ids.map(i=>`<span title="${people[i]}">${portrait(i)}</span>`).join("")}</span>`;
       }
-      const hubStateName={blocked:"有阻塞",decision:"待决策",active:"进行中",done:"已完成"};
+      const hubStateName={blocked:"有阻塞",decision:"待人工介入",active:"运行中",done:"已完成"};
+      const journeyNames=["需求分析与设计","软件实现","测试","完成"];
+      const stageNames={done:"已完成",running:"运行中",failed:"执行失败",review:"待人工介入",waiting:"未开始"};
+      function journeyPhase(r){
+        const p=taskPhase(r);
+        return p<4?0:Math.min(p-3,3);
+      }
+      function journeyStage(g,i){
+        const items=g.rows.filter(r=>journeyPhase(r)===i);
+        const done=items.filter(r=>r.state==="done").length;
+        const pending=items.filter(r=>r.state!=="done");
+        const failed=pending.filter(r=>r.state==="failed");
+        const review=pending.filter(r=>signal(r)==="decision");
+        const running=pending.filter(r=>r.state==="running" && !review.includes(r));
+        const state=failed.length?"failed":review.length?"review":running.length?"running":
+          pending.length || i===3 && g.pending.length?"waiting":done || i===3?"done":"waiting";
+        const info=!items.length?(state==="done"?"已完成":"暂无记录"):
+          [done+"/"+items.length+" 已完成",failed.length?failed.length+" 失败":"",
+            running.length?running.length+" 运行中":"",review.length?review.length+" 待介入":""].filter(Boolean).join(" · ");
+        return {state,info,done,total:items.length};
+      }
+      function stageDot(state){
+        return `<i class="stageDot" data-state="${state}" aria-hidden="true"></i>`;
+      }
+      function journeyRail(g){
+        return `<div class="journeyRail">${journeyNames.map((name,i)=>{
+          const {state,info,done,total}=journeyStage(g,i);
+          const label=name+" · "+stageNames[state]+(total?" · "+info:"");
+          return `<span data-stage="${name}" data-status="${state}" role="img" title="${label}" aria-label="${label}"
+            ${i===(!g.pending.length?3:journeyPhase(g.current))?'aria-current="step"':""}>
+            <b>${name}</b>${stageDot(state)}<small>${total>1?done+"/"+total:!total&&state==="waiting"?"—":stageNames[state]}</small>
+          </span>`;
+        }).join("")}</div>`;
+      }
       function hubEntry(g,n){
-        const r=focusedTask(g), expanded=hubExpanded.has(g.ref);
+        const r=focusedTask(g);
         const state=r===g.current?g.state:signal(r);
-        const assign=isLead() && g.pending.length;
-
         return `<tr class="hubRow" data-ref="${esc(g.ref)}" data-state="${state}" onclick="openHubRow(${n})">
-          <td class="hubInfo"><div><button class="hubExpand" aria-label="展开${esc(g.title)}的任务" aria-expanded="${expanded}" onclick="event.stopPropagation();toggleGroup(${n})">${icon("next")}</button>
-            <button class="hubTitle" onclick="event.stopPropagation();openHubRow(${n})"><small>${esc(g.ref)}</small><b>${esc(g.title)}</b></button></div></td>
+          <td class="hubInfo"><div><button class="hubTitle" aria-label="进入${esc(g.ref+" "+g.title)}需求会话"><small>${esc(g.ref)}</small><b>${esc(g.title)}</b></button></div></td>
           <td class="hubMembers">${faceStack(g.members)}</td>
           <td class="hubNow"><span class="hubState">${hubStateName[state]}</span>
             <span title="${esc(r.title)}">${esc(r.progress)}</span>
             <small>${esc(deliveryCount(r))}</small></td>
-          <td class="hubPath">${groupRail({phase:taskPhase(r),rows:g.rows})}</td>
-          <td class="hubOps"><div>${g.mine.length?btn(icon("bell")+"求助","event.stopPropagation();openAssistance('"+g.mine[0].id+"')","helpLink"):""}
-            ${assign?btn("指派","event.stopPropagation();assignTeamWork("+n+")","blue"):""}
-            <button aria-label="打开${esc(g.title)}会话" title="进入需求会话" onclick="event.stopPropagation();openHubRow(${n})">${icon("messages")}</button></div></td>
-        </tr>${expanded?`<tr class="hubItems"><td colspan="5">${g.rows.map((item,i)=>`<div>
-          ${btn(esc(item.title),"openHubRow("+n+","+i+")","subTask")}
-          ${faceStack(taskOwners(item))}${statusTag(item)}
-          ${isLead()&&item.state!=="done"?btn("指派","assignTeamWork("+n+","+i+")","blue"):""}
-          </div>`).join("")}</td></tr>`:""}`;
+          <td class="hubPath">${journeyRail(g)}</td>
+        </tr>`;
+      }
+      function helpInbox(help){
+        if(!help.length)return "";
+        return `<section class="helpInbox" aria-label="协助待办">${help.map(h=>{
+          const replied=h.state==="answered";
+          const g=hubGroups.find(g=>g.rows.some(r=>r.key===h.key));
+          return `<button class="helpTodo" onclick="openAssistance('${esc(h.id)}')">${portrait(replied?h.to:h.from)}
+            <span><b>${people[replied?h.to:h.from]}${replied?" 已回复":" 向你求助"}</b>
+            <small>${esc(g?.title||h.title)} · ${esc(h.time)}</small>
+            <span>${esc(replied?h.reply:h.text)}</span></span>
+            <strong>${replied?"确认结果":h.state==="accepted"?"继续协助":"查看求助"} ${icon("next")}</strong>
+          </button>`;
+        }).join("")}</section>`;
       }
       function focusedTask(g){
         if(hubFilter==="mine"){
@@ -6849,23 +6675,17 @@
         if(hubFilter==="decision")return signal(g.current)==="decision"?g.current:g.rows.find(t=>signal(t)==="decision")||g.current;
         return g.current;
       }
-      function openHubRow(n,i){
-        const g=hubGroups[n];
-        focusWork((i==null?focusedTask(g):g.rows[i]).key);
-      }
-      function toggleGroup(n){
-        const key=hubGroups[n].ref;
-        if(hubExpanded.has(key))hubExpanded.delete(key);else hubExpanded.add(key);
-        drawHubRows();
+      function openHubRow(n){
+        focusWork(focusedTask(hubGroups[n]).key);
       }
       function drawHubRows(){
         const q=hubQuery.trim().toLowerCase();
         const filters=[["all","全部需求",()=>true],["mine","我负责",g=>g.rows.some(r=>taskOwners(r).includes(collabActor()) && r.state!=="done")],
-          ["blocked","有阻塞",g=>g.state==="blocked"],["decision","待决策",g=>g.decide]];
+          ["blocked","有阻塞",g=>g.state==="blocked"],["decision","待介入",g=>g.decide]];
         $("hubTabs").innerHTML=filters.map(([key,title,match])=>`<button aria-pressed="${key===hubFilter}" onclick="hubFilter='${key}';drawHubRows()">${title}<span>${hubGroups.filter(match).length}</span></button>`).join("");
         const match=filters.find(f=>f[0]===hubFilter)[2];
         const html=hubGroups.map((g,n)=>match(g) && [g.ref,g.title,...g.members.map(i=>people[i]),...g.rows.map(r=>r.title)].join(" ").toLowerCase().includes(q)?hubEntry(g,n):"").join("");
-        $("hubTable").innerHTML=html||'<tr><td class="noitems" colspan="5">没有符合条件的需求</td></tr>';
+        $("hubTable").innerHTML=html||'<tr><td class="noitems" colspan="4">没有符合条件的需求</td></tr>';
       }
       function deliveryBoard(){
         hubGroups=admittedGroups();
@@ -6873,11 +6693,11 @@
         main.className="testApp deliveryHub";
         main.innerHTML=`<section class="hubHead"><div><h1>需求交付</h1><span>${esc(version())}</span></div>
           <div>${actorPicker()}${isLead()?btn(icon("plus")+"纳入需求","admitRequirements()","primary"):""}</div></section>
-          ${help.length?`<section class="assistStrip"><div>${icon("bell")}<b>${help.length} 项求助待处理</b></div>
-            ${help.map(h=>btn(`<span>${people[h.state==="answered"?h.to:h.from]}${h.state==="answered"?" 已回复":" 向你求助"} · ${esc(h.title)}</span><strong>${h.state==="answered"?"确认结果":h.state==="accepted"?"继续协助":"查看求助"}${icon("next")}</strong>`,"openAssistance('"+h.id+"')")).join("")}</section>`:""}
+          ${helpInbox(help)}
           <section class="hubPanel">
           <div class="hubTools"><div id="hubTabs"></div><label>${icon("search")}<input type="search" placeholder="搜索需求、编号或参与人" aria-label="搜索需求、编号或参与人" value="${esc(hubQuery)}" oninput="hubQuery=this.value;drawHubRows()"></label></div>
-          <table class="deliveryTable"><thead><tr><th>需求编号 / 名称</th><th>参与人</th><th>交付进展</th><th>交付流与当前节点</th><th>操作</th></tr></thead><tbody id="hubTable"></tbody></table>
+          <div class="journeyLegend">${Object.entries(stageNames).map(([key,label])=>`<span>${stageDot(key)}${label}</span>`).join("")}</div>
+          <table class="deliveryTable"><thead><tr><th>需求编号 / 名称</th><th>参与人</th><th>当前进展</th><th><div class="journeyHead">${journeyNames.map(x=>`<span>${x}</span>`).join("")}</div></th></tr></thead><tbody id="hubTable"></tbody></table>
           </section>`;
         drawHubRows();
       }
@@ -6899,41 +6719,6 @@
         storeCollab();openHub();
         notify("已纳入 "+ids.length+" 项需求");
       }
-      function assignTeamWork(n,i){
-        if(!isLead())return;
-        const g=hubGroups[n], key=g.rows[i]?.key || focusedTask(g).key;
-        showTeamAssignment(g.ref,key);
-      }
-      function showTeamAssignment(ref,key){
-        const g=admittedGroups().find(item=>item.ref===ref);
-        if(!isLead()||!g?.pending.length)return;
-        modal("指派任务",`<form class="hubForm" data-ref="${esc(ref)}" onsubmit="saveAssignees(event)">
-          <div class="hubAssignHead"><small>${esc(ref)}</small><h3>${esc(g.title)}</h3></div>
-          <label>选择任务<select class="select" name="task" onchange="pickAssignees(this)">${g.pending.map(r=>`<option value="${esc(r.key)}" ${r.key===key?"selected":""}>${esc(r.title)}</option>`).join("")}</select></label>
-          <fieldset><legend>责任人（可多选）</legend><div id="assigneeList"></div></fieldset>
-          <div class="hubFormFoot">${btn("取消","closeModal()","outline")}<button class="primary">确认指派</button></div></form>`);
-        pickAssignees($("detail").querySelector("select[name=task]"));
-      }
-      function pickAssignees(select){
-        const r=teamRows(hubTeam()).find(t=>t.key===select.value);
-        const owners=taskOwners(r);
-        $("assigneeList").innerHTML=hubTeam().members.map(i=>`<label><input name="member" type="checkbox" value="${i}" ${owners.includes(i)?"checked":""} ${r.owner===i?"disabled":""}>
-          ${portrait(i)}${people[i]}${i===r.owner?"<small>来源责任人</small>":""}</label>`).join("");
-      }
-      function saveAssignees(e){
-        e.preventDefault();
-        if(!isLead())return;
-        const form=new FormData(e.target), team=hubTeam();
-        const r=admittedGroups().find(g=>g.ref===e.target.dataset.ref)?.pending.find(t=>t.key===form.get("task"));
-        if(!r)return notify("任务状态已变化，请重新选择");
-        const ids=team.members.filter(i=>form.getAll("member").includes(String(i)) && i!==r.owner);
-        collab().owners[r.key]=ids;
-        storeCollab();
-        const text=people[collabActor()]+" 更新了「"+workLabel(r)+"」分工，共同责任人为 "+taskOwners(r).map(i=>people[i]).join("、")+"。";
-        postActivity(team,r,"ai",text);
-        closeModal();render();notify("已更新任务分工");
-      }
-
       // Track all work in a requirement, including parallel jobs and separate test
       // batches. An unrelated receipt changing an aggregate count is not a new event.
       function activityKey({row:r}){
@@ -6948,7 +6733,7 @@
         const group=deliveryGroups(teamRows(team),team.id).find(g=>g.ref===ref);
         if(!group)return;
         const messages=record?.messages||initialLog(team,group);
-        saveRoomLog({id,states:record?.states},[...messages,{author,text,time:stamp(),task:row.key,...extra}]);
+        saveRoomLog({id,states:record?.states},[...messages,{author,text,time:stamp(),at:Date.now(),task:row.key,action:workLabel(row),...extra}]);
       }
       let activityQueued=false;
       function queueActivities(){
@@ -6979,25 +6764,137 @@
       function groupHelp(v){
         return collab().help.filter(h=>roomTeamId(h.team)===v.team.id && v.group.rows.some(r=>r.key===h.key));
       }
+      // Capture the workflow as it was returned. A later step, retry or ownership
+      // change must never change the content of a previous execution receipt.
+      function cardSnapshot(row,wf=workflowFor(row)){
+        const step=wf.steps[wf.cursor], agent=step.wf;
+        const local=agent?.native, d=local&&agent.ctx?.d;
+        const state=d&&agent.ctx.active?debugSummary(d).state:row.state;
+        const review=signal(row)==="decision";
+        const kind=local?"native":state==="done"?"result":state==="failed"?"failure":
+          review?"review":state==="waiting"?"waiting":"progress";
+        const label=local?({idle:"环境协调",reserved:"本地包部署",deploying:"部署进度",ready:"调测用例执行",
+          running:"用例执行",collecting:"调测结果",passed:"调测报告审核",failed:"调测回退决策"}[d?.status]||"本地构建调测"):
+          ({result:"执行完成",review:"待审核",failure:"执行失败",waiting:"等待前置",progress:"运行中"})[kind];
+        const run=agent && {name:agent.wfName,runId:agent.runId,id:agent.wfId,host:agent.runtimeLabel,
+          steps:[...agent.sequence],done:state==="done"?agent.nodes:agent.doneNodes};
+        const note=state==="done"?step.note||row.event?.output||"已完成":guideMessage({row,wf});
+        return {title:workLabel(row),stage:step.label,band:workBand(row),owner:row.owner,kind,
+          service:local?"行云 Next":agent?"AgentSpace":row.origin,label,run,state,note};
+      }
+      function snapshotFlow(card){
+        const run=card.run;
+        if(!run)return "";
+        return `<details class="roomRun"><summary>${esc(run.name)}<span>${run.done} / ${run.steps.length} 步</span></summary>
+          <div class="runMeta">${[run.runId,run.id,run.host].filter(Boolean).map(esc).join(" · ")}</div>
+          ${executionFlow({sequence:run.steps,doneNodes:run.done},card.state)}
+          <p>${esc(card.note)}</p></details>`;
+      }
+      function cardTitle(c){
+        return `<div class="cardSource"><b>${esc(c.service)}</b><span>${esc(c.label)}</span>
+          <small>${esc(people[c.owner])}</small></div>`;
+      }
+      function historicalCard(m,index,row,active){
+        const c=m.card;
+        const label=c.kind==="review"?"查看待办":c.kind==="native"?"查看并处理":"查看进展";
+        const jump=active && row && c.state!=="done"?`<button class="jumpActivity" data-target="${esc(row.key)}" onclick="focusActivity(this.dataset.target)">${label} ${icon("next")}</button>`:"";
+        return `<article class="taskMsg historyEntry" data-index="${index}" data-task-key="${esc(m.task)}">
+          <span class="roomRobot">${icon("cloud")}</span><div>
+            <div class="roomBy"><b>行云助手</b><span>AI</span><em>${esc(c.band)}</em><time>${esc(m.time)}</time>
+            <button onclick="quoteRoom(${index})">回复</button></div>
+            <div class="roomCard historyCard" data-kind="${c.kind}">
+              ${cardTitle(c)}<b>${esc(c.title)} · ${esc(c.stage)}</b>
+              <p class="receiptCopy">${esc(m.text.split("\n")[0])}</p>${snapshotFlow(c)}${jump}
+            </div></div></article>`;
+      }
+      function showTrace(){
+        const v=roomView;
+        if(!v)return;
+        const events=v.log.map((m,index)=>({m,index})).filter(({m})=>m.card||m.action||m.pulse||m.aid);
+        const entries=events.reverse().map(({m,index})=>{
+          const c=m.card, row=v.rows.find(r=>r.key===m.task);
+          const type=m.action?"action":c?.kind==="help"||m.aid?"help":"card";
+          const label=m.action?"操作":c?.label||"历史记录";
+          const when=m.at?new Date(m.at).toLocaleString("zh-CN",{hour12:false}):m.time;
+          const context=c?.title||m.action||(row?workLabel(row):m.task);
+          const target=c?.owner!=null?" · "+people[c.owner]:"";
+          return `<article class="traceEntry" data-type="${type}">
+            <div><b>${esc(roomAuthor(m.author))}</b><span>${esc(label)}</span><time>${esc(when)}</time></div>
+            <strong>${esc(context)}${c?.stage?" · "+esc(c.stage):""}</strong>
+            <small>${[c?.service,c?.run?.name,c?.run?.runId].filter(Boolean).map(esc).join(" · ")}${esc(target)}</small>
+            <p>${esc(c?.note||m.text)}</p>
+            <footer><small>${esc(m.traceId||"记录 "+(index+1))}${m.replyTo?" · 关联 "+esc(m.replyTo):""}</small>
+            ${btn("定位消息","locateTrace("+index+")","blue tiny")}</footer>
+          </article>`;
+        }).join("");
+        modal("操作记录",`<section class="tracePanel"><div class="traceHead"><b>${esc(v.group.title)}</b><small>${esc(v.group.ref)}</small></div>
+          <div class="traceTools"><input class="select" type="search" placeholder="搜索工作流、运行号或成员" oninput="filterTrace()">
+          <select class="select" aria-label="记录类型" onchange="filterTrace()"><option value="">全部记录</option>
+          <option value="card">执行与审核卡片</option><option value="help">协助待办</option><option value="action">成员操作</option></select></div>
+          <div class="traceList">${entries}<p id="emptyTrace" hidden>暂无匹配的记录</p></div></section>`);
+        filterTrace();
+      }
+      function filterTrace(){
+        const panel=document.querySelector(".tracePanel"), q=panel.querySelector("input").value.trim().toLowerCase();
+        const kind=panel.querySelector("select").value;
+        for(const el of panel.querySelectorAll(".traceEntry"))el.hidden=!!(kind&&el.dataset.type!==kind)||!el.textContent.toLowerCase().includes(q);
+        $("emptyTrace").hidden=!!panel.querySelector(".traceEntry:not([hidden])");
+      }
+      function locateTrace(index){
+        closeModal();
+        if(!roomView)return;
+        showRoomSide(false);
+        const entry=$("roomLog").querySelector('[data-index="'+index+'"]');
+        if(!entry)return;
+        entry.tabIndex=-1;
+        entry.scrollIntoView({block:"center"});
+        entry.focus({preventScroll:true});
+        entry.classList.add("traceTarget");
+        setTimeout(()=>entry.classList.remove("traceTarget"),1800);
+      }
+      function appendReceipt(log,row,pulse,initial=false,card=cardSnapshot(row)){
+        const text=(card.kind==="result"?"任务完成":activityLabel(row))+" · "+card.stage+" · "+deliveryCount(row)+"\n"+card.note;
+        const message={author:"ai",task:row.key,time:initial&&card.state==="done"?"历史回执":stamp(),at:Date.now(),pulse,text,card};
+        if(initial && card.state==="done")delete message.at;
+        log.push(message);
+      }
       function receiveActivity(v){
-        const {group,log}=v, first=!v.states;
-        let changed=first;
-        for(const h of groupHelp(v)){
-          if(log.some(m=>m.aid===h.id))continue;
-          log.push({author:h.from,task:h.key,aid:h.id,text:"@"+people[h.to]+" "+h.text,time:h.time});
-          changed=true;
-        }
-        const states={};
+        const {group,log}=v;
+        const states={}, history=[], updates=[];
+        let changed=false;
         for(const row of group.rows){
           const pulse=states[row.key]=activityKey({row});
-          if(first ? row!==group.current : pulse===v.states[row.key])continue;
-          const text=activityLabel(row)+" · "+row.progress+" · "+deliveryCount(row)+"\n"+
-            guideMessage({row,wf:workflowFor(row)});
           const previous=log.findLast(m=>m.task===row.key && m.pulse);
-          if(first && previous?.text===text)previous.pulse=pulse;
-          else log.push({author:"ai",task:row.key,time:stamp(),pulse,text});
+          const first=!v.states || !(row.key in v.states);
+          if(!first && v.states[row.key]===pulse && previous?.card)continue;
+          if(row!==group.current && row.state==="waiting" && signal(row)!=="decision")continue;
+          if(previous?.pulse===pulse){
+            if(!previous.card){previous.card=cardSnapshot(row);changed=true}
+            continue;
+          }
+          const wf=workflowFor(row), card=cardSnapshot(row,wf);
+          // If the source advances the cursor in one write, retain the receipt
+          // for the completed point as well as the next point's request.
+          const prior=previous?.card;
+          if(prior && prior.state!=="done" && prior.stage!==card.stage && prior.run &&
+            wf.steps.some(step=>step.label===prior.stage && step.state==="done")){
+            const ended={...prior,state:"done",kind:"result",label:"执行完成",note:prior.stage+"已完成。",
+              run:{...prior.run,done:prior.run.steps.length}};
+            appendReceipt(updates,row,previous.pulse+"|done",false,ended);
+          }
+          const target=first && row!==group.current?history:updates;
+          appendReceipt(target,row,pulse,first,card);
+        }
+        if(history.length){
+          if(!v.states)log.unshift(...history);
+          else log.push(...history);
           changed=true;
         }
+        for(const h of groupHelp(v)){
+          if(log.some(m=>m.aid===h.id))continue;
+          log.push(helpNotice(h));changed=true;
+        }
+        if(updates.length){log.push(...updates);changed=true}
         v.states=states;
         if(changed)saveRoomLog(v,log);
         return changed;
@@ -7077,39 +6974,29 @@
         if(r.job?.spec && r.state==="review")return r.job.spec+" 请 "+people[r.owner]+" 核对来源平台的处理结果。";
         return note;
       }
-      function canAskFor(v){
-        if(v.source||v.row.state==="done")return false;
-        const actor=collabActor();
-        return taskOwners(v.row,v.team.id).includes(actor) || v.row.dev?.handler===actor ||
-          collab().help.some(h=>roomTeamId(h.team)===v.team.id && h.key===v.row.key && h.to===actor && h.state==="accepted");
+      function mentionedPeers(v,text){
+        const names=new Set([...text.matchAll(/@([^\s@，。！？、；：,.!?:;]+)/gu)].map(m=>m[1]));
+        return v.team.members.filter(n=>n!==collabActor() && names.has(people[n]));
       }
-      const askable=v=>v.rows.filter(row=>canAskFor({...v,row}));
-      const canAsk=v=>askable(v).length>0;
-      function askForHelp(){
-        const v=roomView;
-        if(!v || !canAsk(v))return;
-        const options=v.team.members.filter(i=>i!==collabActor());
-        modal("发起协助",`<form class="hubForm" onsubmit="sendAssistance(event)" data-room="${esc(v.id)}">
-          <div class="hubAssignHead"><small>${esc(v.group.ref)}</small><h3>${esc(v.group.title)}</h3></div>
-          <label>关联工作<select name="task" class="select">${askable(v).map(r=>`<option value="${esc(r.key)}" ${r.key===v.row.key?"selected":""}>${workBand(r)} · ${esc(workLabel(r))}</option>`).join("")}</select></label>
-          <label>求助对象<select name="to" class="select" required><option value="">选择成员</option>${options.map(i=>`<option value="${i}">${people[i]} · ${roles[i]}</option>`).join("")}</select></label>
-          <label>需要协助的事项<textarea name="reason" rows="3" maxlength="400" required placeholder="说明卡在哪里，希望对方做什么"></textarea></label>
-          <div class="hubFormFoot">${btn("取消","closeModal()","outline")}<button class="primary">发送求助</button></div></form>`);
+      function addMentions(v,author,message,log){
+        const {row,team}=v, time=stamp();
+        log.push({author,time,...message});
+        const requests=message.mentions.map(to=>({
+          id:Date.now().toString(36)+"-"+to+"-"+Math.random().toString(36).slice(2,8),
+          key:row.key,team:team.id,title:workLabel(row),from:author,to,state:"open",
+          text:message.text,time,at:Date.now()
+        }));
+        for(const h of requests){
+          collab().help.unshift(h);
+          log.push(helpNotice(h));
+        }
+        return requests.length;
       }
-      function sendAssistance(e){
-        e.preventDefault();
-        const v=roomView, form=new FormData(e.target), from=collabActor();
-        if(!v || v.id!==e.target.dataset.room || !canAsk(v) || !form.get("to"))return;
-        const row=askable(v).find(r=>r.key===form.get("task"));
-        if(!row)return notify("关联工作已变化，请重新选择");
-        const to=+form.get("to"), text=form.get("reason").trim();
-        if(!text || from===to || !v.team.members.includes(to))return notify("请选择其他成员并填写求助内容");
-        if(collab().help.some(h=>roomTeamId(h.team)===v.team.id && h.key===row.key && h.to===to && h.from===from && helpLive(h)))return notify("该成员已有一项待处理的求助");
-        const id=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
-        const h={id,key:row.key,team:v.team.id,title:workLabel(row),from,to,text,time:stamp(),state:"open"};
-        collab().help.unshift(h);
-        storeCollab();closeModal();render();
-        notify("已向 "+people[to]+" 发起协助");
+      function helpNotice(h){
+        return {author:"ai",task:h.key,aid:h.id,time:h.time,at:h.at,
+          text:h.at?"已向 "+people[h.to]+" 发送协助待办。":"@"+people[h.to]+" "+h.text,
+          card:{kind:"help",label:"协助待办",title:h.title,owner:h.to,state:"review",
+            note:people[h.from]+" → "+people[h.to]+" · "+h.text}};
       }
       function openAssistance(id){
         const h=collab().help.find(h=>h.id===id && helpMine(h));
@@ -7136,7 +7023,7 @@
         if(actor===h.from && ["accepted","open"].includes(h.state))buttons=action("撤回求助","withdrawn","outline");
         return `<section class="helpCard" data-aid="${h.id}" tabindex="-1">
           <div>${icon("team")}<b>${people[h.from]} 向 ${people[h.to]} 求助</b><small>${helpState[h.state]}</small></div>
-          <p>${esc(h.title)}</p>${h.reply?`<p>${people[h.to]} · ${esc(h.reply)}</p>`:""}${buttons?`<div class="helpActions">${buttons}</div>`:""}</section>`;
+          <p>${esc(h.title)}</p>${h.at?`<p class="break">${esc(h.text)}</p>`:""}${h.reply?`<p>${people[h.to]} · ${esc(h.reply)}</p>`:""}${buttons?`<div class="helpActions">${buttons}</div>`:""}</section>`;
       }
       function actOnHelp(id,state){
         const v=roomView, actor=collabActor();
@@ -7151,7 +7038,7 @@
         if(state==="answered"){h.reply=reply;delete v.draft[id]}
         const copy={accepted:actor===h.from?"申请继续协助":"已接手协助",answered:"协助答复 · "+reply,closed:"已确认求助解决",withdrawn:"已撤回求助"};
         h.state=state;storeCollab();
-        postActivity(v.team,v.rows.find(r=>r.key===h.key),actor,copy[state]);
+        postActivity(v.team,v.rows.find(r=>r.key===h.key),actor,copy[state],{request:h.id});
         render();
         if(state==="accepted" && actor===h.to)$("roomLog").querySelector('[data-aid="'+id+'"] textarea')?.focus();
       }
@@ -7460,23 +7347,23 @@
       function roomLine(m,index,row,jump) {
         const ai=m.author==="ai", name=roomAuthor(m.author);
         const copy=esc(m.text).replace(/@(行云助手|[\u4e00-\u9fa5]{2,4})(?=\s|$|[，。])/g,'<strong class="mention">@$1</strong>');
-        return `<article class="taskMsg">
+        return `<article class="taskMsg" data-index="${index}">
           ${ai?'<span class="roomRobot">'+icon("cloud")+'</span>':portrait(m.author)}
           <div><div class="roomBy"><b>${esc(name)}</b>${ai?'<span>AI</span>':""}${row?`<em title="${esc(workLabel(row))}">${esc(m.intro&&hubRef(row)===deliveryIR?({1:"设计",8:"开发",9:"测试"})[m.author]||roles[m.author]:workBand(row))}</em>`:""}<time>${esc(m.time)}</time>
           <button aria-label="引用${esc(name)}的消息" onclick="quoteRoom(${index})">回复</button></div>
           ${m.quote?'<blockquote>'+esc(m.quote)+'</blockquote>':""}<p>${copy}</p>${m.aid?helpCard(m):""}${jump}</div></article>`;
       }
-      function roomStatus(v) {
+      function roomStatus(v,index=-1) {
         const {row:r,wf}=v, stage=wf.steps[wf.cursor], agent=stage.wf;
-        const stepDetails=agent ? `<details class="roomRun"><summary>${esc(agent.wfName)}
-          <span>${agent.doneNodes} / ${agent.nodes} 步</span></summary>${executionFlow(agent,stage.state)}</details>`:"";
+        const card=v.log[index]?.card||cardSnapshot(r,wf);
+        const stepDetails=snapshotFlow(card);
         const main=agent?.native ? btn("进入调测环境","openWorkflow('room-"+wf.cursor+"')","primary") :
           btn(r.event?"状态详情":r.job?"作业详情":"查看当前环节",r.action,"primary");
         const controls=roomControls(v);
-        return `<article class="taskMsg liveStatus" data-signal="${signal(r)}" data-current="${esc(r.key)}"><span class="roomRobot">${icon("cloud")}</span>
+        return `<article class="taskMsg liveStatus" data-index="${index}" data-signal="${signal(r)}" data-current="${esc(r.key)}"><span class="roomRobot">${icon("cloud")}</span>
           <div><div class="roomBy"><b>行云助手</b><span>AI</span><em>${workBand(r)}</em><time>${esc(v.log.findLast(m=>m.pulse && m.task===r.key)?.time||"")}</time><b class="activityTag">${activityLabel(r)}</b></div>
             <p>${esc(guideMessage(v))}</p>
-            <div class="roomCard"><div class="spread"><b>${esc(workLabel(r))} · ${esc(stage.label)}</b><small>${deliveryCount(r)}</small></div>
+            <div class="roomCard" data-kind="${card.kind}">${cardTitle(card)}<div class="spread"><b>${esc(workLabel(r))} · ${esc(stage.label)}</b><small>${deliveryCount(r)}</small></div>
             ${stepDetails}
             <div class="flex activityActs">${controls}${controls?main.replace('class="primary"','class="outline"'):main}${btn("完整流程","inspectTeamFlow(roomKey)","outline")}</div>
             ${r.key==="cause" && r.state==="done" && !has("dts")?btn("继续处理 · 登记问题单","focusWork('dts')","blue"):""}</div>
@@ -7486,27 +7373,41 @@
         if(roomView!==v)return;
         const feed=$("roomLog");
         const atEnd=feed.scrollHeight-feed.scrollTop-feed.clientHeight<55;
-        const open=feed.querySelector(".liveStatus")?.dataset.current===v.row.key && feed.querySelector(".roomRun")?.open;
+        const open=[...feed.querySelectorAll(".roomRun[open]")].map(el=>el.closest(".taskMsg").dataset.index);
         const latest=new Map();
         v.log.forEach((m,i)=>{if(m.pulse && m.task)latest.set(m.task,i)});
         const pulse=latest.get(v.row.key);
         const preview=pulse===undefined?roomStatus(v):"";
         if(preview && v.previewAt==null)v.previewAt=v.log.length;
         const messages=v.log.map((m,i)=>{
-          if(i===pulse)return roomStatus(v);
+          if(i===pulse)return roomStatus(v,i);
           const row=m.task && v.rows.find(r=>r.key===m.task);
+          if(m.card && !m.aid)return historicalCard(m,i,row,latest.get(m.task)===i);
           const jump=row && m.pulse && latest.get(m.task)===i ?
             `<button class="jumpActivity" data-target="${esc(row.key)}" onclick="focusActivity(this.dataset.target)">查看${workBand(row)}进展 ${icon("next")}</button>`:"";
           return (i===v.previewAt?preview:"")+roomLine(m,i,row,jump);
         }).join("");
         feed.innerHTML=messages+(v.previewAt>=v.log.length?preview:"");
-        if(open && feed.querySelector(".roomRun"))feed.querySelector(".roomRun").open=true;
+        for(const i of open){
+          const details=feed.querySelector('[data-index="'+i+'"] .roomRun');
+          if(details)details.open=true;
+        }
         if(force || atEnd)feed.scrollTop=feed.scrollHeight;
         updateRoomNav(v);
       }
 
       function saveRoomLog(v,log){
         const record={messages:log,states:v.states};
+        let serial=log.reduce((n,m)=>Math.max(n,Number(m.traceId?.split("-")[1])||0),0);
+        for(let i=0;i<log.length;i++){
+          const m=log[i];
+          if(m.traceId || !(m.card||m.action||m.aid||m.pulse))continue;
+          m.traceId="XY-"+String(++serial).padStart(4,"0");
+          if(m.action){
+            const related=log.slice(0,i).findLast(e=>m.request?e.aid===m.request:e.card && e.task===m.task && !e.aid);
+            if(related)m.replyTo=related.traceId;
+          }
+        }
         try{
           localStorage.setItem(roomPrefix()+v.id,JSON.stringify(record));
           roomFallback.delete(v.id);
@@ -7591,7 +7492,7 @@
         const v=roomView, d=v.draft;
         const text=prompt || d.text.trim();
         if (!text || d.busy) return;
-        const message={text,quote:prompt?"":d.quote};
+        const message={text,quote:prompt?"":d.quote,mentions:mentionedPeers(v,text),task:v.row.key};
         const entry=d.text;
         $("roomMentions").hidden=true;
         $("roomNotice").textContent="";
@@ -7601,9 +7502,11 @@
           if (v.source) {
             await v.source.send(v.scope,message);
           } else {
-            const log=[...loadRoomLog(v.id),{author:collabActor(),time:stamp(),...message}];
+            const log=[...loadRoomLog(v.id)];
+            const helped=addMentions(v,collabActor(),message,log);
             if (/@行云助手|@AI\b/i.test(text)) log.push({author:"ai",text:roomAnswer(v,text),time:stamp()});
             saveRoomLog(v,log);
+            if(helped)storeCollab();
             drawRoomLog(v,true);
           }
           if (!prompt && d.text===entry) {
@@ -7612,6 +7515,10 @@
             if (roomView?.draft===d) {
               $("roomText").value="";
               quoteRoom(-1);
+              if(!v.source && message.mentions.length){
+                render();
+                $("roomText")?.focus({preventScroll:true});
+              }
             }
           }
         } catch {
@@ -7622,17 +7529,17 @@
         }
       }
       function roomComposer(v) {
-        const picker=["ai",...new Set([...v.members,...v.team.members])].map(i=>btn(
+        const picker=["ai",...new Set([...v.members,...v.team.members].filter(i=>i!==collabActor()))].map(i=>btn(
           (i==="ai"?icon("cloud"):portrait(i))+roomAuthor(i),`mentionRoom(${JSON.stringify(i)})`)).join("");
         return `<div class="roomFoot">
           <div id="roomNotice" role="status"></div>
           <div class="roomAsks">${["总结讨论","分析阻塞","下一步"].map(t=>btn(
             (t==="总结讨论"?icon("cloud"):"")+t,`sendRoom('@行云助手 ${t}')`)).join("")}
-            ${canAsk(v)?btn("发起协助","askForHelp()","requestHelp"):""}</div>
+            ${btn("@ 求助","$('roomMentions').hidden=false;$('roomText').focus()","requestHelp")}</div>
           <div class="roomComposer">
             <div id="roomQuote" ${v.draft.quote?"":"hidden"}><span id="roomQuoteText">${esc(v.draft.quote)}</span>
               <button aria-label="取消引用" onclick="quoteRoom(-1)">×</button></div>
-            <textarea id="roomText" aria-label="需求消息" rows="1" maxlength="2500" placeholder="发送消息，或 @ 成员与 AI 协作"
+            <textarea id="roomText" aria-label="需求消息" rows="1" maxlength="2500" placeholder="发送消息，@ 成员发起求助，@ 行云助手提问"
               oninput="roomInput(this)" onkeydown="roomKeys(event)">${esc(v.draft.text)}</textarea>
             <div class="roomActions"><button aria-label="提及成员或行云助手" onclick="$('roomMentions').hidden=!$('roomMentions').hidden">@</button>
               ${btn(icon("cloud")+"行云助手","mentionRoom('ai')")}
@@ -7670,10 +7577,8 @@
           ...evidence.slice(-2)];
         if (debug?.wf.ctx?.d) docs.push(btn(icon("clock")+"调测执行历史"+icon("next"),
           `openDebug(stepRegistry.get('room-${wf.steps.indexOf(debug)}').wf,'history')`));
-        const canAssign=hubPage() && isLead() && collab().included.includes(v.group.ref) && v.group.pending.length;
         return `<section class="roomSide" id="roomProgress" aria-label="交付进度">
           <div class="spread"><h2>交付进度</h2><div class="flex">
-            ${canAssign?btn("指派","showTeamAssignment(roomRequirement,roomKey)","blue"):""}
             <button class="closeRoomSide" aria-label="收起交付进度" onclick="showRoomSide(false)">×</button></div></div>
           ${groupSummary(v.group)}
           <div class="deliveryBands">${requirementStages(v)}</div>
@@ -7683,7 +7588,7 @@
           <div class="roomMeter">${meter(r)}</div>
           <div class="roomSteps">${path}</div>
           <div class="roomFiles"><h3>关联交付物</h3>${docs.join("")}</div>
-          <div class="roomPeople"><div class="spread"><h3>需求参与人 · ${members.length}</h3>${hubPage()?"":assignmentButton(r,activeTeam(),"blue tiny")}</div>
+          <div class="roomPeople"><div class="spread"><h3>需求参与人 · ${members.length}</h3></div>
             ${members.map(i=>`<button onclick="showRoomSide(false);mentionRoom(${i})" title="提及${personLabel(i)}">${portrait(i)}${personLabel(i)}<small>${[...new Set(v.rows.filter(x=>taskOwners(x,team.id).includes(i)).map(workBand))].join("、")||"协助"}</small></button>`).join("")}
           </div>
         </section>`;
@@ -7756,6 +7661,7 @@
             <div class="roomTop"><button class="roomBack" aria-label="返回团队" onclick="backToBoard()">${icon("next")}返回团队</button>
               <span title="${esc(group.ref)}">${esc(group.ref)}</span>
               <button aria-label="复制会话链接" onclick="copyRoomLink()">${icon("chain")}</button>
+              <button class="traceButton" aria-label="操作记录" title="操作记录" onclick="showTrace()">${icon("clock")}<b>操作记录</b></button>
               <button id="progressToggle" aria-expanded="false" aria-controls="roomProgress" onclick="showRoomSide(true)">${icon("route")}交付进度</button></div>
             <div class="roomTitle"><h1>${esc(group.title)}</h1>${tag(hubStateName[group.state],{blocked:"failed",decision:"review",done:"ok",active:"running"}[group.state])}
               <button class="roomFaces" aria-label="查看全部参与人" onclick="showRoomSide(true);document.querySelector('.roomPeople').scrollIntoView({block:'start'})">${faceStack(members)}<span>${members.length} 人</span></button></div>
@@ -7787,15 +7693,11 @@
         modal(row.title,`<div class="taskDialog testApp">
           <div class="spread taskMeta"><div class="flex">${statusTag(row)}${portrait(row.owner)}
             <b>${esc(personLabel(row.owner))}</b><span>${esc(row.ref)}</span></div>
-            ${assignmentButton(row,team,"outline tiny")}</div>
+            </div>
           ${diagram}</div>`);
         activeDiagram=nextDiagram;
         $("modal").append($("workflowTip"));
         bindDiagram();
-      }
-      function assignmentButton(r,team,cls) {
-        if (!assignable(r) || !assignmentMembers(team,r).some(i=>i!==r.owner)) return "";
-        return btn("下发",`assignTask('${r.key}')`,cls);
       }
       function routeLinks(events, rows) {
         return events.map(e => {
@@ -8102,7 +8004,7 @@
         return `<div data-state="${ns}" class="routeRow" data-task="${esc(r.key)}" data-owner="${r.owner}">
           ${btn(`<div class="workName"><b><b class="objectCode">${esc(objectCode(r))}</b> ${esc(r.title)}</b><small>${personLabel(r.owner)} · ${esc(r.origin)}${r.job || r.task?.planKey ? " · "+esc(roomRef(r)) : ""}</small></div>
             <div class="roomExcerpt" title="进入需求会话">${icon("messages")}<span>${esc(preview)}</span></div>${badge}`, `focusWork('${r.key}')`, "routeSelect")}
-          ${assignmentButton(r,team,"blue tiny") || pcBtn("会话",`focusWork('${r.key}')`)}</div>`;
+          ${pcBtn("会话",`focusWork('${r.key}')`)}</div>`;
       }
       function filterTeamMember(owner) {
         routeOwner = routeOwner === owner ? -1 : owner;
@@ -9009,7 +8911,7 @@
         9,
         "登记问题单 DTS2025060100101",
         "DTS",
-        "关联首轮失败报告与基础模式用例，指派 SWE 修复。",
+        "关联首轮失败报告与基础模式用例，跟踪修复结果。",
         ["cause"],
         1,
       );
@@ -9346,6 +9248,12 @@
         if(!debugActive(v)||debugOwner(v)!==by||debugBusy(d))return;
         const a=debugSource(v), actor=people[by], r=d.runs.at(-1);
         const warn=msg=>{control("Warning").textContent=msg;};
+        const logged=()=>{
+          if(!inline || !roomView)return;
+          const actionName={reserve:"预约环境 "+d.env,release:"释放调测环境",deploy:"部署 "+d.pkg,execute:"执行调测用例",
+            return:"退回"+r?.decision?.label+" · "+r?.decision?.reason,submit:"确认调测报告并提交 MR"}[action];
+          postActivity(roomView.team,roomView.row,by,actionName);
+        };
         if(action==="reserve" && d.status==="idle"){
           const env=control("Lab").value;
           if(!["LAB-02","Docker"].includes(env))return;
@@ -9375,13 +9283,14 @@
             a.seq++;a.rev++;a.action=target;a.step=target==="design"?3:4;
             a.reason=reason;a.env="";logDev(n,note);
           }else{d.offset=target==="design"?3:4;d.note=note;}
-          closeModal();debugRefresh(v);
+          logged();closeModal();debugRefresh(v);
           return n?devDesk(n):notify("已回退至"+label);
         } else if(action==="submit" && debugPassed(d)){
           if(n)return devAct(n,a.seq,"ok");
           d.offset=8;d.note="第 "+r.round+" 轮调测通过，等待入库审核。";
-          closeModal();debugRefresh(v);return notify(d.note);
+          logged();closeModal();debugRefresh(v);return notify(d.note);
         } else return;
+        logged();
         if(n){a.seq++;a.env=d.env;a.action=d.status==="idle"?"resource":"debug";}
         debugRefresh(v);
         if(debugBusy(d))scheduleDebug(v);
@@ -9768,7 +9677,6 @@
             <button class="arName" onclick="focusWork('dev${d.n}')"><b>${arNo(d.n)} · ${arNames[d.n]}</b><small>交付 · ${people[d.owner]}</small></button>
             ${arPath(d.n,true)}
             <button class="arName" data-state="${d.state}" onclick="devDesk(${d.n})"><b>${d.title}</b><small>${d.handlerLabel}</small></button>
-            ${assignmentButton({event:byKey("dev"+d.n),key:"dev"+d.n,state:d.state,owner:d.owner},t,"blue tiny")||"<span></span>"}
           </div>`).join("")}</details>`;
         }).join("");
         return `<section class="arMatrix"><div class="arHeading"><div><b>开发活动</b>　<small>${deliveryIR} · 客户端用户管理</small></div><div class="arViews">${controls}</div></div>
@@ -10557,7 +10465,8 @@
             overview(),
         };
       }
-      function askIR(q) {
+      function askIR(q) { playReply(readIR(q)); }
+      function readIR(q) {
         const i = units.findIndex(unit=>q.includes(unit.id));
         const e = byKey(focusKey());
         let text = overview();
@@ -10604,7 +10513,7 @@
               ? "已回填版本。"
               : "整项交付需完成全部活动。") +
             overview();
-        playReply({ kind: "ir", q, text, i, focus: e?.key, scene: db.scene });
+        return { kind: "ir", q, text, i, focus: e?.key, scene: db.scene };
       }
       function irActions(m) {
         return `<div class="flex">${m.i >= 0 ? btn("查看当前单元", `unitPanel(${m.i})`, "ghost") : btn("交付全景", "openDelivery()", "ghost")}${btn("缺陷追溯", "defects()", "blue")}${btn("刷新回答", `askIR(db.thread[${db.thread.indexOf(m)}].q)`, "blue")}</div>`;
@@ -11035,25 +10944,30 @@
       function mySchedule(id) {
         return root.timers.find((x) => x.id === id && x.role === db.role);
       }
-      function scheduleForm(k = 0, id = 0, taskId = "") {
+      function scheduleLink(m) {
+        if(!["record","ir","mine","report","facts","risk","dash"].includes(m.kind) || m.k===4 || m.scheduled) return "";
+        return btn("设为定时任务",`scheduleForm(${m.k??0},0,'',${db.thread.indexOf(m)})`,"blue");
+      }
+      function scheduleForm(k = 0, id = 0, taskId = "", index = -1) {
         const s = mySchedule(id),
           i = s?.space ?? idx,
           t = s?.taskId || taskId,
+          link = s?.chat || db.thread[index],
           when = s
             ? isoLocal(new Date(s.start))
             : isoLocal(new Date(Date.now() + 120000));
         modal(
           id ? "编辑定时任务" : "设置定时执行",
-          `<div class="soft"><b>${scopeKey(i)}</b>　·　${scope()}${t ? "<p>关联跟进 " + t + " · " + esc(withSpace(i, () => task(t)?.title || "其他时点")) + "</p>" : ""}<p>按此范围重新读取并生成报告，不修改业务状态。</p></div>
- <form class="stack space" onsubmit="saveSchedule(event,${id},'${t}')">
- <label class="field">执行内容<select id="kind">${scheduleNames.map((l, n) => `<option value="${n}" ${n === (s?.k ?? k) ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+          `<div class="soft"><b>${scopeKey(i)}</b>　·　${scope()}${t ? "<p>关联跟进 " + t + " · " + esc(withSpace(i, () => task(t)?.title || "其他时点")) + "</p>" : ""}${link ? `<p class="break">关联会话 · ${esc(link.q)}</p><p>每次重新读取业务数据，结果追加到原会话。</p>` : "<p>按此范围重新读取并生成报告，不修改业务状态。</p>"}</div>
+ <form class="stack space" onsubmit="saveSchedule(event,${id},'${t}',${index})">
+ <label class="field" ${link?'style="display:none"':""}>执行内容<select id="kind">${scheduleNames.map((l, n) => `<option value="${n}" ${n === (s?.k ?? k) ? "selected" : ""}>${l}</option>`).join("")}</select></label>
  <label class="field">开始时间 · ${Intl.DateTimeFormat().resolvedOptions().timeZone}<input id="startAt" type="datetime-local" value="${when}" required></label>
  <label class="field">重复<select id="freq">${freq.map((l, n) => `<option value="${n}" ${n === (s?.freq ?? 1) ? "selected" : ""}>${l}</option>`).join("")}</select></label>
  <small>仅在页面打开时执行，重新打开后补跑最近一次。</small>
  <p id="err" role="alert"></p><div class="flex"><button class="primary">保存定时任务</button>${btn("取消", "closeModal()")}</div></form>`,
         );
       }
-      function saveSchedule(e, id, t) {
+      function saveSchedule(e, id, t, index = -1) {
         e.preventDefault();
         const existing = mySchedule(id),
           s = {
@@ -11066,6 +10980,16 @@
             taskId: t,
             paused: false,
           };
+        if(index>=0) {
+          const m = db.thread[index];
+          if(!m || m.sid!==sid || m.role!==db.role || !scheduleLink(m)) {
+            $("err").textContent = "会话已变更，请重新选择。";
+            return;
+          }
+          const {sid:threadId, q, kind, k, i, table, index:row} = m;
+          s.chat = {sid:threadId, q, kind, k, i, table, index:row};
+          s.k = k ?? 0;
+        }
         s.next = nextRun(s, Date.now());
         if (!s.next) {
           $("err").textContent = "请选择未来时间。";
@@ -11086,7 +11010,7 @@
         const rows = tasks.map(s => {
           const state = s.paused ? "已暂停" : s.k !== 4 && !allowed(s.k, s.role, s.space) ? "需授权" : s.next ? "已启用" : "已结束";
           return `<div class="topic row">
-            <div class="grow"><b>${scheduleNames[s.k]}</b>　${tag(state, state === "已启用" ? "ok" : "grey")}
+            <div class="grow break"><b>${esc(s.chat?.q || scheduleNames[s.k])}</b>　${tag(state, state === "已启用" ? "ok" : "grey")}
               <p class="dim">${scopeKey(s.space)}　${s.taskId || ""} · ${freq[s.freq]}${!s.paused && s.next ? " · 下次 " + timeFmt(s.next) : ""}</p>
               ${s.last ? "<p>最近执行 " + timeFmt(s.last) + " · " + s.message + "</p>" : ""}
             </div>
@@ -11126,6 +11050,28 @@
           return;
         }
         withSpace(s.space, () => {
+          if(s.chat) {
+            const i = db.history.findIndex(h=>h.sid===s.chat.sid && h.role===s.role);
+            if(i<0 || db.role!==s.role) {
+              s.message="关联会话不可用";
+              delete s.sid;
+              return;
+            }
+            const m = {...s.chat,role:s.role,id:++db.n,scheduled:true};
+            if(m.kind==="dash") m.snapshot = querySnapshot(m.k,m.q);
+            if(m.kind==="report") m.text = report();
+            if(m.kind==="ir") Object.assign(m,readIR(m.q));
+            m.lines = narration(m);
+            m.q = "定时执行 · " + m.q + " · " + stamp();
+            db.thread.push(m);
+            const h = db.history.splice(i,1)[0];
+            h.date = new Date().toLocaleDateString("sv-SE");
+            h.time = stamp();
+            db.history.unshift(h);
+            s.sid = h.sid;
+            s.message = "结果已追加到原会话";
+            return;
+          }
           const h = {
             sid: "s" + ++db.n,
             role: s.role,
@@ -11169,7 +11115,8 @@
         }
         executeSchedule(s);
         save();
-        openResult(id);
+        if (s.sid) openResult(id);
+        else { schedules(); notify(s.message); }
       }
       function tick() {
         designTick();
@@ -11181,6 +11128,13 @@
             executeSchedule(s);
             changed = true;
             if (s.role === root.role) {
+              if(!page && s.chat && s.space===idx && s.sid===sid && !pending()) {
+                const follow = atChatBottom();
+                const m = active().at(-1);
+                document.querySelector(".chat")?.insertAdjacentHTML("beforeend",turn(m));
+                if(m.snapshot) mount(m);
+                if(follow) $("surface").scrollTop = $("surface").scrollHeight;
+              }
               visible = true;
               notify(scheduleNames[s.k] + " · " + s.message);
             }
@@ -11526,10 +11480,10 @@
           <summary>查看${title}看板</summary>
           <iframe title="看板预览" sandbox="" id="frame${m.id}"></iframe></details>
           <div class="flex">${btn("下载 HTML",`download(${m.id})`,"blue")}
-            ${m.k===4?"":btn("保存为执行模板",`saveTemplate(${m.k})`,"blue")}
-            ${btn("定时执行",`scheduleForm(${m.k})`,"blue")}
+            ${m.k===4||m.snapshot.audit?"":btn("保存为执行模板",`saveTemplate(${m.k})`,"blue")}
+            ${m.k===4 ? btn("定时执行","scheduleForm(4)","blue") : scheduleLink(m)}
             ${m.k===4 ? btn("查看工作建议","workAdvice()","blue")
-              : btn("刷新数据",`queryDash(${m.k},queries[${m.k}])`,"blue")}
+              : btn("刷新数据",`queryDash(${m.k},${m.snapshot.audit?"'执行交付检查，生成需求全景看板'":'queries['+m.k+']'})`,"blue")}
             ${btn(idx===deliveryIndex?"查看交付全景":"查看关联需求",idx===deliveryIndex?"openDelivery()":"go(3)","blue")}</div>`;
       }
       function block(m) {
@@ -11537,11 +11491,24 @@
           <b>白小泽</b>
           <p>${esc(m.snapshot?.summary || "上次生成已中断，请重新查询。")}</p>${m.snapshot ? dashboardResult(m) : ""}</div>`;
       }
+      function querySnapshot(k,q) {
+        if(k!==0 || idx!==deliveryIndex || !/交付检查|交付风险|需求全景/.test(q)) return snapshot(k);
+        const groups=admittedGroups();
+        const rows=groups.map(g=>[g.ref+" "+g.title, ...journeyNames.map((_,i)=>stageNames[journeyStage(g,i).state]), g.current.progress]);
+        const failed=groups.filter(g=>g.state==="blocked"), review=groups.filter(g=>g.decide);
+        const first=failed[0] || review[0];
+        return {
+          at:stamp(),who:scope(),audit:true,
+          metrics:[["需求",groups.length],["有阻塞",failed.length],["需人工介入",review.length],["已完成",groups.filter(g=>!g.pending.length).length]],
+          data:[["需求",...journeyNames,"当前进展"],rows],
+          summary:first ? `建议优先处理 ${first.ref}「${first.title}」的${first.current.progress}。` : "未发现阻塞或待人工介入的需求。"
+        };
+      }
       function queryDash(k, q) {
         if (pending()) return notify("请先完成当前回复");
         if (!allowed(k)) return playReply({q,k,kind:"permission"});
         remember(k);
-        playReply({q,k,kind:"dash",id:++db.n,snapshot:snapshot(k)});
+        playReply({q,k,kind:"dash",id:++db.n,snapshot:querySnapshot(k,q)});
       }
 
       function priority(i) {
@@ -11629,6 +11596,7 @@
           }
           case "dash": {
             const s = m.snapshot;
+            if(s.audit) return ["已执行团队交付检查。",s.metrics.map(([label,value])=>label+" "+value+" 项").join("，")+"。",s.summary];
             const intro = `我来汇总 ${here} 的${labels[m.k]}。`;
             if (m.k===1) return [intro,`版本计划包含 ${s.metrics[0][1]} 个阶段点和 ${s.metrics[1][1]} 个 PI。`,s.summary];
             if (idx===deliveryIndex) {
@@ -11748,7 +11716,9 @@
           ${playing?btn('<i></i>停止生成',"stopReply()","stopReply"):""}</div>`;
         return `<div class="reply response" ${playing?'id="liveReply" aria-busy="true"':""}>${header}
           <div class="prose" ${playing?'id="liveText"':""}>${prose(visibleLines(m))}</div>
-          ${playing?"":resultTools(m)}</div>`;
+          ${playing?"":resultTools(m)}
+          ${!playing && m.kind!=="dash"?scheduleLink(m):""}
+          ${!playing && (m.kind==="dash" || scheduleLink(m))?`<small class="dim">行云 Connector · ${providers[m.k===2 || m.k===3 ? m.k : 0][0]}</small>`:""}</div>`;
       }
       function turn(m) {
         if (!m.lines) return m.kind==="dash" ? block(m) : reply(m);
@@ -11834,9 +11804,9 @@
             return playReply(index>=0?{q,kind:"record",table,index}:{q,kind:"badRef"});
           }
           const k = [
-            /需求.*(进展|交付|看板)|交付进度/,
+            /需求.*(进展|交付|看板|分析|全景)|交付(进度|检查|看板|分析)|执行交付风险检查/,
             /版本计划|里程碑/,
-            /测试(进展|进度|结果)|用例通过/,
+            /测试(进展|进度|结果|分析|看板)|用例通过/,
             /流水线/,
           ].findIndex((rule) => rule.test(q));
           if (
