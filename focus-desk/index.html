@@ -3674,6 +3674,196 @@
         .roomAsks button { padding:3px 8px; }
         .roomFoot { padding-bottom:10px; }
       }
+      /* A single delivery table, with the same task controls on small screens. */
+      #helpBadge { margin-left:auto; color:#b3550e; background:#fff1dc; font-size:11px; padding:2px 7px; border-radius:9px; white-space:nowrap; }
+      #head .specialty { padding:5px 8px; color:#536681; font-size:13px; white-space:nowrap; flex:none; }
+      #head .specialty svg { width:13px; height:13px; }
+      #main.deliveryHub { font-size:14px; color:#182234; }
+      .hubHead,.hubHead>div,.hubTools,.hubTools label,.assistStrip,.assistStrip>div,.assistStrip button,.assistStrip strong,
+      .hubInfo>div,.hubOps>div,.hubItems td>div,.hubFormFoot,.hubOption,.hubSearch,.hubForm #assigneeList label,.viewAs { display:flex; align-items:center; gap:10px; }
+      .hubHead,.hubTools { justify-content:space-between; flex-wrap:wrap; }
+      .hubHead { margin:4px 0 18px; }
+      .hubHead h1 { font-size:23px; letter-spacing:-.5px; line-height:1.5; margin:0; }
+      .hubHead>div>span { padding:3px 7px; background:#e8eef9; border-radius:6px; font-size:12px; color:#4e6589; }
+      .hubHead .primary { color:white; padding:9px 16px; border-radius:10px; font-size:14px; gap:6px; }
+      .viewAs { background:white; border:1px solid #dfe6f1; border-radius:10px; padding:0 10px; height:36px; gap:6px; color:#52627e; }
+      .viewAs svg { width:16px; height:16px; }
+      .viewAs select { font:inherit; font-size:13px; border:none; color:inherit; background:transparent; width:auto; padding:0 4px; height:32px; cursor:pointer; }
+      .assistStrip { margin-bottom:16px; border:1px solid #f5deb9; border-radius:12px; background:#fffbf3; padding:9px 15px; color:#974407; flex-wrap:wrap; gap:2px 18px; }
+      .assistStrip>div { font-size:13px; white-space:nowrap; gap:7px; }
+      .assistStrip button { flex:1 1 65%; min-width:0; padding:5px 0 5px 16px; border-radius:0; border-left:1px solid #eedac0; color:#664d34; justify-content:space-between; font-size:13px; }
+      .assistStrip button span { text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .assistStrip strong { color:#9c4d0a; gap:4px; font-weight:550; flex:none; }
+      .assistStrip strong svg { width:14px; height:14px; }
+      .hubPanel { overflow:hidden; background:white; border:1px solid #e3e9f3; border-radius:15px; box-shadow:0 4px 16px #273e6705; }
+      .hubTools { padding:15px 21px 0; border-bottom:1px solid #e9eef5; }
+      .hubTools label,.hubSearch { padding:0 12px; font-size:13px; height:35px; border:1px solid #e3e9f1; border-radius:9px; gap:7px; color:#6b7e98; }
+      .hubTools label { margin-bottom:13px; width:230px; }
+      .hubTools label input,.hubSearch input { font:inherit; width:100%; border:none; background:transparent; outline:0; min-width:0; padding:0; }
+      .hubTools label:focus-within,.hubSearch:focus-within { border-color:#598afe; }
+      #hubTabs { display:flex; gap:clamp(12px,1.7vw,27px); align-self:stretch; }
+      #hubTabs button { font-size:14px; font-weight:500; border-radius:0; padding:0 1px 12px; gap:6px; color:#60718b; border-bottom:2px solid transparent; }
+      #hubTabs button span { font-size:11px; padding:1px 6px; border-radius:9px; background:#f1f4f9; color:#637391; }
+      #hubTabs button[aria-pressed=true] { color:#2f66f6; font-weight:650; border-color:#2f66f6; }
+      #hubTabs button[aria-pressed=true] span { background:#eaf2ff; color:#285fe3; }
+      table.deliveryTable { width:100%; table-layout:fixed; border-collapse:collapse; min-width:0; font-size:14px; text-align:left; }
+      .deliveryTable th,.deliveryTable td { text-align:left; border:0; padding:0 10px; white-space:normal; overflow-wrap:anywhere; color:inherit; }
+      .deliveryTable th { height:42px; background:#f8fafc; font-size:12px; font-weight:500; color:#657590; }
+      .deliveryTable th:nth-child(1){ width:23%; padding-left:29px; }
+      .deliveryTable th:nth-child(2){ width:14%; }
+      .deliveryTable th:nth-child(3){ width:17%; }
+      .deliveryTable th:nth-child(5){ width:128px; text-align:center; }
+      .deliveryTable tr { border-bottom:1px solid #edf1f6; }
+      .deliveryTable tr:last-child { border-bottom:0; }
+      .deliveryTable .hubRow { cursor:pointer; --pin:#326af0; --tint:#ecf3ff; --shade:#2459cf; }
+      .deliveryTable .hubRow:is(:hover,:focus-within){ background:#f8fbff; }
+      .hubRow[data-state=blocked] { --pin:#e9584e; --tint:#fff1ef; --shade:#c73a32; }
+      .hubRow[data-state=decision] { --pin:#ed9f14; --tint:#fff6e0; --shade:#965a04; }
+      .hubRow[data-state=done] { --pin:#0d9488; --tint:#e6f8f3; --shade:#0f766e; }
+      .deliveryTable .hubRow td { height:86px; vertical-align:middle; }
+      .hubInfo>div { gap:4px; }
+      .hubExpand { flex:none; width:24px; height:28px; padding:3px; color:#8594ac; }
+      .hubExpand svg { width:14px; height:14px; }
+      .hubExpand[aria-expanded=true] svg { transform:rotate(90deg); }
+      .hubInfo .hubTitle { display:grid; min-width:0; gap:4px; padding:5px 0; text-align:left; justify-content:start; justify-items:start; line-height:1.45; }
+      .hubTitle small,.hubAssignHead small,.hubOption small { font-size:12px; color:#466593; font-variant-numeric:tabular-nums; }
+      .hubTitle b { font-size:14px; font-weight:600; }
+      .hubTitle:hover b, .hubOps button:hover,.hubItems .subTask:hover { color:#2f66f6; }
+      .hubFaces { display:flex; align-items:center; isolation:isolate; padding-left:5px; }
+      .hubFaces>span { display:block; width:30px; height:30px; margin-left:-6px; border:2px solid white; border-radius:50%; background:white; }
+      .hubFaces>span:hover { z-index:1; transform:translateY(-2px); }
+      .hubFaces .portrait { height:100%; width:100%; }
+      .hubNow .hubState { display:inline-flex; align-items:center; gap:5px; border-radius:6px; background:var(--tint); color:var(--shade); font-size:12px; padding:3px 7px; font-weight:550; }
+      .hubState:before { content:""; width:6px; height:6px; background:var(--pin); border-radius:50%; }
+      .hubNow span:nth-child(2),.hubNow small { color:#536883; font-size:12px; }
+      .hubNow span:nth-child(2) { display:block; margin-top:5px; }
+      .hubNow small { font-variant-numeric:tabular-nums; color:#687c95; }
+      .hubRail { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); align-items:start; }
+      .hubRail span { position:relative; display:grid; justify-items:center; gap:7px; font-size:12px; line-height:1.4; color:#818fa5; white-space:nowrap; }
+      .hubRail i { display:grid; place-items:center; background:white; border:2px solid #dbe3ed; border-radius:50%; width:14px; height:14px; z-index:1; }
+      .hubRail span:not(:last-child):after { content:""; position:absolute; left:50%; top:6px; height:2px; width:100%; background:#e0e7f0; }
+      .hubRail .passed { color:#526886; }
+      .hubRail .passed:not(:last-child):after { background:#89d7c8; }
+      .hubRail .passed i { border-color:#21ad95; background:#21ad95; }
+      .hubRail .passed svg { width:10px; height:10px; stroke:white; stroke-width:3.3; }
+      .hubRail .current { color:var(--shade); font-weight:700; }
+      .hubRail .current i { border:3px solid var(--pin); box-shadow:0 0 0 4px var(--tint); }
+      .hubRail .current i:before { content:""; width:4px; height:4px; border-radius:50%; background:var(--pin); }
+      .hubOps>div { justify-content:flex-end; padding-right:7px; gap:3px; }
+      .hubOps button { color:#486189; padding:6px 5px; font-size:13px; white-space:nowrap; }
+      .hubOps .blue { color:#245ede; }
+      .hubOps .helpLink { color:#a84b08; gap:2px; }
+      .hubOps .helpLink svg { display:none; }
+      .deliveryTable .hubItems td { padding:5px 22px 10px 40px; background:#f8fafd; }
+      .hubItems td>div { padding:6px 0; border-bottom:1px solid #e8edf6; }
+      .hubItems td>div:last-child { border:none; }
+      .hubItems .subTask { margin-right:auto; text-align:left; justify-content:start; padding-left:0; }
+      .deliveryTable .noitems { padding:46px 15px; text-align:center; color:#72819a; }
+      .hubForm,.hubForm>label:not(.hubSearch),.hubSelectList { display:grid; gap:13px; margin:10px 0; }
+      .hubForm { gap:16px; }
+      .hubForm>label:not(.hubSearch) { gap:6px; margin:0; font-weight:550; }
+      .hubForm .select,.hubForm textarea,.helpActions textarea { width:100%; margin:0; max-width:100%; font:inherit; border:1px solid #d7e1ed; padding:9px 10px; border-radius:9px; font-weight:400; }
+      .hubForm fieldset { margin:0; padding:0; border:none; min-width:0; }
+      .hubForm legend { margin-bottom:9px; font-weight:550; }
+      #assigneeList { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+      .hubForm input[type=checkbox] { accent-color:#2f66f6; height:16px; width:16px; flex:none; }
+      .hubForm #assigneeList label,.hubOption { cursor:pointer; padding:12px; border:1px solid #e1e8f2; border-radius:10px; font-size:14px; }
+      .hubForm #assigneeList label:has(:checked),.hubOption:has(:checked) { background:#f4f8ff; border-color:#aec8ff; }
+      .hubForm #assigneeList .portrait { width:26px; height:26px; }
+      .hubSelectList { overflow:auto; max-height:46vh; margin:0; gap:7px; }
+      .hubOption>span:first-of-type { display:grid; gap:3px; margin-right:auto; }
+      .hubFormFoot { justify-content:flex-end; }
+      .hubAssignHead { padding:13px; border-radius:10px; background:#f5f8fc; }
+      .hubAssignHead h3 { margin:3px 0 0; }
+      .roomAsks { flex-wrap:wrap; }
+      .roomAsks .requestHelp { margin-left:auto; color:#2459cd; background:#f3f7ff; }
+      .roomBy .activityTag { color:#0f766e; font-size:12px; font-weight:550; }
+      .liveStatus[data-signal=blocked] .activityTag { color:#c33d30; }
+      .liveStatus[data-signal=decision] .activityTag { color:#965a04; }
+      .roomCard .activityActs,.inlineDebug,.helpCard>div { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+      .inlineDebug { width:100%; }
+      .inlineDebug label { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+      .inlineDebug input,.inlineDebug .select { min-width:0; max-width:100%; border:1px solid #d7e2f2; border-radius:7px; padding:6px 8px; }
+      #roomDebugWarning { color:#b74228; }
+      .helpCard { border:1px solid #f0dfbf; background:#fffaf1; padding:14px 16px; border-radius:12px; margin-top:10px; font-size:14px; }
+      .helpCard:focus { outline:2px solid #f6c366; outline-offset:2px; }
+      .helpCard>div:first-child { color:#894f07; }
+      .helpCard small { color:#965a04; margin-left:auto; }
+      .helpCard .helpActions,.helpCard p { margin-top:10px; }
+      .helpCard textarea { resize:vertical; background:white; }
+      @media(max-width:1310px) {
+        .deliveryTable th:nth-child(1) { width:24%; }
+        .deliveryTable th:nth-child(2) { width:13%; }
+        .deliveryTable th:nth-child(3) { width:15%; }
+        .deliveryTable th:nth-child(5) { width:108px; }
+        .hubOps>div { padding-right:0; gap:0; }
+        .hubFaces>span { width:27px; height:27px; margin-left:-9px; }
+        .hubRail span { font-size:11px; }
+        .hubOps button { padding:4px; font-size:12px; }
+      }
+      @media(max-width:1070px) {
+        .deliveryTable td,.deliveryTable th { padding:0 5px; }
+        .hubInfo>div { gap:1px; }
+        .hubRail span { font-size:10px; }
+        .hubFaces>span { width:25px; height:25px; margin-left:-11px; }
+        .hubTitle small { font-size:11px; }
+        .hubTitle b { font-size:13px; }
+      }
+      @media(max-width:950px) {
+        .hubTools label { order:-1; width:100%; margin-bottom:2px; }
+        #hubTabs { width:100%; justify-content:space-between; gap:3px; }
+        .deliveryTable thead { display:none; }
+        table.deliveryTable,.deliveryTable tbody,.deliveryTable td,.deliveryTable .hubItems { display:block; width:100%; }
+        .deliveryTable .hubRow { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; padding:16px; }
+        .deliveryTable .hubRow td { padding:0; height:auto; }
+        .hubMembers { align-self:center; }
+        .hubPath { grid-column:1/-1; grid-row:2; }
+        .hubRail span { font-size:12px; }
+        .hubNow { grid-row:3; display:flex!important; gap:6px; align-items:center; flex-wrap:wrap; }
+        .hubNow span:nth-child(2) { margin:0; }
+        .hubOps { grid-row:3; grid-column:2; align-self:center; }
+        .hubInfo>div { margin-left:-6px; }
+        .deliveryTable .hubItems td { padding:2px 15px; }
+        .hubItems td>div { flex-wrap:wrap; }
+        .hubItems .subTask { width:100%; }
+        .assistStrip { gap:6px; }
+        .assistStrip button { padding:0; border:0; }
+      }
+      @media(max-width:650px) {
+        #main.deliveryHub { padding-inline:10px; }
+        .hubTools { padding:11px 11px 0; }
+        .hubHead { gap:9px; margin:0 0 11px; }
+        .hubHead h1 { font-size:21px; }
+        .hubHead>div { gap:6px; }
+        .hubHead>div:last-child { width:100%; justify-content:space-between; }
+        .hubHead .primary { font-size:13px; padding:8px; }
+        #hubTabs button { font-size:12px; gap:2px; }
+        #hubTabs button span { padding:1px 3px; font-size:10px; }
+        .deliveryTable .hubRow { padding:13px 11px; }
+        .hubTitle small { font-size:10px; }
+        .hubRail span { font-size:11px; }
+        .hubNow .hubState { padding:2px 4px; }
+        .hubFaces>span { width:23px; height:23px; }
+        #head .viewAs { font-size:11px; padding:0; gap:2px; max-width:125px; }
+        #head .viewAs select { font-size:11px; width:100%; min-width:0; }
+        #head .viewAs svg { display:none; }
+        .assistStrip { padding:10px; }
+        .assistStrip button { font-size:12px; width:100%; }
+        .roomAsks { gap:3px; }
+        .roomAsks button { padding:3px 5px; font-size:11px; }
+        .roomAsks .requestHelp { margin:0; }
+        .roomCard .activityActs { gap:4px; }
+        .activityActs button { font-size:12px; }
+        #assigneeList { grid-template-columns:1fr; }
+      }
+
+      #modal[open]:has(.hubForm) { inset:0; margin:auto; width:min(540px,calc(100vw - 24px)); height:fit-content; max-height:88dvh; border-radius:18px; }
+      #modal .hubForm,#modal .hubForm>* { min-width:0; }
+      #modal .hubForm .select { width:100%; max-width:100%; text-overflow:ellipsis; }
+      .hubRow .hubRail .passed:not(:last-child):after { z-index:0; }
+      .hubPanel .hubRow .hubNow { line-height:1.4; }
+      .roomCard .activityActs .primary { color:#fff; }
+      .roomAsks .requestHelp { font-weight:550; }
     </style>
   </head>
   <body class="desk">
@@ -4002,10 +4192,10 @@
       const pagePaths = ["chat","inbox","team","release","quality","plan","schedules","connectors","apps"];
       let restoringRoute = false;
       function currentRoute() {
-        if (page===2 && roomKey) return "#/team/task/"+roomId(activeTeam(),roomKey);
+        if (page===2 && roomKey) return (hubPage()?"#/team/flow/":"#/team/task/")+roomId(activeTeam(),roomKey);
         const suffix = page === 0 && sid ? `/${idx}/${sid}`
           : page === 1 && tab ? "/" + tab
-          : page === 2 && teamPanel ? "/details" : "";
+          : page === 2 && teamPanel>=0 ? (teamPanel===1?"/details":"/work") : "";
         return "#/" + pagePaths[page] + suffix;
       }
       function syncRoute() {
@@ -4031,11 +4221,11 @@
             return enter(existing ? id : "");
           }
           if (n === 2) {
-            if (sub==="task" && restoreRoom(location.hash.split("/").slice(3))) return;
-            if (roomKey && sub!=="task" && roomOrigin && roomOrigin.team===activeTeam()?.id &&
-                roomOrigin.space===idx && !!roomOrigin.panel===(sub==="details")) return backToBoard();
+            if (["task","flow"].includes(sub) && restoreRoom(location.hash.split("/").slice(3),sub==="flow"))return;
+            const panel=sub==="details"?1:sub==="work"?0:-1;
+            if(roomKey && roomOrigin && roomOrigin.panel===panel && roomOrigin.space===idx && roomOrigin.team===activeTeam()?.id)return backToBoard();
             resetRoute();
-            teamPanel = hasTeamDetails(activeTeam()?.id) && sub==="details" ? 1 : 0;
+            teamPanel=panel;
           }
           go(n, n === 1 && (progressTabs.includes(+sub) || devMode()&&["7","8"].includes(sub)) ? +sub : 0);
         } finally {
@@ -4362,6 +4552,20 @@
         const view=pc.designView.get(flow.dataset.design);
         view.picks=[...flow.querySelectorAll("input:checked")].map(x=>+x.value);
       }
+      function persistDesign(row,id,next){
+        const storage=row.event?session():db;
+        (storage.designRuns??={})[row.reviewFor||id]=next;
+        if(row.task && !row.reviewFor){
+          row.task.state=next.state==="done"?2:1;
+          if(row.task.state===2)Object.assign(row.task,{closedOn:day,closedAt:Date.now(),outcome:"设计分析完成，已确认 "+next.selected.length+" 个步骤。"});
+        }
+        if(row.event && next.state==="done" && can(row.event)){
+          session().rows[id]={note:"设计分析已确认",time:stamp()};
+          session().trail.unshift(id);
+          refreshProjection();
+        }
+        save();
+      }
       function designAction(el,cmd,step) {
         const card=el.closest(".inboxDialog, .todoCard"), space=+card.dataset.space;
         const id=card.dataset.task, key=space+"-"+id;
@@ -4408,20 +4612,7 @@
           }else if(cmd==="retry" && ["failed","running"].includes(state))next.state="running";
           else return;
           if(next.state==="running")next.readyAt=Date.now()+1200;
-          withSpace(space,()=>{
-            const storage=row.event?session():db;
-            (storage.designRuns??={})[row.reviewFor||id]=next;
-            if(row.task && !row.reviewFor){
-              row.task.state=next.state==="done"?2:1;
-              if(row.task.state===2)Object.assign(row.task,{closedOn:day,closedAt:Date.now(),outcome:"设计分析完成，已确认 "+next.selected.length+" 个步骤。"});
-            }
-            if(row.event && next.state==="done" && can(row.event)){
-              session().rows[id]={note:"设计分析已确认",time:stamp()};
-              session().trail.unshift(id);
-              refreshProjection();
-            }
-            save();
-          });
+          withSpace(space,()=>persistDesign(row,id,next));
           pc.designView.set(key,{step:next.cursor});
           if(next.state==="done"){
             pc.designPhase=2;
@@ -4475,6 +4666,7 @@
         if(changed){
           save();
           if(page===1)refreshDesignInbox();
+          if(roomView || hubPage())render();
         }
       }
 
@@ -4815,9 +5007,9 @@
  ${ready && canEdit ? `<details class="receiptAction"><summary>同步进展</summary>${btn("同步状态", `receiveTestReceipt('${id}',${n})`, "outline tiny")}</details>` : ""}`,
         );
       }
-      function receiveTestReceipt(id, n) {
+      function receiveTestReceipt(id, n, inline=false) {
         const j = jobFor(id);
-        if (validAssignee(j) !== db.role || j.done || j.step !== n || n >= stepNames[j.l].length) return;
+        if (validAssignee(j) !== (inline?collabActor():db.role) || j.done || j.step !== n || n >= stepNames[j.l].length) return;
         const note = "已同步测试结果";
         j.trail.push({ step: n, note, time: stamp() });
         if (j.l === 0) {
@@ -4860,6 +5052,7 @@
         }
         save();
         render();
+        if(inline)return;
         modal(
           "状态回执已同步",
           `<div class="donebar"><b>${j.title} · ${j.done ? "已完成" : "已推进至 " + laneStep(j)}</b><p>${esc(note)}</p></div><div class="flex">${btn("查看作业", `openJob('${id}')`, "primary")}</div>`,
@@ -6138,6 +6331,7 @@
       const hasTeamDetails = id => id === 1 || id >= 2;
       const canVisit = id => myTeams().some(t => t.id === id);
       function activeTeam() {
+        if(hubPage())return hubTeam();
         const teams = myTeams();
         return teams.find(t => t.id === db.teamId) || teams.find(t => t.id === 0);
       }
@@ -6426,6 +6620,480 @@
         inspectTeamFlow(target);
         if (!pinRoute(key)) inspectEvent(key);
       }
+      // A delivery team combines source tasks under the same requirement.
+      // Keep the existing task keys and logs when opening them from the new board.
+      const hubStages=["RR","IR","SR","US","开发","测试","签收","验收"];
+      let hubFilter="all", hubQuery="", hubExpanded=new Set(), hubGroups=[];
+      const hubPage=()=>page===2 && teamPanel===-1;
+      function hubTeam(){
+        const t=builtins()[1], members=t.members;
+        return {...t,name:"交付团队",owner:members.includes(accountId)?accountId:t.owner};
+      }
+      function openHub(){
+        resetRoute();
+        teamPanel=-1;
+        hubFilter="all";hubQuery="";hubExpanded.clear();
+        go(2);
+      }
+      function hubRef(r){
+        if(idx===deliveryIndex && (r.event || units.some(u=>u.id===r.ref) || r.ref===irCode))return deliveryIR;
+        return r.ref || r.key;
+      }
+      const hubStoreKey=()=>storageKey+".delivery/"+idx;
+      const hubCache=new Map();
+      function collab(){
+        const key=hubStoreKey();
+        if(hubCache.has(key))return hubCache.get(key);
+        let data;
+        try{data=JSON.parse(localStorage.getItem(key))}catch{}
+        if(!data) {
+          data={included:[],owners:{},help:[]};
+          if(idx===deliveryIndex && !roomSource()) {
+            data.included=[deliveryIR,...[3,9,2,10,5,8,1,4,7].map(i=>requirements[i-1][0])];
+            data.owners={"VS-DEV-005":[8,9],"VS-DES-002":[7,8],"VS-DES-005":[1],
+              "VS-DEV-004":[8],cause:[9,8],[requirements[4][0]]:[6],[requirements[7][0]]:[9]};
+            data.help.push({id:"initial",team:1,key:"cause",from:9,to:7,state:"open",time:"09:28",
+              title:"复核基础模式用例失败原因",text:"实际提示与预期不一致，请帮忙确认是产品问题还是用例需要更新。"});
+          } else data.included=[...new Set(teamRows(hubTeam()).map(hubRef))];
+        }
+        hubCache.set(key,data);
+        return data;
+      }
+      function storeCollab(){
+        try { localStorage.setItem(hubStoreKey(),JSON.stringify(collab())); }
+        catch { notify("浏览器存储空间不足，协作记录仅保留在当前页面"); }
+      }
+      // The public prototype supports separate, per-tab views of one team's members.
+      // Never use a local viewer to authenticate actions on a connected service.
+      const asKey=()=>hubStoreKey()+".actor";
+      function collabActor(){
+        if(!roomSource()){
+          try{
+            const stored=sessionStorage.getItem(asKey());
+            if(stored!==null && hubTeam().members.includes(+stored))return +stored;
+          }catch{}
+        }
+        return db.role;
+      }
+      const isLead=()=>collabActor()===hubTeam().owner;
+      const taskOwners=(r,team=1)=>[...new Set([r.owner,...(team===1?collab().owners[r.key]||[]:[])])]
+        .filter(i=>people[i] && (i===r.owner || hubTeam().members.includes(i)));
+      const helpLive=h=>!["closed","withdrawn"].includes(h.state);
+      const helpMine=h=>helpLive(h) && (h.state==="answered"?h.from:h.to)===collabActor();
+      const inboxHelp=()=>collab().help.filter(helpMine);
+      function actorPicker(){
+        if(roomSource())return "";
+        const actor=collabActor(), t=hubTeam();
+        return `<label class="viewAs" title="协作视角">${icon("team")}<select aria-label="协作视角" onchange="viewAs(+this.value)">
+          ${[t.owner,...t.members.filter(i=>i!==t.owner)].map(i=>`<option value="${i}" ${i===actor?"selected":""}>${people[i]}${i===t.owner?" · Leader":" · 成员"}</option>`).join("")}
+        </select></label>`;
+      }
+      function viewAs(i){
+        if(roomSource()||!hubTeam().members.includes(i))return;
+        try{sessionStorage.setItem(asKey(),String(i))}catch{return notify("当前浏览器无法切换协作视角")}
+        hubFilter="all";hubQuery="";
+        leaveRoom();closeModal();render();
+      }
+      function taskPhase(r){
+        if(r.event) {
+          if(/^(accept\d|ir$|version$)/.test(r.key))return 7;
+          if(/^sign/.test(r.key))return 6;
+          if(/^(dev\d|fix|pack)/.test(r.key))return 4;
+          if(/^(plan|cadence)/.test(r.key))return 1;
+        }
+        if(r.workflow?.design)return r.workflow.phase===2?3:r.workflow.cursor>=5?2:1;
+        if(r.category==="dev")return 4;
+        return 5;
+      }
+      function signal(r){
+        if(r.state==="done")return "done";
+        if(r.state==="failed" || r.blocked || r.event && missing(r.event).length)return "blocked";
+        if(r.state==="review" || r.workflow?.design && !r.workflow.phase)return "decision";
+        return "active";
+      }
+      function deliveryGroups(rows=teamRows(hubTeam())){
+        const names=new Map([...requirements,[deliveryIR,"客户端用户管理"],...work.map(w=>[w.ref,w.name])].map(([k,n])=>[k,n]));
+        const groups=new Map();
+        for(const r of rows){
+          const ref=hubRef(r);
+          if(!groups.has(ref))groups.set(ref,{ref,title:names.get(ref)||r.title,rows:[]});
+          groups.get(ref).rows.push(r);
+        }
+        const data=collab();
+        return [...groups.values()].map(g=>{
+          const pending=g.rows.filter(r=>r.state!=="done");
+          // Keep the nearest actionable cause ahead of the downstream tasks waiting on it.
+          const current=pending.find(r=>["cause","dts","fix","reg","close"].includes(r.key) && can(r.event)) ||
+            pending.find(r=>r.state==="failed" && r.key!=="b12") ||
+            pending.find(r=>r.vs && !r.blocked) ||
+            pending.find(r=>r.state==="review") || pending.find(r=>r.state==="running") ||
+            pending[0] || g.rows.at(-1);
+          const blocked=pending.some(r=>r.state==="failed" && (r.key!=="b12"||!has("reg"))) || signal(current)==="blocked";
+          const state=!pending.length?"done":blocked?"blocked":signal(current);
+          const mine=inboxHelp().filter(h=>g.rows.some(r=>r.key===h.key));
+          const members=[...new Set(g.rows.flatMap(r=>taskOwners(r)).concat(data.help.filter(h=>helpLive(h)&&g.rows.some(r=>r.key===h.key)).map(h=>h.to)))];
+          return {...g,current,state,members,mine,decide:pending.some(r=>signal(r)==="decision"),pending};
+        });
+      }
+      function admittedGroups(){
+        const byRef=new Map(deliveryGroups().map(g=>[g.ref,g]));
+        return collab().included.map(ref=>byRef.get(ref)).filter(Boolean);
+      }
+      function groupRail(g){
+        return `<div class="hubRail" aria-label="当前节点 ${hubStages[g.phase]}">${hubStages.map((label,i)=>{
+          const state=i===g.phase?"current":i<g.phase?"passed":"future";
+          return `<span class="${state}" ${i===g.phase?'aria-current="step"':""}><i>${i<g.phase?icon("check"):""}</i>${label}</span>`;
+        }).join("")}</div>`;
+      }
+      function faceStack(ids){
+        return `<span class="hubFaces" aria-label="${ids.map(i=>people[i]).join("、")}">${ids.map(i=>`<span title="${people[i]}">${portrait(i)}</span>`).join("")}</span>`;
+      }
+      const hubStateName={blocked:"有阻塞",decision:"待决策",active:"进行中",done:"已完成"};
+      function hubEntry(g,n){
+        const r=focusedTask(g), expanded=hubExpanded.has(g.ref);
+        const state=r===g.current?g.state:signal(r);
+        const assign=isLead() && g.pending.length;
+
+        return `<tr class="hubRow" data-ref="${esc(g.ref)}" data-state="${state}" onclick="openHubRow(${n})">
+          <td class="hubInfo"><div><button class="hubExpand" aria-label="展开${esc(g.title)}的任务" aria-expanded="${expanded}" onclick="event.stopPropagation();toggleGroup(${n})">${icon("next")}</button>
+            <button class="hubTitle" onclick="event.stopPropagation();openHubRow(${n})"><small>${esc(g.ref)}</small><b>${esc(g.title)}</b></button></div></td>
+          <td class="hubMembers">${faceStack(g.members)}</td>
+          <td class="hubNow"><span class="hubState">${hubStateName[state]}</span>
+            <span title="${esc(r.title)}">${esc(r.progress)}</span>
+            <small>${esc(deliveryCount(r))}</small></td>
+          <td class="hubPath">${groupRail({phase:taskPhase(r)})}</td>
+          <td class="hubOps"><div>${g.mine.length?btn(icon("bell")+"求助","event.stopPropagation();openAssistance('"+g.mine[0].id+"')","helpLink"):""}
+            ${assign?btn("指派","event.stopPropagation();assignTeamWork("+n+")","blue"):""}
+            <button aria-label="打开${esc(g.title)}会话" title="进入任务会话" onclick="event.stopPropagation();openHubRow(${n})">${icon("messages")}</button></div></td>
+        </tr>${expanded?`<tr class="hubItems"><td colspan="5">${g.rows.map((item,i)=>`<div>
+          ${btn(esc(item.title),"openHubRow("+n+","+i+")","subTask")}
+          ${faceStack(taskOwners(item))}${statusTag(item)}
+          ${isLead()&&item.state!=="done"?btn("指派","assignTeamWork("+n+","+i+")","blue"):""}
+          </div>`).join("")}</td></tr>`:""}`;
+      }
+      function focusedTask(g){
+        if(hubFilter==="mine"){
+          const mine=r=>taskOwners(r).includes(collabActor()) && r.state!=="done";
+          return mine(g.current)?g.current:g.rows.find(mine)||g.current;
+        }
+        if(hubFilter==="decision")return signal(g.current)==="decision"?g.current:g.rows.find(t=>signal(t)==="decision")||g.current;
+        return g.current;
+      }
+      function openHubRow(n,i){
+        const g=hubGroups[n];
+        focusWork((i==null?focusedTask(g):g.rows[i]).key);
+      }
+      function toggleGroup(n){
+        const key=hubGroups[n].ref;
+        if(hubExpanded.has(key))hubExpanded.delete(key);else hubExpanded.add(key);
+        drawHubRows();
+      }
+      function drawHubRows(){
+        const q=hubQuery.trim().toLowerCase();
+        const filters=[["all","全部需求",()=>true],["mine","我负责",g=>g.rows.some(r=>taskOwners(r).includes(collabActor()) && r.state!=="done")],
+          ["blocked","有阻塞",g=>g.state==="blocked"],["decision","待决策",g=>g.decide]];
+        $("hubTabs").innerHTML=filters.map(([key,title,match])=>`<button aria-pressed="${key===hubFilter}" onclick="hubFilter='${key}';drawHubRows()">${title}<span>${hubGroups.filter(match).length}</span></button>`).join("");
+        const match=filters.find(f=>f[0]===hubFilter)[2];
+        const html=hubGroups.map((g,n)=>match(g) && [g.ref,g.title,...g.members.map(i=>people[i]),...g.rows.map(r=>r.title)].join(" ").toLowerCase().includes(q)?hubEntry(g,n):"").join("");
+        $("hubTable").innerHTML=html||'<tr><td class="noitems" colspan="5">没有符合条件的需求</td></tr>';
+      }
+      function deliveryBoard(){
+        hubGroups=admittedGroups();
+        const main=$("main"), help=inboxHelp();
+        main.className="testApp deliveryHub";
+        main.innerHTML=`<section class="hubHead"><div><h1>需求交付</h1><span>${esc(version())}</span></div>
+          <div>${actorPicker()}${isLead()?btn(icon("plus")+"纳入需求","admitRequirements()","primary"):""}</div></section>
+          ${help.length?`<section class="assistStrip"><div>${icon("bell")}<b>${help.length} 项求助待处理</b></div>
+            ${help.map(h=>btn(`<span>${people[h.state==="answered"?h.to:h.from]}${h.state==="answered"?" 已回复":" 向你求助"} · ${esc(h.title)}</span><strong>${h.state==="answered"?"确认结果":h.state==="accepted"?"继续协助":"查看求助"}${icon("next")}</strong>`,"openAssistance('"+h.id+"')")).join("")}</section>`:""}
+          <section class="hubPanel">
+          <div class="hubTools"><div id="hubTabs"></div><label>${icon("search")}<input type="search" placeholder="搜索需求、编号或参与人" aria-label="搜索需求、编号或参与人" value="${esc(hubQuery)}" oninput="hubQuery=this.value;drawHubRows()"></label></div>
+          <table class="deliveryTable"><thead><tr><th>需求编号 / 名称</th><th>参与人</th><th>交付进展</th><th>交付流与当前节点</th><th>操作</th></tr></thead><tbody id="hubTable"></tbody></table>
+          </section>`;
+        drawHubRows();
+      }
+      function admitRequirements(){
+        if(!isLead()||!hubPage())return;
+        const available=deliveryGroups().filter(g=>!collab().included.includes(g.ref));
+        modal("纳入需求",`<form class="hubForm" onsubmit="addRequirements(event)">
+          <label class="hubSearch">${icon("search")}<input type="search" placeholder="按需求编号或名称查找" oninput="for(const el of this.form.querySelectorAll('.hubOption'))el.hidden=!el.textContent.toLowerCase().includes(this.value.trim().toLowerCase())"></label>
+          <div class="hubSelectList">${available.map(g=>`<label class="hubOption"><input type="checkbox" name="ref" value="${esc(g.ref)}"><span><small>${esc(g.ref)}</small><b>${esc(g.title)}</b></span>${faceStack(g.members)}</label>`).join("")||"<p>本团队负责的需求已全部纳入</p>"}</div>
+          <div class="hubFormFoot">${btn("取消","closeModal()","outline")}<button class="primary" ${available.length?"":"disabled"}>确认纳入</button></div></form>`);
+      }
+      function addRequirements(e){
+        e.preventDefault();
+        if(!isLead()||!hubPage())return;
+        const selected=new FormData(e.target).getAll("ref");
+        const ids=deliveryGroups().filter(g=>selected.includes(g.ref)&&!collab().included.includes(g.ref)).map(g=>g.ref);
+        if(!ids.length)return notify("请选择尚未纳入的需求");
+        collab().included.unshift(...ids);
+        storeCollab();openHub();
+        notify("已纳入 "+ids.length+" 项需求");
+      }
+      function assignTeamWork(n,i){
+        if(!isLead())return;
+        const g=hubGroups[n], key=g.rows[i]?.key || focusedTask(g).key;
+        showTeamAssignment(g.ref,key);
+      }
+      function showTeamAssignment(ref,key){
+        const g=admittedGroups().find(item=>item.ref===ref);
+        if(!isLead()||!g?.pending.length)return;
+        modal("指派任务",`<form class="hubForm" data-ref="${esc(ref)}" onsubmit="saveAssignees(event)">
+          <div class="hubAssignHead"><small>${esc(ref)}</small><h3>${esc(g.title)}</h3></div>
+          <label>选择任务<select class="select" name="task" onchange="pickAssignees(this)">${g.pending.map(r=>`<option value="${esc(r.key)}" ${r.key===key?"selected":""}>${esc(r.title)}</option>`).join("")}</select></label>
+          <fieldset><legend>责任人（可多选）</legend><div id="assigneeList"></div></fieldset>
+          <div class="hubFormFoot">${btn("取消","closeModal()","outline")}<button class="primary">确认指派</button></div></form>`);
+        pickAssignees($("detail").querySelector("select[name=task]"));
+      }
+      function pickAssignees(select){
+        const r=teamRows(hubTeam()).find(t=>t.key===select.value);
+        const owners=taskOwners(r);
+        $("assigneeList").innerHTML=hubTeam().members.map(i=>`<label><input name="member" type="checkbox" value="${i}" ${owners.includes(i)?"checked":""} ${r.owner===i?"disabled":""}>
+          ${portrait(i)}${people[i]}${i===r.owner?"<small>来源责任人</small>":""}</label>`).join("");
+      }
+      function saveAssignees(e){
+        e.preventDefault();
+        if(!isLead())return;
+        const form=new FormData(e.target), team=hubTeam();
+        const r=admittedGroups().find(g=>g.ref===e.target.dataset.ref)?.pending.find(t=>t.key===form.get("task"));
+        if(!r)return notify("任务状态已变化，请重新选择");
+        const ids=team.members.filter(i=>form.getAll("member").includes(String(i)) && i!==r.owner);
+        collab().owners[r.key]=ids;
+        storeCollab();
+        const text=people[collabActor()]+" 更新了任务分工，共同责任人为 "+taskOwners(r).map(i=>people[i]).join("、")+"。";
+        postActivity(team,r,"ai",text);
+        closeModal();render();notify("已更新任务分工");
+      }
+
+      // State changes append one immutable summary to the same conversation.
+      // Only the latest receipt has live controls. Old actions cannot be replayed.
+      const activityKey=v=>[v.row.key,v.row.owner,v.row.state,v.row.progress,v.row.value,v.row.total,
+        v.wf.cursor,v.wf.steps[v.wf.cursor]?.wf?.ctx?.d?.status,roomSuggestion(v.row,v.wf)].join("|");
+      function postActivity(team,row,author,text,extra={}){
+        if(roomSource())return;
+        const v={id:roomId(team,row.key)};
+        let messages=loadRoomLog(v.id);
+        if(!messages.length)messages=roomIntro(row,roomParticipants(team,row)).map(m=>({...m,intro:true}));
+        saveRoomLog(v,[...messages,{author,text,time:stamp(),...extra}]);
+      }
+      // Reconcile subscribed task histories after source writes, including receipts
+      // that arrived while another conversation or workspace was in front.
+      let activityQueued=false;
+      function queueActivities(){
+        if(activityQueued || roomSource())return;
+        activityQueued=true;
+        queueMicrotask(()=>{
+          activityQueued=false;
+          const prefix=roomPrefix()+idx+"/";
+          let keys;
+          try { keys=Object.keys(localStorage).filter(k=>k.startsWith(prefix)); } catch {return}
+          if(!keys.length)return;
+          const rows=new Map(progressRows().map(r=>[r.key,r]));
+          const teams=new Map(myTeams().map(t=>[t.id,t]));
+          for(const k of keys){
+            const id=k.slice(roomPrefix().length);
+            const [,tid,encoded]=id.split("/");
+            let key;
+            try { key=decodeURIComponent(encoded); }catch{continue}
+            const row=rows.get(key), team=teams.get(+tid);
+            if(!row || !team || !belongsTo(row,team))continue;
+            const log=loadRoomLog(id);
+            if(!log.some(m=>m.pulse))continue;
+            const v={id,team,row,wf:workflowFor(row),log};
+            if(log.findLast(m=>m.pulse).pulse===activityKey(v))continue;
+            if(roomView?.id===id){
+              render();
+            }else{
+              receiveActivity(v);
+              const link=[...document.querySelectorAll(".taskChoice")].find(b=>b.dataset.room===key);
+              if(link && roomView?.team.id===team.id){
+                link.classList.add("hasUpdate");
+                link.querySelector("small:last-child").textContent=activityLabel(row)+" · "+row.progress;
+              }
+            }
+          }
+        });
+      }
+      function receiveActivity(v){
+        const {row:r,team}=v;
+        let changed=false;
+        const pulse=v.log.findLast(m=>m.pulse);
+        if(pulse?.pulse!==activityKey(v)){
+          const heading=activityLabel(r);
+          v.log.push({author:"ai",time:stamp(),pulse:activityKey(v),
+            text:heading+" · "+r.progress+" · "+deliveryCount(r)+"\n"+guideMessage(v)});
+          changed=true;
+        }
+        for(const h of collab().help.filter(h=>h.team===team.id && h.key===r.key)){
+          if(v.log.some(m=>m.aid===h.id))continue;
+          v.log.push({author:h.from,aid:h.id,text:"@"+people[h.to]+" "+h.text,time:h.time});
+          changed=true;
+        }
+        if(changed)saveRoomLog(v,v.log);
+      }
+      function activityLabel(r){
+        if(r.state==="done")return "任务完成";
+        if(r.key==="cause" && can(r.event))return "阻塞 · 待决策";
+        if(signal(r)==="blocked")return "执行阻塞";
+        if(signal(r)==="decision")return "待人工决策";
+        return "执行进展";
+      }
+      function roomControls(v){
+        const {row:r,wf}=v, agent=wf.steps[wf.cursor].wf;
+        const active=collabActor()===r.owner;
+        if(v.source || !active || r.state==="done" || r.blocked)return "";
+        const act=(title,op)=>btn(title,"handleReceipt('"+op+"')","primary");
+        if(agent?.native && agent.ctx?.d && !agent.ctx.n && debugActive(agent.ctx)){
+          const actions=debugActions(agent.ctx,collabActor()).replaceAll("debugAct(","inlineDebug(")
+            .replaceAll('id="debug','id="roomDebug');
+          return `<div class="inlineDebug">${actions}<span id="roomDebugWarning" role="alert"></span></div>`;
+        }
+        if(wf.design){
+          if(r.state==="failed")return act("重新分析","retry");
+          if(r.state==="waiting")return act("启动分析","execute");
+          if(r.state==="review")return act("确认本步结果","confirm");
+        }
+        if(r.event && !devKey(r.key) && can(r.event))return act(eventAction(r.key),"event");
+        if(r.event && missing(r.event).length){
+          const k=missing(r.event)[0];
+          if(v.rows.some(row=>row.key===k))return btn("处理前置任务",`focusWork('${k}')`,"primary");
+        }
+        if(r.job)return act(r.state==="running"?"同步最新进展":"同步审核结果","receipt");
+        return "";
+      }
+      function handleReceipt(action){
+        const v=roomView;
+        if(!v || v.source)return;
+        const r=teamRows(v.team).find(r=>r.key===v.row.key);
+        if(!r || r.owner!==collabActor() || r.state==="done" || r.blocked)return;
+        const wf=workflowFor(r);
+        if(activityKey({row:r,wf})!==activityKey(v))return render();
+        if(action==="event" && r.event && can(r.event)){
+          postActivity(v.team,r,collabActor(),"已处理 · "+eventAction(r.key));
+          return applyEvent(r.key,true);
+        }
+        if(action==="receipt" && r.job){
+          postActivity(v.team,r,collabActor(),"已同步「"+r.progress+"」的测试结果。");
+          return receiveTestReceipt(r.key,r.job.step,true);
+        }
+        if(!wf.design || !({confirm:"review",execute:"waiting",retry:"failed"}[action]===r.state))return;
+        const next={...wf.run,selected:wf.selected,cursor:wf.cursor};
+        if(action==="confirm"){
+          const after=wf.selected.find(i=>i>wf.cursor);
+          next.cursor=after??wf.cursor;
+          next.state=after==null?"done":"running";
+        }else next.state="running";
+        if(next.state==="running")next.readyAt=Date.now()+1200;
+        postActivity(v.team,r,collabActor(),({confirm:"已确认",execute:"已启动",retry:"已重新发起"})[action]+"「"+wf.steps[wf.cursor].label+"」分析。");
+        persistDesign(r,r.key,next);
+        render();
+      }
+      function inlineDebug(action){
+        const v=roomView;
+        if(!v || v.source || collabActor()!==v.row.owner)return;
+        const ctx=v.wf.steps[v.wf.cursor].wf?.ctx;
+        if(ctx?.d && !ctx.n)debugAct(action,ctx);
+      }
+      function guideMessage(v){
+        const {row:r,wf}=v, step=wf.steps[wf.cursor];
+        const note=roomSuggestion(r,wf);
+        if(r.state==="done" && r.key!=="cause")return note;
+        if(r.key==="cause" && can(r.event))return "首轮测试发现提示文案不一致，次轮回归正在等待归因。请 "+people[r.owner]+" 确认是否为产品问题，确认后由 "+people[byKey("dts").owner]+" 登记缺陷。";
+        if(r.event && missing(r.event).length)return note;
+        if(r.key==="cause" && has("cause"))return "已确认产品问题。"+(!has("dts")?"下一步由 "+people[byKey("dts").owner]+" 登记缺陷。":"缺陷已登记，可以查看下游处理进展。");
+        if(r.state==="failed")return note+" 请 "+people[r.owner]+" 排查后重试，或向成员发起协助。";
+        if(wf.design && r.state==="review")return step.label+"结果已生成，请 "+people[r.owner]+" 核对后确认。";
+        if(r.job?.spec && r.state==="review")return r.job.spec+" 请 "+people[r.owner]+" 核对来源平台的处理结果。";
+        return note;
+      }
+      function canAsk(v){
+        if(v.source||v.row.state==="done")return false;
+        const actor=collabActor();
+        return taskOwners(v.row,v.team.id).includes(actor) || v.row.dev?.handler===actor ||
+          collab().help.some(h=>h.team===v.team.id && h.key===v.row.key && h.to===actor && h.state==="accepted");
+      }
+      function askForHelp(){
+        const v=roomView;
+        if(!v || !canAsk(v))return;
+        const options=v.team.members.filter(i=>i!==collabActor());
+        modal("发起协助",`<form class="hubForm" onsubmit="sendAssistance(event)" data-room="${esc(v.id)}">
+          <div class="hubAssignHead"><small>${esc(roomRef(v.row))}</small><h3>${esc(v.row.title)}</h3></div>
+          <label>求助对象<select name="to" class="select" required><option value="">选择成员</option>${options.map(i=>`<option value="${i}">${people[i]} · ${roles[i]}</option>`).join("")}</select></label>
+          <label>需要协助的事项<textarea name="reason" rows="3" maxlength="400" required placeholder="说明卡在哪里，希望对方做什么"></textarea></label>
+          <div class="hubFormFoot">${btn("取消","closeModal()","outline")}<button class="primary">发送求助</button></div></form>`);
+      }
+      function sendAssistance(e){
+        e.preventDefault();
+        const v=roomView, form=new FormData(e.target), from=collabActor();
+        if(!v || v.id!==e.target.dataset.room || !canAsk(v) || !form.get("to"))return;
+        const to=+form.get("to"), text=form.get("reason").trim();
+        if(!text || from===to || !v.team.members.includes(to))return notify("请选择其他成员并填写求助内容");
+        if(collab().help.some(h=>h.team===v.team.id && h.key===v.row.key && h.to===to && h.from===from && helpLive(h)))return notify("该成员已有一项待处理的求助");
+        const id=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8);
+        const h={id,key:v.row.key,team:v.team.id,title:v.row.title,from,to,text,time:stamp(),state:"open"};
+        collab().help.unshift(h);
+        storeCollab();closeModal();render();
+        notify("已向 "+people[to]+" 发起协助");
+      }
+      function openAssistance(id){
+        const h=collab().help.find(h=>h.id===id && helpMine(h));
+        if(!h)return;
+        if(h.team!==1)openTeam(h.team);
+        else if(!hubPage())openHub();
+        focusWork(h.key);
+        const el=$("roomLog")?.querySelector('[data-aid="'+h.id+'"]');
+        if(el){el.scrollIntoView({block:"center"});el.focus({preventScroll:true})}
+      }
+      const helpState={open:"待响应",accepted:"协助中",answered:"待确认",closed:"已解决",withdrawn:"已撤回"};
+      function helpCard(m){
+        const v=roomView;
+        const h=collab().help.find(h=>h.id===m.aid && h.team===v.team.id && h.key===v.row.key);
+        if(!h || v.source)return "";
+        const actor=collabActor();
+        const action=(text,cmd,style="primary")=>btn(text,"actOnHelp('"+h.id+"','"+cmd+"')",style);
+        let buttons="";
+        if(actor===h.to && h.state==="open")buttons=action("接受协助","accepted");
+        if(actor===h.to && h.state==="accepted"){
+          buttons=`<textarea aria-label="协助答复" maxlength="400" rows="2" placeholder="写下处理结果或建议" oninput="roomView.draft['${h.id}']=this.value">${esc(v.draft[h.id]||"")}</textarea>`+action("提交答复","answered");
+        }
+        if(actor===h.from && h.state==="answered")buttons=action("确认解决","closed")+action("继续求助","accepted","outline");
+        if(actor===h.from && ["accepted","open"].includes(h.state))buttons=action("撤回求助","withdrawn","outline");
+        return `<section class="helpCard" data-aid="${h.id}" tabindex="-1">
+          <div>${icon("team")}<b>${people[h.from]} 向 ${people[h.to]} 求助</b><small>${helpState[h.state]}</small></div>
+          ${h.reply?`<p>${people[h.to]} · ${esc(h.reply)}</p>`:""}${buttons?`<div class="helpActions">${buttons}</div>`:""}</section>`;
+      }
+      function actOnHelp(id,state){
+        const v=roomView, actor=collabActor();
+        if(!v || v.source)return;
+        const h=collab().help.find(h=>h.id===id && h.team===v.team.id && h.key===v.row.key);
+        if(!h || !helpLive(h))return;
+        const allowed=actor===h.from?(h.state==="answered"?["closed","accepted"]:["withdrawn"]):
+          actor===h.to?(h.state==="open"?["accepted"]:h.state==="accepted"?["answered"]:[]):[];
+        if(!allowed.includes(state))return;
+        const reply=v.draft[id]?.trim();
+        if(state==="answered" && !reply)return notify("请填写协助答复");
+        if(state==="answered"){h.reply=reply;delete v.draft[id]}
+        const copy={accepted:actor===h.from?"申请继续协助":"已接手协助",answered:"协助答复 · "+reply,closed:"已确认求助解决",withdrawn:"已撤回求助"};
+        h.state=state;storeCollab();
+        postActivity(v.team,v.row,actor,copy[state]);
+        render();
+        if(state==="accepted" && actor===h.to)$("roomLog").querySelector('[data-aid="'+id+'"] textarea')?.focus();
+      }
+      function syncHelpBadge(){
+        const badge=$("helpBadge");
+        if(!badge)return;
+        const count=inboxHelp().length;
+        badge.hidden=!count;
+        badge.textContent=count?"求助 "+count:"";
+      }
+      window.addEventListener("storage",e=>{
+        if(!e.key?.startsWith(storageKey+".delivery/"))return;
+        hubCache.delete(e.key);
+        if(e.key!==hubStoreKey())return;
+        syncHelpBadge();
+        if(hubPage() && !roomKey && !$("modal").open)deliveryBoard();
+        else if(roomView && !roomView.source && !$("modal").open)render();
+      });
+
       // Task conversations use the source task key. A shared IR can have several
       // assignments, so a display number or an owner cannot identify a room.
       let roomKey = "", roomView = null, roomOrigin = null;
@@ -6449,7 +7117,7 @@
       function backToBoard() {
         const origin = roomOrigin;
         const same = origin && origin.team===activeTeam()?.id && origin.space===idx;
-        teamPanel = same ? origin.panel : 0;
+        teamPanel = same ? origin.panel : (hubPage()?-1:0);
         go(2);
         if (same) {
           for (const el of document.querySelectorAll(".routeSection"))
@@ -6458,7 +7126,7 @@
         }
       }
 
-      function restoreRoom(parts) {
+      function restoreRoom(parts,unified=false) {
         const [space,teamId,code] = parts;
         if (parts.length!==3 || !code || !/^\d+$/.test(space) || !/^-?\d+$/.test(teamId)) return false;
         let key;
@@ -6466,7 +7134,7 @@
         if (+space!==idx && !spacesFor(root.role).includes(+space)) return false;
         const allowed = withSpace(+space,()=>{
           const team=myTeams().find(t=>t.id===+teamId);
-          return team && teamRows(team).some(r=>r.key===key);
+          return team && (!unified || team.id===1) && teamRows(team).some(r=>r.key===key);
         });
         if (!allowed) return false;
         if (+space!==idx) {
@@ -6476,7 +7144,8 @@
           bind(root.index);
           resumeConversation();
         }
-        db.teamId=+teamId;
+        teamPanel=unified?-1:0;
+        if(!unified)db.teamId=+teamId;
         save();
         go(2,0,"",key);
         return true;
@@ -6511,7 +7180,7 @@
         return stage.note || r.hint;
       }
       function roomParticipants(team,r) {
-        const ids = [r.owner, accountId, r.dev?.handler, r.task?.by];
+        const ids = [...taskOwners(r,team.id), accountId, r.dev?.handler, r.task?.by];
         if (r.event) ids.push(...r.event.needs.map(k=>byKey(k).owner),...following(r.event).map(e=>e.owner));
         ids.push(...team.members);
         return [...new Set(ids)].filter(n=>Number.isInteger(n) && people[n] &&
@@ -6533,7 +7202,6 @@
         }[r.category];
         const messages=[{author:first,time:"09:12",text:a}];
         if (other!=null) messages.push({author:other,time:"09:15",text:b});
-        messages.push({author:first,time:"09:16",text:"@行云助手 同步一下当前进展。"});
         return messages;
       }
       function roomAnswer(v,query) {
@@ -6571,6 +7239,7 @@
       function roomPreview(team,r,board=false) {
         const id=roomId(team,r.key);
         const last=roomView?.id===id ? roomView.log.at(-1) : !roomSource() && loadRoomLog(id).at(-1);
+        if(last?.pulse)return activityLabel(r)+" · "+r.progress;
         if (last && !last.intro) return roomAuthor(last.author)+"："+last.text;
         if (board) return "进入会话 · "+r.progress;
         return personLabel(r.owner)+" · "+r.progress;
@@ -6578,7 +7247,7 @@
       function roomNavigation(v) {
         const {team,rows,row}=v;
         const list=rows.map(r=>{
-          const id=roomId(team,r.key), draft=roomDrafts.get(id)?.text;
+          const id=roomId(team,r.key), draft=roomDrafts.get(id+"@"+collabActor())?.text;
           const preview=draft ? "[草稿] "+draft : roomPreview(team,r);
           const ref=roomRef(r), title=ref+" "+r.title;
           return `<button class="taskChoice" data-room="${esc(r.key)}" data-ws="${r.state}"
@@ -6614,7 +7283,7 @@
           ${ai?'<span class="roomRobot">'+icon("cloud")+'</span>':portrait(m.author)}
           <div><div class="roomBy"><b>${esc(name)}</b>${ai?'<span>AI</span>':""}<time>${esc(m.time)}</time>
           <button aria-label="引用${esc(name)}的消息" onclick="quoteRoom(${index})">回复</button></div>
-          ${m.quote?'<blockquote>'+esc(m.quote)+'</blockquote>':""}<p>${copy}</p></div></article>`;
+          ${m.quote?'<blockquote>'+esc(m.quote)+'</blockquote>':""}<p>${copy}</p>${m.aid?helpCard(m):""}</div></article>`;
       }
       function roomStatus(v) {
         const {row:r,wf}=v, stage=wf.steps[wf.cursor], agent=stage.wf;
@@ -6622,12 +7291,14 @@
           <span>${agent.doneNodes} / ${agent.nodes} 步</span></summary>${executionFlow(agent,stage.state)}</details>`:"";
         const main=agent?.native ? btn("进入调测环境","openWorkflow('room-"+wf.cursor+"')","primary") :
           btn(r.event?"状态详情":r.job?"作业详情":"查看当前环节",r.action,"primary");
-        return `<article class="taskMsg liveStatus"><span class="roomRobot">${icon("cloud")}</span>
-          <div><div class="roomBy"><b>行云助手</b><span>AI</span><time>当前进展</time></div>
-            <p>${esc(roomSuggestion(r,wf))}</p>
-            <div class="roomCard"><div class="spread"><b>${esc(stage.label)}</b>${statusTag(r)}</div>
+        const controls=roomControls(v);
+        return `<article class="taskMsg liveStatus" data-signal="${signal(r)}"><span class="roomRobot">${icon("cloud")}</span>
+          <div><div class="roomBy"><b>行云助手</b><span>AI</span><time>${esc(v.log.findLast(m=>m.pulse)?.time||"")}</time><b class="activityTag">${activityLabel(r)}</b></div>
+            <p>${esc(guideMessage(v))}</p>
+            <div class="roomCard"><div class="spread"><b>${esc(stage.label)}</b><small>${deliveryCount(r)}</small></div>
             ${stepDetails}
-            <div class="flex">${main}${btn("完整流程","inspectTeamFlow(roomKey)","outline")}</div></div>
+            <div class="flex activityActs">${controls}${controls?main.replace('class="primary"','class="outline"'):main}${btn("完整流程","inspectTeamFlow(roomKey)","outline")}</div>
+            ${r.key==="cause" && r.state==="done" && !has("dts")?btn("继续处理 · 登记问题单","focusWork('dts')","blue"):""}</div>
           </div></article>`;
       }
       function drawRoomLog(v,force=false) {
@@ -6635,8 +7306,8 @@
         const feed=$("roomLog");
         const atEnd=feed.scrollHeight-feed.scrollTop-feed.clientHeight<55;
         const open=feed.querySelector(".roomRun")?.open;
-        feed.innerHTML=v.log.slice(0,v.intro).map(roomLine).join("")+roomStatus(v)+
-          v.log.slice(v.intro).map((m,i)=>roomLine(m,i+v.intro)).join("");
+        const pulse=v.log.findLastIndex(m=>m.pulse);
+        feed.innerHTML=(pulse<0?roomStatus(v):"")+v.log.map((m,i)=>i===pulse?roomStatus(v):roomLine(m,i)).join("");
         if (open && feed.querySelector(".roomRun")) feed.querySelector(".roomRun").open=true;
         if (force || atEnd) feed.scrollTop=feed.scrollHeight;
         updateRoomNav(v);
@@ -6673,12 +7344,11 @@
         } else {
           v.log=loadRoomLog(v.id);
           if (!v.log.length) saveRoomLog(v,roomIntro(v.row,v.members).map(m=>({...m,intro:true})));
-          v.intro=v.log.filter(m=>m.intro).length;
+          receiveActivity(v);
           const sync=e=>{
             if (roomView!==v || !e.key?.startsWith(roomPrefix())) return;
             if (e.key===roomPrefix()+v.id) {
               v.log=loadRoomLog(v.id);
-              v.intro=v.log.filter(m=>m.intro).length;
               drawRoomLog(v);
             } else {
               const choice=[...$("roomChoices").querySelectorAll("button")].find(b=>roomPrefix()+roomId(v.team,b.dataset.room)===e.key);
@@ -6739,7 +7409,7 @@
           if (v.source) {
             await v.source.send(v.scope,message);
           } else {
-            const log=[...loadRoomLog(v.id),{author:accountId,time:stamp(),...message}];
+            const log=[...loadRoomLog(v.id),{author:collabActor(),time:stamp(),...message}];
             if (/@行云助手|@AI\b/i.test(text)) log.push({author:"ai",text:roomAnswer(v,text),time:stamp()});
             saveRoomLog(v,log);
             drawRoomLog(v,true);
@@ -6765,7 +7435,8 @@
         return `<div class="roomFoot">
           <div id="roomNotice" role="status"></div>
           <div class="roomAsks">${["总结讨论","分析阻塞","下一步"].map(t=>btn(
-            (t==="总结讨论"?icon("cloud"):"")+t,`sendRoom('@行云助手 ${t}')`)).join("")}</div>
+            (t==="总结讨论"?icon("cloud"):"")+t,`sendRoom('@行云助手 ${t}')`)).join("")}
+            ${canAsk(v)?btn("发起协助","askForHelp()","requestHelp"):""}</div>
           <div class="roomComposer">
             <div id="roomQuote" ${v.draft.quote?"":"hidden"}><span id="roomQuoteText">${esc(v.draft.quote)}</span>
               <button aria-label="取消引用" onclick="quoteRoom(-1)">×</button></div>
@@ -6813,13 +7484,14 @@
           <div class="roomMeter">${meter(r)}</div>
           <div class="roomSteps">${path}</div>
           <div class="roomFiles"><h3>关联交付物</h3>${docs.join("")}</div>
-          <div class="roomPeople"><div class="spread"><h3>协作成员</h3>${assignmentButton(r,team,"blue tiny")}</div>
-            ${members.map(i=>`<button onclick="showRoomSide(false);mentionRoom(${i})" title="提及${personLabel(i)}">${portrait(i)}${personLabel(i)}<small>${i===r.owner?"负责人":roles[i]}</small></button>`).join("")}
+          <div class="roomPeople"><div class="spread"><h3>协作成员</h3>${hubPage()?(isLead() && r.state!=="done"?btn("指派","showTeamAssignment(hubRef(roomView.row),roomView.row.key)","blue tiny"):""):assignmentButton(r,team,"blue tiny")}</div>
+            ${members.map(i=>`<button onclick="showRoomSide(false);mentionRoom(${i})" title="提及${personLabel(i)}">${portrait(i)}${personLabel(i)}<small>${i===r.owner?"负责人":taskOwners(r,team.id).includes(i)?"共同责任人":roles[i]}</small></button>`).join("")}
           </div>
         </section>`;
       }
       function taskRoom(team) {
-        const rows=teamRows(team), row=rows.find(r=>r.key===roomKey);
+        const rows=teamRows(team).filter(r=>!hubPage()||collab().included.includes(hubRef(r))||r.key===roomKey),
+          row=rows.find(r=>r.key===roomKey);
         if (!row) {
           roomKey="";
           syncRoute();
@@ -6828,16 +7500,17 @@
           return teamsView();
         }
         const id=roomId(team,row.key), wf=workflowFor(row), members=roomParticipants(team,row);
-        const draft=roomDrafts.get(id) || {text:"",quote:""};
-        roomDrafts.set(id,draft);
-        const v=roomView={id,team,rows,row,draft,wf,members,intro:0,log:[],source:roomSource(),
+        const draftId=id+"@"+collabActor();
+        const draft=roomDrafts.get(draftId) || {text:"",quote:""};
+        roomDrafts.set(draftId,draft);
+        const v=roomView={id,team,rows,row,draft,wf,members,log:[],source:roomSource(),
           scope:{space:idx,team:team.id,key:row.key,ref:row.ref,origin:row.origin}};
         document.title=row.title+" · "+team.name+" · 行云 Next";
         const main=$("main");
         main.className="teamRoom";
         main.innerHTML=`<section class="roomThread" aria-label="任务会话" data-task="${esc(row.key)}" data-owner="${row.owner}">
           <div class="roomHeading">
-            <div class="roomTop"><button class="roomBack" onclick="backToBoard()">${icon("next")}返回团队</button>
+            <div class="roomTop"><button class="roomBack" aria-label="返回团队" onclick="backToBoard()">${icon("next")}返回团队</button>
               <span title="${esc(roomRef(row))}">${esc(roomRef(row))}</span>
               <button aria-label="复制会话链接" onclick="copyRoomLink()">${icon("chain")}</button>
               <button id="progressToggle" aria-expanded="false" aria-controls="roomProgress" onclick="showRoomSide(true)">${icon("route")}交付进度</button></div>
@@ -7292,6 +7965,7 @@
           return;
         }
         if (roomKey) return taskRoom(t);
+        if (hubPage())return deliveryBoard();
         if (t.id===0) {
           testingSpace();
           main.insertAdjacentHTML("afterbegin",teamHeader(t));
@@ -7436,10 +8110,12 @@
       function workspaceHeader(menu, account, count) {
         const crumbs = `<nav class="breadcrumbs" aria-label="当前位置">${selectors()}<span>/</span>
           <b>${page===0 && sid ? "对话" : names[page]}</b>
-          ${page===2 && activeTeam() ? '<span>/</span>'+teamSelector() : ""}</nav>`;
+          ${page===2 && !hubPage() && activeTeam() ? '<span>/</span>'+teamSelector() : ""}</nav>`;
         const findButton = `<button type="button" aria-label="搜索工作区" class="globalSearch" onclick="searchPanel()">
           ${icon("search")}<span>${page===0?"搜索工作区、事项或编号…":"搜索"}</span></button>`;
-        return menu + crumbs + '<div class="push"></div>' + findButton + account +
+        const tools=page!==2?"":hubPage()?(roomKey?actorPicker():btn("专项视图"+icon("next"),"openTeam(canVisit(db.teamId)?db.teamId:0)","specialty")):
+          btn("交付总览","openHub()","specialty");
+        return menu + crumbs + '<div class="push"></div>' + tools + findButton + account +
           (page===3 ? `<button class="alerts" aria-label="查看个人待办，共 ${count} 项" onclick="openInbox()">${icon("bell")}${count?'<i></i>':""}</button>` : "");
       }
       function chrome(count = personalWork(page===1 ? db.role : accountId)[0].length) {
@@ -7461,11 +8137,11 @@
         const nav = (i) =>
           btn(
             icon(symbols[i]) +
-              names[i] +
+              names[i] + (i===2?'<span id="helpBadge" hidden></span>':"") +
               (i === 1 && count
                 ? `<span class="navCount">${count}</span>`
                 : ""),
-            i === 1 ? "openInbox()" : (i === 2 ? "resetRoute();" : "") + "go(" + i + ")",
+            i === 1 ? "openInbox()" : i===2 ? "openHub()" : "go(" + i + ")",
             page === i ? "on" : "",
           );
         $("side").innerHTML =
@@ -7497,6 +8173,7 @@
           $("histSearch").focus({preventScroll:true});
           $("histSearch").setSelectionRange(...selection);
         }
+        syncHelpBadge();
         if (restoringRoute) revealCurrentChat();
         const activeNav = !page && !sid ? "#side .primary" : "#side .on";
         document.querySelector(activeNav)?.setAttribute("aria-current","page");
@@ -7638,6 +8315,11 @@
       }
       function resetAll() {
         clearRooms();
+        hubCache.clear();
+        try{
+          for(const k of Object.keys(localStorage))if(k.startsWith(storageKey+".delivery/"))localStorage.removeItem(k);
+          for(const k of Object.keys(sessionStorage))if(k.startsWith(storageKey+".delivery/"))sessionStorage.removeItem(k);
+        }catch{}
         chatDrafts.clear();
         handovers.clear();
         resetPc();
@@ -8419,14 +9101,16 @@
           else if(openDelivery)openDeliveryFeatureModal(openDelivery.irId,openDelivery.furId,{scrollTop:openDelivery.scroll});
         }
       }
-      function debugAct(action) {
-        if(!$("debugDesk"))return;
-        const v=debugView, {d,n}=v;
-        if(!debugActive(v)||debugOwner(v)!==db.role||debugBusy(d))return;
-        const a=debugSource(v), actor=people[db.role], r=d.runs.at(-1);
-        const warn=msg=>{$("debugWarning").textContent=msg;};
+      function debugAct(action,inline=null) {
+        if(!inline && !$("debugDesk"))return;
+        const control=name=>$( (inline?"roomDebug":"debug")+name );
+        const v=inline||debugView, {d,n}=v;
+        const by=inline ? collabActor() : db.role;
+        if(!debugActive(v)||debugOwner(v)!==by||debugBusy(d))return;
+        const a=debugSource(v), actor=people[by], r=d.runs.at(-1);
+        const warn=msg=>{control("Warning").textContent=msg;};
         if(action==="reserve" && d.status==="idle"){
-          const env=$("debugLab").value;
+          const env=control("Lab").value;
           if(!["LAB-02","Docker"].includes(env))return;
           if(env==="LAB-02"&&labHolder(d))return warn("LAB-02 已被占用，请选择独立容器。");
           Object.assign(d,{env,conflict:false,device:env==="Docker"?"SIM-02":"NE-07",status:"reserved"});
@@ -8442,7 +9126,7 @@
           d.status="running";d.due=d.started+1300;
           debugLog(d,actor+" · 第 "+(d.runs.length+1)+" 轮 · 执行设计文档和 DT 用例");
         } else if(action==="return" && d.status==="failed" && !r.decision){
-          const target=$("debugTarget").value, reason=$("debugReason").value.trim();
+          const target=control("Target").value, reason=control("Reason").value.trim();
           if(!["design","repair"].includes(target))return warn("请选择回退阶段");
           if(!reason)return warn("请填写回退原因");
           const label=target==="design"?"实现设计":"编码与DT";
@@ -8546,11 +9230,11 @@
           ${decision?`<div class="debugDecision"><b>${esc(decision.actor)} 退回${decision.label}</b>　${esc(decision.reason)}<small>${esc(decision.time)}</small></div>`:""}
           ${debugTable(r.cases,true,compare?prev:null)}`;
       }
-      function debugActions(v) {
+      function debugActions(v,by=db.role) {
         const {d,n}=v;
         if(!debugActive(v))return "";
         const owner=debugOwner(v);
-        if(owner!==db.role)return n?btn("切换为 "+roles[owner]+" 处理","changeRole("+owner+");arDebug("+n+")","outline"):"";
+        if(owner!==by)return n?btn("切换为 "+roles[owner]+" 处理","changeRole("+owner+");arDebug("+n+")","outline"):"";
         const act=(label,action,cls="primary")=>btn(label,"debugAct('"+action+"')",cls);
         const busy=labHolder(d);
         switch(d.status){
@@ -9127,13 +9811,13 @@
  ${page===1 ? "" : btn("交付全景", "openDelivery()", "blue")}`,
         );
       }
-      function applyEvent(k) {
+      function applyEvent(k,inline=false) {
         if(devKey(k))return;
         const e = byKey(k);
-        if (idx !== 4 || !e || !can(e) || db.role !== e.owner) return;
+        if (idx !== 4 || !e || !can(e) || (inline?collabActor():db.role) !== e.owner) return;
         const previous = nextEvents().map((x) => x.key);
         session().rows[k] = {
-          note: $("handover")?.value.trim() || "",
+          note: inline?eventAction(k):$("handover")?.value.trim() || "",
           time: stamp(),
         };
         handovers.delete(handoverKey(k));
@@ -9141,6 +9825,7 @@
         refreshProjection();
         save();
         render();
+        if(inline)return;
         const added = nextEvents().filter((x) => !previous.includes(x.key));
         const same = nextEvents().filter(
           (x) => x.unit === e.unit && !added.includes(x),
@@ -9732,6 +10417,7 @@
       function save() {
         try {
           localStorage.setItem(storageKey, JSON.stringify(root));
+          queueActivities();
           durable = true;
         } catch {
           durable = false;

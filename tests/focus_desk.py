@@ -7,6 +7,11 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 
+def open_specialty(page):
+    expect(page.locator(".deliveryTable")).to_be_visible()
+    page.get_by_role("button", name="专项视图", exact=True).click()
+
+
 def open_delivery_flow(page):
     expect(page.locator(".roomThread")).to_be_visible()
     page.locator("#roomProgress").get_by_role("button", name="完整流程", exact=True).click()
@@ -286,6 +291,7 @@ def check(page):
     expect(dialog).to_be_hidden()
     expect(main.locator('[onclick*="openTeam"], [onclick*="jumpWork"], [onclick*="locate("]')).to_have_count(0)
     navigate("团队空间")
+    open_specialty(page)
     page.locator(".teamSwitch").get_by_text("开发团队", exact=True).click()
     task = main.locator('[data-task="cause"] .routeSelect')
     task.scroll_into_view_if_needed()
@@ -364,6 +370,7 @@ def check(page):
     page.keyboard.press("Escape")
     set_test_role(page, 7)
     navigate("团队空间")
+    open_specialty(page)
     page.locator(".teamSwitch").get_by_text("测试团队", exact=True).click()
     for ref in ("IR20250105000105", "IR20250108000108"):
         expect(main.locator("#qualityRows tr").filter(has_text=ref)).to_contain_text("失败用例分析")
@@ -515,6 +522,7 @@ def check_team_switching(page):
     expect(main.locator(".welcome h1")).to_contain_text("阴若岩")
     expect(page.locator("#head select")).to_have_count(0)
     navigate("团队空间")
+    open_specialty(page)
     expect(team.locator("option")).to_have_text(["开发团队", "测试团队", "设计团队"])
     expect(page.locator(".teamSwitch button")).to_have_text(["开发团队", "测试团队", "设计团队"])
     switch("开发团队")
@@ -547,7 +555,10 @@ def check_team_switching(page):
     page.reload()
     expect(title).to_have_text("设计团队")
     expect(account).to_have_text("阴若岩")
+    expect(page).to_have_url(url + "#/team/work")
+    page.get_by_role("button", name="交付总览").click()
     expect(page).to_have_url(url + "#/team")
+    open_specialty(page)
     for width in (320, 390, 820, 1024, 1100, 1280, 1440):
         page.set_viewport_size({"width":width, "height":900})
         assert team.is_visible() == (width < 1100)
@@ -562,6 +573,7 @@ def check_team_switching(page):
     navigate("新对话")
     expect(main.locator(".welcome h1")).to_contain_text("阴若岩")
     navigate("团队空间")
+    open_specialty(page)
     switch("测试团队")
     switch("开发团队")
     switch("设计团队")
@@ -580,6 +592,7 @@ def check_team_switching(page):
     navigate("个人待办")
     set_test_role(page, 8)  # SWE
     navigate("团队空间")
+    open_specialty(page)
     expect(team.locator("option")).to_have_text(["开发团队", "测试团队", "设计团队"])
     switch("测试团队")
     switch("设计团队")
@@ -692,6 +705,7 @@ def check_test_dispatch(page):
         check_workspace_copy(page)
     set_test_role(page, 6)
     page.locator("#side button").filter(has_text="团队空间").first.click()
+    open_specialty(page)
     main.get_by_label("选择 IR20250102000102", exact=True).check()
     main.locator("#issueSelected").click()
     dialog.get_by_label("IR20250102000102 测试人员").select_option("7")
@@ -708,6 +722,7 @@ def check_task_rooms(page):
     page.set_default_timeout(4000)
     url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
     page.goto(url + "#/team")
+    open_specialty(page)
     page.locator(".teamSwitch").get_by_text("开发团队", exact=True).click()
     page.locator('[data-task="VS-DEV-005"] .routeSelect').click()
     route = url + "#/team/task/4/1/VS-DEV-005"
@@ -851,11 +866,158 @@ def check_task_chat_source(page):
 
 
 
+def check_delivery_team(page):
+    """同一张表管理跨阶段交付、共同责任人与协助，保留已有任务会话。"""
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(5000)
+    url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
+    page.goto(url + "#/team")
+    main = page.locator("#main")
+    dialog = page.locator("#modal")
+    log = page.locator("#roomLog")
+    actor = page.get_by_label("协作视角")
+    rows = page.locator(".hubRow")
+    def requirement(ref):
+        return page.locator('.hubRow[data-ref="'+ref+'"]')
+    def click(text, root=main):
+        root.get_by_role("button", name=text, exact=True).click()
+
+    expect(main.locator("h1")).to_have_text("需求交付")
+    expect(page.locator(".teamSwitch, .routeSection, .teamTabs")).to_have_count(0)
+    expect(rows).to_have_count(10)
+    check_workspace_copy(page)
+    for width in (2040,1440,1360,1280,1024,820,390,320):
+        page.set_viewport_size({"width":width,"height":844})
+        assert page.evaluate("""()=> document.documentElement.scrollWidth<=innerWidth &&
+          surface.scrollWidth<=surface.clientWidth && main.scrollWidth<=main.clientWidth &&
+          [...document.querySelectorAll('.hubRail')].every(el=>el.getBoundingClientRect().right<=innerWidth)"""), width
+    page.set_viewport_size({"width":1440,"height":960})
+    expect(rows.first.locator(".hubRail span")).to_have_text(["RR","IR","SR","US","开发","测试","签收","验收"])
+    expect(rows.first.locator('[aria-current="step"]')).to_have_text("测试")
+    expect(rows.first.locator(".hubMembers")).to_have_text("")
+    assert rows.first.locator(".hubMembers .portrait").count() > 1
+    expect(main.locator(".assistStrip")).to_contain_text("梁星河")
+    click("纳入需求")
+    ref = "IR20250112000112"
+    box = dialog.locator('input[name="ref"][value="'+ref+'"]')
+    box.check()
+    click("确认纳入",dialog)
+    expect(rows).to_have_count(11)
+    row = requirement(ref)
+    expect(row).to_be_visible()
+    click("指派",row)
+    for i in (7,8):
+        dialog.locator('input[name="member"][value="'+str(i)+'"]').check()
+    click("确认指派",dialog)
+    expect(row.locator(".hubMembers .portrait")).to_have_count(3)
+    page.reload()
+    expect(row.locator(".hubMembers .portrait")).to_have_count(3)
+    main.get_by_label("搜索需求、编号或参与人").fill(ref)
+    expect(rows).to_have_count(1)
+    row.locator(".hubTitle").click()
+    expect(log).to_contain_text("共同责任人")
+    expect(log).to_contain_text("阴若岩")
+    expect(log).to_contain_text("林溪")
+    expect(page).to_have_url(url + "#/team/flow/4/1/" + ref)
+    click("发起协助")
+    dialog.locator('[name="to"]').select_option("1")
+    dialog.locator('[name="reason"]').fill("请核对异常输入覆盖范围 <b>AB12</b>")
+    click("发送求助", dialog)
+    expect(log.locator(".helpCard")).to_contain_text("待响应")
+    expect(log.locator("p b")).to_have_count(0)
+    click("返回团队")
+    expect(rows).to_have_count(1)
+    actor.select_option("1")
+    page.reload()
+    expect(page.locator("#helpBadge")).to_contain_text("求助 1")
+    expect(main.get_by_text("纳入需求")).to_have_count(0)
+    expect(main.get_by_text("指派",exact=True)).to_have_count(0)
+    main.locator(".assistStrip button").click()
+    expect(log).to_contain_text("请核对异常输入覆盖范围")
+    click("接受协助")
+    log.get_by_label("协助答复").fill("AB12 已补齐")
+    click("提交答复")
+    expect(page.locator("#helpBadge")).to_be_hidden()
+    click("返回团队")
+    actor.select_option("7")
+    main.locator(".assistStrip button").filter(has_text="确认结果").click()
+    expect(log.locator(".helpCard")).to_contain_text("AB12 已补齐")
+    click("确认解决")
+    page.reload()
+    expect(log.locator(".helpCard")).to_contain_text("已解决")
+    click("返回团队")
+    expect(main.locator(".assistStrip button")).to_have_count(1)
+    assert not errors, errors
+
+
+def check_delivery_actions(page):
+    """从对话直接处理决策，校验原始回执、异步节点、进度与历史去重。"""
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(5000)
+    url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
+    page.goto(url + "#/team")
+    log = page.locator("#roomLog")
+    card = log.locator(".liveStatus")
+    dialog = page.locator("#modal")
+    def click(text):
+        card.get_by_role("button", name=text, exact=True).click()
+        expect(dialog).to_be_hidden()
+    page.locator(".assistStrip button").first.click()
+    expect(card).to_contain_text("阻塞 · 待决策")
+    click("确认产品问题")
+    assert page.evaluate("has('cause') && can(byKey('dts'))")
+    expect(card).to_contain_text("任务完成")
+    expect(log).to_contain_text("阻塞 · 待决策")
+    count = log.locator(".taskMsg").count()
+    page.reload()
+    expect(log.locator(".taskMsg")).to_have_count(count)
+    click("继续处理 · 登记问题单")
+    expect(page).to_have_url(url+"#/team/flow/4/1/dts")
+    expect(card.get_by_role("button",name="登记问题单",exact=True)).to_have_count(0)
+    page.get_by_label("协作视角").select_option("9")
+    click("登记问题单")
+    assert page.evaluate("has('dts')")
+    page.get_by_label("协作视角").select_option("7")
+    page.locator(".roomBack").click()
+    page.locator('.hubRow[data-ref="IR20250102000102"] .hubTitle').click()
+    expect(card).to_contain_text("功能分析")
+    click("确认本步结果")
+    expect(card).to_contain_text("执行进展")
+    expect(card).to_contain_text("待人工决策",timeout=6000)
+    expect(page.locator(".roomMeter")).to_contain_text("已确认 6/11")
+    expect(log.locator(".liveStatus")).to_have_count(1)
+    page.locator(".roomBack").click()
+    expect(page.locator('.hubRow[data-ref="IR20250102000102"]')).to_contain_text("已确认 6/11")
+    page.locator('.hubRow[data-ref="IR20250103000103"] .hubTitle').click()
+    card.locator("#roomDebugLab").select_option("Docker")
+    click("预约环境")
+    click("部署本地包")
+    click("执行调测用例")
+    expect(card).to_contain_text("15/15 通过",timeout=6000)
+    click("确认报告并提交 MR")
+    expect(page.locator(".roomMeter")).to_contain_text("入库审核")
+    # 在另一个会话中等待分析结果，原任务应收到人工决策卡片且无重复。
+    page.locator('.taskChoice[data-room="VS-DES-004"]').click()
+    click("启动分析")
+    page.locator('.taskChoice[data-room="VS-DEV-005"]').click()
+    page.wait_for_function("""() => loadRoomLog('4/1/VS-DES-004').some(
+        m=>m.pulse && m.text.includes('待人工决策'))""", timeout=7000)
+    expect(page.locator(".roomMeter")).to_contain_text("入库审核")
+    page.locator('.taskChoice[data-room="VS-DES-004"]').click()
+    expect(card).to_contain_text("待人工决策")
+    expect(log.locator(".liveStatus")).to_have_count(1)
+    assert not errors, errors
+
+
+
 def check_assignees(page):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(4000)
     page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri() + "#/team")
+    open_specialty(page)
     page.locator(".teamSwitch").get_by_text("开发团队", exact=True).click()
     dialog = page.locator("#modal")
     for key, member, count in (("VS-DES-002", "1", 11), ("VS-DEV-002", "8", 5), ("cause", "7", 6)):
@@ -930,6 +1092,7 @@ def check_owner_api(page):
     page.goto(url + "#/inbox")
     set_test_role(page, 6)
     page.locator("#side button").filter(has_text="团队空间").first.click()
+    open_specialty(page)
     first, second = "IR20250101000101", "IR20250102000102"
     for ref in (first, second):
         page.get_by_label("选择 " + ref, exact=True).check()
@@ -1108,6 +1271,7 @@ def check_development(page):
         page.keyboard.press("Escape")
     page.keyboard.press("Escape")
     page.locator("#side button").filter(has_text="团队空间").first.click()
+    open_specialty(page)
     main.get_by_text("需求交付", exact=True).click()
     expect(main.locator(".deliveryMore, .deliveryStory")).to_have_count(0)
     root = main.locator(".deliveryIRCard").first
@@ -1136,6 +1300,7 @@ def check_development(page):
     dialog.get_by_text("退回修改", exact=True).click()
     page.keyboard.press("Escape")
     page.locator("#side button").filter(has_text="团队空间").first.click()
+    open_specialty(page)
     main.get_by_text("需求交付", exact=True).click()
     expect(features.first.locator(".phaseCount b")).to_have_text(["1","1","0","0","0"])
     expect(root.locator(".deliveryIRHead")).to_contain_text("阻塞 2")
@@ -1253,6 +1418,7 @@ def check_debug(page):
     expect(dialog.locator("[aria-current=step] span")).to_have_text("实现设计")
     page.keyboard.press("Escape")
     page.locator("#side button").filter(has_text="团队空间").first.click()
+    open_specialty(page)
     page.locator("#main").get_by_text("需求交付", exact=True).click()
     feature = page.locator(".deliveryIRCard").first.locator(".deliveryFurRow").nth(1)
     expect(feature.locator(".phaseCount b")).to_have_text(["1","0","0","0","0"])
@@ -1563,6 +1729,8 @@ if __name__ == "__main__":
             check_test_dispatch(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_task_rooms(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_task_chat_source(browser.new_page(viewport={"width": 1440, "height": 960}))
+            check_delivery_team(browser.new_page(viewport={"width":1440,"height":960}))
+            check_delivery_actions(browser.new_page(viewport={"width":1440,"height":960}))
             check_assignees(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_owner_api(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_continuity(browser.new_page(viewport={"width": 1280, "height": 800}))
