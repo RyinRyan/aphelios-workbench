@@ -12,6 +12,22 @@ def check_workspace_copy(page):
         expect(page.locator(area).get_by_text(re.compile(r"离线演示|演示|模拟|样例数据|只读快照|本地规则|悬浮或点击|价值流 ·|编排|平台边界|观测与审核|查看团队线路|团队中定位|查看测试计划|新建(?:个人|团队)?跟进|发起(?:个人)?跟进"))).to_have_count(0)
 
 
+def set_test_role(page, person):
+    """为跨人交接用例设置当前处理人，个人待办不提供岗位切换控件。"""
+    person = int(person)
+    page.evaluate("person => changeRole(person)", person)
+    assert page.evaluate("[db.role, root.role]") == [person, person]
+
+
+def check_inbox_filters(page):
+    toolbar = page.locator("#main .inboxToolbar")
+    expect(toolbar.locator(".workTabs")).to_be_visible()
+    expect(toolbar.locator(".catFilterBar")).to_be_visible()
+    expect(toolbar.get_by_text("开发协同", exact=True)).to_have_count(0)
+    expect(page.get_by_label("岗位视角", exact=True)).to_have_count(0)
+    expect(toolbar.locator("select")).to_have_count(0)
+
+
 def check(page):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -19,7 +35,6 @@ def check(page):
     page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri())
     main = page.locator("#main")
     dialog = page.locator("#modal")
-    role = page.get_by_label("岗位视角", exact=True)
     team = page.get_by_label("切换团队", exact=True)
 
     def navigate(name):
@@ -201,6 +216,7 @@ def check(page):
         page.set_viewport_size({"width": 1440, "height": 960})
 
     navigate("个人待办")
+    check_inbox_filters(page)
     expect(page.get_by_label("选择版本")).to_have_count(0)
     expect(main.locator(".taskSteps")).to_have_count(0)
     expect(main.locator(".catFilterBar button")).to_have_text([re.compile("^全部大类"), re.compile("^设计"), re.compile("^开发"), re.compile("^测试")])
@@ -325,7 +341,7 @@ def check(page):
     main.locator(".workTabs button").filter(has_text="全部任务").click()
     expect(main.locator(".personalRow").filter(has_text="登记问题单")).to_have_count(0)
     expect(main.locator('.todoCard:not([data-owner="7"])')).to_have_count(0)
-    role.select_option("9")
+    set_test_role(page, 9)
     expect(main.locator(".personalRow").filter(has_text="登记问题单")).to_have_count(1)
     main.locator(".workTabs button").filter(has_text="正在进行").click()
     main.locator(".personalRow").first.click()
@@ -337,7 +353,7 @@ def check(page):
     dialog.get_by_text("同步进展", exact=True).click()
     dialog.get_by_text("同步状态", exact=True).click()
     page.keyboard.press("Escape")
-    role.select_option("7")
+    set_test_role(page, 7)
     navigate("团队空间")
     page.locator(".teamSwitch").get_by_text("测试团队", exact=True).click()
     for ref in ("IR20250105000105", "IR20250108000108"):
@@ -387,10 +403,10 @@ def check_unified_inbox(page):
     url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
     page.goto(url + "#/inbox")
     main = page.locator("#main")
-    role = page.get_by_label("岗位视角", exact=True)
 
     def check_groups():
-        expect(role.locator("option:checked")).to_have_text("本人")
+        check_inbox_filters(page)
+        assert page.evaluate("db.role === accountId")
         expect(main.locator('.todoCard:not([data-owner="7"])')).to_have_count(0)
         for cat, name in (("design", "光纤路由优化需求分析"), ("dev", "优化采集进程启停时延"), ("test", "移动端设备清单")):
             rows = main.locator(f'[data-cat="{cat}"] .personalRow')
@@ -398,8 +414,14 @@ def check_unified_inbox(page):
             expect(rows.filter(has_text=name)).to_be_visible()
 
     check_groups()
-    main.get_by_role("button", name="开发协同", exact=True).click()
-    role.select_option("6")
+    set_test_role(page, 1)
+    page.evaluate("() => { root.unifiedInbox = true; save(); }")
+    page.reload()
+    check_groups()
+    page.goto(url + "#/development")
+    expect(main.locator('[data-task="dev4"]')).to_be_visible()
+    check_inbox_filters(page)
+    set_test_role(page, 6)
     page.evaluate("""() => {
         delete root.unifiedInbox;
         db.sourceOwners = {"VS-DEV-002": 9};
@@ -435,7 +457,7 @@ def check_unified_inbox(page):
     dialog.get_by_text("执行设计", exact=True).click()
     expect(dialog.locator(".itemStatus")).to_have_text("分析中")
     page.keyboard.press("Escape")
-    role.select_option("8")
+    set_test_role(page, 8)
     page.locator("#side button").filter(has_text="个人待办").first.click()
     check_groups()
     page.reload()
@@ -519,10 +541,10 @@ def check_team_switching(page):
             switch(name)
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && surface.scrollWidth<=surface.clientWidth"), (width,name)
     navigate("个人待办")
-    role = page.get_by_label("岗位视角", exact=True)
-    expect(role).to_have_value("7")
-    expect(role).not_to_contain_text("阴若岩")
-    role.select_option(label="SE")
+    check_inbox_filters(page)
+    assert page.evaluate("db.role") == 7
+    expect(main.locator(".inboxToolbar")).not_to_contain_text("阴若岩")
+    set_test_role(page, 1)  # SE
     navigate("新对话")
     expect(main.locator(".welcome h1")).to_contain_text("阴若岩")
     navigate("团队空间")
@@ -542,7 +564,7 @@ def check_team_switching(page):
     page.reload()
     switch("接口评审组")
     navigate("个人待办")
-    role.select_option(label="SWE")
+    set_test_role(page, 8)  # SWE
     navigate("团队空间")
     expect(team.locator("option")).to_have_text(["开发团队", "测试团队", "设计团队"])
     switch("测试团队")
@@ -561,7 +583,6 @@ def check_test_dispatch(page):
     page.set_default_timeout(4000)
     page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri() + "#/team/details")
     main = page.locator("#main")
-    role = page.get_by_label("岗位视角", exact=True)
     dialog = page.locator("#modal")
     issue = main.get_by_role("button", name="下发测试任务", exact=True)
     rail = main.locator(".iterationRail button")
@@ -648,13 +669,13 @@ def check_test_dispatch(page):
     page.keyboard.press("Escape")
     page.locator("#side button").filter(has_text="个人待办").first.click()
     for i,expected in (("6", []), ("7", ["IR20250101000101"]), ("9", ["IR20250102000102"])):
-        role.select_option(i)
+        set_test_role(page, i)
         main.locator(".workTabs button").filter(has_text="全部任务").click()
         expect(main.locator(f'.todoCard:not([data-owner="{i}"])')).to_have_count(0)
         for ref in ["IR20250101000101", "IR20250102000102"]:
             expect(main.locator(f'[data-task="{ref}"]')).to_have_count(int(ref in expected))
         check_workspace_copy(page)
-    role.select_option("6")
+    set_test_role(page, 6)
     page.locator("#side button").filter(has_text="团队空间").first.click()
     main.get_by_label("选择 IR20250102000102", exact=True).check()
     main.locator("#issueSelected").click()
@@ -671,7 +692,6 @@ def check_assignees(page):
     page.set_default_timeout(4000)
     page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri() + "#/team")
     page.locator(".teamSwitch").get_by_text("开发团队", exact=True).click()
-    role = page.get_by_label("岗位视角", exact=True)
     dialog = page.locator("#modal")
     for key, member, count in (("VS-DES-002", "1", 11), ("VS-DEV-002", "8", 5), ("cause", "7", 6)):
         row = page.locator(f'#main [data-task="{key}"]')
@@ -698,10 +718,10 @@ def check_assignees(page):
         expect(row).to_have_attribute("data-owner","9")
     page.locator("#side button").filter(has_text="个人待办").first.click()
     for key, member in (("VS-DES-002", "1"), ("VS-DEV-002", "8"), ("cause", "7")):
-        role.select_option(member)
+        set_test_role(page, member)
         page.get_by_role("button", name=re.compile("^全部任务")).click()
         expect(page.locator(f'[data-task="{key}"]')).to_have_count(0)
-    role.select_option("9")
+    set_test_role(page, 9)
     for key, count in (("VS-DES-002", 11), ("VS-DEV-002", 5), ("cause", 6)):
         row = page.locator(f'#main [data-task="{key}"]')
         row.locator(".personalRow").click()
@@ -737,7 +757,7 @@ def check_owner_api(page):
     page.route(url, lambda route: route.fulfill(body=html, content_type="text/html"))
     page.route(url + "owner", update)
     page.goto(url + "#/inbox")
-    page.get_by_label("岗位视角", exact=True).select_option("6")
+    set_test_role(page, 6)
     page.locator("#side button").filter(has_text="团队空间").first.click()
     first, second = "IR20250101000101", "IR20250102000102"
     for ref in (first, second):
@@ -868,8 +888,7 @@ def check_development(page):
     url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
     page.goto(url + "#/inbox")
     main = page.locator("#main")
-    role = page.get_by_label("岗位视角", exact=True)
-    role.select_option("2")
+    set_test_role(page, 2)
     row = main.locator('[data-task="W-107"]')
     expect(row.locator(".itemTitle")).to_have_text("IR20250103000103 采集进程启动和停止耗时")
     expect(page.locator("#head")).not_to_contain_text("新建跟进")
@@ -1083,8 +1102,7 @@ def check_design(page):
     page.goto(url + "#/inbox")
     main = page.locator("#main")
     dialog = page.locator("#modal")
-    role = page.get_by_label("岗位视角", exact=True)
-    role.select_option("1")
+    set_test_role(page, 1)
 
     def open_row(key):
         main.locator(f'[data-task="{key}"] .personalRow').click()
@@ -1128,7 +1146,7 @@ def check_design(page):
     row.get_by_label("选择评审人").select_option("2")
     click(row,"添加并发送")
     page.keyboard.press("Escape")
-    role.select_option("2")
+    set_test_role(page, 2)
     invitation = open_row("review-W-102")
     click(invitation,"查看结果")
     expect(invitation.get_by_text("确认无误，继续下一步")).to_have_count(0)
@@ -1136,7 +1154,7 @@ def check_design(page):
     click(invitation,"发送")
     expect(invitation.locator(".designComment")).to_contain_text("<链路中断>")
     page.keyboard.press("Escape")
-    role.select_option("1")
+    set_test_role(page, 1)
     row = open_row("W-102")
     click(row,"查看结果")
     expect(row.locator(".designComment")).to_contain_text("陆嘉言")
@@ -1177,7 +1195,7 @@ def check_progress_links(page):
     page.set_default_timeout(4000)
     inbox_url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()+"#/inbox"
     page.goto(inbox_url)
-    page.get_by_label("岗位视角", exact=True).select_option("8")
+    set_test_role(page, 8)
     dialog = page.locator("#modal")
     page.locator('#main [data-task="VS-DEV-002"] .personalRow').click()
     progress = "在 AgentSpace 中查看进度"
@@ -1196,9 +1214,8 @@ def check_progress_links(page):
     page.add_init_script("""window.focusDeskSource={agentSpaceUrl:({wfId,runId,mode,runtime,ref})=>
         'https://progress.example.test/'+wfId+'/runs/'+runId+'?action='+mode+'&runtime='+runtime+'&ref='+ref}""")
     page.reload()
-    role = page.get_by_label("岗位视角", exact=True)
     for person, key in [("1","VS-DES-003"),("8","VS-DEV-002"),("9","IR20250105000105")]:
-        role.select_option(person)
+        set_test_role(page, person)
         page.locator(f'#main [data-task="{key}"] .personalRow').click()
         link = dialog.get_by_role("link", name="在 AgentSpace 中查看进度")
         expect(link).to_have_attribute("href", re.compile(r"^https://progress.example.test/wf-.+/runs/.+action=observe&runtime=.+&ref=.+"))
