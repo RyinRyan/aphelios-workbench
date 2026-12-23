@@ -116,6 +116,9 @@ def check(page):
 
     # 团队与版本使用同一组样例回执，GA 日期和完成率分别展示。
     navigate("版本空间")
+    expect(main.locator(".versionTitle h1")).to_have_text("版本空间")
+    expect(main.locator(".versionTitle .tag")).to_be_visible()
+    expect(main.locator(".versionTitle button")).to_have_count(0)
     # 快照可独立检索，点击编号显示完整详情。
     records = main.locator("#sourceResults")
     expect(records.locator("tbody tr")).to_have_count(4)
@@ -140,7 +143,7 @@ def check(page):
     main.locator(".receiptLink").click()
     expect(dialog.locator(".ev")).to_have_count(3)
     page.keyboard.press("Escape")
-    click("进入测试团队")
+    main.locator(".teamShortcut").filter(has_text="测试团队").click()
     expect(team).to_have_value("0")
     expect(main.locator(".teamTabs, .routeTools")).to_have_count(0)
     expect(main.locator(".gantt")).to_be_visible()
@@ -546,7 +549,7 @@ def check_team_switching(page):
     switch("设计团队")
     navigate("版本空间")
     expect(main.locator(".teamShortcut b")).to_have_text(["开发团队", "测试团队", "设计团队"])
-    main.get_by_role("button", name="设计团队", exact=True).click()
+    main.locator(".teamShortcut").filter(has_text="设计团队").click()
     expect(title).to_have_text("设计团队")
     assert not errors, errors
 

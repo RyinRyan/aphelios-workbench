@@ -2098,9 +2098,9 @@
 
       /* Version overview */
       .glass #main.versionPage { padding-top:1.58em; padding-bottom:.36em; }
+      .versionTitle { flex-wrap:wrap; min-width:0; }
       .versionTitle h1 { font-size:1.55em; line-height:1.4; }
       .versionPage .versionTitle .tag { background:#dfe5fc; color:#324485; }
-      .versionPage .versionTitle .flex { gap:.92em; }
       .glass #main.versionPage :is(.outline,.primary) { padding:.38em .8em; font-weight:500; }
       .versionMetrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.05em; margin:1.48em 0; }
       .versionMetric { height:5.9em; color:#485166; display:flex; align-items:center; justify-content:space-between; padding:1.24em; gap:.5em; }
@@ -2201,10 +2201,7 @@
         .glass #head .mobile { display:flex; }
         .glass #main.versionPage { padding:1em var(--pad); }
         .glass #main .teamHead .flex { margin-left:0; }
-        .versionTitle { flex-wrap:wrap; }
         .versionTitle h1 { font-size:1.42em; }
-        .versionPage .versionTitle .flex { gap:6px; }
-        .versionPage .versionTitle .flex button { padding:7px 8px; font-size:12px; }
         .versionPage .releaseTable,.versionMetrics { margin-block:1.1em; }
         .versionPage .releaseTable :is(td,th) { font-size:.85em; padding-inline:.4em; }
       }
@@ -2366,7 +2363,6 @@
       .sourcePanel .recordTools .select{min-width:190px}
       .testApp .flowMap .mapTitle,.testApp .routeHeading{min-width:0}
       .testApp .routeSelect .workName,.testApp .mapTitle b,.testApp .routeHeading b{min-width:0;overflow-wrap:anywhere}
-      .versionPage .versionTitle>.row{flex-wrap:wrap;min-width:0}
       .versionPage .versionTitle .tag{white-space:normal}
 
       /* =====================================================================
@@ -6818,10 +6814,7 @@
           ["需求编号","需求名称","当前责任人","当前状态","交付进展","操作"],
           work.map((w,i)=>[w.ref,w.name,people[w.lead],tag(w.gate),w.rate+"%",btn("查看依据",`evidence(${i})`,"blue flat")]));
         $("main").classList.add("versionPage");
-        $("main").innerHTML = `<div class="spread versionTitle"><div class="row"><h1>版本空间</h1>${tag(scopeKey(idx))}</div>
-          <div class="flex">${canVisit(1) ? btn("开发团队","openDelivery()","outline") : ""}
-          ${btn("设计团队", "openTeam("+DESIGN_TEAM+")", "outline")}
-          ${canVisit(0) ? btn("进入测试团队"+icon("arrow"),"openTeam(0)","primary") : ""}</div></div>
+        $("main").innerHTML = `<div class="row versionTitle"><h1>版本空间</h1>${tag(scopeKey(idx))}</div>
           ${devMode()?devRisks():""}
           ${snapshotPanel()}
           <section class="versionMetrics" aria-label="版本概览">
