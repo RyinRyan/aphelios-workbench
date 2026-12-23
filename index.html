@@ -3941,8 +3941,6 @@
         .journeyRail { grid-template-columns:1.25fr 1fr 1fr .95fr; }
         .journeyRail>span:nth-child(3):after { width:98%; }
       }
-      .roomTop .traceButton { margin-left:auto; color:#476184; gap:5px; white-space:nowrap; }
-      .traceButton b { font-weight:500; }
       .roomCard .cardSource { display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:12px; color:#0b7f74; }
       .cardSource span { background:#e5f7f1; padding:1px 7px; border-radius:6px; font-weight:550; }
       .cardSource small { margin-left:auto; font-size:12px; color:#657790; }
@@ -3978,7 +3976,7 @@
       .traceEntry time { margin-left:auto; }
       .traceEntry p { font-size:13px; color:#41526c; margin:0; }
       .traceEntry footer { justify-content:space-between; }
-      @media(max-width:600px){ .traceButton b { display:none; } .cardSource { flex-wrap:wrap; } }
+      @media(max-width:600px){ .cardSource { flex-wrap:wrap; } }
 
     </style>
   </head>
@@ -7778,7 +7776,6 @@
             <div class="roomTop"><button class="roomBack" aria-label="返回团队" onclick="backToBoard()">${icon("next")}返回团队</button>
               <span title="${esc(group.ref)}">${esc(group.ref)}</span>
               <button aria-label="复制会话链接" onclick="copyRoomLink()">${icon("chain")}</button>
-              <button class="traceButton" aria-label="操作记录" title="操作记录" onclick="showTrace()">${icon("clock")}<b>操作记录</b></button>
               <button id="progressToggle" aria-expanded="false" aria-controls="roomProgress" onclick="showRoomSide(true)">${icon("route")}交付进度</button></div>
             <div class="roomTitle"><h1>${esc(group.title)}</h1>${tag(hubStateName[group.state],{blocked:"failed",decision:"review",done:"ok",active:"running"}[group.state])}
               <button class="roomFaces" aria-label="查看全部参与人" onclick="showRoomSide(true);roomPanel(true);document.querySelector('.roomPeople').scrollIntoView({block:'start'})">${faceStack(members)}<span>${members.length} 人</span></button></div>
