@@ -36,6 +36,11 @@ def check(page):
     expect(main.locator(".daily, .appGrid")).to_have_count(0)
     settings = ["定时任务", "连接器", "应用中心"]
     expect(side.locator(".bottom > button")).to_have_text(settings)
+    expect(side.locator(".utilities button")).to_have_text(["工作记忆", "数据与授权"])
+    navigate("数据与授权")
+    expect(dialog).to_contain_text("管理连接器")
+    expect(dialog).not_to_contain_text("操作记录")
+    page.keyboard.press("Escape")
 
     def bounds():
         return page.evaluate("""() => {
@@ -105,6 +110,7 @@ def check(page):
     pipeline.get_by_text("安装", exact=True).click()
     page.keyboard.press("Escape")
     expect(pipeline).to_contain_text("待授权")
+    assert page.evaluate("!('events' in db)")
     pipeline.get_by_text("卸载", exact=True).click()
     expect(pipeline).to_contain_text("未安装")
 
@@ -1213,6 +1219,67 @@ def check_progress_links(page):
     assert not errors, errors
 
 
+def check_recent_conversations(page):
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.clock.install()
+    page.set_default_timeout(4000)
+    page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri())
+    side = page.locator("#side")
+    modal = page.locator("#modal")
+    prompt = page.locator("#prompt")
+    recent = side.locator("#histRows")
+    rows = recent.locator("button:visible")
+    search = side.get_by_label("搜索对话", exact=True)
+    toggle = side.get_by_role("button", name="最近对话")
+    new_chat = side.get_by_role("button", name="新建对话")
+    expect(side).not_to_contain_text("全部历史")
+    expect(recent).to_contain_text("暂无对话")
+    bottom = side.locator(".bottom").bounding_box()
+    first = '核对 DTS 回归结果与验收范围 <基础模式> & "版本计划"'
+    for i in range(12):
+        new_chat.click()
+        prompt.fill(f"第{i}轮测试进展" if i else first)
+        prompt.press("Enter")
+        expect(rows.first.locator(".replyProgress")).to_be_visible()
+        page.clock.fast_forward(6500)
+    expect(rows).to_have_count(12)
+    expect(recent.locator(".replyProgress")).to_have_count(0)
+    assert recent.evaluate("el => el.scrollHeight > el.clientHeight && el.scrollWidth <= el.clientWidth")
+    rows.last.click()
+    expect(rows.last).to_have_attribute("aria-current", "page")
+    expect(page.locator(".groupTitle h2")).to_have_text(first)
+    expect(modal).to_be_hidden()
+    assert recent.evaluate("el => el.scrollTop > 0")
+    page.reload()
+    expect(rows.last).to_be_in_viewport(ratio=1)
+    prompt.fill("继续核对回归范围")
+    toggle.click()
+    expect(recent).to_be_hidden()
+    side.get_by_role("button", name="筛选对话").click()
+    expect(recent).to_be_visible()
+    expect(search).to_be_focused()
+    search.fill("不存在的对话")
+    expect(recent.get_by_text("没有匹配的对话")).to_be_visible()
+    search.fill("dts")
+    expect(rows).to_have_count(1)
+    expect(rows.locator("small")).to_be_visible()
+    expect(modal).to_be_hidden()
+    search.press("Escape")
+    expect(search).to_be_hidden()
+    expect(rows).to_have_count(12)
+    expect(rows.last).to_be_in_viewport(ratio=1)
+    expect(prompt).to_have_value("继续核对回归范围")
+    prompt.press("Enter")
+    expect(rows.first.locator(".clip")).to_have_text(first)
+    assert side.locator(".bottom").bounding_box() == bottom
+    page.clock.fast_forward(6500)
+    page.reload()
+    expect(rows.first).to_have_attribute("aria-current", "page")
+    expect(rows).to_have_count(12)
+    assert not errors, errors
+
+
 def check_dialogue(page):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -1309,6 +1376,7 @@ if __name__ == "__main__":
             check_debug(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_design(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_progress_links(browser.new_page(viewport={"width": 1440, "height": 960}))
+            check_recent_conversations(browser.new_page(viewport={"width": 1280, "height": 720}))
             check_dialogue(browser.new_page(viewport={"width": 1280, "height": 800}))
         finally:
             browser.close()
