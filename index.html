@@ -1179,7 +1179,10 @@
       .inboxRole svg { width:1.68em; height:1.68em; }
       .personal #head .outline { background:transparent; border-color:#8795ae8c; white-space:nowrap; }
       .personal #head .outline:hover { background:#ffffff8a; }
-      .inboxToolbar { margin:1.29em 0 .12em; }
+      .inboxToolbar {
+        display:flex; flex-direction:column; align-items:flex-start; gap:10px;
+        margin:1.29em 0 .12em;
+      }
       .inbox .workTabs {
         width:fit-content; max-width:100%; padding:.27em; border-radius:2.5em;
         background:linear-gradient(105deg,#ffffffb8,#ffffff6b); border:1px solid #fffe;
@@ -3101,11 +3104,6 @@
       .vswc-state { flex:none; }
       .agentLink { display:inline-flex; align-items:center; gap:6px; text-decoration:none; padding:8px 12px; border-radius:9px; }
       .agentLink svg { width:16px; height:16px; }
-      .inboxFilters, .roleView { display:flex; align-items:center; gap:9px; }
-      .inboxFilters { flex-wrap:wrap; min-width:0; }
-      .roleView { gap:5px; font-size:12px; color:#4E5D78; }
-      .roleView select { padding:6px 8px; font-size:13px; cursor:pointer; }
-      .inboxToolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
       .ownerForm .flex:last-child { margin-top:18px; justify-content:flex-end; }
       #detail .ownerForm h3 { margin-top:0; }
       .routeTools select.select { min-width:9.5em; padding-right:24px; }
@@ -5241,12 +5239,6 @@
         card?.scrollIntoView({block:"center"});
         if (card) openInboxTask(+card.dataset.space, taskKey);
       }
-      function roleView() {
-        const options = roles.map((role,i) =>
-          `<option value="${i}" ${i===db.role?"selected":""}>${i===accountId?"本人":role}</option>`).join("");
-        return `<label class="roleView">岗位视角<select class="select" aria-label="岗位视角"
-          onchange="changeRole(+this.value)">${options}</select></label>`;
-      }
       function personalView(lists) {
         stepRegistry.clear();
         hideStepWorkflow();
@@ -5310,11 +5302,7 @@
           ${devMode()&&db.role!==accountId&&!designOnly?arHeader():""}
           <div class="inboxToolbar">
             <div class="tabs workTabs" aria-label="状态筛选">${controls}</div>
-            <div class="inboxFilters">
-              <div class="catFilterBar" aria-label="任务大类筛选">${catTabs}</div>
-              ${(!devMode() || db.role===accountId) && idx===deliveryIndex?btn("开发协同","beginDevelopment()","blue"):""}
-              ${roleView()}
-            </div>
+            <div class="catFilterBar" aria-label="任务大类筛选">${catTabs}</div>
           </div>
           <div class="inboxList">${blocks || `<div class="noitems">${empty}</div>`}</div>`;
       }
@@ -9119,7 +9107,7 @@
         spaces: {},
         index: deliveryIndex,
         role: accountId,
-        unifiedInbox: true,
+        unifiedInbox: "self",
         tpl: [],
         pref: {},
         auth: {},
@@ -9133,12 +9121,12 @@
       } catch {
         durable = false;
       }
-      // Upgrade only the initial view. Keep existing owners, reports and work in progress.
-      if (!root.unifiedInbox) {
+      // 旧版筛选栏可能保存了其他岗位。仅在恢复待办页时重置该选择，保留其他页面的上下文。
+      if (!root.unifiedInbox || (root.unifiedInbox === true && location.hash.split("/")[1] === "inbox")) {
         root.index = deliveryIndex;
         root.role = accountId;
-        root.unifiedInbox = true;
       }
+      root.unifiedInbox = "self";
       let idx = root.index,
         db,
         work,
