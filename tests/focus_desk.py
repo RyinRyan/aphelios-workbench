@@ -715,8 +715,8 @@ def check_test_dispatch(page):
     assert not errors, errors
 
 
-def check_task_rooms(page):
-    """每个任务单独寻址，引用、消息和交付状态均与当前任务对应。"""
+def check_requirement_rooms(page):
+    """一条需求一个会话，任务只控制进度明细和操作卡片。"""
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(4000)
@@ -725,10 +725,15 @@ def check_task_rooms(page):
     open_specialty(page)
     page.locator(".teamSwitch").get_by_text("开发团队", exact=True).click()
     page.locator('[data-task="VS-DEV-005"] .routeSelect').click()
-    route = url + "#/team/task/4/1/VS-DEV-005"
+    route = url + "#/team/requirement/4/1/IR20250103000103"
     expect(page).to_have_url(route)
     expect(page.locator("#modal")).to_be_hidden()
-    expect(page.locator(".roomTitle h1")).to_have_text("优化采集进程启停时延")
+    expect(page.locator(".roomTitle h1")).to_have_text("进程启停时延优化")
+    expect(page.locator(".workFocus")).to_have_text("优化采集进程启停时延")
+    expect(page.locator(".requirementOverview .hubRail span")).to_have_text(
+        ["RR","IR","SR","US","开发","测试","签收","验收"])
+    expect(page.locator(".deliveryBand summary b")).to_have_text(["开发","测试"])
+    expect(page.locator(".deliveryItem")).to_have_count(2)
     expect(page.locator(".roomMeter")).to_contain_text("阶段 4/5")
     meter = page.locator(".roomMeter progress")
     expect(meter).to_have_attribute("value", "4")
@@ -760,17 +765,17 @@ def check_task_rooms(page):
     page.locator(".roomAsks").get_by_text("总结讨论").click()
     expect(log.locator(".taskMsg").last).to_contain_text("行云助手")
     expect(log.locator(".taskMsg").last).to_contain_text("case-42")
-    editor.fill("只留在开发任务的草稿")
-    page.get_by_role("button", name="查找任务会话").click()
+    editor.fill("只留在启停需求的草稿")
+    page.get_by_role("button", name="查找需求会话").click()
     page.locator("#roomSearch").fill("告警配置升级接口基线澄清")
     expect(page.locator(".taskChoice:visible")).to_have_count(1)
-    page.locator('.taskChoice[data-room="VS-DES-002"]').click()
+    page.locator('.taskChoice[data-room="IR20250109000109"]').click()
     expect(editor).to_have_value("")
     expect(step).to_have_count(11)
     expect(log).not_to_contain_text("case-42")
     page.go_back()
     expect(page).to_have_url(route)
-    expect(editor).to_have_value("只留在开发任务的草稿")
+    expect(editor).to_have_value("只留在启停需求的草稿")
     expect(log).to_contain_text("case-42")
     page.reload()
     expect(log).to_contain_text("case-42")
@@ -791,16 +796,18 @@ def check_task_rooms(page):
             expect(editor).to_be_visible()
     page.set_viewport_size({"width": 1440, "height": 960})
     page.locator(".roomBack").click()
+    open_specialty(page)
+    page.locator(".teamSwitch").get_by_text("开发团队", exact=True).click()
     expect(page.locator('[data-task="VS-DEV-005"] .roomExcerpt')).to_contain_text("case-42")
     page.locator(".teamSwitch").get_by_text("设计团队", exact=True).click()
     page.locator('[data-task="VS-DES-002"] .routeSelect').click()
-    expect(page).to_have_url(url + "#/team/task/4/-1/VS-DES-002")
+    expect(page).to_have_url(url + "#/team/requirement/4/1/IR20250109000109")
     expect(step).to_have_count(11)
     page.goto(url + "#/team/task/4/-1/VS-DEV-005")
     expect(page.locator(".roomThread")).to_have_count(0)
     expect(page).to_have_url(url + "#/team")
 
-    # 两次分派相同需求，批次和会话均不同。
+    # 两个测试批次保留不同的作业详情，共用同一条需求讨论。
     ids = page.evaluate("""() => {
       const [first, second] = allPlans().filter(p => p.refs.includes("IR20250101000101"));
       const ids = [first,second].map(p => planTaskKey(p,"IR20250101000101"));
@@ -809,21 +816,102 @@ def check_task_rooms(page):
       openTeam(0);
       return ids;
     }""")
-    page.locator(".planSummary").get_by_text("任务会话").click()
-    page.locator(f'.taskChoice[data-room="{ids[0]}"]').click()
-    first = page.locator(".roomTop span").first.inner_text()
-    editor.fill("只在第一批验证")
+    page.locator(".planSummary").get_by_text("需求会话").click()
+    ref = "IR20250101000101"
+    choice = page.locator(f'.taskChoice[data-room="{ref}"]')
+    expect(choice).to_have_count(1)
+    choice.click()
+    batch_route = url+"#/team/requirement/4/1/"+ref
+    expect(page).to_have_url(batch_route)
+    def select_batch(key):
+        page.locator('[data-band="测试"] summary').click()
+        page.locator(f'.deliveryItem[data-item="{key}"]').click()
+    select_batch(ids[0])
+    first = page.locator(".workFocus").inner_text()
+    editor.fill("第一批验证的发现")
     editor.press("Enter")
-    page.locator(f'.taskChoice[data-room="{ids[1]}"]').click()
-    expect(page.locator(".roomTop span").first).not_to_have_text(first)
-    expect(log).not_to_contain_text("只在第一批验证")
-    page.locator(f'.taskChoice[data-room="{ids[0]}"]').click()
-    expect(log).to_contain_text("只在第一批验证")
+    editor.fill("继续核对第二批")
+    select_batch(ids[1])
+    expect(page.locator(".workFocus")).not_to_have_text(first)
+    expect(page).to_have_url(batch_route)
+    expect(log).to_contain_text("第一批验证的发现")
+    expect(editor).to_have_value("继续核对第二批")
+    editor.press("Enter")
+    select_batch(ids[0])
+    expect(log).to_contain_text("继续核对第二批")
+    page.reload()
+    expect(log).to_contain_text("第一批验证的发现")
+    expect(log).to_contain_text("继续核对第二批")
     assert not errors, errors
 
 
+def check_shared_requirement(page):
+    """旧链接、跨角色消息和多个并行回执只在对应需求中出现一次。"""
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(4200)
+    url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
+    page.goto(url+"#/team")
+    page.evaluate("""() => {
+      for(const [key,author,text,time] of [
+        ["-1/VS-DES-001",1,"交互规范已确认","10:04"],
+        ["1/VS-DEV-003",8,"开发保留兼容逻辑","10:06"],
+        ["0/cause",9,"失败截图已上传","10:07"],
+        ["1/VS-DEV-005",7,"其他需求不应出现","10:05"]
+      ])localStorage.setItem(storageKey+".task/4/"+key,JSON.stringify([{author,text,time}]));
+    }""")
+    ref = "IR20250117000117"
+    route = url+"#/team/requirement/4/1/"+ref
+    page.locator('.hubRow[data-ref="'+ref+'"] .hubTitle').click()
+    expect(page).to_have_url(route)
+    log = page.locator("#roomLog")
+    editor = page.locator("#roomText")
+    expect(page.locator(".roomTitle h1")).to_have_text("客户端用户管理")
+    expect(page.locator(".taskChoice[aria-current]")).to_have_attribute("data-room",ref)
+    expect(page.locator(".deliveryBand summary b")).to_have_text(["交付计划","设计","开发","测试","签收","验收"])
+    expect(page.locator(".deliveryItem")).to_have_count(page.evaluate("hubGroups[0].rows.length"))
+    expect(page.locator(".roomPeople")).to_contain_text("林溪")
+    expect(page.locator(".roomPeople")).to_contain_text("叶知夏")
+    expect(page.locator(".roomPeople")).to_contain_text("梁星河")
+    expect(log.locator(".taskMsg p").first).to_have_text("交互规范已确认")
+    expect(log).to_contain_text("开发保留兼容逻辑")
+    expect(log).to_contain_text("失败截图已上传")
+    expect(log).not_to_contain_text("其他需求不应出现")
+    log.locator(".roomBy button").first.click()
+    editor.fill("请一起核对")
+    for band,key in [("设计","VS-DES-001"),("开发","VS-DEV-003"),("测试","cause")]:
+        page.locator(f'[data-band="{band}"] summary').click()
+        page.locator(f'[data-item="{key}"]').click()
+        expect(page).to_have_url(route)
+        expect(page.locator(".liveStatus")).to_have_attribute("data-current",key)
+        expect(editor).to_have_value("请一起核对")
+        expect(page.locator("#roomQuote")).to_contain_text("交互规范已确认")
+        expect(log.locator(".helpCard")).to_have_count(1)
+    editor.press("Enter")
+    expect(log.locator("blockquote")).to_contain_text("交互规范已确认")
+    page.get_by_label("协作视角").select_option("8")
+    editor.fill("开发已复核")
+    editor.press("Enter")
+    expect(log.locator(".taskMsg").last).to_contain_text("林溪")
+    for path in ["task/4/-1/VS-DES-001","task/4/0/cause","flow/4/1/VS-DEV-003"]:
+        page.goto(url+"#/team/"+path)
+        expect(page).to_have_url(route)
+        expect(log.get_by_text("开发已复核",exact=True)).to_have_count(1)
+        expect(log.get_by_text("请一起核对",exact=True)).to_have_count(1)
+        expect(log.get_by_text("失败截图已上传",exact=True)).to_have_count(1)
+    page.get_by_label("协作视角").select_option("7")
+    page.locator(".roomAsks").get_by_text("分析阻塞").click()
+    expect(log.locator(".taskMsg").last).to_contain_text("开发 · 客户端提示性能自验证")
+    expect(log.locator(".taskMsg").last).to_contain_text("测试 · 执行首轮")
+    page.reload()
+    expect(log.get_by_text("开发已复核",exact=True)).to_have_count(1)
+    assert page.evaluate("""()=>Object.keys(localStorage).filter(k=>k.startsWith(roomPrefix())).length""")==1
+    assert not errors,errors
+
+
+
 def check_task_chat_source(page):
-    """正式消息由服务端推送，拒绝跨任务的迟到回调，发送失败保留草稿。"""
+    """正式消息由服务端推送，拒绝跨需求的迟到回调，发送失败保留草稿。"""
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(4000)
@@ -842,12 +930,16 @@ def check_task_chat_source(page):
       }}""")
     page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri() + "#/team/task/4/1/VS-DEV-005")
     log = page.locator("#roomLog")
-    expect(log).to_contain_text("收到 VS-DEV-005")
+    expect(log).to_contain_text("收到 IR20250103000103")
     expect(log).not_to_contain_text("补测高负载")
-    page.locator('.taskChoice[data-room="VS-DES-002"]').click()
-    assert page.evaluate("window.off") == "VS-DEV-005"
+    page.locator('[data-band="测试"] summary').click()
+    page.locator('[data-item="IR20250103000103"]').click()
+    assert page.evaluate("window.events.length") == 1
+    expect(log).to_contain_text("收到 IR20250103000103")
+    page.locator('.taskChoice[data-room="IR20250109000109"]').click()
+    assert page.evaluate("window.off") == "IR20250103000103"
     page.evaluate("window.events[0].apply([{author:7,text:'迟到消息',time:'14:01'}])")
-    expect(log).to_contain_text("收到 VS-DES-002")
+    expect(log).to_contain_text("收到 IR20250109000109")
     expect(log).not_to_contain_text("迟到消息")
     editor = page.locator("#roomText")
     editor.fill("@行云助手 谁负责")
@@ -857,17 +949,17 @@ def check_task_chat_source(page):
     page.evaluate("window.connected=true")
     editor.press("Enter")
     expect(editor).to_have_value("")
-    assert page.evaluate("window.sent") == ["VS-DES-002", "@行云助手 谁负责"]
+    assert page.evaluate("window.sent") == ["IR20250109000109", "@行云助手 谁负责"]
     page.evaluate("window.events.at(-1).apply([{author:'ai',time:'14:02',text:'已核对任务分工'}])")
     expect(log).to_contain_text("已核对任务分工")
     page.locator(".roomBack").click()
-    assert page.evaluate("window.off") == "VS-DES-002"
+    assert page.evaluate("window.off") == "IR20250109000109"
     assert not errors, errors
 
 
 
 def check_delivery_team(page):
-    """同一张表管理跨阶段交付、共同责任人与协助，保留已有任务会话。"""
+    """同一张表管理跨阶段交付、共同责任人与协助，保留已有需求会话。"""
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(5000)
@@ -919,7 +1011,7 @@ def check_delivery_team(page):
     expect(log).to_contain_text("共同责任人")
     expect(log).to_contain_text("阴若岩")
     expect(log).to_contain_text("林溪")
-    expect(page).to_have_url(url + "#/team/flow/4/1/" + ref)
+    expect(page).to_have_url(url + "#/team/requirement/4/1/" + ref)
     click("发起协助")
     dialog.locator('[name="to"]').select_option("1")
     dialog.locator('[name="reason"]').fill("请核对异常输入覆盖范围 <b>AB12</b>")
@@ -973,8 +1065,14 @@ def check_delivery_actions(page):
     count = log.locator(".taskMsg").count()
     page.reload()
     expect(log.locator(".taskMsg")).to_have_count(count)
+    expect(log).to_contain_text("任务完成")
+    expect(card).to_contain_text("登记问题单")
+    page.locator('[data-band="测试"] summary').click()
+    page.locator('[data-item="cause"]').click()
     click("继续处理 · 登记问题单")
-    expect(page).to_have_url(url+"#/team/flow/4/1/dts")
+    expect(page).to_have_url(url+"#/team/requirement/4/1/IR20250117000117")
+    expect(log).to_contain_text("已处理 · 确认产品问题")
+    expect(log.locator(".helpCard")).to_have_count(1)
     expect(card.get_by_role("button",name="登记问题单",exact=True)).to_have_count(0)
     page.get_by_label("协作视角").select_option("9")
     click("登记问题单")
@@ -999,13 +1097,13 @@ def check_delivery_actions(page):
     click("确认报告并提交 MR")
     expect(page.locator(".roomMeter")).to_contain_text("入库审核")
     # 在另一个会话中等待分析结果，原任务应收到人工决策卡片且无重复。
-    page.locator('.taskChoice[data-room="VS-DES-004"]').click()
+    page.locator('.taskChoice[data-room="IR20250101000101"]').click()
     click("启动分析")
-    page.locator('.taskChoice[data-room="VS-DEV-005"]').click()
-    page.wait_for_function("""() => loadRoomLog('4/1/VS-DES-004').some(
+    page.locator('.taskChoice[data-room="IR20250103000103"]').click()
+    page.wait_for_function("""() => loadRoomLog('4/1/IR20250101000101').some(
         m=>m.pulse && m.text.includes('待人工决策'))""", timeout=7000)
     expect(page.locator(".roomMeter")).to_contain_text("入库审核")
-    page.locator('.taskChoice[data-room="VS-DES-004"]').click()
+    page.locator('.taskChoice[data-room="IR20250101000101"]').click()
     expect(card).to_contain_text("待人工决策")
     expect(log.locator(".liveStatus")).to_have_count(1)
     assert not errors, errors
@@ -1727,7 +1825,8 @@ if __name__ == "__main__":
             check_unified_inbox(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_team_switching(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_test_dispatch(browser.new_page(viewport={"width": 1440, "height": 960}))
-            check_task_rooms(browser.new_page(viewport={"width": 1440, "height": 960}))
+            check_requirement_rooms(browser.new_page(viewport={"width": 1440, "height": 960}))
+            check_shared_requirement(browser.new_page(viewport={"width":1440,"height":960}))
             check_task_chat_source(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_delivery_team(browser.new_page(viewport={"width":1440,"height":960}))
             check_delivery_actions(browser.new_page(viewport={"width":1440,"height":960}))
