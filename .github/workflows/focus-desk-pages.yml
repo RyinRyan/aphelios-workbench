@@ -1,0 +1,79 @@
+name: Focus Desk Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - focus-desk/index.html
+      - .github/workflows/focus-desk-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: focus-desk-pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  regression:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python -m pip install playwright==1.58.0
+      - name: Chrome 浏览器回归
+        run: python -B tests/focus_desk.py
+
+  publish:
+    needs: regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: gh-pages
+      - name: 仅发布已通过测试的 Focus Desk 单文件
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA" refs/heads/main:refs/remotes/origin/main
+          source="$GITHUB_SHA:focus-desk/index.html"
+          if [[ "$(git rev-parse "$source")" != "$(git rev-parse origin/main:focus-desk/index.html)" ]]; then
+            echo "::error::main 已有更新的原型，停止发布旧版本"
+            exit 1
+          fi
+          git show "$source" > index.html
+          touch .nojekyll
+          git add -- index.html .nojekyll
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m "发布 Focus Desk（源版本 ${GITHUB_SHA:0:7}）"
+            git push origin HEAD:gh-pages
+          fi
+          # GITHUB_TOKEN 推送分支后需显式请求 Pages 构建，重跑时也能补发。
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: 核对线上首页与源文件
+        run: |
+          set -euo pipefail
+          site="https://ryinryan.github.io/aphelios-workbench/"
+          for attempt in {1..36}; do
+            if curl -fsSL --max-time 10 "${site}?v=${GITHUB_SHA}&check=${attempt}" | cmp -s index.html -; then
+              echo "[Focus Desk]($site) 已发布，源版本 $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::线上首页与已测试的原型不一致"
+          exit 1

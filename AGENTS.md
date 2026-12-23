@@ -131,4 +131,10 @@ python -B tests/focus_desk.py
    git diff --stat
    ```
 3. 使用简洁清晰的中文 commit message 概括改动目的与范围（如 `优化 Focus Desk 个人待办下拉宽度与甘特配色`）。
-4. 未获用户明确指令前，不主动执行 `git push`。
+4. 按用户要求，后续 Focus Desk 原型迭代默认执行下方的完整发布流程。用户指定仅讨论、仅本地修改或暂不发布时，以当次指令为准。其他工作未经明确授权不主动推送。
+
+### 第 5 步：Focus Desk 提交、发布与在线验收
+
+1. 每轮原型改动通过前四步后，仅提交本轮涉及的文件。核对待推送提交，保留无关改动。将通过验证的版本推送到 `origin/main`，远端有新提交时先非破坏性合入并重新验证。
+2. 跟踪与源提交对应的 [Focus Desk Pages](https://github.com/RyinRyan/aphelios-workbench/actions/workflows/focus-desk-pages.yml) 运行。工作流通过回归后将 `focus-desk/index.html` 发布到 `gh-pages` 根目录。禁止用仓库根目录的旧原型覆盖站点。
+3. 核对远端 `main` 和 `gh-pages`，验证[线上首页](https://ryinryan.github.io/aphelios-workbench/)与本次源文件一致，再检查本轮关键交互。若发布失败，查明原因并修复或重试。汇报源提交、发布状态和站点链接，区分已推送与已上线。
