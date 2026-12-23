@@ -3667,7 +3667,6 @@
       .hubHead,.hubTools { justify-content:space-between; flex-wrap:wrap; }
       .hubHead { margin:4px 0 18px; }
       .hubHead h1 { font-size:23px; letter-spacing:-.5px; line-height:1.5; margin:0; }
-      .hubHead>div>span { padding:3px 7px; background:#e8eef9; border-radius:6px; font-size:12px; color:#4e6589; }
       .hubHead .primary { color:white; padding:9px 16px; border-radius:10px; font-size:14px; gap:6px; }
       .viewAs { background:white; border:1px solid #dfe6f1; border-radius:10px; padding:0 10px; height:36px; gap:6px; color:#52627e; }
       .viewAs svg { width:16px; height:16px; }
@@ -3978,6 +3977,101 @@
       .traceEntry footer { justify-content:space-between; }
       @media(max-width:600px){ .cardSource { flex-wrap:wrap; } }
 
+
+      /* Message forks stay within the existing requirement room shell. */
+      .glass[data-view="team"] #head .breadcrumbs>b:first-child { font-size:16px; }
+      #roomLog .taskMsg:has(.messageActions):is(:hover,:has(.messageActions :focus-visible)) {
+        background:#f0f5ff; border-radius:12px; box-shadow:0 0 0 6px #f0f5ff;
+      }
+      .messageActions { margin-top:5px; }
+      .messageActions button,.roomBy button + .forkAction { margin-left:0; }
+      .messageActions button:first-child { color:#4e5d78; padding-left:0; }
+      .roomBy .forkAction { padding:4px 9px; gap:5px; border-radius:8px; border:1px solid #b7ccfe; background:#fff; color:#235ee9; }
+      .roomBy .forkAction:hover { border-color:#2f66f6; }
+      .roomBy button svg,.privateMark svg,.forkDialog svg,.forkSource svg,.outputLinks svg,.mergedPost svg { width:16px; height:16px; flex:none; }
+      .roomBy:focus-within button,.roomBy .saveOutput { opacity:1; }
+      .roomBy .saveOutput { color:#536681; gap:4px; }
+      .roomBy .saveOutput:hover { color:var(--blue); }
+      @media(hover:none){ .roomBy button { opacity:1; } }
+      .glass[data-view="team"] #main.teamRoom.privateRoom { grid-template-columns:minmax(0,1fr); }
+      .privateRoom .roomHeading { padding-top:25px; }
+      .privateRoom .roomTitle { flex-wrap:wrap; margin:15px 0 21px; }
+      .glass #main.privateRoom .roomTitle button { margin-left:auto; gap:7px; padding:10px 16px; font-size:14px; }
+      .privateRoom .roomTitle .primary,.forkDialog .primary,#forkSend {
+        background:linear-gradient(135deg,#3b76ff,#2b60f0); color:#fff; font-size:14px;
+      }
+      .privateMark,.mergedPost .roomBy em { display:inline-flex; align-items:center; gap:5px; padding:4px 8px; color:#2457ca; background:#edf4ff; border-radius:7px; font-size:13px; }
+      .privateRoom .roomTop { font-size:14px; }
+      #forkLog { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; padding-block:1px 20px; }
+      .forkSource { background:#eef5ff; border-left:4px solid #2f66f6; padding:15px 20px; border-radius:12px; }
+      .forkSource>div,.mergeResult>div:first-child,.mergeHeading,.forkDialog footer,#mergeUpdates summary {
+        display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+      }
+      .forkSource>div,.mergeResult>div:first-child,.mergeTarget,.forkDone { color:#536681; font-size:13px; }
+      .forkSource>div>b { font-size:15px; color:#182234; }
+      .forkSource>div>svg,.forkSource summary { color:var(--blue); }
+      .forkSource .blue,.mergeResult .blue,.mergeHeading .pickOutput { margin-left:auto; padding:1px; gap:4px; font-size:13px; }
+      .forkSource p { white-space:pre-wrap; line-height:1.7; margin:9px 0 0; font-size:15px; }
+      .forkSource details { margin:8px 0 0; }
+      .forkSource summary { font-size:13px; cursor:pointer; }
+      .forkSource details>div,#mergeUpdates>div { border-top:1px solid #dce5ef; padding-block:10px; margin-top:8px; font-size:13px; color:#4e5d78; }
+      .forkSource details p,#mergeUpdates p { font-size:14px; margin:4px 0 0; white-space:pre-wrap; }
+      #forkMessages .taskMsg { padding-top:24px; }
+      #forkMessages .taskMsg p { margin-top:6px; line-height:1.75; }
+      #forkText { width:100%; min-height:40px; display:block; border:none; resize:none; outline:none; padding:2px; font-size:15px; }
+      #forkSend { margin-left:auto; width:34px; height:34px; border-radius:10px; justify-content:center; }
+      #forkSend svg { width:19px; }
+      .roomActions small + #forkSend { margin-left:5px; }
+      .privateRoom .roomActions small { margin-right:0; }
+      .pickOutput,.roomActions .pickOutput { color:#245ede; gap:6px; padding:4px 0; font-size:13px; }
+      .forkDone { text-align:center; padding:14px 0; }
+      .outputLinks { display:flex; gap:8px; flex-wrap:wrap; margin:8px 0; }
+      .outputLinks button { gap:6px; min-width:0; max-width:100%; font-size:13px; border-radius:8px; border:1px solid #dae3ef; background:white; color:#314464; padding:6px 10px; }
+      .outputLinks button span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .outputLinks button:hover { color:var(--blue); border-color:#b7ccfe; }
+      #forkFiles { max-height:16dvh; overflow:auto; }
+      .mergeResult { border:1px solid #d1dff6; border-left:3px solid var(--blue); padding:12px 15px; border-radius:12px; margin:6px 0; }
+      .mergeResult>div:first-child { background:#f4f7fc; border-radius:6px; padding:4px 8px; }
+      .mergeResult>p { margin:10px 0; }
+      .mergeResult>b { font-size:13px; color:#536681; }
+      .mergeResult .outputLinks { margin-bottom:0; }
+      #modal[open]:has(.forkDialog) { margin:auto; inset:0; width:min(630px,calc(100vw - 26px)); height:fit-content; max-height:90dvh; border-radius:18px; animation:v2FadeUp .18s ease-out; }
+      #modal:has(.forkDialog) .head { padding:22px 26px 8px; border:none; }
+      #modal:has(.forkDialog) #caption { font-size:21px; }
+      #modal:has(.forkDialog) #detail { padding:0 26px 24px; }
+      .forkDialog { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; font-size:14px; overflow-wrap:anywhere; }
+      .forkDialog>label { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; font-weight:600; }
+      .forkDialog textarea,.forkDialog input:not([type=checkbox]) { display:block; width:100%; border:1px solid #ccd9ef; padding:10px 12px; border-radius:9px; font:inherit; line-height:1.6; font-weight:400; resize:vertical; }
+      #mergeUpdates { margin:0; color:#94510c; background:#fff8e9; padding:10px 12px; border-radius:10px; }
+      #mergeUpdates summary { cursor:pointer; color:inherit; }
+      #mergeUpdates summary span { margin-left:auto; color:var(--blue); font-size:13px; display:flex; align-items:center; }
+      #mergeUpdates[open] summary span svg { transform:rotate(90deg); }
+      #mergeFiles { display:grid; grid-template-columns:minmax(0,1fr); gap:6px; margin-top:8px; }
+      #mergeFiles label { display:flex; align-items:center; gap:8px; border:1px solid #e5eaf2; border-radius:9px; padding:10px; cursor:pointer; }
+      #mergeFiles label:has(:checked) { background:#f4f8ff; border-color:#b7ccfe; }
+      #mergeFiles input { width:16px; height:16px; flex:none; accent-color:#2f66f6; }
+      #mergeFiles small { margin-left:auto; flex:none; }
+      .forkDialog small { color:#64748b; font-size:13px; }
+      .forkDialog footer { border-top:1px solid #e5eaf2; padding-top:17px; justify-content:flex-end; }
+      .forkDialog footer small { display:flex; align-items:center; gap:5px; margin-right:auto; }
+      .forkDialog footer button { padding:9px 16px; border-radius:9px; }
+      @media(max-width:620px){
+        .privateRoom .roomHeading { padding-top:10px; }
+        .privateRoom .roomTitle { margin:8px 0 12px; gap:7px; }
+        .privateRoom .roomTitle h1 { width:100%; font-size:19px; }
+        .glass #main.privateRoom .roomTitle button { padding:7px 10px; }
+        .forkSource,.mergeResult { padding:10px; }
+        .forkSource p,#forkMessages .taskMsg p { font-size:14px; }
+        .roomActions small + #forkSend { margin-left:auto; }
+        #modal:has(.forkDialog) .head { padding:16px 14px 8px; }
+        #modal:has(.forkDialog) #detail { padding:0 14px 14px; }
+        .forkDialog footer small { width:100%; }
+        .forkDialog { gap:13px; }
+        #mergeUpdates { font-size:12px; padding:9px 7px; }
+        #mergeUpdates summary { gap:4px; }
+        #mergeUpdates summary span { font-size:12px; }
+      }
+
     </style>
   </head>
   <body class="desk">
@@ -4006,6 +4100,9 @@
           .replaceAll('"', "&quot;")
           .replaceAll("'", "&#39;");
       const paths = {
+        download: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
+        fork: "M8 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M8 19a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M21 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M5.5 7.5v9M18.5 7.5c0 6-13 2-13 9",
+        merge: "M8 5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M8 19a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M21 19a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M5.5 7.5v9M18.5 16.5c0-6-13-2-13-9",
         cube: "M12 2 2.8 7.2v10L12 22l9.2-4.8v-10Z M3 7.2l9 5.2 9-5.2M12 12.4V22",
         flask: "M8 2h8M9 2v7L3 19q-.8 2 2 2h14q2.8 0 2-2L15 9V2M7 13h10M5 17h14",
         messages: "M4 16q-7-10 5-13 11-1 10 8-1 8-11 7l-5 2zM7 10h.1M11 10h.1M15 10h.1M18 8q7 3 3 10l1 4-5-2h-5",
@@ -4306,7 +4403,7 @@
       const pagePaths = ["chat","inbox","team","release","quality","plan","schedules","connectors","apps"];
       let restoringRoute = false;
       function currentRoute() {
-        if (page===2 && roomKey) return "#/team/requirement/"+roomId(activeTeam(),roomRequirement);
+        if (page===2 && roomKey) return "#/team/requirement/"+roomId(activeTeam(),roomRequirement)+(forkId?"/fork/"+forkId:"");
         const suffix = page === 0 && sid ? `/${idx}/${sid}`
           : page === 1 && tab ? "/" + tab
           : page === 2 && teamPanel>=0 ? (teamPanel===1?"/details":"/work") : "";
@@ -4346,7 +4443,8 @@
           restoringRoute = false;
         }
       }
-      function go(n, newTab = 0, q = "", taskKey = "") {
+      function go(n, newTab = 0, q = "", taskKey = "", branch = "") {
+        forkId=branch;
         roomKey=n===2 ? taskKey : "";
         roomRequirement=roomKey?hubRef(progressRows().find(r=>r.key===roomKey)):"";
         if (!roomKey) roomOrigin=null;
@@ -5341,7 +5439,7 @@
         const view=design && pc.designView.get(rowUid);
         const selecting=design && !phase && view && !r.blocked;
         const curRegKey = rowUid + ":" + cursor;
-        const tags = [personLabel(r.owner), r.ref!==objectCode(r)?r.ref:"", r.job?.plan, scopeKey(r.space)].filter(Boolean);
+        const tags = [personLabel(r.owner), r.ref!==objectCode(r)?r.ref:"", r.job?.plan, page===2?"":scopeKey(r.space)].filter(Boolean);
         const points = steps.map((s, i) => {
           const ns = normState(s.state);
           const wf = s.wf || stageWorkflowMeta(s.label, rowUid + "-" + i, ns);
@@ -5814,7 +5912,7 @@
         const o = release().nodes[i];
         modal(
           o.name,
-          `<p>${scopeKey(idx)}　·　计划日期 ${o.date}</p><p>${o.date <= day ? "已到计划日期" : "尚未到计划日期"}　${o.draft ? "草稿" : "版本计划"}</p>`,
+          `<p>${page===2?"":scopeKey(idx)+"　·　"}计划日期 ${o.date}</p><p>${o.date <= day ? "已到计划日期" : "尚未到计划日期"}　${o.draft ? "草稿" : "版本计划"}</p>`,
         );
       }
       const dayMs = 86400000;
@@ -6085,7 +6183,7 @@
         const row = metricsRows().find((r) => r[0] === id);
         modal(
           id + " · " + j.title,
-          `<p>${scopeKey(idx)}　·　${people[validAssignee(j)]}　·　${laneStep(j)}</p>${table(
+          `<p>${page===2?"":scopeKey(idx)+"　·　"}${people[validAssignee(j)]}　·　${laneStep(j)}</p>${table(
             ["指标", "结果"],
             metricCols.slice(4).map((c, i) => [c, row[i + 4]]),
           )}
@@ -6131,7 +6229,7 @@
         $("main").innerHTML = `
           <div class="planGrid">
             <section class="pblock">
-              <div class="spread blockhead"><h3>版本计划　<small>${scopeKey(idx)}</small></h3>
+              <div class="spread blockhead"><h3>版本计划</h3>
                 ${pcBtn("版本里程碑 ›","showMilestones()")}</div>
               ${iterationRail(context)}
               <div class="spread blockhead border">
@@ -6337,7 +6435,6 @@
         modal(
           builtin ? "管理成员" : edit ? "编辑团队" : "新建团队",
           `<form id="teamForm" class="stack" oninput="$('teamErr').textContent=''" onsubmit="saveTeam(event,${edit ? t.id : "null"})">
- <div class="soft"><b>${scopeKey(idx)}</b></div>
  <label class="field">团队名称<input id="teamName" ${builtin ? "readonly" : ""} required maxlength="28" value="${esc(t.name)}" placeholder="例如：性能攻关组"></label>
  <label class="field">团队目标（选填）<input id="teamSummary" maxlength="80" value="${esc(t.summary)}" placeholder="例如：在次轮关闭遗留性能问题"></label>
  <div class="spread"><b>选择成员</b>${btn("全选", "allMembers()", "tiny blue")}</div><div class="choices">${memberChoices}</div>
@@ -6573,6 +6670,7 @@
         if(roomSource()||!hubTeam().members.includes(i))return;
         try{sessionStorage.setItem(asKey(),String(i))}catch{return notify("当前浏览器无法切换协作视角")}
         hubFilter="all";hubQuery="";
+        if(forkId)return mainConversation();
         leaveRoom();closeModal();render();
       }
       function taskPhase(r){
@@ -6721,7 +6819,7 @@
         hubGroups=admittedGroups();
         const main=$("main"), help=inboxHelp();
         main.className="testApp deliveryHub";
-        main.innerHTML=`<section class="hubHead"><div><h1>需求交付</h1><span>${esc(version())}</span></div>
+        main.innerHTML=`<section class="hubHead"><div><h1>需求交付</h1></div>
           <div>${actorPicker()}${isLead()?btn(icon("plus")+"纳入需求","admitRequirements()","primary"):""}</div></section>
           ${helpInbox(help)}
           <section class="hubPanel">
@@ -6844,7 +6942,7 @@
         return `<article class="taskMsg historyEntry" data-index="${index}" data-task-key="${esc(m.task)}">
           <span class="roomRobot">${icon("cloud")}</span><div>
             <div class="roomBy"><b>行云助手</b><span>AI</span><em>${esc(c.band)}</em><time>${esc(m.time)}</time>
-            <button onclick="quoteRoom(${index})">回复</button></div>
+            <button onclick="quoteRoom(${index})">回复</button>${forkActions(index)}</div>
             <div class="roomCard historyCard" data-kind="${c.kind}">
               ${cardTitle(c)}<b>${esc(c.title)} · ${esc(c.stage)}</b>
               <p class="receiptCopy">${esc(m.text.split("\n")[0])}</p>${snapshotFlow(c)}${jump}
@@ -6857,7 +6955,9 @@
           const actor=m.aid?m.from??h?.from??m.author:m.author;
           const type=m.action?"action":m.aid?"help":c||m.pulse?"card":"message";
           let label,detail=m.text;
-          if(m.aid){
+          if(m.merge){
+            label="合并了结论";
+          }else if(m.aid){
             label="请求协助";
             const to=people[c?.owner??h?.to]||"成员";
             const question=m.question||h?.text||c?.note||m.text;
@@ -6909,6 +7009,7 @@
             ${m.quote||m.requestQuote?`<blockquote>${esc(m.quote||m.requestQuote)}</blockquote>`:""}
             ${c?.run?`<small>${esc(detail)} · ${esc(people[c.owner])}</small>${snapshotFlow(c,false)}${executionButton(c,m.task,"blue")}`:""}
             <p>${esc(m.aid?detail:m.text)}</p>
+            ${m.merge?outputLinks(m.merge.files):""}
             <footer><small>${esc(m.traceId||"记录 "+(index+1))}${m.replyTo?" · 关联 "+esc(m.replyTo):""}</small>
             ${help && !request?btn("追溯协助","showTrace(-1,"+JSON.stringify(help)+")","blue tiny"):""}
             ${btn("定位消息","locateTrace("+index+")","blue tiny")}</footer>
@@ -7177,8 +7278,24 @@
       const legacyRoomPrefix=()=>storageKey+".task/";
       const roomSource=()=>window.focusDeskSource?.requirementChat || window.focusDeskSource?.taskChat;
       const roomAuthor=id=>id==="ai"?"行云助手":people[id];
-      let roomKey="", roomRequirement="", roomView=null, roomOrigin=null;
+      let roomKey="", roomRequirement="", roomView=null, roomOrigin=null, forkId="";
       const roomDrafts=new Map(), roomFallback=new Map();
+      function getRoomDraft(id){
+        if(!roomDrafts.has(id)){
+          let draft;
+          if(!roomSource())try{draft=JSON.parse(sessionStorage.getItem(storageKey+".draft/"+id))}catch{}
+          roomDrafts.set(id,draft || {text:"",quote:""});
+        }
+        return roomDrafts.get(id);
+      }
+      function keepRoomDraft(id){
+        if(roomSource())return;
+        const {text,quote}=roomDrafts.get(id), key=storageKey+".draft/"+id;
+        try{
+          if(text || quote)sessionStorage.setItem(key,JSON.stringify({text,quote}));
+          else sessionStorage.removeItem(key);
+        }catch{} // The in-memory draft remains available during navigation.
+      }
 
       function focusWork(key) {
         const team=activeTeam();
@@ -7194,7 +7311,7 @@
       function chooseRequirement(ref){
         const g=roomView?.groups.find(g=>g.ref===ref);
         if(!g)return;
-        if(g.ref===roomRequirement){
+        if(g.ref===roomRequirement && !forkId){
           $("side").classList.remove("visible");
           showRoomSide(false);
           return;
@@ -7232,8 +7349,9 @@
         }
       }
       function restoreRoom(parts,kind) {
-        const [space,teamId,code]=parts;
-        if(parts.length!==3 || !code || !/^\d+$/.test(space) || !/^-?\d+$/.test(teamId))return false;
+        const [space,teamId,code,mode,branch]=parts;
+        const isFork=kind==="requirement" && parts.length===5 && mode==="fork" && /^[a-z0-9-]+$/.test(branch);
+        if((parts.length!==3 && !isFork) || !code || !/^\d+$/.test(space) || !/^-?\d+$/.test(teamId))return false;
         let ref;
         try{ref=decodeURIComponent(code)}catch{return false}
         if(+space!==idx && !spacesFor(root.role).includes(+space))return false;
@@ -7258,7 +7376,7 @@
         teamPanel=returning?roomOrigin.panel:(kind!=="task" && +teamId===1?-1:0);
         if(teamPanel!==-1)db.teamId=returning?roomOrigin.team:+teamId;
         save();
-        go(2,0,"",key);
+        go(2,0,"",key,isFork?branch:"");
         return true;
       }
 
@@ -7307,7 +7425,8 @@
         roomDrafts.clear();
         roomFallback.clear();
         try{
-          for(const k of Object.keys(localStorage))if(k.startsWith(roomPrefix())||k.startsWith(legacyRoomPrefix()))localStorage.removeItem(k);
+          for(const k of Object.keys(localStorage))if([roomPrefix(),legacyRoomPrefix(),storageKey+".fork/",storageKey+".output/"].some(p=>k.startsWith(p)))localStorage.removeItem(k);
+          for(const k of Object.keys(sessionStorage))if(k.startsWith(storageKey+".draft/"))sessionStorage.removeItem(k);
         }catch{}
       }
       function leaveRoom() {
@@ -7351,6 +7470,9 @@
         const {group}=v;
         const r=group.current, wf=workflowFor(r), stage=wf.steps[wf.cursor], after=wf.steps[wf.cursor+1];
         const summary=group.title+" · 已完成 "+(group.rows.length-group.pending.length)+"/"+group.rows.length+" 项";
+        const merged=v.log.filter(m=>m.merge);
+        if(merged.length && /合并|交接|产物|结论/.test(query))return merged.slice(-4).map(m=>
+          roomAuthor(m.author)+" · "+m.text+(m.merge.files.length?"\n交接产物："+m.merge.files.map(f=>f.name).join("、"):"")).join("\n");
         if(/谁|分工|责任人|参与人/.test(query))return summary+"\n"+group.members.map(i=>{
           const bands=[...new Set(group.rows.filter(row=>taskOwners(row,v.team.id).includes(i)).map(workBand))];
           return people[i]+" · "+(bands.join("、")||"协助");
@@ -7443,14 +7565,291 @@
         list.scrollTop=0;
       }
 
+      // A personal thread is scoped to one workspace and the current collaboration
+      // identity. Nothing in the shared log points to its private conversation.
+      const forkPrefix=()=>storageKey+".fork/"+idx+"/"+collabActor()+"/";
+      const outputKey=id=>storageKey+".output/"+id;
+      const uniqueId=()=>crypto.randomUUID?.() || Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+      function readFork(id){
+        if(roomSource())return;
+        try{
+          const f=JSON.parse(localStorage.getItem(forkPrefix()+id));
+          if(f?.id===id && f.owner===collabActor() && canVisit(f.team))return f;
+        }catch{}
+      }
+      function recentRows(){
+        const rows=historyRows();
+        if(roomSource())return rows;
+        let keys;
+        try{keys=Object.keys(localStorage).filter(k=>k.startsWith(forkPrefix()))}catch{return rows}
+        if(!keys.length)return rows;
+        const privateRows=keys.map(k=>readFork(k.slice(forkPrefix().length))).filter(Boolean);
+        return [...privateRows.map(f=>({fork:f.id,q:f.title,date:f.date,time:f.time,at:f.at})),...rows]
+          .sort((a,b)=>(b.at || Date.parse(b.date+"T"+b.time))-(a.at || Date.parse(a.date+"T"+a.time)));
+      }
+      function writeFork(f,changes){
+        try{
+          const current=readFork(f.id);
+          if(current && loadRoomLog(f.room).some(m=>m.merge?.id===f.id)){
+            notify("这条个人会话已合并，请返回主会话查看");
+            return false;
+          }
+          if(f.rev!==current?.rev){
+            notify("个人会话已在其他窗口更新，请重新打开后再操作");
+            return false;
+          }
+          const next={...f,...changes,rev:(f.rev||0)+1,at:Date.now(),time:stamp(),date:new Date().toLocaleDateString("sv-SE")};
+          localStorage.setItem(forkPrefix()+f.id,JSON.stringify(next));
+          Object.assign(f,next);
+          return true;
+        }catch{
+          notify("无法保存个人会话，请检查浏览器存储空间");
+          return false;
+        }
+      }
+      function openFork(id){
+        const f=readFork(id);
+        if(!f || !restoreRoom([...f.room.split("/"),"fork",id],"requirement"))notify("当前视角无法访问该个人会话");
+      }
+      function forkMessage(index){
+        const v=roomView, m=v?.log[index];
+        if(!m || v.source || forkId)return;
+        const title=v.group.ref===deliveryIR && /空输入/.test(m.text)?"空输入提示排查":(m.card?.title || m.text.replace(/^@\S+\s*/,"").split(/[\n。！？]/)[0] || v.group.title).slice(0,30);
+        const f={id:uniqueId(),owner:collabActor(),team:v.team.id,room:v.id,title,
+          origin:{index,author:m.author,time:m.time,text:m.text,task:m.task},messages:[],files:[]};
+        if(writeFork(f,{})){
+          $("histSearch").value="";
+          go(2,0,"",roomKey,f.id);
+        }
+      }
+      function mainConversation(index){
+        go(2,0,"",roomKey);
+        if(index!=null)locateTrace(index);
+      }
+      function forkActions(index){
+        if(roomView.source || index<0)return "";
+        return btn(icon("fork")+"在个人会话继续","forkMessage("+index+")","forkAction");
+      }
+      function forkContext(messages){
+        return messages.map(m=>`<div><strong>${esc(roomAuthor(m.author))}</strong> <time>${esc(m.time)}</time>
+          <p>${esc(m.text)}</p>${m.merge?outputLinks(m.merge.files):""}</div>`).join("");
+      }
+      function forkView(v,f){
+        const main=$("main"), o=f.origin;
+        v.fork=f;
+        v.log=loadRoomLog(v.id);
+        const merged=v.log.findIndex(m=>m.merge?.id===f.id);
+        const draft=getRoomDraft(f.id);
+        document.title=f.title+" · 个人会话 · 行云 Next";
+        main.className="teamRoom privateRoom";
+        main.innerHTML=`<section class="roomThread" aria-label="个人会话">
+          <div class="roomHeading">
+            <div class="roomTop"><button class="roomBack blue" onclick="mainConversation()">${icon("next")}返回主会话</button><span>${esc(v.group.title)}</span></div>
+            <div class="roomTitle"><h1>${esc(f.title)}</h1><span class="privateMark">${icon("lock")}仅自己可见</span>
+            ${merged<0?btn(icon("merge")+"合并到主会话","previewMerge()","primary"):btn(icon("check")+"已合并 · 查看结论","mainConversation("+merged+")","outline")}</div>
+          </div>
+          <div id="forkLog">
+            <div class="forkSource"><div>${icon("fork")}<b>来自主会话</b> ${esc(roomAuthor(o.author))}　${esc(o.time)}
+              ${btn("定位原消息"+icon("diagonal"),"mainConversation("+o.index+")","blue")}</div>
+              <p>${esc(o.text)}</p>${outputLinks(v.log[o.index]?.merge?.files)}
+              ${o.index?`<details><summary>展开此前上下文</summary>${forkContext(v.log.slice(0,o.index))}</details>`:""}
+            </div>
+            <div id="forkMessages" role="log" aria-label="个人讨论"></div>
+          </div>
+          <div class="roomFoot"><div id="forkFiles"></div>
+            ${merged>=0?'<div class="forkDone">已合并到主会话，个人记录仅自己可见</div>':`<div class="roomComposer">
+              <textarea id="forkText" rows="1" aria-label="个人消息" placeholder="在个人会话中继续处理…" maxlength="2500"
+                oninput="forkInput(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey && !event.isComposing){event.preventDefault();sendFork()}">${esc(draft.text)}</textarea>
+              <div class="roomActions">
+                ${outputPicker("forkUpload")}
+                <small>Enter 发送 · Shift + Enter 换行</small>
+                <button id="forkSend" aria-label="发送个人消息" onclick="sendFork()">${icon("up")}</button>
+              </div></div>`}</div>
+        </section>`;
+        $("roomNavHost").innerHTML=roomNavigation(v);
+        drawFork(f,merged>=0);
+        if(merged<0){
+          forkInput($("forkText"));
+          $("forkText").focus({preventScroll:true});
+        }
+      }
+      function drawFork(f,done=false){
+        $("forkMessages").innerHTML=f.messages.map(({author,time,text},i)=>`<article class="taskMsg">
+          ${author==="ai"?'<span class="roomRobot">'+icon("cloud")+'</span>':portrait(author)}
+          <div><div class="roomBy"><b>${esc(roomAuthor(author))}</b>${author==="ai"?"<span>AI</span>":""}<time>${esc(time)}</time>
+            ${done?"":btn(icon("file")+"存为产物","createOutput("+i+")","saveOutput")}</div>
+            <p>${esc(text)}</p></div></article>`).join("");
+        $("forkFiles").innerHTML=outputLinks(f.files);
+        if(f.messages.length)$("forkLog").scrollTop=$("forkLog").scrollHeight;
+      }
+      function forkInput(el){
+        roomDrafts.get(forkId).text=el.value;
+        keepRoomDraft(forkId);
+        el.style.height="auto";
+        el.style.height=Math.min(108,el.scrollHeight)+"px";
+        $("forkSend").disabled=!el.value.trim();
+      }
+      const isFinding=m=>m.author!=="ai" && !/[？?]$|^(请|帮我|如何|怎么|分析|总结|整理|生成)/.test(m.text);
+      function forkAnswer(v,text){
+        const f=v.fork, o=f.origin, log=[...v.log.slice(0,o.index+1),...f.messages];
+        if(/原消息|上下文|讨论/.test(text))return [o,...f.messages.slice(-3)].map(m=>roomAuthor(m.author)+" · "+m.text).join("\n").slice(0,2500);
+        if(/总结|整理|结论|报告/.test(text) && f.messages.length){
+          return [f.title,...f.messages.filter(isFinding).slice(-3).map(m=>m.text),
+            f.messages.at(-1).text].filter((s,i,a)=>a.indexOf(s)===i).join("\n").slice(0,2500);
+        }
+        if(/空输入/.test(o.text+text) && v.group.ref===deliveryIR){
+          return /复现|顺序|修复/.test(text)?"空输入先触发了格式校验。建议先校验非空，再校验格式，回归空输入和非法格式两条用例。":
+            "提示规范要求区分非空校验和格式校验。空输入却返回「格式错误」，请核对两项校验的执行顺序。";
+        }
+        const row=v.rows.find(r=>r.key===o.task) || v.row;
+        return roomAnswer({...v,group:{...v.group,current:row},log},text);
+      }
+      function sendFork(){
+        const v=roomView,f=v.fork,el=$("forkText"),text=el.value.trim();
+        if(!text)return;
+        const time=stamp(),messages=[...f.messages,{author:f.owner,text,time},{author:"ai",text:forkAnswer(v,text),time}];
+        if(!writeFork(f,{messages}))return;
+        el.value="";
+        forkInput(el);
+        drawFork(f);
+        chrome();
+        el.focus();
+      }
+
+      // Keep immutable files outside both transcripts. A handoff only publishes
+      // download references for the files explicitly selected in the preview.
+      function outputPicker(id){
+        return `<input type="file" hidden multiple id="${id}" accept=".txt,.md,.csv,.png,.jpg,.jpeg,.pdf" onchange="addOutputs(this)">
+          <button class="pickOutput" title="TXT、MD、CSV、PNG、JPG、PDF，每个不超过 450 KB" onclick="$('${id}').click()">${icon("paper")}添加产物</button>`;
+      }
+      function outputLinks(files){
+        if(!files?.length)return "";
+        return `<div class="outputLinks">${files.map(file=>`<button type="button" data-output="${esc(file.id)}" data-name="${esc(file.name)}"
+          title="下载 ${esc(file.name)}" onclick="downloadOutput(this)">${icon("file")}<span>${esc(file.name)}</span>${icon("download")}</button>`).join("")}</div>`;
+      }
+      function downloadOutput(button){
+        try{
+          const data=localStorage.getItem(outputKey(button.dataset.output));
+          if(!data)return notify("当前浏览器中找不到该产物");
+          const a=document.createElement("a");
+          a.download=button.dataset.name;
+          a.href="data:application/octet-stream;base64,"+data;
+          a.click();
+        }catch{notify("产物读取失败")}
+      }
+      function createOutput(i){
+        const f=roomView.fork;
+        modal("保存为产物",`<section class="forkDialog">
+          <label>文档名称<input id="outputName" maxlength="90" value="${esc(f.title)}.md"></label>
+          <label>文档内容<textarea id="outputBody" rows="7" maxlength="12000">${esc(f.messages[i].text)}</textarea></label>
+          <footer><small>保存为 Markdown 文件，合并时可选</small>${btn("取消","closeModal()","outline")}${btn("保存产物","saveOutput()","primary")}</footer>
+        </section>`);
+      }
+      function saveOutput(){
+        const name=$("outputName").value.trim().replace(/\.md$/i,"").replace(/[\\/:*?"<>|]/g,"-");
+        const body=$("outputBody").value.trim();
+        if(!name || !body)return notify("请填写文档名称和内容");
+        addOutputs(null,[new File([body],name+".md")]);
+      }
+      async function addOutputs(input,list=[...input.files]){
+        const v=roomView,f=v.fork, form=document.querySelector(".forkDialog");
+        if(input)input.value="";
+        if(!list.length || v.reading)return;
+        if(list.some(file=>!file.size || file.size>450000 || !/\.(txt|md|csv|png|jpe?g|pdf)$/i.test(file.name)))
+          return notify("请选择非空的 TXT、MD、CSV、PNG、JPG 或 PDF 文件，每个不超过 450 KB");
+        const names=[...f.files,...list].map(file=>file.name);
+        if(new Set(names).size!==names.length)return notify("产物名称重复，请更名后再添加");
+        const added=[];
+        v.reading=true;
+        try{
+          for(const file of list){
+            const data=await fileData(file);
+            if(roomView!==v || form!==document.querySelector(".forkDialog"))return;
+            const item={id:uniqueId(),name:file.name,size:file.size};
+            localStorage.setItem(outputKey(item.id),data);
+            added.push(item);
+          }
+          if(!writeFork(f,{files:[...f.files,...added]}))return;
+          if(!input)closeModal();
+          if($("mergeFiles"))drawMergeFiles(f,added);
+          $("forkFiles").innerHTML=outputLinks(f.files);
+        }catch{
+          notify("添加失败，请检查产物和浏览器剩余空间");
+        }finally{
+          v.reading=false;
+          for(const item of added)if(!f.files.includes(item))localStorage.removeItem(outputKey(item.id));
+        }
+      }
+      function drawMergeFiles(f,added=[]){
+        const selected=new Set([...document.querySelectorAll("#mergeFiles :checked")].map(el=>el.value));
+        $("mergeFiles").innerHTML=f.files.map(file=>`<label><input type="checkbox" value="${esc(file.id)}"
+          ${added.includes(file)||selected.has(file.id)?"checked":""}>${icon("file")}<span>${esc(file.name)}</span>
+          <small>${Math.ceil(file.size/1000)} KB</small></label>`).join("") || "<small>可添加文件，或仅合并结论</small>";
+      }
+      function mergeUpdates(v,log){
+        const updates=log.slice(v.fork.origin.index+1);
+        $("mergeUpdates").hidden=!updates.length;
+        $("mergeUpdates").innerHTML=`<summary>${icon("clock")}主会话有 ${updates.length} 条新消息<span>查看更新 ${icon("next")}</span></summary>${forkContext(updates)}`;
+        v.reviewLength=log.length;
+      }
+      function previewMerge(){
+        const v=roomView,f=v.fork,o=f.origin;
+        if(v.reading)return notify("产物正在读取，请稍候");
+        const summary=f.messages.findLast(isFinding)?.text || f.messages.at(-1)?.text;
+        modal("合并到主会话",`<section class="forkDialog">
+          <div class="mergeTarget">${esc(v.group.title)} / ${esc(roomAuthor(o.author))} · ${esc(o.time)} 的消息</div>
+          <details id="mergeUpdates"></details>
+          <label>结论<textarea id="mergeText" maxlength="2500" rows="3" placeholder="填写要分享给团队的结论">${esc(summary?.slice(0,2500))}</textarea></label>
+          <div><div class="mergeHeading"><b>交接产物</b>${outputPicker("mergeUpload")}</div><div id="mergeFiles"></div></div>
+          <footer><small>${icon("lock")}仅分享结论和勾选的产物</small>
+            ${btn("取消","closeModal()","outline")}${btn("确认合并","confirmMerge()","primary")}</footer></section>`);
+        mergeUpdates(v,loadRoomLog(v.id));
+        drawMergeFiles(f);
+      }
+      function confirmMerge(){
+        const v=roomView,f=v.fork,o=f.origin,text=$("mergeText").value.trim();
+        if(!text){$("mergeText").focus();return notify("请填写结论")}
+        if(v.reading)return notify("产物正在读取，请稍候");
+        const record=roomRecord(v.id),log=record?.messages || [],source=log[o.index];
+        if(!source || source.text!==o.text || source.author!==o.author || source.time!==o.time || readFork(f.id)?.rev!==f.rev)
+          return notify("会话已变化，请重新打开个人会话核对");
+        const existing=log.findIndex(m=>m.merge?.id===f.id);
+        if(existing>=0)return mainConversation(existing);
+        if(log.length!==v.reviewLength){
+          mergeUpdates(v,log);
+          $("mergeUpdates").open=true;
+          return notify("主会话刚刚更新，请核对后再确认");
+        }
+        const selected=new Set([...document.querySelectorAll("#mergeFiles :checked")].map(el=>el.value));
+        const files=f.files.filter(file=>selected.has(file.id));
+        if(files.some(file=>!localStorage.getItem(outputKey(file.id))))return notify("产物已不可用，请重新选择");
+        const message={author:f.owner,task:o.task,time:stamp(),at:Date.now(),text,
+          quote:roomAuthor(o.author)+" · "+o.time,merge:{id:f.id,index:o.index,files}};
+        v.states=record.states;
+        if(!saveRoomLog(v,[...log,message],true))return;
+        mainConversation(log.length);
+        notify(files.length?"已合并结论并交接 "+files.length+" 个产物":"结论已合并到主会话");
+      }
+      function mergedPost(m,index){
+        return `<article class="taskMsg mergedPost" data-index="${index}">${portrait(m.author)}<div>
+          <div class="roomBy"><b>${esc(roomAuthor(m.author))}</b><time>${esc(m.time)}</time>
+            <em>${icon("merge")}合并了结论</em>${btn("回复","quoteRoom("+index+")")}${forkActions(index)}</div>
+          <div class="mergeResult"><div>回复 ${esc(m.quote)}${btn("定位原消息"+icon("diagonal"),"locateTrace("+Number(m.merge.index)+")","blue")}</div>
+            <p>${esc(m.text)}</p>${m.merge.files.length?`<b>交接产物</b>${outputLinks(m.merge.files)}`:""}</div>
+        </div></article>`;
+      }
+
       function roomLine(m,index,row,jump) {
+        if(m.merge)return mergedPost(m,index);
         const ai=m.author==="ai", name=roomAuthor(m.author);
         const copy=esc(m.text).replace(/@(行云助手|[\u4e00-\u9fa5]{2,4})(?=\s|$|[，。])/g,'<strong class="mention">@$1</strong>');
         return `<article class="taskMsg" data-index="${index}">
           ${ai?'<span class="roomRobot">'+icon("cloud")+'</span>':portrait(m.author)}
           <div><div class="roomBy"><b>${esc(name)}</b>${ai?'<span>AI</span>':""}${row?`<em title="${esc(workLabel(row))}">${esc(m.intro&&hubRef(row)===deliveryIR?({1:"设计",8:"开发",9:"测试"})[m.author]||roles[m.author]:workBand(row))}</em>`:""}<time>${esc(m.time)}</time>
-          <button aria-label="引用${esc(name)}的消息" onclick="quoteRoom(${index})">回复</button></div>
-          ${m.quote?'<blockquote>'+esc(m.quote)+'</blockquote>':""}<p>${copy}</p>${m.aid?helpCard(m):""}${jump}</div></article>`;
+          </div>
+          ${m.quote?'<blockquote>'+esc(m.quote)+'</blockquote>':""}<p>${copy}</p>
+          <div class="roomBy messageActions"><button aria-label="引用${esc(name)}的消息" onclick="quoteRoom(${index})">回复</button>${forkActions(index)}</div>
+          ${m.aid?helpCard(m):""}${jump}</div></article>`;
       }
       function roomStatus(v,index=-1) {
         const {row:r,wf}=v, stage=wf.steps[wf.cursor];
@@ -7460,7 +7859,7 @@
         const controls=roomControls(v);
         const main=executionButton(card,r.key,controls?"outline":"primary");
         return `<article class="taskMsg liveStatus" data-index="${index}" data-signal="${signal(r)}" data-current="${esc(r.key)}"><span class="roomRobot">${icon("cloud")}</span>
-          <div><div class="roomBy"><b>行云助手</b><span>AI</span><em>${workBand(r)}</em><time>${esc(v.log.findLast(m=>m.pulse && m.task===r.key)?.time||"")}</time><b class="activityTag">${activityLabel(r)}</b></div>
+          <div><div class="roomBy"><b>行云助手</b><span>AI</span><em>${workBand(r)}</em><time>${esc(v.log.findLast(m=>m.pulse && m.task===r.key)?.time||"")}</time><b class="activityTag">${activityLabel(r)}</b>${forkActions(index)}</div>
             <p>${esc(guideMessage(v))}</p>
             <div class="roomCard" data-kind="${card.kind}">${cardTitle(card)}<div class="spread"><b>${esc(workLabel(r))} · ${esc(stage.label)}</b><small>${deliveryCount(r)}</small></div>
             ${stepDetails}
@@ -7496,12 +7895,12 @@
         updateRoomNav(v);
       }
 
-      function saveRoomLog(v,log){
+      function saveRoomLog(v,log,requireStorage=false){
         const record={messages:log,states:v.states};
         let serial=log.reduce((n,m)=>Math.max(n,Number(m.traceId?.split("-")[1])||0),0);
         for(let i=0;i<log.length;i++){
           const m=log[i];
-          if(m.traceId || !(m.card||m.action||m.aid||m.pulse))continue;
+          if(m.traceId || !(m.card||m.action||m.aid||m.pulse||m.merge))continue;
           m.traceId="XY-"+String(++serial).padStart(4,"0");
           if(m.action){
             const related=log.slice(0,i).findLast(e=>m.request?e.aid===m.request:e.card && e.task===m.task && !e.aid);
@@ -7512,10 +7911,15 @@
           localStorage.setItem(roomPrefix()+v.id,JSON.stringify(record));
           roomFallback.delete(v.id);
         }catch{
+          if(requireStorage){
+            notify("未能合并，请检查浏览器存储空间后重试");
+            return false;
+          }
           roomFallback.set(v.id,record);
           notify("存储空间不足，消息暂存在本页");
         }
         v.log=log;
+        return true;
       }
 
       function connectRoom(v) {
@@ -7560,6 +7964,7 @@
       function quoteRoom(index) {
         const m=roomView.log[index];
         roomView.draft.quote=m ? roomAuthor(m.author)+" · "+m.text.slice(0,96) : "";
+        keepRoomDraft(roomView.draftId);
         $("roomQuote").hidden=!m;
         $("roomQuoteText").textContent=roomView.draft.quote;
         $("roomText").focus();
@@ -7573,6 +7978,7 @@
       }
       function roomInput(el) {
         roomView.draft.text=el.value;
+        keepRoomDraft(roomView.draftId);
         el.style.height="auto";
         el.style.height=Math.min(108,el.scrollHeight)+"px";
         $("roomSend").disabled=!el.value.trim() || roomView.draft.busy;
@@ -7751,7 +8157,7 @@
         const allGroups=deliveryGroups(teamRows(delivery),delivery.id);
         const group=allGroups.find(g=>g.ref===roomRequirement);
         if(!group){
-          roomKey=roomRequirement="";
+          roomKey=roomRequirement=forkId="";
           syncRoute();
           chrome();
           notify("需求已移出当前团队");
@@ -7764,10 +8170,17 @@
         roomKey=row.key;
         const id=roomId(delivery,group.ref), wf=workflowFor(row), members=group.members;
         const draftId=id+"@"+collabActor();
-        const draft=roomDrafts.get(draftId) || {text:"",quote:""};
-        roomDrafts.set(draftId,draft);
-        const v=roomView={id,team:delivery,groups,group,rows:group.rows,row,draft,wf,members,log:[],source:roomSource(),
+        const draft=getRoomDraft(draftId);
+        const v=roomView={id,team:delivery,groups,group,rows:group.rows,row,draftId,draft,wf,members,log:[],source:roomSource(),
           scope:{space:idx,team:delivery.id,key:group.ref,ref:group.ref,origin:"需求交付",tasks:group.rows.map(r=>r.key)}};
+        if(forkId){
+          const f=readFork(forkId);
+          if(f?.room===id)return forkView(v,f);
+          forkId="";
+          syncRoute();
+          chrome();
+          notify("当前视角无法访问该个人会话");
+        }
         document.title=group.title+" · 需求协作 · 行云 Next";
         const main=$("main"), current=group.current;
         main.className="teamRoom";
@@ -8361,7 +8774,7 @@
         </svg>`;
       }
       function workspaceHeader(menu, account, count) {
-        const crumbs = `<nav class="breadcrumbs" aria-label="当前位置">${selectors()}<span>/</span>
+        const crumbs = `<nav class="breadcrumbs" aria-label="当前位置">${page===2?"":selectors()+"<span>/</span>"}
           <b>${page===0 && sid ? "对话" : names[page]}</b>
           ${page===2 && !hubPage() && activeTeam() ? '<span>/</span>'+teamSelector() : ""}</nav>`;
         const findButton = `<button type="button" aria-label="搜索工作区" class="globalSearch" onclick="searchPanel()">
@@ -8376,12 +8789,12 @@
         document.body.classList.toggle("personal",page===1);
         document.body.dataset.view = pagePaths[page];
         document.title = "行云 Next · " + (!page && sid ? "对话" : names[page]);
-        const rows = historyRows();
+        const rows = recentRows();
         const sameScope = $("histRows")?.dataset.scope === idx + ":" + db.role;
         const firstChat = sameScope && rows.length && !$("histRows").querySelector("button");
         const changingMode = !!roomKey !== !!$("roomNavHost");
         const showExamples = changingMode ? !roomKey && !rows.length : sameScope ? !firstChat && document.querySelector("#side .examples").open : !rows.length;
-        const expanded = changingMode ? !roomKey : !sameScope || !$("histRows").hidden;
+        const expanded = !!forkId || (changingMode ? !roomKey || rows.some(h=>h.fork) : !sameScope || !$("histRows").hidden);
         const searching = sameScope && !changingMode && !$("historySearch").hidden;
         const query = searching ? $("histSearch").value : "";
         const navScroll = sameScope ? $("histRows").scrollTop : 0;
@@ -8427,7 +8840,7 @@
           $("histSearch").setSelectionRange(...selection);
         }
         syncHelpBadge();
-        if (restoringRoute) revealCurrentChat();
+        if (restoringRoute || forkId) revealCurrentChat();
         const activeNav = !page && !sid ? "#side .primary" : "#side .on";
         document.querySelector(activeNav)?.setAttribute("aria-current","page");
         const menu = `<button class="mobile" aria-label="展开或收起导航" aria-controls="side" onclick="$('side').classList.toggle('visible')">${icon("menu")}</button>`;
@@ -8754,6 +9167,14 @@
         files.splice(i, 1);
         $("attached").innerHTML = filePills();
       }
+      function fileData(file){
+        return new Promise((ok,no)=>{
+          const reader=new FileReader();
+          reader.onload=()=>ok(reader.result.split(",")[1]);
+          reader.onerror=no;
+          reader.readAsDataURL(file);
+        });
+      }
       async function attach(input) {
         if (reading) return;
         const list = [...input.files];
@@ -8774,12 +9195,7 @@
         $("attached").innerHTML = filePills();
         try {
           for (const f of list) {
-            const data = await new Promise((ok, no) => {
-              const fr = new FileReader();
-              fr.onload = () => ok(fr.result.split(",")[1]);
-              fr.onerror = no;
-              fr.readAsDataURL(f);
-            });
+            const data = await fileData(f);
             const text = /[.](md|txt|csv)$/i.test(f.name)
               ? (await f.text()).slice(0, 12000)
               : "";
@@ -11315,6 +11731,8 @@
         }
         return rows.map(h => {
           const time = esc(h.date + " " + h.time);
+          if(h.fork)return `<button data-fork="${esc(h.fork)}" onclick="openFork(this.dataset.fork)" title="${esc(h.q)} · ${time} · 仅自己可见"
+            class="${h.fork===forkId?"on":""}">${icon("fork")}<span class="grow"><span class="clip">${esc(h.q)}</span><small>${time}</small></span>${icon("lock")}</button>`;
           return `<button data-sid="${esc(h.sid)}" onclick="enter(this.dataset.sid)" title="${esc(h.q)} · ${time}"
             class="${h.sid === sid && !page ? "on" : ""}">
             <span class="grow"><span class="clip">${esc(h.q)}</span><small>${time}</small></span>${marks.get(h.sid) || ""}
@@ -12279,7 +12697,7 @@
           return;
         }
         if (e.key === "Escape") {
-          if (roomView && !$("modal").open && !pinnedVsKey) {
+          if (roomView && !forkId && !$("modal").open && !pinnedVsKey) {
             if (!$("roomMentions").hidden) $("roomMentions").hidden=true;
             if ($("main").classList.contains("withProgress")) showRoomSide(false);
           }
