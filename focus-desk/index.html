@@ -1722,7 +1722,7 @@
       }
       .routeRow > .tiny svg { width:1em; height:1em; }
       .routeSelect {
-        flex:1; display:grid; min-width:0; grid-template-columns:minmax(0,.94fr) minmax(0,1.18fr) 7.65em;
+        flex:1; display:grid; min-width:0; grid-template-columns:minmax(0,1.24fr) minmax(0,.96fr) 7.2em;
         align-items:center; gap:1.25em; min-height:4.86em; padding:.75em 0 .75em 1.45em;
         font-size:1em; text-align:left; border-radius:0;
       }
@@ -1731,7 +1731,6 @@
       .workName b { font-weight:550; }
       .workName small,.workRail small { margin-top:.32em; font-size:.87em; color:#525d72; }
       .workName small { display:block; }
-      .routeProgress { border-left:var(--line-soft); padding-left:1.57em; font-size:.88em; }
       .routeHeading[data-cat] { gap:10px; }
       .routeHeading[data-cat] .catIcon {
         display:inline-grid; place-items:center; width:26px; height:26px; border-radius:8px; flex:none;
@@ -1749,8 +1748,6 @@
         font-size:12px; font-weight:650; padding:1px 9px; border-radius:99px;
         background:rgba(255,255,255,0.88); color:inherit; white-space:nowrap; flex:none;
       }
-      .routeProgress div { display:grid; grid-template-columns:minmax(72px,110px) auto; align-items:center; color:#535f72; gap:.65em; margin-top:.3em; font-variant-numeric:tabular-nums; }
-      .routeProgress progress { width:100%; min-width:0; max-width:none; height:.48em; border:0; appearance:none; background:#d9e0ee; border-radius:1em; overflow:hidden; }
       .deliveryIRCard {
         margin-top:12px; border:1px solid #dbe6f7; border-radius:14px; background:#fff; overflow:hidden;
       }
@@ -1776,9 +1773,6 @@
         .deliveryFurRow { padding:12px 10px; gap:8px; }
         .deliveryFurRow .featureName { padding-left:0; }
       }
-      .routeProgress progress::-webkit-progress-bar { background:#d9e0ee; }
-      .routeProgress progress::-webkit-progress-value { border-radius:1em; background:var(--meter,var(--accent)); }
-      .routeProgress progress::-moz-progress-bar { background:var(--meter,var(--accent)); border-radius:1em; }
       .routeRow[data-state="agent"] { --meter:#0D9488; }
       .taskBadge {
         justify-self:end; font-size:.84em; padding:.28em .68em; display:inline-flex; gap:.4em; align-items:center;
@@ -2163,7 +2157,7 @@
         .routeTools .workTabs button { padding-inline:.52em; }
         .routeSelect { gap:.65em; padding-left:1em; }
         .routeRow { padding-right:.84em; gap:.62em; }
-        .routeProgress,.routeRow > .tiny { padding-left:.7em; }
+        .routeRow > .tiny { padding-left:.7em; }
         .routeSelect .workName small { font-size:.8em; }
         .glass #main.versionPage { padding-inline:1.3em; }
         .versionPage .releaseTable :is(td,th) { padding-inline:.85em; }
@@ -2238,8 +2232,6 @@
         .workGrid .routeList,.workGrid .workRail { gap:1em; }
         .routeSelect { grid-template-columns:minmax(0,1fr) auto; gap:.5em; padding:.9em 0 .9em .9em; font-size:.94em; }
         .routeSelect .taskBadge { grid-area:1/2; }
-        .routeProgress { grid-column:1/-1; padding:0; border:0; }
-        .routeProgress progress { max-width:none; }
         .routeRow .tiny { padding:0; border:0; font-size:.89em; gap:0; }
         .versionMetrics { gap:.64em; }
         .versionMetric { padding:.85em; height:5.4em; }
@@ -3542,6 +3534,146 @@
         .designActions { gap:5px; }
         .designActions > span:first-child { flex-basis:100%; }
       }
+      /* Conversations keep the workspace shell fixed. Only the thread and rail scroll. */
+      .desk #surface:has(.teamRoom) { display:flex; flex-direction:column; overflow:hidden; background:#fff; }
+      .desk #surface:has(.teamRoom) #head { flex:none; }
+      .glass[data-view="team"] #main.teamRoom {
+        width:100%; max-width:none; min-height:0; flex:1; display:grid;
+        grid-template-columns:minmax(0,1fr) clamp(286px,24vw,380px);
+        margin:0; padding:0; background:white; font-size:14px; overflow:hidden;
+      }
+      .teamRoom :is(.roomThread,.roomSide,.taskMsg>div,.roomTitle h1) { min-width:0; overflow-wrap:anywhere; }
+      .roomThread { min-height:0; display:flex; flex-direction:column; --gutter:clamp(18px,2.35vw,42px); }
+      .roomThread>div { padding-inline:max(var(--gutter), (100% - 870px) / 2); }
+      .roomHeading { padding-block:17px 0; }
+      .roomTop,.roomTitle,.roomPin,.roomBy,.roomActions,.roomFaces,.roomAsks { display:flex; align-items:center; gap:10px; }
+      .roomTop { font-size:12px; color:#6b7b94; }
+      .roomTop>span { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .roomTop button { padding:3px; gap:3px; flex:none; }
+      .roomTop button svg { width:15px; height:15px; }
+      .roomTop .roomBack { padding-left:0; }
+      .roomBack svg { transform:rotate(180deg); }
+      .roomTop .roomBack:after { content:"/"; margin-left:8px; color:#aebbd0; }
+      .roomTitle { margin:7px 0 14px; }
+      .roomTitle h1 { font-size:clamp(18px,1.62vw,26px); line-height:1.4; }
+      .roomTitle .tag { white-space:nowrap; flex:none; }
+      .roomFaces { margin-left:auto; gap:0; padding-left:8px; }
+      .roomFaces :is(.portrait,small) { width:30px; height:30px; border:2px solid white; border-radius:50%; margin-left:-7px; }
+      .roomFaces small { background:#ecf2fd; display:grid; place-items:center; font-size:11px; }
+      .roomPin { padding:10px 13px; font-size:13px; border-radius:10px; color:#465773; background:#f3f7fd; line-height:1.5; gap:8px; }
+      .roomPin b { white-space:nowrap; color:#263957; }
+      .roomPin svg { width:16px; color:var(--blue); }
+      .roomPin span { max-height:4.5em; overflow:auto; }
+      #roomLog,.roomSide,#roomChoices,#roomMentions { overflow:auto; scrollbar-width:thin; scrollbar-color:#dae3ef transparent; overscroll-behavior:contain; }
+      #roomLog { flex:1; min-height:0; padding-block:6px 18px; }
+      .taskMsg { display:flex; gap:12px; align-items:flex-start; padding-top:18px; font-size:15px; line-height:1.62; }
+      .taskMsg>div { flex:1; }
+      .taskMsg .portrait,.roomRobot { width:35px; height:35px; flex:none; border-radius:50%; }
+      .roomRobot { background:var(--teal-soft); color:#0f766e; display:grid; place-items:center; border:1px solid #c6f0e7; }
+      .roomRobot svg { width:23px; height:23px; stroke-width:2; }
+      .roomBy { font-size:14px; gap:8px; }
+      .roomBy span { padding:0 5px; border-radius:5px; font-size:11px; color:#087569; background:#e3faf5; font-weight:600; }
+      .roomBy time,.roomBy button { font-size:12px; color:#7c8aa6; }
+      .roomBy button { padding:0 6px; color:var(--blue); margin-left:auto; opacity:0; }
+      .taskMsg:hover .roomBy button,.roomBy button:focus-visible { opacity:1; }
+      .taskMsg p { color:#26364c; white-space:pre-wrap; margin-top:3px; }
+      .taskMsg .mention { color:#235ee9; font-weight:550; }
+      .roomCard { border:1px solid #dfe7f2; background:linear-gradient(135deg,#f7faff,#fff); border-radius:14px; margin-top:12px; padding:15px 18px; font-size:14px; box-shadow:var(--float); }
+      .roomRun { margin:10px 0 14px; font-size:13px; color:#4e5d78; }
+      .roomRun summary { cursor:pointer; }
+      .roomRun summary span { color:#627593; margin-left:9px; white-space:nowrap; }
+      .roomRun .flowTimeline { flex-wrap:wrap; }
+      .roomFoot { padding-block:8px 19px; }
+      #roomNotice { font-size:12px; color:#ba2348; }
+      .roomAsks { margin:0 0 9px; flex-wrap:wrap; gap:7px; }
+      .roomAsks button { border-radius:18px; padding:4px 11px; font-size:12px; border:1px solid #dde6f0; color:#536681; gap:5px; }
+      .roomAsks svg { color:var(--teal); width:16px; }
+      .roomComposer { border:1px solid #ced9e8; border-radius:15px; box-shadow:0 3px 15px #1a396009; position:relative; padding:10px 13px; }
+      .roomComposer:focus-within { border-color:#7aa6ff; box-shadow:0 0 0 3px #2f66f60d; }
+      #roomText { display:block; width:100%; resize:none; outline:none; padding:0 2px; border:none; font-size:14px; min-height:30px; }
+      .roomActions { gap:6px; margin-top:5px; }
+      .roomActions button { font-size:13px; color:#536681; padding:5px 7px; gap:5px; }
+      .roomActions button:first-child { font-size:19px; padding:0 5px; }
+      .roomActions button:nth-child(2) { color:#0f766e; }
+      .roomActions small { margin-left:auto; color:#8190a7; font-size:11px; }
+      #roomSend { width:32px; height:32px; padding:5px; color:white; background:var(--accent); border-radius:10px; }
+      #roomQuote,.taskMsg blockquote { border-left:3px solid #bdd2f8; border-radius:3px; font-size:12px; padding:5px 8px; background:#f5f8fc; color:#647690; margin:4px 0 7px; }
+      #roomQuote { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+      #roomQuoteText { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      #roomQuote button { padding:0 4px; font-size:17px; }
+      #roomMentions { position:absolute; bottom:calc(100% + 6px); left:0; z-index:4; border:var(--line-soft); background:white; border-radius:12px; box-shadow:0 8px 30px #1a314022; padding:5px; width:180px; max-height:32vh; }
+      #roomMentions button { width:100%; justify-content:flex-start; }
+      #roomMentions svg { width:23px; height:23px; }
+      .roomSide { border-left:var(--line-soft); padding:22px clamp(15px,1.6vw,28px); }
+      .roomSide h2 { font-size:18px; }
+      .roomSide .blue { font-weight:500; padding:4px; font-size:13px; gap:3px; }
+      .roomSide .blue svg { width:14px; }
+      .roomMeter { margin:15px 0 19px; }
+      .roomMeter .workMeter { font-size:13px; color:#4e5d78; }
+      .roomMeter progress { width:100%; max-width:none; height:5px; }
+      .roomStep { width:100%; display:flex; justify-content:start; text-align:left; gap:11px; position:relative; padding:10px 7px; }
+      .roomStep:not(:last-child):before { content:""; position:absolute; left:16px; top:50%; height:100%; width:1px; background:#d9e3ef; }
+      .roomStep i { display:grid; place-items:center; font-style:normal; font-weight:bold; width:19px; height:19px; flex:none; border:2px solid var(--dot); color:white; background:var(--dot); border-radius:50%; position:relative; }
+      .roomStep[data-ws=waiting] i { background:white; }
+      .roomStep[data-ws=waiting] b { color:#687c97; font-weight:500; }
+      .roomStep[data-ws=done] i svg { width:13px; height:13px; stroke-width:3; }
+      .roomStep[aria-current] { background:var(--wash); }
+      .roomStep span small { display:block; line-height:1.4; font-size:12px; margin-top:3px; }
+      .roomStep>small { margin-left:auto; white-space:nowrap; color:var(--ink); }
+      .roomFiles,.roomPeople { border-top:var(--line-soft); margin-top:18px; padding-top:16px; }
+      .roomSide h3 { margin-block:0 8px; }
+      .roomFiles button,.roomPeople>button { width:100%; justify-content:start; padding:8px 4px; font-size:13px; gap:9px; text-align:left; }
+      .roomFiles button { color:#2e5fbe; }
+      .roomFiles svg:last-child,.roomPeople small { margin-left:auto; }
+      .roomFiles svg:last-child { color:#798aa6; width:14px; }
+      .roomPeople .portrait { width:26px; height:26px; }
+      #progressToggle,.closeRoomSide { display:none; }
+      .desk #side #roomNavHost { display:flex; flex:1; min-height:180px; }
+      .desk #side #roomNavHost:empty { display:none; }
+      .roomNav { display:flex; flex-direction:column; min-width:0; width:100%; }
+      .roomNavHead { display:flex; align-items:center; gap:6px; padding:8px 0 3px 9px; font-size:13px; color:#536681; }
+      .roomNavHead span { font-size:11px; }
+      .desk #side .roomNavHead button { width:auto; margin-left:auto; }
+      #roomSearch { width:95%; margin:0 auto 6px; padding:6px 9px; font-size:13px; border:1px solid #dfe7f2; border-radius:8px; }
+      #roomChoices { flex:1; }
+      .desk #side .taskChoice { display:flex; gap:8px; padding:9px 8px; margin:2px 0; font-size:13px; }
+      .taskChoice span { display:block; min-width:0; }
+      .taskChoice :is(small,b) { display:block; text-overflow:ellipsis; white-space:nowrap; overflow:hidden; }
+      .taskChoice small { font-size:11px; color:#687c97; }
+      .taskChoice b { line-height:1.6; font-weight:550; }
+      .taskChoice i { width:7px; height:7px; border-radius:50%; flex:none; background:var(--dot); }
+      .desk #side .taskChoice[aria-current] { background:#eaf1ff; color:#153e8e; }
+      .taskChoice.hasUpdate i { box-shadow:0 0 0 4px #d5e6ff; }
+      .desk #side:has(.roomNav) .historyHead,.desk #side:has(.roomNav) .examples { margin-top:3px; }
+      .roomExcerpt { color:#63718b; min-width:0; font-size:.9em; display:flex; gap:7px; align-items:center; }
+      .roomExcerpt svg { flex:none; }
+      .roomExcerpt span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+      .routeSelect:hover .roomExcerpt { color:var(--blue); }
+      @media(max-width:980px) {
+        .glass[data-view="team"] #main.teamRoom { grid-template-columns:minmax(0,1fr); }
+        .roomSide,.teamRoom.withProgress .roomThread { display:none; }
+        .withProgress .roomSide { display:block; border:none; }
+        #progressToggle,.closeRoomSide { display:inline-flex; color:var(--blue); }
+        #progressToggle { margin-left:auto; }
+        .roomFaces { display:none; }
+        .roomBy button { opacity:1; }
+      }
+      @media(max-width:800px) {
+        .roomExcerpt { grid-column:1/-1; }
+        .roomThread { --gutter:14px; }
+        .taskMsg { gap:9px; padding-top:14px; font-size:14px; }
+        .taskMsg .portrait,.roomRobot { width:29px; height:29px; }
+        .roomCard { padding:11px; }
+        .roomActions small { display:none; }
+        #roomSend { margin-left:auto; }
+        .roomPin { display:block; font-size:12px; }
+        .roomPin b { margin:0 6px; }
+        .roomPin span { display:inline; }
+        .roomHeading { padding-top:10px; }
+        .roomTop { gap:4px; }
+        .roomAsks button { padding:3px 8px; }
+        .roomFoot { padding-bottom:10px; }
+      }
     </style>
   </head>
   <body class="desk">
@@ -3585,6 +3717,7 @@
         diagonal: "M5 19 19 5M7 5h12v12",
         calendar: "M4 5h16v16H4z M4 10h16M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2",
         clipboard: "M8 5H4v16h16V5h-4 M9 3h6v4H9z M8 14l3 3 5-6",
+        chain: "M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.8M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.8-1.8",
         link: "M14 6l4-4m-2 7 5-5M8 15l-5 5m6-2-3 3M8 7l9 9-4 4-9-9zM14 5l5 5-4 4-5-5z",
         lightbulb: "M9 18h6m-5 3h4M9 15c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7",
         spark: "M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z",
@@ -3869,6 +4002,7 @@
       const pagePaths = ["chat","inbox","team","release","quality","plan","schedules","connectors","apps"];
       let restoringRoute = false;
       function currentRoute() {
+        if (page===2 && roomKey) return "#/team/task/"+roomId(activeTeam(),roomKey);
         const suffix = page === 0 && sid ? `/${idx}/${sid}`
           : page === 1 && tab ? "/" + tab
           : page === 2 && teamPanel ? "/details" : "";
@@ -3897,6 +4031,9 @@
             return enter(existing ? id : "");
           }
           if (n === 2) {
+            if (sub==="task" && restoreRoom(location.hash.split("/").slice(3))) return;
+            if (roomKey && sub!=="task" && roomOrigin && roomOrigin.team===activeTeam()?.id &&
+                roomOrigin.space===idx && !!roomOrigin.panel===(sub==="details")) return backToBoard();
             resetRoute();
             teamPanel = hasTeamDetails(activeTeam()?.id) && sub==="details" ? 1 : 0;
           }
@@ -3905,7 +4042,9 @@
           restoringRoute = false;
         }
       }
-      function go(n, newTab = 0, q = "") {
+      function go(n, newTab = 0, q = "", taskKey = "") {
+        roomKey=n===2 ? taskKey : "";
+        if (!roomKey) roomOrigin=null;
         if (n === 1) pc.inboxTab = newTab;
         menuItems = [];
         closeModal();
@@ -5140,8 +5279,14 @@
         for (const list of lists) list.sort((a, b) => priority(a) - priority(b));
         return lists;
       }
+      function deliveryCount(r) {
+        const size=r.value+"/"+r.total;
+        if (r.workflow?.design) return "已确认 "+size;
+        if (r.event && !/^dev\d+$/.test(r.key)) return (missing(r.event).length?"前置齐套 ":"交付回执 ")+size;
+        return (r.measured?"用例 ":"阶段 ")+size;
+      }
       function meter(r) {
-        return `<div class="workMeter"><div class="spread"><span>${esc(r.progress)}</span><small>${r.value}/${r.total}</small></div>
+        return `<div class="workMeter"><div class="spread"><span>${esc(r.progress)}</span><small>${deliveryCount(r)}</small></div>
           <progress value="${r.value}" max="${r.total}" aria-label="${esc(r.progress)}"></progress></div>`;
       }
       function objectCode(r) {
@@ -5630,13 +5775,17 @@
         const tasks = inPlan(p), done = tasks.filter(t=>t.state===2).length;
         const members = builtins()[0].members;
         const teamWork = teamRows(builtins()[0]);
+        const assigned = teamWork.filter(r=>tasks.some(t=>t.id===r.key));
+        const candidates = assigned.length ? assigned : teamWork;
+        const entry = candidates.find(r=>r.state==="review" && r.owner===accountId)
+          || candidates.find(r=>r.state!=="done") || candidates[0];
         return `<div class="planSummary">
           <div class="spread"><h3>${icon("team")} 测试分工</h3>${pcBtn("计划详情 ›","planInfo()")}</div>
           <strong>${esc(p.label)}</strong>
           <small>${md(p.start)} – ${md(p.end)}　·　${p.end<day?"已结束":p.start>day?"未开始":"进行中"}　·　${people[p.person]} 负责</small>
           <div class="spread"><b>已下发 ${tasks.length} 项</b><small>已完成 ${done} 项</small></div>
           <progress value="${done}" max="${tasks.length||1}" aria-label="测试任务完成进度"></progress>
-          <b>团队成员进展</b>
+          <div class="spread"><b>团队成员进展</b>${entry ? btn(icon("messages")+" 任务会话",`focusWork('${entry.key}')`,"blue tiny") : ""}</div>
           ${members.map(n=>{
             const owned=teamWork.filter(r=>r.owner===n);
             return btn(`${portrait(n)}${personLabel(n)}<small class="push">${owned.filter(r=>r.state==="done").length}/${owned.length} 完成</small>`,
@@ -5869,10 +6018,11 @@
           [...head,...metricCols.slice(0,2),"本计划测试任务",...metricCols.slice(2)],
           rows.map(r=>{
             const t = assigned.get(r[0]), job=jobFor(r[0]);
+            const chatKey=t?.id || (job && !job.planKey && builtins()[0].members.includes(validAssignee(job)) && job.id);
             const pick = `<input type="checkbox" data-ref="${esc(r[0])}" aria-label="选择 ${esc(r[0])}" onchange="pickTests(this)">`;
             return [
               ...(issue ? [t?.state===2 ? icon("check") : pick] : []),
-              pcBtn(r[0], `reqDetail('${r[0]}')`), `<span class="reqName">${esc(r[1])}</span>`,
+              pcBtn(r[0], `reqDetail('${r[0]}')`), `<span class="reqName">${chatKey?btn(esc(r[1]),`focusWork('${chatKey}')`,"flat"):esc(r[1])}</span>`,
               t ? pcBtn(people[t.owner]+" · "+(t.outcome || ["已下发","进行中","已完成"][t.state]),`focusWork('${t.id}')`)
                 : p ? '<small>未下发</small>' : "—",
               job && builtins()[0].members.includes(validAssignee(job))
@@ -6273,10 +6423,449 @@
         return true;
       }
       function locateGap(key, target) {
-        focusWork(target);
+        inspectTeamFlow(target);
         if (!pinRoute(key)) inspectEvent(key);
       }
+      // Task conversations use the source task key. A shared IR can have several
+      // assignments, so a display number or an owner cannot identify a room.
+      let roomKey = "", roomView = null, roomOrigin = null;
+      const roomDrafts = new Map(), roomFallback = new Map();
+      const roomPrefix = () => storageKey + ".task/";
+      const roomId = (team,key) => [idx,team.id,encodeURIComponent(key)].join("/");
+      const roomSource = () => window.focusDeskSource?.taskChat;
+      const roomAuthor = id => id === "ai" ? "行云助手" : people[id];
+
       function focusWork(key) {
+        const team = activeTeam();
+        if (page!==2 || !team || !teamRows(team).some(r=>r.key===key))
+          return notify("此事项不在团队范围内");
+        if (!roomKey) {
+          roomOrigin = {team:team.id, space:idx, panel:teamPanel, top:$("surface").scrollTop,
+            closed:[...document.querySelectorAll(".routeSection:not([open])")].map(s=>s.dataset.cat)};
+        }
+        go(2,0,"",key);
+      }
+
+      function backToBoard() {
+        const origin = roomOrigin;
+        const same = origin && origin.team===activeTeam()?.id && origin.space===idx;
+        teamPanel = same ? origin.panel : 0;
+        go(2);
+        if (same) {
+          for (const el of document.querySelectorAll(".routeSection"))
+            if (origin.closed.includes(el.dataset.cat)) el.open=false;
+          $("surface").scrollTop=origin.top;
+        }
+      }
+
+      function restoreRoom(parts) {
+        const [space,teamId,code] = parts;
+        if (parts.length!==3 || !code || !/^\d+$/.test(space) || !/^-?\d+$/.test(teamId)) return false;
+        let key;
+        try { key=decodeURIComponent(code); } catch { return false; }
+        if (+space!==idx && !spacesFor(root.role).includes(+space)) return false;
+        const allowed = withSpace(+space,()=>{
+          const team=myTeams().find(t=>t.id===+teamId);
+          return team && teamRows(team).some(r=>r.key===key);
+        });
+        if (!allowed) return false;
+        if (+space!==idx) {
+          parkConversation();
+          resetPc();
+          root.index=+space;
+          bind(root.index);
+          resumeConversation();
+        }
+        db.teamId=+teamId;
+        save();
+        go(2,0,"",key);
+        return true;
+      }
+
+      function loadRoomLog(id) {
+        if (roomFallback.has(id)) return roomFallback.get(id);
+        try {
+          const records=JSON.parse(localStorage.getItem(roomPrefix()+id) || "[]");
+          return Array.isArray(records) ? records : [];
+        } catch { return []; }
+      }
+      function clearRooms() {
+        roomDrafts.clear();
+        roomFallback.clear();
+        try {
+          for (const k of Object.keys(localStorage)) if (k.startsWith(roomPrefix())) localStorage.removeItem(k);
+        } catch {}
+      }
+      function leaveRoom() {
+        const old=roomView;
+        roomView=null;
+        old?.unsubscribe?.();
+      }
+
+      function roomSuggestion(r,wf) {
+        const stage=wf.steps[wf.cursor];
+        if (r.event && missing(r.event).length)
+          return "等待"+missing(r.event).map(k=>byKey(k).name+"（"+people[byKey(k).owner]+"）").join("、")+"。";
+        if (r.state==="done") return "已完成，可核对"+r.origin+"的交付记录。";
+        if (stage.wf?.native && stage.wf.ctx?.d) return debugSummary(stage.wf.ctx.d).note;
+        return stage.note || r.hint;
+      }
+      function roomParticipants(team,r) {
+        const ids = [r.owner, accountId, r.dev?.handler, r.task?.by];
+        if (r.event) ids.push(...r.event.needs.map(k=>byKey(k).owner),...following(r.event).map(e=>e.owner));
+        ids.push(...team.members);
+        return [...new Set(ids)].filter(n=>Number.isInteger(n) && people[n] &&
+          (team.members.includes(n) || n===accountId));
+      }
+      function roomIntro(r,members) {
+        if (roomSource()) return [];
+        const first=members[0], other=members[1];
+        const starters={
+          "VS-DES-002":["升级前的历史告警也要保留原来的级别。","请把新旧级别映射补到接口基线里，未识别的级别单独列出。"],
+          "VS-DEV-003":["旧版客户端的提示文案也要兼容。","请对照旧版提示检查断言，保留失败现场。"],
+          "VS-DEV-005":["这轮请分别记录采集进程启动和停止的耗时。","补测高负载下的启停，确认退出后资源都能释放。"],
+          cause:["请对比基础模式用例的预期和实际提示。","归因时把复现步骤和提示文案放在一起，方便开发核对。"],
+        };
+        const [a,b]=starters[r.key] || {
+          design:["请一起确认「"+r.title+"」的需求边界。","我来核对异常场景，请同步最新的分析结果。"],
+          dev:["这轮一起跟进「"+r.title+"」。","请在这里同步变更范围和验证结果。"],
+          test:["请一起核对「"+r.title+"」的验证范围。","异常用例请保留执行记录，方便后续回归。"],
+        }[r.category];
+        const messages=[{author:first,time:"09:12",text:a}];
+        if (other!=null) messages.push({author:other,time:"09:15",text:b});
+        messages.push({author:first,time:"09:16",text:"@行云助手 同步一下当前进展。"});
+        return messages;
+      }
+      function roomAnswer(v,query) {
+        const {row:r,wf}=v, stage=wf.steps[wf.cursor], after=wf.steps[wf.cursor+1];
+        const who=personLabel(r.owner);
+        const progress=r.progress+" · "+STATE_META[r.state].label+"（"+deliveryCount(r)+"）";
+        const note=roomSuggestion(r,wf);
+        if (/讨论|纪要|总结|共识/.test(query)) {
+          const latest=v.log.filter(m=>m.author!=="ai" && !m.text.includes("@行云助手")).slice(-4);
+          return [progress,...latest.map(m=>roomAuthor(m.author)+"　"+m.text.slice(0,110)),note].join("\n");
+        }
+        if (/谁|分工|责任人/.test(query))
+          return "责任人是 "+who+"，当前环节为「"+r.progress+"」。"+(r.dev?.handler!=null?"当前处理人是 "+people[r.dev.handler]+"。":"")+"\n"+note;
+        if (/风险|阻塞|原因|失败|下一步/.test(query)) {
+          if (r.state==="done") return note;
+          if (r.event && missing(r.event).length) return note+"前置结果到齐后再推进「"+r.title+"」。";
+          const next=stage.wf?.native ? "请进入调测环境查看执行记录。" :
+            r.state==="failed" ? "请 "+who+" 先排查「"+stage.label+"」的失败记录，再重新验证。" :
+            after ? "「"+stage.label+"」完成后进入「"+after.label+"」。" : "请 "+who+" 核对最后一个环节的交付结果。";
+          return note+"\n"+next;
+        }
+        if (/用例|调测|验证/.test(query)) {
+          const run=wf.steps.find(s=>s.wf?.native)?.wf.ctx?.d?.runs.at(-1);
+          if (run) return "第 "+run.round+" 轮，"+debugCount(run)+" 通过。\n"+run.cases.filter(c=>!c.pass).map(c=>c.name+" · "+c.actual).join("\n");
+          if (r.job?.l===2) return "已执行 "+r.job.tests[0]+" / "+r.job.tests[1]+" 条用例，失败分析 "+r.job.tests[2]+" / "+r.job.tests[3]+"。";
+        }
+        return who+" 负责「"+r.title+"」。"+progress+"\n"+note;
+      }
+
+      function roomRef(r) {
+        const key=r.job?.planKey || r.task?.planKey;
+        const batch=key && (r.task?.plan || allPlans().find(p=>p.key===key)?.label);
+        return objectCode(r)+(batch?" · "+batch:"");
+      }
+      function roomPreview(team,r,board=false) {
+        const id=roomId(team,r.key);
+        const last=roomView?.id===id ? roomView.log.at(-1) : !roomSource() && loadRoomLog(id).at(-1);
+        if (last && !last.intro) return roomAuthor(last.author)+"："+last.text;
+        if (board) return "进入会话 · "+r.progress;
+        return personLabel(r.owner)+" · "+r.progress;
+      }
+      function roomNavigation(v) {
+        const {team,rows,row}=v;
+        const list=rows.map(r=>{
+          const id=roomId(team,r.key), draft=roomDrafts.get(id)?.text;
+          const preview=draft ? "[草稿] "+draft : roomPreview(team,r);
+          const ref=roomRef(r), title=ref+" "+r.title;
+          return `<button class="taskChoice" data-room="${esc(r.key)}" data-ws="${r.state}"
+            ${r.key===row.key?'aria-current="true"':""} onclick="focusWork(this.dataset.room)" title="${esc(title)}">
+            <i></i><span><small>${esc(ref)}</small><b>${esc(r.title)}</b><small>${esc(preview)}</small></span></button>`;
+        });
+        return `<div class="roomNav"><div class="roomNavHead"><b>任务会话</b><span>${rows.length}</span>
+          <button aria-label="查找任务会话" onclick="$('roomSearch').hidden=!$('roomSearch').hidden;if(!$('roomSearch').hidden)$('roomSearch').focus();else filterRooms('')">${icon("search")}</button></div>
+          <input id="roomSearch" type="search" aria-label="查找编号或任务" placeholder="编号、任务或责任人" hidden oninput="filterRooms(this.value)">
+          <div id="roomChoices">${list.join("")}<small id="roomEmpty" hidden>没有匹配的任务</small></div></div>`;
+      }
+      function filterRooms(query) {
+        $("roomSearch").value=query;
+        const q=query.toLowerCase().trim();
+        const choices=[...$("roomChoices").querySelectorAll("button")];
+        const owners=new Map(roomView.rows.map(r=>[r.key,personLabel(r.owner)]));
+        choices.forEach(b=>b.hidden=![b.title,b.textContent,owners.get(b.dataset.room)].join(" ").toLowerCase().includes(q));
+        $("roomEmpty").hidden=choices.some(b=>!b.hidden);
+      }
+      function updateRoomNav(v) {
+        const list=$("roomChoices");
+        if (!list) return;
+        const current=list.querySelector("[aria-current]");
+        current.querySelector("small:last-child").textContent=roomPreview(v.team,v.row);
+        list.prepend(current);
+        list.scrollTop=0;
+      }
+
+      function roomLine(m,index) {
+        const ai=m.author==="ai", name=roomAuthor(m.author);
+        const copy=esc(m.text).replace(/@(行云助手|[\u4e00-\u9fa5]{2,4})(?=\s|$|[，。])/g,'<strong class="mention">@$1</strong>');
+        return `<article class="taskMsg">
+          ${ai?'<span class="roomRobot">'+icon("cloud")+'</span>':portrait(m.author)}
+          <div><div class="roomBy"><b>${esc(name)}</b>${ai?'<span>AI</span>':""}<time>${esc(m.time)}</time>
+          <button aria-label="引用${esc(name)}的消息" onclick="quoteRoom(${index})">回复</button></div>
+          ${m.quote?'<blockquote>'+esc(m.quote)+'</blockquote>':""}<p>${copy}</p></div></article>`;
+      }
+      function roomStatus(v) {
+        const {row:r,wf}=v, stage=wf.steps[wf.cursor], agent=stage.wf;
+        const stepDetails=agent ? `<details class="roomRun"><summary>${esc(agent.wfName)}
+          <span>${agent.doneNodes} / ${agent.nodes} 步</span></summary>${executionFlow(agent,stage.state)}</details>`:"";
+        const main=agent?.native ? btn("进入调测环境","openWorkflow('room-"+wf.cursor+"')","primary") :
+          btn(r.event?"状态详情":r.job?"作业详情":"查看当前环节",r.action,"primary");
+        return `<article class="taskMsg liveStatus"><span class="roomRobot">${icon("cloud")}</span>
+          <div><div class="roomBy"><b>行云助手</b><span>AI</span><time>当前进展</time></div>
+            <p>${esc(roomSuggestion(r,wf))}</p>
+            <div class="roomCard"><div class="spread"><b>${esc(stage.label)}</b>${statusTag(r)}</div>
+            ${stepDetails}
+            <div class="flex">${main}${btn("完整流程","inspectTeamFlow(roomKey)","outline")}</div></div>
+          </div></article>`;
+      }
+      function drawRoomLog(v,force=false) {
+        if (roomView!==v) return;
+        const feed=$("roomLog");
+        const atEnd=feed.scrollHeight-feed.scrollTop-feed.clientHeight<55;
+        const open=feed.querySelector(".roomRun")?.open;
+        feed.innerHTML=v.log.slice(0,v.intro).map(roomLine).join("")+roomStatus(v)+
+          v.log.slice(v.intro).map((m,i)=>roomLine(m,i+v.intro)).join("");
+        if (open && feed.querySelector(".roomRun")) feed.querySelector(".roomRun").open=true;
+        if (force || atEnd) feed.scrollTop=feed.scrollHeight;
+        updateRoomNav(v);
+      }
+
+      function saveRoomLog(v,log) {
+        try {
+          localStorage.setItem(roomPrefix()+v.id,JSON.stringify(log));
+          roomFallback.delete(v.id);
+        } catch {
+          roomFallback.set(v.id,log);
+          notify("存储空间不足，消息暂存在本页");
+        }
+        v.log=log;
+      }
+
+      function connectRoom(v) {
+        // The hosted adapter supplies the whole ordered log, including human
+        // and AI replies. Never inject fixture messages into a connected room.
+        if (v.source) {
+          const failure=()=>{
+            if (roomView===v) $("roomNotice").textContent="会话连接失败，请刷新重试";
+          };
+          try {
+            v.unsubscribe=v.source.subscribe(v.scope,log=>{
+              if (roomView!==v) return;
+              if (!Array.isArray(log)) return failure();
+              v.log=log.filter(m=>m && typeof m.text==="string" &&
+                (m.author==="ai" || Number.isInteger(m.author) && people[m.author]));
+              $("roomNotice").textContent="";
+              drawRoomLog(v);
+            },failure);
+          } catch { failure(); }
+        } else {
+          v.log=loadRoomLog(v.id);
+          if (!v.log.length) saveRoomLog(v,roomIntro(v.row,v.members).map(m=>({...m,intro:true})));
+          v.intro=v.log.filter(m=>m.intro).length;
+          const sync=e=>{
+            if (roomView!==v || !e.key?.startsWith(roomPrefix())) return;
+            if (e.key===roomPrefix()+v.id) {
+              v.log=loadRoomLog(v.id);
+              v.intro=v.log.filter(m=>m.intro).length;
+              drawRoomLog(v);
+            } else {
+              const choice=[...$("roomChoices").querySelectorAll("button")].find(b=>roomPrefix()+roomId(v.team,b.dataset.room)===e.key);
+              if (!choice) return;
+              const row=v.rows.find(r=>r.key===choice.dataset.room);
+              choice.querySelector("small:last-child").textContent=roomPreview(v.team,row);
+              choice.classList.add("hasUpdate");
+            }
+          };
+          window.addEventListener("storage",sync);
+          v.unsubscribe=()=>window.removeEventListener("storage",sync);
+        }
+        drawRoomLog(v,true);
+      }
+
+      function quoteRoom(index) {
+        const m=roomView.log[index];
+        roomView.draft.quote=m ? roomAuthor(m.author)+" · "+m.text.slice(0,96) : "";
+        $("roomQuote").hidden=!m;
+        $("roomQuoteText").textContent=roomView.draft.quote;
+        $("roomText").focus();
+      }
+      function mentionRoom(who) {
+        const el=$("roomText");
+        const start=el.selectionStart;
+        el.setRangeText("@"+roomAuthor(who)+" ",start-(el.value[start-1]==="@"),el.selectionEnd,"end");
+        el.focus();
+        roomInput(el);
+      }
+      function roomInput(el) {
+        roomView.draft.text=el.value;
+        el.style.height="auto";
+        el.style.height=Math.min(108,el.scrollHeight)+"px";
+        $("roomSend").disabled=!el.value.trim() || roomView.draft.busy;
+        $("roomMentions").hidden=el.value[el.selectionStart-1]!=="@";
+      }
+      function roomKeys(e) {
+        if (e.isComposing) return;
+        if (e.key==="Escape") {
+          $("roomMentions").hidden=true;
+          if (roomView.draft.quote) quoteRoom(-1);
+        } else if (e.key==="Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendRoom();
+        }
+      }
+      async function sendRoom(prompt="") {
+        const v=roomView, d=v.draft;
+        const text=prompt || d.text.trim();
+        if (!text || d.busy) return;
+        const message={text,quote:prompt?"":d.quote};
+        const entry=d.text;
+        $("roomMentions").hidden=true;
+        $("roomNotice").textContent="";
+        try {
+          d.busy=true;
+          $("roomSend").disabled=true;
+          if (v.source) {
+            await v.source.send(v.scope,message);
+          } else {
+            const log=[...loadRoomLog(v.id),{author:accountId,time:stamp(),...message}];
+            if (/@行云助手|@AI\b/i.test(text)) log.push({author:"ai",text:roomAnswer(v,text),time:stamp()});
+            saveRoomLog(v,log);
+            drawRoomLog(v,true);
+          }
+          if (!prompt && d.text===entry) {
+            d.text="";
+            d.quote="";
+            if (roomView?.draft===d) {
+              $("roomText").value="";
+              quoteRoom(-1);
+            }
+          }
+        } catch {
+          if (roomView?.draft===d) $("roomNotice").textContent="发送失败，已保留草稿，请重试";
+        } finally {
+          d.busy=false;
+          if (roomView?.draft===d) roomInput($("roomText"));
+        }
+      }
+      function roomComposer(v) {
+        const picker=["ai",...v.members].map(i=>btn(
+          (i==="ai"?icon("cloud"):portrait(i))+roomAuthor(i),`mentionRoom(${JSON.stringify(i)})`)).join("");
+        return `<div class="roomFoot">
+          <div id="roomNotice" role="status"></div>
+          <div class="roomAsks">${["总结讨论","分析阻塞","下一步"].map(t=>btn(
+            (t==="总结讨论"?icon("cloud"):"")+t,`sendRoom('@行云助手 ${t}')`)).join("")}</div>
+          <div class="roomComposer">
+            <div id="roomQuote" ${v.draft.quote?"":"hidden"}><span id="roomQuoteText">${esc(v.draft.quote)}</span>
+              <button aria-label="取消引用" onclick="quoteRoom(-1)">×</button></div>
+            <textarea id="roomText" aria-label="任务消息" rows="1" maxlength="2500" placeholder="发送消息，或 @ 成员与 AI 协作"
+              oninput="roomInput(this)" onkeydown="roomKeys(event)">${esc(v.draft.text)}</textarea>
+            <div class="roomActions"><button aria-label="提及成员或行云助手" onclick="$('roomMentions').hidden=!$('roomMentions').hidden">@</button>
+              ${btn(icon("cloud")+"行云助手","mentionRoom('ai')")}
+              <small>Enter 发送 · Shift + Enter 换行</small>
+              <button id="roomSend" aria-label="发送任务消息" onclick="sendRoom()">${icon("up")}</button></div>
+            <div id="roomMentions" hidden>${picker}</div>
+          </div></div>`;
+      }
+      function showRoomSide(open) {
+        hideStepWorkflow();
+        $("main").classList.toggle("withProgress",open);
+        $("progressToggle").setAttribute("aria-expanded",String(open));
+      }
+      function roomProgress(v) {
+        const {row:r,wf,members,team}=v;
+        const code=objectCode(r);
+        const path=wf.steps.map((step,i)=>{
+          const ns=normState(step.state), key="room-"+i;
+          const agent=step.wf || stageWorkflowMeta(step.label,r.key+"-"+i,ns);
+          stepRegistry.set(key,{step,title:r.title,ref:code,wf:agent});
+          const active=i===wf.cursor && r.state!=="done";
+          return `<button class="roomStep" data-reg="${key}" data-ws="${ns}" aria-pressed="false"
+            ${active?'aria-current="step"':""} ${step.skipped?"disabled":""}
+            onmouseenter="showStepWorkflow(this,'${key}')" onfocus="showStepWorkflow(this,'${key}')"
+            onmouseleave="leaveStepWorkflow()" onblur="leaveStepWorkflow()" onclick="showStepWorkflow(this,'${key}',true)">
+            <i>${ns==="done"?icon("check"):ns==="failed"?"!":""}</i>
+            <span><b>${esc(step.label)}</b>${active?'<small>'+esc(agent.native?"行云 Next":agent.wfName)+'</small>':""}</span>
+            <small>${step.skipped?"已跳过":STATE_META[ns].label}</small></button>`;
+        }).join("");
+        const evidence=wf.steps.flatMap((s,i)=>s.evidence?.filter(e=>e.state==="done").map(e=>
+          btn(icon("file")+esc(e.file)+icon("next"),"openWorkflow('room-"+i+"')")) || []);
+        const debug=wf.steps.find(s=>s.wf?.native);
+        const docs=[btn(icon("clipboard")+esc(r.event?"交接与依据":r.job?"测试质量记录":r.origin+" · 作业详情")+icon("next"),
+          r.job ? `reqDetail('${r.key}')` : r.action),
+          ...evidence.slice(-2)];
+        if (debug?.wf.ctx?.d) docs.push(btn(icon("clock")+"调测执行历史"+icon("next"),
+          `openDebug(stepRegistry.get('room-${wf.steps.indexOf(debug)}').wf,'history')`));
+        return `<section class="roomSide" id="roomProgress" aria-label="交付进度">
+          <div class="spread"><h2>交付进度</h2><div class="flex">${btn("完整流程 "+icon("diagonal"),"inspectTeamFlow(roomKey)","blue")}
+            <button class="closeRoomSide" aria-label="收起交付进度" onclick="showRoomSide(false)">×</button></div></div>
+          <div class="roomMeter">${meter(r)}</div>
+          <div class="roomSteps">${path}</div>
+          <div class="roomFiles"><h3>关联交付物</h3>${docs.join("")}</div>
+          <div class="roomPeople"><div class="spread"><h3>协作成员</h3>${assignmentButton(r,team,"blue tiny")}</div>
+            ${members.map(i=>`<button onclick="showRoomSide(false);mentionRoom(${i})" title="提及${personLabel(i)}">${portrait(i)}${personLabel(i)}<small>${i===r.owner?"负责人":roles[i]}</small></button>`).join("")}
+          </div>
+        </section>`;
+      }
+      function taskRoom(team) {
+        const rows=teamRows(team), row=rows.find(r=>r.key===roomKey);
+        if (!row) {
+          roomKey="";
+          syncRoute();
+          chrome();
+          notify("任务已移出当前团队");
+          return teamsView();
+        }
+        const id=roomId(team,row.key), wf=workflowFor(row), members=roomParticipants(team,row);
+        const draft=roomDrafts.get(id) || {text:"",quote:""};
+        roomDrafts.set(id,draft);
+        const v=roomView={id,team,rows,row,draft,wf,members,intro:0,log:[],source:roomSource(),
+          scope:{space:idx,team:team.id,key:row.key,ref:row.ref,origin:row.origin}};
+        document.title=row.title+" · "+team.name+" · 行云 Next";
+        const main=$("main");
+        main.className="teamRoom";
+        main.innerHTML=`<section class="roomThread" aria-label="任务会话" data-task="${esc(row.key)}" data-owner="${row.owner}">
+          <div class="roomHeading">
+            <div class="roomTop"><button class="roomBack" onclick="backToBoard()">${icon("next")}返回团队</button>
+              <span title="${esc(roomRef(row))}">${esc(roomRef(row))}</span>
+              <button aria-label="复制会话链接" onclick="copyRoomLink()">${icon("chain")}</button>
+              <button id="progressToggle" aria-expanded="false" aria-controls="roomProgress" onclick="showRoomSide(true)">${icon("route")}交付进度</button></div>
+            <div class="roomTitle"><h1>${esc(row.title)}</h1>${statusTag(row)}
+              <div class="roomFaces">${members.slice(0,3).map(portrait).join("")}${members.length>3?'<small>+'+(members.length-3)+'</small>':""}</div></div>
+            <div class="roomPin">${icon("clipboard")}<b>${esc(row.event?"预期交付":"任务目标")}</b>
+              <span>${esc(row.event?.output || row.task?.note || roomGoal(row))}</span></div>
+          </div>
+          <div id="roomLog" role="log" aria-label="协作动态" tabindex="0"></div>
+          ${roomComposer(v)}</section>${roomProgress(v)}`;
+        $("roomNavHost").innerHTML=roomNavigation(v);
+        roomInput($("roomText"));
+        connectRoom(v);
+      }
+      function roomGoal(r) {
+        if (r.key==="VS-DEV-005") return "验证采集进程的启动、停止耗时及资源释放情况";
+        if (r.key==="VS-DES-002") return "明确升级前后的告警级别映射，确认接口兼容范围";
+        if (r.key==="VS-DEV-003") return "验证新版提示逻辑与旧版客户端的兼容性";
+        if (r.job?.spec) return r.job.spec;
+        return {design:"确认需求范围、影响分析与设计结论",dev:"完成实现与自验证，提交入库审核",test:"核对测试范围与执行结果，回传验证结论"}[r.category];
+      }
+      async function copyRoomLink() {
+        const url=location.href;
+        try { await navigator.clipboard.writeText(url); notify("已复制会话链接"); }
+        catch { modal("会话链接",`<input class="select" style="width:100%" readonly value="${esc(url)}" onclick="this.select()">`); }
+      }
+
+      function inspectTeamFlow(key) {
         const team = activeTeam();
         if (page!==2 || !team) return;
         const rows=teamRows(team);
@@ -6302,7 +6891,7 @@
         return events.map(e => {
           const local = rows.find(r => r.event === e);
           return btn(`<span>${esc(e.name)}<small>${personLabel(e.owner)} · ${has(e.key) ? "已回传" : can(e) ? "可处理" : "等待前置"}${local ? "" : " · 跨团队"}</small></span>›`,
-            local ? `focusWork('${e.key}')` : `inspectEvent('${e.key}')`, "routeLink");
+            local ? `inspectTeamFlow('${e.key}')` : `inspectEvent('${e.key}')`, "routeLink");
         }).join("");
       }
       // Columns position the graph. Edges come exclusively from the existing dependency list.
@@ -6553,8 +7142,9 @@
         };
       }
       document.addEventListener("pointerdown",e => {
+        if ($("roomMentions") && !e.target.closest(".roomComposer")) $("roomMentions").hidden=true;
         if (pinnedPoint && !e.target.closest("#workflowTip,.mapNode")) hideWorkflow();
-        if (pinnedVsKey && !e.target.closest("#vsWorkflowCard,.wfPoint,.arPoint")) hideStepWorkflow();
+        if (pinnedVsKey && !e.target.closest("#vsWorkflowCard,.wfPoint,.arPoint,.roomStep")) hideStepWorkflow();
       });
       document.addEventListener("scroll", e => {
         if (!$("vsWorkflowCard")?.hidden && !$("vsWorkflowCard").contains(e.target)) {
@@ -6597,14 +7187,12 @@
       }
       function routeItem(r, team) {
         const ns = normState(r.state);
-        const caption = r.job && ns!=="done" ? r.progress + " · " + r.hint : r.progress;
+        const preview=roomPreview(team,r,true);
         const badge = `<span class="taskBadge">${STATE_META[ns].label}</span>`;
         return `<div data-state="${ns}" class="routeRow" data-task="${esc(r.key)}" data-owner="${r.owner}">
-          ${btn(`<div class="workName"><b><b class="objectCode">${esc(objectCode(r))}</b> ${esc(r.title)}</b><small>${personLabel(r.owner)} · ${esc(r.origin)}${r.job || r.task?.planKey ? " · "+r.ref : ""}</small></div>
-            <div class="routeProgress" title="${esc(r.hint)}"><span>${esc(caption)}</span>
-              <div><progress value="${r.value}" max="${r.total}" aria-label="${esc(r.progress)}"></progress><span>${r.value}/${r.total}</span></div>
-            </div>${badge}`, `focusWork('${r.key}')`, "routeSelect")}
-          ${assignmentButton(r,team,"blue tiny") || pcBtn("详情",`focusWork('${r.key}')`)}</div>`;
+          ${btn(`<div class="workName"><b><b class="objectCode">${esc(objectCode(r))}</b> ${esc(r.title)}</b><small>${personLabel(r.owner)} · ${esc(r.origin)}${r.job || r.task?.planKey ? " · "+esc(roomRef(r)) : ""}</small></div>
+            <div class="roomExcerpt" title="进入任务会话">${icon("messages")}<span>${esc(preview)}</span></div>${badge}`, `focusWork('${r.key}')`, "routeSelect")}
+          ${assignmentButton(r,team,"blue tiny") || pcBtn("会话",`focusWork('${r.key}')`)}</div>`;
       }
       function filterTeamMember(owner) {
         routeOwner = routeOwner === owner ? -1 : owner;
@@ -6703,6 +7291,7 @@
           main.innerHTML = '<div class="empty">当前没有可访问的团队空间</div>' + btn("＋ 新建团队", "teamEditor()", "primary");
           return;
         }
+        if (roomKey) return taskRoom(t);
         if (t.id===0) {
           testingSpace();
           main.insertAdjacentHTML("afterbegin",teamHeader(t));
@@ -6861,9 +7450,10 @@
         const rows = historyRows();
         const sameScope = $("histRows")?.dataset.scope === idx + ":" + db.role;
         const firstChat = sameScope && rows.length && !$("histRows").querySelector("button");
-        const showExamples = sameScope ? !firstChat && document.querySelector("#side .examples").open : !rows.length;
-        const expanded = !sameScope || !$("histRows").hidden;
-        const searching = sameScope && !$("historySearch").hidden;
+        const changingMode = !!roomKey !== !!$("roomNavHost");
+        const showExamples = changingMode ? !roomKey && !rows.length : sameScope ? !firstChat && document.querySelector("#side .examples").open : !rows.length;
+        const expanded = changingMode ? !roomKey : !sameScope || !$("histRows").hidden;
+        const searching = sameScope && !changingMode && !$("historySearch").hidden;
         const query = searching ? $("histSearch").value : "";
         const navScroll = sameScope ? $("histRows").scrollTop : 0;
         const selection = searching && document.activeElement === $("histSearch")
@@ -6882,6 +7472,7 @@
           `<div class="brand row"><svg viewBox="0 0 36 36"><defs><linearGradient id="logo" x2=".9" y2="1"><stop stop-color="#55c7ff"/><stop offset="1" stop-color="#3851ed"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#logo)"/><path d="M10 26a6.7 6.7 0 0 1-.3-13.4 8.9 8.9 0 0 1 17 .7A6.6 6.6 0 0 1 25 26Z" fill="white"/><path fill="url(#logo)" opacity=".6" d="M9 24q6 1 10-6t11-2a6.3 6.3 0 0 1-5 10H10Z"/></svg>行云 <i>Next</i></div>
           ${btn(icon("plus") + "新对话", "enter()", "primary")}
           <div class="sideNav"><label>工作台</label>${[1,2,3,...db.apps].map(nav).join("")}
+          ${roomKey?'<div id="roomNavHost"></div>':""}
           <div class="historyHead">
             <button id="historyToggle" aria-expanded="${expanded}" aria-controls="histRows" onclick="setHistoryView($('histRows').hidden)">最近对话${icon("next")}</button>
             <button id="historyFilter" title="筛选对话" aria-label="筛选对话" aria-controls="historySearch" aria-pressed="${searching}" onclick="setHistoryView(true, $('historySearch').hidden)">${icon("sliders")}</button>
@@ -6899,6 +7490,7 @@
           </details></div>
           <div class="bottom"><label>个人配置</label>${[...settingsPages.keys()].map(nav).join("")}
           <div class="utilities">${btn(icon("lightbulb") + "工作记忆", "memory()")}${btn(icon("lock") + "数据与授权", "permissions()")}</div></div>`;
+        if (roomKey && roomView) $("roomNavHost").innerHTML=roomNavigation(roomView);
         filterHistory();
         $("histRows").scrollTop = navScroll;
         if (selection) {
@@ -6920,6 +7512,7 @@
         }
       }
       function render() {
+        leaveRoom();
         hideWorkflow();
         hideStepWorkflow();
         stepRegistry.clear();
@@ -7044,6 +7637,7 @@
         );
       }
       function resetAll() {
+        clearRooms();
         chatDrafts.clear();
         handovers.clear();
         resetPc();
@@ -8250,7 +8844,7 @@
           if(!selected.length)return "";
           return `<details open class="arUnit"><summary>${furNo(i)}　${u.id}　<span>开发齐套 ${completeD(u)}/${u.dev.length}　·　${u.batch}</span></summary>
           ${selected.map(d=>`<div class="arGridRow">
-            <button class="arName" onclick="devDesk(${d.n})"><b>${arNo(d.n)} · ${arNames[d.n]}</b><small>交付 · ${people[d.owner]}</small></button>
+            <button class="arName" onclick="focusWork('dev${d.n}')"><b>${arNo(d.n)} · ${arNames[d.n]}</b><small>交付 · ${people[d.owner]}</small></button>
             ${arPath(d.n,true)}
             <button class="arName" data-state="${d.state}" onclick="devDesk(${d.n})"><b>${d.title}</b><small>${d.handlerLabel}</small></button>
             ${assignmentButton({event:byKey("dev"+d.n),key:"dev"+d.n,state:d.state,owner:d.owner},t,"blue tiny")||"<span></span>"}
@@ -8802,7 +9396,7 @@
               const e=byKey("dev"+n);
               const d=devMode()?arStatus(n):null;
               return {id:storyNo(n),name:arNames[n],owner:d?.owner??e.owner,handler:d?.handler,
-                workflow:storyWorkflow(e), open:d ? "devDesk("+n+")" : "focusWork('"+e.key+"')"};
+                workflow:storyWorkflow(e), key:e.key, open:d ? "devDesk("+n+")" : "focusWork('"+e.key+"')"};
             });
             const accepted=has("accept"+i);
             const blocked=stories.some(st=>st.workflow.state==="failed") || (i===1 && has("b12")&&!has("reg"));
@@ -8821,7 +9415,7 @@
         return work.map((w,i)=>{
           const stories=rows.filter(r=>r.category==="dev" && r.ref===w.ref && linkedStories[r.key]).map(r=>({
             ...linkedStories[r.key],
-            name:r.title,owner:r.owner,workflow:workflowFor(r),open:"focusWork('"+r.key+"')"
+            name:r.title,owner:r.owner,key:r.key,workflow:workflowFor(r),open:"focusWork('"+r.key+"')"
           }));
           const featureIds=[...new Set(stories.map(story=>story.feature))];
           return {id:w.ref,name:w.name,features:featureIds.map(id=>{
@@ -8837,7 +9431,7 @@
         const stage=workflow.steps[workflow.cursor], state=workflow.state;
         const label=state==="done"?"已完成":state==="waiting"?"未开始":state==="failed"?"阻塞":STATE_META[state].label;
         return `<div class="deliveryStory" data-id="${id}" data-state="${state}">
-          <button class="storyTitle" onclick="${story.open}"><small>${id}</small><b>${esc(name)}</b></button>
+          <button class="storyTitle" onclick="focusWork('${esc(story.key)}')"><small>${id}</small><b>${esc(name)}</b></button>
           ${developmentPath(workflow,"tree-"+id,id,name)}
           <div class="storyPerson"><b>${people[owner]}</b>${handler!=null&&handler!==owner?`<small>待 ${people[handler]} 处理</small>`:""}</div>
           <button class="storyState" title="${esc(stage.note)}" onclick="${story.open}">${label} ${icon("next")}</button>
@@ -10678,6 +11272,10 @@
           return;
         }
         if (e.key === "Escape") {
+          if (roomView && !$("modal").open && !pinnedVsKey) {
+            if (!$("roomMentions").hidden) $("roomMentions").hidden=true;
+            if ($("main").classList.contains("withProgress")) showRoomSide(false);
+          }
           if (!$("modal").open && !$("historySearch").hidden && ($("side").contains(e.target) || e.target === document.body)) {
             e.preventDefault();
             setHistoryView(true);

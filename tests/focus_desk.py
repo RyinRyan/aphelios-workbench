@@ -7,6 +7,11 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 
+def open_delivery_flow(page):
+    expect(page.locator(".roomThread")).to_be_visible()
+    page.locator("#roomProgress").get_by_role("button", name="完整流程", exact=True).click()
+
+
 def check_workspace_copy(page):
     for area in ("#side", "#head", "#main", "#modal[open]", "#workflowTip", "#vsWorkflowCard"):
         expect(page.locator(area).get_by_text(re.compile(r"离线演示|演示|模拟|样例数据|只读快照|本地规则|悬浮或点击|价值流 ·|编排|平台边界|观测与审核|查看团队线路|团队中定位|查看测试计划|新建(?:个人|团队)?跟进|发起(?:个人)?跟进"))).to_have_count(0)
@@ -286,6 +291,8 @@ def check(page):
     task.scroll_into_view_if_needed()
     scroll = page.locator("#surface").evaluate("el => el.scrollTop")
     task.click()
+    open_delivery_flow(page)
+    expect(page.locator(".roomMeter")).to_contain_text("交付回执 6/17")
     expect(dialog.locator(".hop.now")).to_contain_text("复核基础模式用例")
     tip = page.locator("#workflowTip")
     diagram = dialog.locator(".flowMap")
@@ -320,8 +327,10 @@ def check(page):
     expect(tip).to_be_hidden()
     page.keyboard.press("Escape")
     expect(dialog).to_be_hidden()
+    page.locator(".roomBack").click()
     assert page.locator("#surface").evaluate("el => el.scrollTop") == scroll
     task.click()
+    open_delivery_flow(page)
     dialog.get_by_text("状态详情", exact=True).click()
     dialog.get_by_text("交接记录", exact=True).click()
     dialog.get_by_text("同步状态", exact=True).click()
@@ -372,6 +381,7 @@ def check(page):
     expect(page.locator("#head .inboxRole")).to_have_text("阴若岩")
     expect(page.locator("#side")).not_to_contain_text("测试团队")
     main.locator(".routeSelect").filter(has_text="汇总 基础模式").first.click()
+    open_delivery_flow(page)
     expect(dialog.locator(".hop").first).to_contain_text("缺 1 项")
     dev.click()
     expect(tip).to_contain_text("1 / 5")
@@ -385,7 +395,9 @@ def check(page):
     dialog.get_by_text("同步状态", exact=True).click()
     expect(dialog).to_contain_text("汇总 基础模式")
     page.keyboard.press("Escape")
+    page.locator(".roomBack").click()
     main.locator(".routeSelect").filter(has_text="汇总 基础模式").first.click()
+    open_delivery_flow(page)
     expect(dialog.locator(".hop.now")).to_contain_text("待审核")
     expect(dialog.locator(".hop").last).to_contain_text("等待前置")
     for width in (390, 820, 1280):
@@ -518,8 +530,10 @@ def check_team_switching(page):
     expect(main.locator(".gantt, .deliveryIRCard, .deliveryFurRow, .arMatrix")).to_have_count(0)
     expect(main.locator('[data-task="VS-DES-002"]')).to_be_visible()
     main.locator('[data-task="VS-DES-002"] .routeSelect').click()
+    open_delivery_flow(page)
     expect(dialog.locator(".mapNode")).to_have_count(11)
     page.keyboard.press("Escape")
+    page.locator(".roomBack").click()
     main.get_by_label("按团队成员筛选").select_option("7")
     expect(main.locator(".routeRow")).to_have_count(2)
     for key in ("VS-DES-004", "VS-DES-005"):
@@ -663,6 +677,7 @@ def check_test_dispatch(page):
     target = rows.filter(has_text="IR20250102000102")
     expect(target.locator("td").nth(5)).to_have_text("梁星河")
     target.locator("td").nth(3).get_by_role("button").click()
+    open_delivery_flow(page)
     expect(dialog.locator(".mapNode")).to_have_count(1)
     dialog.locator(".mapNode").hover()
     expect(page.locator("#workflowTip .flowTimeline li")).to_have_count(3)
@@ -686,6 +701,156 @@ def check_test_dispatch(page):
     assert not errors, errors
 
 
+def check_task_rooms(page):
+    """每个任务单独寻址，引用、消息和交付状态均与当前任务对应。"""
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(4000)
+    url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
+    page.goto(url + "#/team")
+    page.locator(".teamSwitch").get_by_text("开发团队", exact=True).click()
+    page.locator('[data-task="VS-DEV-005"] .routeSelect').click()
+    route = url + "#/team/task/4/1/VS-DEV-005"
+    expect(page).to_have_url(route)
+    expect(page.locator("#modal")).to_be_hidden()
+    expect(page.locator(".roomTitle h1")).to_have_text("优化采集进程启停时延")
+    expect(page.locator(".roomMeter")).to_contain_text("阶段 4/5")
+    meter = page.locator(".roomMeter progress")
+    expect(meter).to_have_attribute("value", "4")
+    expect(meter).to_have_attribute("max", "5")
+    step = page.locator(".roomStep")
+    expect(step).to_have_count(5)
+    expect(page.locator('.roomStep[aria-current="step"]')).to_contain_text("本地构建调测")
+    step.first.click()
+    expect(page.locator("#vsWorkflowCard")).to_contain_text("实现设计")
+    page.keyboard.press("Escape")
+    step.nth(3).click()
+    expect(page.locator("#debugDesk")).to_be_visible()
+    page.keyboard.press("Escape")
+    check_workspace_copy(page)
+
+    log = page.locator("#roomLog")
+    editor = page.locator("#roomText")
+    log.locator(".roomBy button").first.click()
+    editor.fill("@")
+    page.locator("#roomMentions").get_by_text("秦明月", exact=True).click()
+    expect(editor).to_have_value("@秦明月 ")
+    editor.press("End")
+    editor.press("Shift+Enter")
+    editor.press_sequentially("<b>case-42</b>")
+    editor.press("Enter")
+    expect(log.locator("blockquote").last).to_contain_text("采集进程")
+    expect(log.locator(".taskMsg").last).to_contain_text("<b>case-42</b>")
+    expect(log.locator(".taskMsg p b")).to_have_count(0)
+    page.locator(".roomAsks").get_by_text("总结讨论").click()
+    expect(log.locator(".taskMsg").last).to_contain_text("行云助手")
+    expect(log.locator(".taskMsg").last).to_contain_text("case-42")
+    editor.fill("只留在开发任务的草稿")
+    page.get_by_role("button", name="查找任务会话").click()
+    page.locator("#roomSearch").fill("告警配置升级接口基线澄清")
+    expect(page.locator(".taskChoice:visible")).to_have_count(1)
+    page.locator('.taskChoice[data-room="VS-DES-002"]').click()
+    expect(editor).to_have_value("")
+    expect(step).to_have_count(11)
+    expect(log).not_to_contain_text("case-42")
+    page.go_back()
+    expect(page).to_have_url(route)
+    expect(editor).to_have_value("只留在开发任务的草稿")
+    expect(log).to_contain_text("case-42")
+    page.reload()
+    expect(log).to_contain_text("case-42")
+    expect(page.locator(".taskChoice[aria-current]")).to_have_count(1)
+
+    for width in (2040, 1440, 1360, 1280, 1024, 820, 390, 320):
+        page.set_viewport_size({"width": width, "height": 844})
+        expect(editor).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && surface.scrollWidth<=surface.clientWidth && main.scrollWidth<=main.clientWidth"), width
+        toggle = page.locator("#progressToggle")
+        if width <= 980:
+            toggle.click()
+            expect(editor).to_be_hidden()
+        expect(meter).to_be_visible()
+        assert page.locator("#roomProgress").evaluate("el => el.scrollWidth <= el.clientWidth"), width
+        if width <= 980:
+            page.locator(".closeRoomSide").click()
+            expect(editor).to_be_visible()
+    page.set_viewport_size({"width": 1440, "height": 960})
+    page.locator(".roomBack").click()
+    expect(page.locator('[data-task="VS-DEV-005"] .roomExcerpt')).to_contain_text("case-42")
+    page.locator(".teamSwitch").get_by_text("设计团队", exact=True).click()
+    page.locator('[data-task="VS-DES-002"] .routeSelect').click()
+    expect(page).to_have_url(url + "#/team/task/4/-1/VS-DES-002")
+    expect(step).to_have_count(11)
+    page.goto(url + "#/team/task/4/-1/VS-DEV-005")
+    expect(page.locator(".roomThread")).to_have_count(0)
+    expect(page).to_have_url(url + "#/team")
+
+    # 两次分派相同需求，批次和会话均不同。
+    ids = page.evaluate("""() => {
+      const [first, second] = allPlans().filter(p => p.refs.includes("IR20250101000101"));
+      const ids = [first,second].map(p => planTaskKey(p,"IR20250101000101"));
+      db.sourceOwners ||= {};
+      for (const id of ids) db.sourceOwners[id] = 7;
+      openTeam(0);
+      return ids;
+    }""")
+    page.locator(".planSummary").get_by_text("任务会话").click()
+    page.locator(f'.taskChoice[data-room="{ids[0]}"]').click()
+    first = page.locator(".roomTop span").first.inner_text()
+    editor.fill("只在第一批验证")
+    editor.press("Enter")
+    page.locator(f'.taskChoice[data-room="{ids[1]}"]').click()
+    expect(page.locator(".roomTop span").first).not_to_have_text(first)
+    expect(log).not_to_contain_text("只在第一批验证")
+    page.locator(f'.taskChoice[data-room="{ids[0]}"]').click()
+    expect(log).to_contain_text("只在第一批验证")
+    assert not errors, errors
+
+
+def check_task_chat_source(page):
+    """正式消息由服务端推送，拒绝跨任务的迟到回调，发送失败保留草稿。"""
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.set_default_timeout(4000)
+    page.add_init_script("""window.events = [];
+      window.focusDeskSource={taskChat:{
+        subscribe(scope, apply) {
+          const key=scope.key;
+          window.events.push({key,apply});
+          apply([{author:7,text:'收到 '+key,time:'14:00'}]);
+          return () => { window.off=key };
+        },
+        async send(scope,message) {
+          if (!window.connected) throw new Error('offline');
+          window.sent = [scope.key,message.text];
+        }
+      }}""")
+    page.goto((Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri() + "#/team/task/4/1/VS-DEV-005")
+    log = page.locator("#roomLog")
+    expect(log).to_contain_text("收到 VS-DEV-005")
+    expect(log).not_to_contain_text("补测高负载")
+    page.locator('.taskChoice[data-room="VS-DES-002"]').click()
+    assert page.evaluate("window.off") == "VS-DEV-005"
+    page.evaluate("window.events[0].apply([{author:7,text:'迟到消息',time:'14:01'}])")
+    expect(log).to_contain_text("收到 VS-DES-002")
+    expect(log).not_to_contain_text("迟到消息")
+    editor = page.locator("#roomText")
+    editor.fill("@行云助手 谁负责")
+    editor.press("Enter")
+    expect(page.locator("#roomNotice")).to_contain_text("发送失败")
+    expect(editor).to_have_value("@行云助手 谁负责")
+    page.evaluate("window.connected=true")
+    editor.press("Enter")
+    expect(editor).to_have_value("")
+    assert page.evaluate("window.sent") == ["VS-DES-002", "@行云助手 谁负责"]
+    page.evaluate("window.events.at(-1).apply([{author:'ai',time:'14:02',text:'已核对任务分工'}])")
+    expect(log).to_contain_text("已核对任务分工")
+    page.locator(".roomBack").click()
+    assert page.evaluate("window.off") == "VS-DES-002"
+    assert not errors, errors
+
+
+
 def check_assignees(page):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -697,6 +862,9 @@ def check_assignees(page):
         row = page.locator(f'#main [data-task="{key}"]')
         expect(row).to_have_attribute("data-owner", member)
         row.locator(".routeSelect").click()
+        page.locator("#roomText").fill("交接记录 "+key)
+        page.locator("#roomText").press("Enter")
+        open_delivery_flow(page)
         expect(dialog.locator(".flowMap")).to_be_visible()
         if key != "cause":
             expect(dialog.locator(".mapNode")).to_have_count(count)
@@ -713,6 +881,9 @@ def check_assignees(page):
             page.evaluate("window.focusDeskSource={updateOwners:async rows=>rows}")
         dialog.get_by_text("确认下发", exact=True).click()
         expect(dialog).to_be_hidden()
+        expect(page.locator("#roomLog")).to_contain_text("交接记录 "+key)
+        expect(row).to_have_attribute("data-owner", "9")
+        page.locator(".roomBack").click()
         expect(row).to_have_attribute("data-owner","9")
         page.reload()
         expect(row).to_have_attribute("data-owner","9")
@@ -1390,6 +1561,8 @@ if __name__ == "__main__":
             check_unified_inbox(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_team_switching(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_test_dispatch(browser.new_page(viewport={"width": 1440, "height": 960}))
+            check_task_rooms(browser.new_page(viewport={"width": 1440, "height": 960}))
+            check_task_chat_source(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_assignees(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_owner_api(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_continuity(browser.new_page(viewport={"width": 1280, "height": 800}))
