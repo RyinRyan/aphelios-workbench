@@ -4107,18 +4107,91 @@
         .valueEntry>.roomRobot,.receiptArchive .roomRobot { display:none; }
         .valueCard>.spread { flex-wrap:wrap; gap:4px; }
       }
-      .roomTop .assistantBubble {
-        margin-left:auto; border:1px solid #bde6df; border-radius:16px 16px 3px 16px;
-        background:#edfbf8; color:#0f766e; font-size:13px; gap:6px; font-weight:600;
-        padding:6px 13px; box-shadow:0 3px 8px #1450470b;
+      /* The dock supplies an initial position only. Both floating surfaces
+         live outside the grid, so moving them never reflows the conversation. */
+      #main.teamRoom { position:relative; }
+      .assistantDock { container-type:inline-size; min-height:50px; margin-bottom:9px; }
+      .assistantDock .roomAsks { margin:0 164px 0 0; padding-block:10px 4px; }
+      .assistantDock .requestHelp { margin-left:0; }
+      .assistantDock #forkFiles { margin-right:164px; }
+      /* CSS enforces the boundary even in the frame before ResizeObserver runs. */
+      .teamRoom .assistantBubble,#roomAssistant {
+        left:clamp(10px,var(--float-x,10px),100% - var(--float-w) - 10px);
+        top:clamp(10px,var(--float-y,10px),100% - var(--float-h) - 10px);
       }
-      .roomTop .assistantBubble[aria-expanded="true"],.roomTop .assistantBubble:hover { background:#0f8278; color:white; }
-      .glass[data-view="team"] #main.teamRoom.withAssistant { grid-template-columns:minmax(0,1fr) clamp(360px,30vw,480px); }
-      .teamRoom.withAssistant .roomSide { display:none; }
-      #roomAssistant { background:#f6f9fc; display:flex; flex-direction:column; min-height:0; min-width:0;
-        border-left:1px solid #e4ebf4; font-size:14px; overflow-wrap:anywhere; line-height:1.65; }
+      .teamRoom .assistantBubble {
+        --float-w:54px; --float-h:var(--float-w);
+        position:absolute; z-index:9; display:inline-flex; align-items:center; justify-content:center;
+        touch-action:none; user-select:none; cursor:grab; border-radius:50%; padding:0;
+        background:transparent; color:#0f766e; -webkit-tap-highlight-color:transparent;
+      }
+      .assistantBubble>* { pointer-events:none; }
+      .assistantBubble .bubbleLabel {
+        position:absolute; right:calc(100% + 11px); padding:8px 14px; background:white; white-space:nowrap;
+        font-size:14px; line-height:20px; font-weight:600; border:1px solid #c4e7e2; pointer-events:auto;
+        border-radius:18px; box-shadow:0 4px 16px #154f5414;
+      }
+      .teamRoom .assistantBubble:is(.moved,.compact,[aria-expanded=true]) .bubbleLabel { display:none; }
+      .bubbleLabel::after {
+        content:""; position:absolute; top:50%; right:-5px; width:8px; height:8px;
+        background:inherit; border:solid #c4e7e2; border-width:1px 1px 0 0; transform:translateY(-50%) rotate(45deg);
+      }
+      .bubbleOrb {
+        display:grid; place-items:center; width:var(--float-w); height:var(--float-h); color:white; border:2px solid white;
+        background:linear-gradient(150deg,#22b6a6,#0d9488 58%,#08776e); border-radius:50%;
+        box-shadow:0 5px 14px #0b82773d,0 0 0 1px #bcece4;
+      }
+      .assistantBubble .bubbleOrb svg { width:33px; height:33px; }
+      .bubbleOrb .bubbleClose,.bubbleOrb .bubbleAI { display:none; }
+      .assistantBubble:is(:hover,:focus-visible) .bubbleLabel { background:#edfbf8; }
+      .assistantBubble:focus-visible { outline:3px solid #2f66f6; outline-offset:4px; }
+      .assistantBubble[aria-expanded="true"] .bubbleOrb svg { display:none; }
+      .assistantBubble[aria-expanded="true"] .bubbleOrb .bubbleClose { display:block; }
+      @media(prefers-reduced-motion:no-preference){
+        .bubbleOrb { transition:transform .16s ease; }
+        .assistantBubble:hover .bubbleOrb { transform:translateY(-2px); }
+        .assistantBubble:active .bubbleOrb { transform:scale(.96); }
+      }
+      @container(max-width:480px){
+        .assistantDock .roomAsks,.assistantDock #forkFiles { margin-right:58px; }
+        .assistantDock .roomAsks { gap:4px; }
+        .assistantDock .roomAsks button { padding:4px 6px; }
+      }
+      @container(max-width:350px){
+        .assistantDock .roomAsks svg { display:none; }
+        .assistantDock .roomAsks button { font-size:11px; padding-inline:4px; }
+      }
+      .assistantBubble.compact .bubbleFace { display:none; }
+      .assistantBubble.compact .bubbleAI { display:block; }
+      .teamRoom .assistantBubble.compact { --float-w:46px; }
+      .assistantBubble.dragging,.assistantHead.dragging { cursor:grabbing; }
+      .assistantBubble.dragging .bubbleOrb { transform:none; box-shadow:0 8px 21px #0f766e55; }
+      #roomAssistant {
+        position:absolute; z-index:10; display:flex; flex-direction:column; overflow:hidden;
+        --float-w:min(414px,100% - 24px); --float-h:min(660px,100% - 24px);
+        width:var(--float-w); height:var(--float-h);
+        background:#f6f9fc; border:1px solid #dae5ec; border-radius:20px; font-size:14px;
+        box-shadow:0 18px 60px #142d4b26,0 3px 14px #142d4b12; overflow-wrap:anywhere; line-height:1.65;
+      }
+      #roomAssistant .assistantHead {
+        padding:15px 18px 3px; background:linear-gradient(180deg,#effcf9,white);
+        touch-action:none; user-select:none; gap:10px;
+      }
+      .assistantHead:not(.dragging) { cursor:grab; }
+      .assistantHead .grip { width:13px; height:20px; color:#8296a9; }
+      .assistantHead button { cursor:pointer; }
+      .assistantHead button:hover { background:#e9f3f5; }
+      @media(max-height:660px){
+        .assistantQuestions { max-height:60px; overflow-y:auto; }
+        #roomAssistant .assistantFooter { padding-block:5px; }
+        #roomAssistant .assistantFooter small { display:none; }
+        #roomAssistant #assistantText { height:32px; }
+      }
+      @media(max-height:440px){
+        #roomAssistant .assistantQuestions,#roomAssistant .assistantScope { display:none; }
+      }
+      @media(max-width:360px){ #roomText:placeholder-shown { min-height:46px; } }
       .assistantHead,.assistantHead b,.assistantFooter form,.assistantRef,.forkSharing { display:flex; align-items:center; gap:8px; }
-      .assistantHead { background:white; padding:15px 18px 3px; }
       .assistantHead b svg { width:23px; height:23px; }
       .assistantHead b { color:#0f766e; font-size:17px; margin-right:auto; }
       .assistantHead button { font-size:22px; color:#4e5d78; padding:2px 6px; }
@@ -4157,10 +4230,6 @@
       .forkSharing input { accent-color:#0d9488; }
       .privateRoom .roomActions { flex-wrap:wrap; }
       @media(max-width:980px){
-        .glass[data-view="team"] #main.teamRoom.withAssistant { grid-template-columns:minmax(0,1fr); }
-        .teamRoom.withAssistant .roomThread,.teamRoom.withAssistant.withProgress .roomSide { display:none; }
-        .roomTop .assistantBubble { margin-left:0; padding:5px 8px; gap:3px; }
-        .privateRoom .roomTop .assistantBubble { margin-left:auto; }
         .privateRoom .roomActions small { display:none; }
       }
       @media(max-width:480px){
@@ -7616,6 +7685,7 @@
       function leaveRoom() {
         const old=roomView;
         roomView=null;
+        old?.assistantObserver?.disconnect();
         old?.unsubscribe?.();
       }
 
@@ -7827,7 +7897,7 @@
         main.className="teamRoom privateRoom";
         main.innerHTML=`<section class="roomThread" aria-label="个人会话">
           <div class="roomHeading">
-            <div class="roomTop"><button class="roomBack blue" onclick="mainConversation()">${icon("next")}返回主会话</button><span>${esc(v.group.title)}</span>${assistantButton()}</div>
+            <div class="roomTop"><button class="roomBack blue" onclick="mainConversation()">${icon("next")}返回主会话</button><span>${esc(v.group.title)}</span></div>
             <div class="roomTitle"><h1>${esc(f.title)}</h1><span class="privateMark">${icon("lock")}${f.shared?"已授权团队助手":"仅自己可见"}</span>
             ${merged<0?btn(icon("merge")+"合并到主会话","previewMerge()","primary"):btn(icon("check")+"已合并 · 查看结论","mainConversation("+merged+")","outline")}</div>
           </div>
@@ -7841,7 +7911,8 @@
             </div>
             <div id="forkMessages" role="log" aria-label="个人讨论"></div>
           </div>
-          <div class="roomFoot"><div id="forkFiles"></div>
+          <div class="roomFoot"><div class="assistantDock">
+            <div id="forkFiles"></div></div>
             ${merged>=0?'<div class="forkDone">已合并到主会话，历史记录沿用上方查阅设置</div>':`<div class="roomComposer">
               <textarea id="forkText" rows="1" aria-label="个人消息" placeholder="在个人会话中继续处理…" maxlength="2500"
                 oninput="forkInput(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey && !event.isComposing){event.preventDefault();sendFork()}">${esc(draft.text)}</textarea>
@@ -8205,11 +8276,24 @@
         for(const f of forks)add(f.messages,f);
         return {records,forks};
       }
-      function assistantAnswer(v,data,question){
+      function assistantAnswer(v,data,question,previous){
         const {records,forks}=data;
         const q=question.toLowerCase();
         const tools=records.filter(r=>r.tool);
         const result=(text,refs)=>({text,refs:[...new Set(refs.filter(Boolean))]});
+        // Resolve short follow-ups against freshly authorized sources from the prior turn.
+        if(previous?.refs.length){
+          const refs=previous.refs;
+          const follow=q.replace(/[？?。\s]/g,"").replace(/^(那|这次|刚才|上面|当时|其中|具体|请|帮我)+/,"");
+          if(/^(都|还)?(使用|用|调用)了?(哪些|什么)工具(呢|吗)?$/.test(follow)){
+            const runs=refs.filter(x=>x.tool);
+            const lines=runs.slice(0,4).map(({channel,tool})=>channel+" · "+tool.service+" · "+tool.name+"\n"+(tool.output||"未记录结果"));
+            return result(lines.join("\n\n")||"上一条回答的来源没有关联工具记录。",runs);
+          }
+          if(/^(这个)?(结论|决定)?的?(原文|依据|来源|证据|理由)(呢|是什么|在哪|有哪些)?$/.test(follow)){
+            return result(refs.slice(0,4).map(x=>x.channel+" · "+x.author+"\n"+x.m.text.slice(0,180)).join("\n\n"),refs);
+          }
+        }
         const main=records.filter(r=>!r.fork);
         const r=v.group.current;
         const updates=main.filter(x=>!x.m.pulse && !x.m.action && (x.m.author!=="ai" || x.m.merge));
@@ -8264,7 +8348,128 @@
         return result(top.map(x=>x.author+" · "+x.m.text.slice(0,160)).join("\n\n"),hits.slice(0,12));
       }
       function assistantButton(){
-        return `<button class="assistantBubble" aria-label="AI 助手" aria-expanded="false" aria-controls="roomAssistant" onclick="toggleAssistant()">${icon("chat")}AI 助手</button>`;
+        return `<button type="button" class="assistantBubble" aria-label="AI 助手" title="点击与 AI 助手对话，拖动可移动气泡"
+            aria-expanded="false" aria-haspopup="dialog" aria-controls="roomAssistant"
+            aria-description="拖动或按方向键移动，Home 恢复初始位置">
+          <span class="bubbleLabel">AI 助手</span>
+          <span class="bubbleOrb" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path fill="white" d="M3 16C3 8 9 3 18 3s15 5 15 13-6 13-15 13c-1 0-3 0-4-.4l-7 4q-1 .6-.8-.8l1.2-6C4.5 23.4 3 20 3 16Z"/>
+              <g stroke="#0f8278" stroke-linecap="round" stroke-width="2.6">
+                <path class="bubbleFace" d="M12.5 13v3.5M23.5 13v3.5M14.5 21q3.5 3 7 0"/>
+                <path class="bubbleAI" stroke-linejoin="round" d="M10 21l4.8-11 4.8 11 M12 17h5.6 M24 10v11"/>
+              </g>
+            </svg>
+            <svg class="bubbleClose" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m10 10 12 12m0-12L10 22"/></svg>
+          </span></button>`;
+      }
+      function dragAssistant(handle,target,move,finish){
+        let drag=null, suppressClick=false;
+        handle.addEventListener("pointerdown",e=>{
+          if(!e.isPrimary || e.button!==0 || e.target.closest("button") && handle!==target)return;
+          suppressClick=false;
+          drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:target.offsetLeft,top:target.offsetTop};
+          handle.setPointerCapture(e.pointerId);
+        });
+        handle.addEventListener("pointermove",e=>{
+          if(!drag || drag.id!==e.pointerId)return;
+          const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
+          if(!suppressClick && Math.hypot(dx,dy)<5)return;
+          suppressClick=true;
+          handle.classList.add("dragging");
+          move(drag.left+dx,drag.top+dy);
+        });
+        if(handle===target){
+          // After a pan some touch browsers omit the compatibility click. Complete
+          // taps on release and cancel the delayed click on the surface underneath.
+          handle.addEventListener("pointerup",e=>{
+            if(e.pointerType==="touch" && e.pointerId===drag?.id && !suppressClick)handle.click();
+          });
+          handle.addEventListener("touchend",e=>e.preventDefault(),{passive:false});
+        }
+        handle.addEventListener("lostpointercapture",e=>{
+          if(drag?.id!==e.pointerId)return;
+          drag=null;
+          handle.classList.remove("dragging");
+          if(suppressClick)finish?.();
+        });
+        // Pointer capture also produces a click on release. Keyboard clicks have detail 0.
+        handle.addEventListener("click",e=>{
+          if(suppressClick && e.detail){e.preventDefault();e.stopImmediatePropagation()}
+          suppressClick=false;
+        },true);
+      }
+      function floatAssistant(v,button,panel){
+        const bubbleStorage=storageKey+".assistantPosition";
+        const main=$("main"), dock=main.querySelector(".assistantDock");
+        const clamp=(val,max)=>Math.max(10,Math.min(val,max-10));
+        let pos=null, windowPos=null;
+        try{
+          const saved=JSON.parse(sessionStorage.getItem(bubbleStorage));
+          if([saved?.x,saved?.y].every(Number.isFinite))pos=saved;
+        }catch{}
+        function remember(){
+          try{
+            if(pos)sessionStorage.setItem(bubbleStorage,JSON.stringify(pos));
+            else sessionStorage.removeItem(bubbleStorage);
+          }catch{}
+        }
+        function bounds(el){
+          return {w:main.clientWidth-el.offsetWidth,h:main.clientHeight-el.offsetHeight};
+        }
+        function place(el,x,y){
+          el.style.setProperty("--float-x",x+"px");
+          el.style.setProperty("--float-y",y+"px");
+        }
+        function positionWindow(){
+          if(panel.hidden)return;
+          if(windowPos)return place(panel,windowPos.x,windowPos.y);
+          const x=button.offsetLeft, y=button.offsetTop, size=button.offsetWidth, gap=12;
+          const width=panel.offsetWidth, height=panel.offsetHeight;
+          const right=x+size+gap, below=y+size+gap;
+          const above=y-height-gap, left=x-width-gap;
+          // Prefer the vertical gap, then the side with sufficient room.
+          if(above>=10 || below+height<=main.clientHeight-10){
+            place(panel,x+size-width,above>=10?above:below);
+          }else{
+            place(panel,right+width<=main.clientWidth-10?right:left,y+size-height);
+          }
+        }
+        function layout(){
+          if(v!==roomView)return;
+          const r=dock.getBoundingClientRect(), root=main.getBoundingClientRect();
+          button.classList.toggle("compact",r.width<=480);
+          button.classList.toggle("moved",!!pos);
+          const {w,h}=bounds(button);
+          if(pos)place(button,pos.x*w,pos.y*h);
+          else if(r.width)place(button,r.right-root.left-button.offsetWidth-2,r.bottom-root.top-button.offsetHeight-2);
+          else place(button,w-14,h-14);
+          positionWindow();
+        }
+        function move(x,y){
+          const {w,h}=bounds(button);
+          pos={x:clamp(x,w)/Math.max(w,1),y:clamp(y,h)/Math.max(h,1)};
+          windowPos=null;
+          layout();
+        }
+        dragAssistant(button,button,move,remember);
+        button.addEventListener("click",()=>toggleAssistant());
+        button.addEventListener("keydown",e=>{
+          const arrow={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+          if(!arrow && e.key!=="Home")return;
+          e.preventDefault();
+          if(arrow)move(button.offsetLeft+arrow[0]*20,button.offsetTop+arrow[1]*20);
+          else {pos=null;windowPos=null;layout()}
+          remember();
+        });
+        v.attachWindow=()=>{
+          const header=panel.querySelector(".assistantHead");
+          dragAssistant(header,panel,(x,y)=>{windowPos={x,y};positionWindow()});
+          positionWindow();
+        };
+        v.assistantObserver=new ResizeObserver(layout);
+        for(const el of [main,dock,dock.parentElement,panel])v.assistantObserver.observe(el);
+        layout();
       }
       function mountAssistant(v){
         const state=assistantScope(v);
@@ -8272,8 +8477,11 @@
         const panel=document.createElement("section");
         panel.id="roomAssistant";
         panel.hidden=true;
+        panel.setAttribute("role","dialog");
         panel.setAttribute("aria-label","AI 助手");
+        $("main").insertAdjacentHTML("beforeend",assistantButton());
         $("main").append(panel);
+        floatAssistant(v,document.querySelector(".assistantBubble"),panel);
         if(state.open)toggleAssistant(true,false);
       }
       function toggleAssistant(open=!roomView.assistant.open,focus=true){
@@ -8281,14 +8489,16 @@
         state.open=open;
         const panel=$("roomAssistant"), button=document.querySelector(".assistantBubble");
         button.setAttribute("aria-expanded",String(open));
-        $("main").classList.toggle("withAssistant",open);
+        button.title=open?"收起助手":"点击与 AI 助手对话，拖动可移动气泡";
         panel.hidden=!open;
         if(!open){
           panel.replaceChildren();
           if(focus)button.focus({preventScroll:true});
           return;
         }
-        panel.innerHTML=`<div class="assistantHead"><b>${icon("chat")}AI 助手</b>
+        panel.innerHTML=`<div class="assistantHead" title="拖动标题栏移动对话框">
+          <svg class="grip" viewBox="0 0 12 18" aria-hidden="true"><path stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 6" d="M3 3v13M9 3v13"/></svg>
+          <b>${icon("chat")}AI 助手</b>
           ${btn("清空","clearAssistant()","clearAssistant")}<button aria-label="关闭助手" onclick="toggleAssistant(false)">×</button></div>
           <div class="assistantScope"></div>
           <div id="assistantLog" role="log"></div>
@@ -8298,6 +8508,7 @@
               oninput="roomView.assistant.draft=this.value" onkeydown="if(event.key==='Enter' && !event.shiftKey && !event.isComposing){event.preventDefault();askAssistant()}">${esc(state.draft)}</textarea>
             <button aria-label="发送助手提问">${icon("up")}</button></form>
           <small>提问仅自己可见，不会发到会话中</small></div>`;
+        v.attachWindow();
         refreshAssistant();
         if(focus)$("assistantText").focus({preventScroll:true});
         if(typeof v.source?.listForks==="function"){
@@ -8330,14 +8541,17 @@
         const prompts=["梳理全部会话","梳理 Fork","查看工具调用"];
         if(data.records.some(x=>x.m.decision))prompts.unshift("最大并发为什么从 200 调到 100？");
         document.querySelector(".assistantQuestions").innerHTML=prompts.map(t=>btn(t,"askAssistant("+JSON.stringify(t)+")")).join("");
+        let previous;
         log.innerHTML=v.assistant.questions.map(q=>{
-          const answer=assistantAnswer(v,data,q);
+          const answer=assistantAnswer(v,data,q,previous);
+          previous=answer;
           const refs=answer.refs.map((x,i)=>btn(`<span>${i+1}</span><div><b>${esc(x.channel)}</b><small>${esc(x.tool?x.tool.service+" · "+x.tool.name:x.author+" · "+x.m.time)}</small></div>${icon("next")}`,
             "assistantSource("+x.number+")","assistantRef"));
           return `<div class="assistantQuery">${esc(q)}</div><section class="assistantAnswer"><p>${esc(answer.text)}</p>
             ${refs.length?`<strong>来源 · ${refs.length}</strong>${refs.slice(0,5).join("")}${refs.length>5?`<details><summary>查看其余 ${refs.length-5} 条来源</summary>${refs.slice(5).join("")}</details>`:""}`:""}</section>`;
         }).join("")||`<div class="assistantIntro">${icon("chat")}<b>查找讨论里做过的决定</b><p>我可以梳理这条需求的主会话、你的个人分支和成员授权的分支，也能查找各会话的工具调用记录。</p></div>`;
-        log.lastElementChild?.previousElementSibling?.scrollIntoView({block:"start"});
+        const last=log.lastElementChild?.previousElementSibling;
+        if(last)log.scrollTop+=last.getBoundingClientRect().top-log.getBoundingClientRect().top-8;
       }
       function assistantSource(number){
         const v=roomView, ref=v.assistantData.records[number];
@@ -8510,9 +8724,9 @@
           (i==="ai"?icon("cloud"):portrait(i))+roomAuthor(i),`mentionRoom(${JSON.stringify(i)})`)).join("");
         return `<div class="roomFoot">
           <div id="roomNotice" role="status"></div>
-          <div class="roomAsks">${["总结讨论","分析阻塞","下一步"].map(t=>btn(
+          <div class="assistantDock"><div class="roomAsks">${["总结讨论","分析阻塞","下一步"].map(t=>btn(
             (t==="总结讨论"?icon("cloud"):"")+t,`sendRoom('@行云助手 ${t}')`)).join("")}
-            ${btn("@ 求助","$('roomMentions').hidden=false;$('roomText').focus()","requestHelp")}</div>
+            ${btn("@ 求助","$('roomMentions').hidden=false;$('roomText').focus()","requestHelp")}</div></div>
           <div class="roomComposer">
             <div id="roomQuote" ${v.draft.quote?"":"hidden"}><span id="roomQuoteText">${esc(v.draft.quote)}</span>
               <button aria-label="取消引用" onclick="quoteRoom(-1)">×</button></div>
@@ -8662,7 +8876,7 @@
             <div class="roomTop"><button class="roomBack" aria-label="返回团队" onclick="backToBoard()">${icon("next")}返回团队</button>
               <span title="${esc(group.ref)}">${esc(group.ref)}</span>
               <button aria-label="复制会话链接" onclick="copyRoomLink()">${icon("chain")}</button>
-              <button id="progressToggle" aria-expanded="false" aria-controls="roomProgress" onclick="showRoomSide(true)">${icon("route")}交付进度</button>${assistantButton()}</div>
+              <button id="progressToggle" aria-expanded="false" aria-controls="roomProgress" onclick="showRoomSide(true)">${icon("route")}交付进度</button></div>
             <div class="roomTitle"><h1>${esc(group.title)}</h1>${tag(hubStateName[group.state],{blocked:"failed",decision:"review",done:"ok",active:"running"}[group.state])}
               <button class="roomFaces" aria-label="查看全部参与人" onclick="showRoomSide(true);roomPanel(true);document.querySelector('.roomPeople').scrollIntoView({block:'start'})">${faceStack(members)}<span>${members.length} 人</span></button></div>
             <button class="roomPin" onclick="focusCurrent()">

@@ -1385,7 +1385,50 @@ def check_room_assistant(page):
     url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
     parent = url+"#/team/requirement/4/1/IR20250117000117"
     page.goto(parent)
-    page.locator(".assistantBubble").click()
+    ball = page.locator(".assistantBubble")
+    panel = page.locator("#roomAssistant")
+    def drag(handle, dx, dy):
+        rect = handle.bounding_box()
+        x, y = rect["x"] + rect["width"]/2, rect["y"] + rect["height"]/2
+        page.mouse.move(x, y)
+        page.mouse.down()
+        page.mouse.move(x + dx, y + dy, steps=8)
+        page.mouse.up()
+    for width in (320,390,820,1024,1280,1360,1440,2040):
+        page.set_viewport_size({"width":width,"height":844})
+        page.wait_for_function("""()=> {
+          const box = s=>document.querySelector(s).getBoundingClientRect();
+          const b=box(".assistantBubble"), c=box(".roomComposer"), h=box(".requestHelp");
+          return b.width>=44 && b.bottom<c.top && b.left>h.right && b.right<=c.right && b.right>=c.right-6;
+        }""")
+    page.set_viewport_size({"width":1440,"height":960})
+    page.wait_for_function("""()=>Math.abs(document.querySelector(".assistantBubble").getBoundingClientRect().right
+      - document.querySelector(".roomComposer").getBoundingClientRect().right)<5""")
+    old = ball.bounding_box()
+    drag(ball, -145, -230)
+    moved = ball.bounding_box()
+    assert abs(moved["x"]-old["x"]+145)<2 and abs(moved["y"]-old["y"]+230)<2
+    expect(panel).to_be_hidden()
+    page.reload()
+    assert abs(ball.bounding_box()["y"]-moved["y"])<2
+    rail = page.locator("#roomProgress").bounding_box()
+    thread = page.locator(".roomThread").bounding_box()
+    ball.click()
+    expect(panel).to_be_visible()
+    assert page.locator("#roomProgress").bounding_box()==rail and page.locator(".roomThread").bounding_box()==thread
+    pos = panel.bounding_box()
+    drag(panel.locator(".assistantHead"), -120, 80)
+    assert abs(panel.bounding_box()["x"]-pos["x"])>80
+    page.locator("#assistantText").fill("助手里的草稿")
+    page.keyboard.press("Escape")
+    expect(panel).to_be_hidden()
+    ball.press("Home")
+    ball.press("Enter")
+    expect(page.locator("#assistantText")).to_have_value("助手里的草稿")
+    page.locator("#assistantText").fill("")
+    expect(page.locator("#roomAssistant")).to_be_visible()
+    expect(page.locator("#roomProgress")).to_be_visible()
+    expect(page.locator(".roomThread")).to_be_visible()
     page.locator(".assistantQuestions").get_by_text("最大并发为什么从 200 调到 100？").click()
     answer = page.locator(".assistantAnswer").last
     for text in ("逐请求权限校验","480 ms","220 ms","300 ms","主会话","Fork · 接口并发上限评审","叶知夏","AgentSpace"):
@@ -1398,13 +1441,25 @@ def check_room_assistant(page):
         assert page.evaluate("""()=>[document.documentElement,surface,main,roomAssistant,assistantLog]
             .every(el=>el.scrollWidth<=el.clientWidth)"""),width
     page.set_viewport_size({"width":1440,"height":960})
-    answer.get_by_text("主会话").click()
+    page.locator("#assistantText").fill("那调用了哪些工具？")
+    page.locator("#assistantText").press("Enter")
+    expect(page.locator(".assistantQuery")).to_have_count(2)
+    expect(answer).to_contain_text("发布接口规格")
+    expect(answer).to_contain_text("对比并发压测结果")
+    panel.get_by_role("button",name="关闭助手").click()
+    expect(panel).to_be_hidden()
+    ball.click()
+    expect(page.locator(".assistantQuery")).to_have_count(2)
+    answer.get_by_text("主会话",exact=True).click()
     page.get_by_role("button",name="定位主会话原文").click()
     expect(page.locator(".traceTarget")).to_contain_text("单实例最大并发为 100")
     expect(page.locator("#roomLog")).not_to_contain_text("480 ms")
     source = page.locator("#roomLog .taskMsg").filter(has_text="空输入也返回了格式错误").first
     source.hover()
     source.get_by_role("button",name="在个人会话继续").click()
+    drag(ball,-120,-105)
+    expect(panel).to_be_hidden()
+    ball.press("Home")
     page.locator("#forkText").fill("接入链路已复测，记录编号 ZX-743")
     page.locator("#forkText").press("Enter")
     page.get_by_role("button",name="查询任务进展",exact=True).click()
@@ -1440,6 +1495,36 @@ def check_room_assistant(page):
     expect(answer).not_to_contain_text("480 ms")
     expect(answer).not_to_contain_text("ZX-743")
     assert not errors, errors
+
+def check_assistant_touch(page):
+    """手机上拖动不唤起对话，紧接着轻点一次应打开，并可继续输入。"""
+    url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
+    page.goto(url+"#/team/requirement/4/1/IR20250117000117")
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    ball = page.locator(".assistantBubble")
+    panel = page.locator("#roomAssistant")
+    rect = ball.bounding_box()
+    x, y = rect["x"]+rect["width"]/2, rect["y"]+rect["height"]/2
+    cdp = page.context.new_cdp_session(page)
+    for i in range(12):
+        cdp.send("Input.dispatchTouchEvent", {
+            "type": "touchStart" if not i else "touchEnd" if i==11 else "touchMove",
+            "touchPoints": [] if i==11 else [{"x": x-20*i, "y": y-24*i}],
+        })
+    expect(panel).to_be_hidden()
+    assert abs(ball.bounding_box()["x"]-rect["x"]+200)<2
+    ball.tap()
+    expect(panel).to_be_visible()
+    page.locator("#assistantText").fill("最大并发为什么是100？")
+    page.get_by_role("button",name="发送助手提问").tap()
+    expect(panel.locator(".assistantAnswer")).to_contain_text("220 ms")
+    page.get_by_role("button",name="关闭助手").tap()
+    expect(panel).to_be_hidden()
+    ball.tap()
+    expect(panel.locator(".assistantAnswer")).to_contain_text("220 ms")
+    assert not errors, errors
+
 
 def check_source_owners(page):
     errors = []
@@ -2143,6 +2228,8 @@ if __name__ == "__main__":
                 check_value_stream_binding(context.new_page())
             with browser.new_context(viewport={"width":1440,"height":960}) as context:
                 check_room_assistant(context.new_page())
+            with browser.new_context(viewport={"width":390,"height":844}, is_mobile=True, has_touch=True) as context:
+                check_assistant_touch(context.new_page())
             check_source_owners(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_conversation_schedule(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_continuity(browser.new_page(viewport={"width": 1280, "height": 800}))
