@@ -4072,6 +4072,102 @@
         #mergeUpdates summary span { font-size:12px; }
       }
 
+      .todoCard { display:flex; align-items:center; }
+      .todoCard .personalRow { flex:1; min-width:0; }
+      .todoCard .rowChevron { visibility:hidden; }
+      .glass button.taskChatLink,#modal button.taskChatLink {
+        flex:none; color:#2f60ce; gap:5px; font-size:13px; padding:6px 10px; white-space:nowrap;
+        border-radius:9px; margin-right:8px;
+      }
+      .taskChatLink svg { width:16px; height:16px; }
+      .taskChatLink:hover { background:#edf4ff; }
+      .gateNote { color:#4e5d78; padding:20px 0; }
+      @media(max-width:760px){
+        .todoCard { flex-wrap:wrap; }
+        .todoCard .personalRow { flex-basis:100%; }
+        .todoCard .taskChatLink { margin-left:auto; margin-bottom:4px; }
+      }
+      .valueCard .workMeter { width:100%; max-width:none; margin:8px 0; font-size:13px; color:#4e5d78; }
+      .valueCard .workMeter progress { width:100%; height:5px; }
+      .cardOwner { display:flex; align-items:center; gap:6px; white-space:nowrap; color:#4e5d78; font-size:13px; }
+      .cardOwner .portrait { width:23px; height:23px; }
+      .valueEntry .roomBy button.bandTasks { opacity:1; margin:0; color:#536681; display:inline-flex; align-items:center; }
+      .bandTasks svg,.valueActions svg { width:14px; height:14px; }
+      .valueActions,.valueLinks { display:flex; flex-wrap:wrap; align-items:center; gap:6px 16px; }
+      .valueActions button { gap:4px; font-size:13px; padding:6px 0; }
+      .valueActions button.primary { padding:6px 14px; color:white; }
+      .valueLinks details[open] { flex-basis:100%; min-width:0; }
+      .valueLinks { margin-top:5px; }
+      .valueLinks summary { color:#4e5d78; font-size:12px; cursor:pointer; }
+      .valueLinks .taskMsg { font-size:13px; }
+      .valueLinks .roomCard { box-shadow:none; background:white; }
+      .valueCard .valueLinks .roomRun { margin-top:10px; }
+      .roomThread .valueCard { background:#f9fbff; box-shadow:none; }
+      @media(max-width:600px){
+        .valueEntry>.roomRobot,.receiptArchive .roomRobot { display:none; }
+        .valueCard>.spread { flex-wrap:wrap; gap:4px; }
+      }
+      .roomTop .assistantBubble {
+        margin-left:auto; border:1px solid #bde6df; border-radius:16px 16px 3px 16px;
+        background:#edfbf8; color:#0f766e; font-size:13px; gap:6px; font-weight:600;
+        padding:6px 13px; box-shadow:0 3px 8px #1450470b;
+      }
+      .roomTop .assistantBubble[aria-expanded="true"],.roomTop .assistantBubble:hover { background:#0f8278; color:white; }
+      .glass[data-view="team"] #main.teamRoom.withAssistant { grid-template-columns:minmax(0,1fr) clamp(360px,30vw,480px); }
+      .teamRoom.withAssistant .roomSide { display:none; }
+      #roomAssistant { background:#f6f9fc; display:flex; flex-direction:column; min-height:0; min-width:0;
+        border-left:1px solid #e4ebf4; font-size:14px; overflow-wrap:anywhere; line-height:1.65; }
+      .assistantHead,.assistantHead b,.assistantFooter form,.assistantRef,.forkSharing { display:flex; align-items:center; gap:8px; }
+      .assistantHead { background:white; padding:15px 18px 3px; }
+      .assistantHead b svg { width:23px; height:23px; }
+      .assistantHead b { color:#0f766e; font-size:17px; margin-right:auto; }
+      .assistantHead button { font-size:22px; color:#4e5d78; padding:2px 6px; }
+      .assistantHead button.clearAssistant { font-size:13px; }
+      .assistantScope { color:#536581; background:white; border-bottom:1px solid #e4ebf4; padding:0 18px 12px; font-size:13px; }
+      #assistantLog { flex:1; overflow:auto; overscroll-behavior:contain; scrollbar-width:thin; padding:16px 17px; }
+      .assistantQuery { background:#e5efff; color:#254f9b; width:fit-content; max-width:93%; margin-left:auto; padding:9px 13px; border-radius:14px 14px 3px 14px; }
+      .assistantAnswer { background:white; padding:14px; margin:12px 0 20px; border:1px solid #e4ebf4; border-radius:3px 14px 14px; color:#26364c; }
+      .assistantAnswer p,.assistantEvidence blockquote { white-space:pre-wrap; }
+      .assistantAnswer strong,.assistantAnswer summary { display:block; color:#59708b; font-size:12px; margin-top:12px; }
+      .assistantAnswer summary { color:#235ee9; cursor:pointer; }
+      .assistantRef { border-top:1px solid #edf1f7; text-align:left; padding:7px 0; width:100%; border-radius:0; color:#274266; }
+      .assistantRef div { flex:1; min-width:0; }
+      .assistantRef b,.assistantRef small { display:block; font-size:13px; overflow-wrap:anywhere; }
+      .assistantRef small { font-size:12px; color:#536581; }
+      .assistantRef>span { min-width:21px; font-size:12px; color:#0f766e; border-radius:6px; background:#edfbf8; text-align:center; }
+      .assistantRef svg { width:15px; }
+      .assistantRef:hover { background:#f8fafc; }
+      .assistantIntro { margin:12% auto; max-width:288px; text-align:center; color:#4e5d78; }
+      .assistantIntro svg { display:block; width:36px; height:36px; margin:0 auto 12px; color:#0d9488; }
+      .assistantIntro b { display:block; color:#182234; font-size:16px; margin-bottom:6px; }
+      .assistantFooter { padding:10px 16px; }
+      .assistantQuestions { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+      .assistantQuestions button { font-size:12px; border-radius:14px; padding:4px 9px; border:1px solid #cde5e2; background:white; color:#0f766e; }
+      .assistantFooter form { background:white; padding:10px; border:1px solid #cbd9e9; border-radius:14px; }
+      .assistantFooter form:focus-within { border-color:#0d9488; }
+      .assistantFooter button[type],.assistantFooter form button { flex:none; }
+      .assistantFooter form button svg { width:17px; height:17px; }
+      .assistantFooter form button { background:#0f8278; color:white; width:30px; height:30px; border-radius:50%; }
+      #assistantText { resize:none; border:0; outline:none; min-width:0; flex:1; font:inherit; }
+      .assistantFooter small { display:block; text-align:center; font-size:12px; color:#64748b; padding-top:6px; }
+      .assistantEvidence { line-height:1.7; overflow-wrap:anywhere; color:#4e5d78; }
+      .assistantEvidence blockquote { margin:12px 0; border-left:3px solid #0d9488; padding:12px; color:#182234; background:#f4faf9; }
+      .assistantEvidence p { margin:8px 0; }
+      .forkSharing { margin-bottom:12px; color:#536581; font-size:13px; cursor:pointer; }
+      .forkSharing input { accent-color:#0d9488; }
+      .privateRoom .roomActions { flex-wrap:wrap; }
+      @media(max-width:980px){
+        .glass[data-view="team"] #main.teamRoom.withAssistant { grid-template-columns:minmax(0,1fr); }
+        .teamRoom.withAssistant .roomThread,.teamRoom.withAssistant.withProgress .roomSide { display:none; }
+        .roomTop .assistantBubble { margin-left:0; padding:5px 8px; gap:3px; }
+        .privateRoom .roomTop .assistantBubble { margin-left:auto; }
+        .privateRoom .roomActions small { display:none; }
+      }
+      @media(max-width:480px){
+        .teamRoom:not(.privateRoom) .roomTop>span { display:none; }
+        .teamRoom .roomTop { flex-wrap:wrap; }
+        .privateRoom .roomTop>span { flex:1; }
+      }
     </style>
   </head>
   <body class="desk">
@@ -5018,6 +5114,10 @@
           note: "待确认区域边界、准入规则及异常提示。",
         },
         {
+          id: "VS-DES-007", category:"design", ref:requirements[10][0], title:"历史服务下线方案设计",
+          owner:1, template:"design", cursor:0, state:"waiting", onAdmission:true, note:"待选择分析范围。",
+        },
+        {
           id: "VS-DES-006", category: "design", ref: requirements[3][0], title: "补丁升级兼容性设计",
           owner: accountId, template: "design", cursor: 10, state: "done",
           note: "需求分析说明书已确认。",
@@ -5033,18 +5133,30 @@
           note: "代码检视通过，待验证进程启动和停止耗时。",
         },
       ];
+      // Independent design baselines release the implementation task only on acceptance.
+      // The client-management stream has its own finer-grained dependencies in flow.
+      for(const [source,title,owner] of [
+        ["VS-DES-007","历史服务下线实现",8],
+        ["VS-DES-004","光纤路由优化实现",8],
+        ["VS-DES-005","终端接入区域校验实现",8],
+        ["VS-DES-002","告警级别映射实现",8],
+      ]){
+        const {ref}=TRACKED_STREAM_DEFS.find(d=>d.id===source);
+        TRACKED_STREAM_DEFS.push({id:"DEV-"+source,category:"dev",template:"dev",ref,objectId:ref,
+          title,owner,after:source,cursor:0,state:"review",note:"设计基线已确认，待核对实现设计。",localDebug:true});
+      }
       function vsOverride(id) {
         return (db.wfOverrides ??= {})[id] || null;
       }
       function buildTrackedStreamWorkflow(def) {
-        if (def.localDebug) {
+        const ov = vsOverride(def.id);
+        if(def.template==="dev" && (ov?.cursor ?? def.cursor)===7){
           db.streamDebug ??= {};
-          const {debug} = db.streamDebug[def.id] ??= {id:def.id, debug:debugSeed(0,{step:def.cursor, rev:1})};
+          const {debug} = db.streamDebug[def.id] ??= {id:def.id, debug:debugSeed(0,{step:7,rev:1})};
           const current = debugSummary(debug);
-          return developmentWorkflow(def.id,debug.offset ?? def.cursor,debug.offset ? "review" : current.state,
+          return developmentWorkflow(def.id,debug.offset ?? 7,debug.offset ? "review" : current.state,
             debug.note || current.note);
         }
-        const ov = vsOverride(def.id);
         const cursor = ov?.cursor ?? def.cursor;
         const curState = normState(ov?.state ?? def.state);
         if(def.template==="dev") return developmentWorkflow(def.id,cursor,curState,ov?.note||def.note);
@@ -5433,6 +5545,7 @@
         return `<span class="wfBall">${mark ? icon(mark) : String(i+1).padStart(2,"0")}</span>`;
       }
       function jobFlow(r, source) {
+        if(r.waitForStage)return `<p class="gateNote">等待转测 · ${esc(r.hint)}</p>`;
         const {steps, cursor} = r.workflow;
         const rowUid = r.space + "-" + r.key;
         const {design,phase}=r.workflow;
@@ -5472,6 +5585,8 @@
           <div class="wfPath${steps.length>8?" longPath":""}">${steps[0].evidence?"":phaseBands(steps)}<div class="wfPoints">${points}</div></div>
           <div class="wfFooter">
             <div class="wfControls">
+              ${developmentReceipt(r,source)}
+              ${r.job && !roomSource() && r.state!=="done"?btn("同步测试结果",source+`receiveTestReceipt('${r.key}',${r.job.step})`,"primary tiny"):""}
               ${workflowButton(curRegKey)}
               ${!steps[cursor].wf?.native && (r.event || r.task && !r.task.planKey) ? btn("作业详情",source+r.action,"outline tiny") : ""}
               ${r.job ? btn("质量追踪",source+`reqDetail('${r.key}')`,"outline tiny") : ""}
@@ -5524,6 +5639,8 @@
         if (idx === deliveryIndex) {
           // Tracked Design & Dev Value Streams
           for (const def of TRACKED_STREAM_DEFS) {
+            if(def.onAdmission && !db.stageStarts?.[def.id])continue;
+            if(def.after && db.designRuns?.[def.after]?.state!=="done")continue;
             if(devMode() && def.objectId?.startsWith("AR-"))continue;
             const wf = buildTrackedStreamWorkflow(def);
             const cur = wf.steps[wf.cursor];
@@ -5642,12 +5759,24 @@
         return t.members.includes(r.owner) && (t.id !== DESIGN_TEAM || r.workflow?.design) &&
           (t.id !== 0 || r.category==="test");
       }
+      function withHandoffs(rows){
+        const pending=new Map();
+        for(const r of rows){
+          if(r.vs && r.state!=="done" && !pending.has(hubRef(r)))pending.set(hubRef(r),r);
+        }
+        return rows.map(r=>{
+          const upstream=pending.get(hubRef(r));
+          if(!upstream || !(r.job || r.task?.planKey) || r.state==="done")return r;
+          return {...r,waitForStage:upstream.key,state:"waiting",value:0,progress:"等待转测",
+            hint:"等待「"+workLabel(upstream)+"」完成后转测。"};
+        });
+      }
       function personalWork(person = db.role) {
         // Buckets: 0:需关注(failed/review/running), 1:执行失败, 2:待审核, 3:正在进行, 4:已完成, 5:未开始, 6:全部任务
         const lists = [...personalFilters,"等待协作","待我处理"].map(() => []);
         for (const i of spacesFor(person)) {
           withSpace(i, () => {
-            for (const r of progressRows()) {
+            for (const r of withHandoffs(progressRows())) {
               if (r.owner !== person && r.dev?.handler!==person) {
                 const wf=r.workflow;
                 if(wf?.design && wf.state==="review" && wf.run.reviews?.[wf.cursor]?.people.includes(person)){
@@ -5709,6 +5838,50 @@
         if(key.startsWith("signT"))return "TAR-"+pad(+key.slice(5));
         return unit<0 ? deliveryIR : furNo(unit);
       }
+      function developmentReceipt(r,source){
+        if(roomSource() || !r.vs || r.category!=="dev" || r.state!=="review" || r.workflow.cursor===3)return "";
+        const action="confirmDevelopment("+JSON.stringify(r.key)+","+r.workflow.cursor+")";
+        return btn(r.workflow.cursor===4?"确认入库并转测":"同步阶段结果",source+action,"primary tiny");
+      }
+      function confirmDevelopment(key,cursor){
+        const r=progressRows().find(item=>item.key===key);
+        if(!r || !r.vs || r.category!=="dev" || r.owner!==db.role || roomSource())return;
+        const wf=workflowFor(r);
+        if(wf.cursor!==cursor || cursor===3 || wf.state!=="review")return;
+        const done=cursor===devPhases.length-1;
+        postActivity(hubTeam(),r,db.role,"已确认「"+wf.steps[cursor].label+"」结果。");
+        (db.wfOverrides??={})[key]={cursor:devPhases[cursor][2],state:done?"done":"review",
+          note:done?"已入库，开发交付完成。":"已收到上个阶段的完成回执。"};
+        save();
+        refreshDesignInbox();
+      }
+      function taskChatLink(r){
+        const key=r.reviewFor || r.key;
+        if(!withSpace(r.space,()=>hubTeam().members.includes(r.author??r.owner)))return "";
+        return btn(icon("chat")+"主会话","openTaskChat("+r.space+","+JSON.stringify(key)+")","taskChatLink");
+      }
+      function openTaskChat(space,key){
+        const item=personalWork()[6].find(r=>r.space===space && (r.reviewFor||r.key)===key);
+        if(!item)return notify("该任务已变更，请刷新待办");
+        const actor=db.role;
+        closeModal();
+        useSource(space);
+        if(!roomSource() && hubTeam().members.includes(actor)){
+          try{sessionStorage.setItem(asKey(),String(actor))}catch{}
+        }
+        roomOrigin=null;
+        teamPanel=-1;
+        go(2,0,"",key);
+        if(roomView && $("roomLog"))focusActivity(key);
+      }
+      function openLinkedTask(key){
+        const r=roomView?.rows.find(row=>row.key===key), actor=collabActor();
+        if(!r || roomView.source || actor!==r.owner && actor!==r.dev?.handler)return;
+        if(actor!==db.role)changeRole(actor);
+        pc.inboxCat="all";pc.inboxQuery="";pc.closed.clear();
+        go(1,6);
+        openInboxTask(r.space,r.key);
+      }
       function personalRow(r) {
         if(r.dev)return arCard(r);
         if(devMode()&&r.event&&r.state==="review"&&/^(pack|signD)/.test(r.key))return devReceiptRow(r);
@@ -5723,12 +5896,12 @@
         return `<article class="todoCard${design?" designCard":""}" data-space="${r.space}" data-state="${ns}" data-task="${esc(r.key)}" data-owner="${r.owner}">
           <button type="button" class="personalRow" onclick="openInboxTask(${r.space},'${esc(r.key)}')" title="${esc(info)}">
             <span class="itemTitle"><b class="objectCode">${esc(objectCode(r))}</b> <span class="itemName">${esc(r.title)}</span></span>
-            <span class="itemStep clip">${design?esc(r.blocked?r.hint:r.workflow.phase===1?steps[cursor].label+" · "+(ns==="review"?"待确认":STATE_META[ns].label):r.origin):esc(steps[cursor].label)+" · "+(curWf.native?"行云 Next":curWf.runtime === "local" ? "本地运行时" : "云上沙箱")}</span>
+            <span class="itemStep clip">${r.waitForStage?esc(r.hint):design?esc(r.blocked?r.hint:r.workflow.phase===1?steps[cursor].label+" · "+(ns==="review"?"待确认":STATE_META[ns].label):r.origin):esc(steps[cursor].label)+" · "+(curWf.native?"行云 Next":curWf.runtime === "local" ? "本地运行时" : "云上沙箱")}</span>
             <span class="itemProgress"><progress aria-label="${esc(r.progress)}" value="${r.value}" max="${r.total}"></progress>
               <span class="itemCount">${r.value}/${r.total} ${unit}</span></span>
             <span class="itemStatus">${label}</span>
             <span class="rowChevron" aria-hidden="true">›</span>
-          </button>
+          </button>${taskChatLink(r)}
         </article>`;
       }
       function openInboxTask(space, key, opts = {}) {
@@ -5739,7 +5912,7 @@
         if (r.dev) {
           const n = r.dev.n, d = arStatus(n);
           modal(storyNo(n) + " · " + arNames[n], `<div class="inboxDialog arModal" data-space="${r.space}" data-task="${esc(r.key)}" data-state="${d.state}">
-            <div class="inboxModalMeta">
+            <div class="inboxModalMeta">${taskChatLink(r)}
               <span class="itemStatus">${d.handler!=null&&d.handler!==db.role?"等待 "+people[d.handler]+" · ":""}${d.title}</span>
               <span class="itemProgress"><progress aria-label="${esc(r.progress)}" value="${d.a.step}" max="11"></progress><span class="itemCount">${d.a.step}/11 阶段</span></span>
               <span class="tag grey">${furNo(d.unit)} · ${arNo(n)}</span>
@@ -5759,7 +5932,7 @@
         const label = design&&!r.blocked?(r.reviewFor?"待评审":ns==="failed"?"执行失败":designLabels[r.workflow.phase]):STATE_META[ns].label;
         const unit = design?"已确认":r.event ? (ns === "waiting" ? "前置" : "回执") : r.measured ? "用例" : "阶段";
         modal(objectCode(r) + " · " + r.title, `<div class="inboxDialog${design?" designCard":""}" data-space="${r.space}" data-task="${esc(r.key)}" data-state="${ns}">
-          <div class="inboxModalMeta">
+          <div class="inboxModalMeta">${taskChatLink(r)}
             <span class="itemStatus">${label}</span>
             <span class="itemProgress"><progress aria-label="${esc(r.progress)}" value="${r.value}" max="${r.total}"></progress><span class="itemCount">${r.value}/${r.total} ${unit}</span></span>
             <span class="itemPosition" ${design||steps[0].evidence?"hidden":""}>${cursor+1}/${steps.length}</span>
@@ -6700,12 +6873,7 @@
         }
         const data=collab();
         return [...groups.values()].map(g=>{
-          // A standalone test plan can be prepared before handoff. Its queue
-          // position is not execution on the requirement's development path.
-          const upstream=g.rows.find(r=>r.vs && taskPhase(r)<5 && r.state!=="done");
-          if(upstream)g.rows=g.rows.map(r=>(r.job || r.task?.planKey) && r.state!=="done"
-            ? {...r,waitForStage:upstream.key,state:"waiting",value:0,progress:"等待转测",hint:"等待「"+workLabel(upstream)+"」完成后转测。"}
-            : r);
+          g.rows=withHandoffs(g.rows);
           const pending=g.rows.filter(r=>r.state!=="done");
           // Keep the nearest actionable cause ahead of the downstream tasks waiting on it.
           const current=pending.find(r=>["cause","dts","fix","reg","close"].includes(r.key) && can(r.event)) ||
@@ -6829,12 +6997,16 @@
           </section>`;
         drawHubRows();
       }
+      function entryDesign(ref){
+        if(idx!==deliveryIndex || roomSource())return;
+        return TRACKED_STREAM_DEFS.find(d=>d.ref===ref && d.onAdmission);
+      }
       function admitRequirements(){
         if(!isLead()||!hubPage())return;
         const available=deliveryGroups().filter(g=>!collab().included.includes(g.ref));
         modal("纳入需求",`<form class="hubForm" onsubmit="addRequirements(event)">
           <label class="hubSearch">${icon("search")}<input type="search" placeholder="按需求编号或名称查找" oninput="for(const el of this.form.querySelectorAll('.hubOption'))el.hidden=!el.textContent.toLowerCase().includes(this.value.trim().toLowerCase())"></label>
-          <div class="hubSelectList">${available.map(g=>`<label class="hubOption"><input type="checkbox" name="ref" value="${esc(g.ref)}"><span><small>${esc(g.ref)}</small><b>${esc(g.title)}</b></span>${faceStack(g.members)}</label>`).join("")||"<p>本团队负责的需求已全部纳入</p>"}</div>
+          <div class="hubSelectList">${available.map(g=>`<label class="hubOption"><input type="checkbox" name="ref" value="${esc(g.ref)}"><span><small>${esc(g.ref)}</small><b>${esc(g.title)}</b>${entryDesign(g.ref)?`<small>进入设计 · ${people[entryDesign(g.ref).owner]}</small>`:""}</span>${faceStack(g.members)}</label>`).join("")||"<p>本团队负责的需求已全部纳入</p>"}</div>
           <div class="hubFormFoot">${btn("取消","closeModal()","outline")}<button class="primary" ${available.length?"":"disabled"}>确认纳入</button></div></form>`);
       }
       function addRequirements(e){
@@ -6844,7 +7016,11 @@
         const ids=deliveryGroups().filter(g=>selected.includes(g.ref)&&!collab().included.includes(g.ref)).map(g=>g.ref);
         if(!ids.length)return notify("请选择尚未纳入的需求");
         collab().included.unshift(...ids);
-        storeCollab();openHub();
+        for(const ref of ids){
+          const design=entryDesign(ref);
+          if(design)(db.stageStarts??={})[design.id]??=Date.now();
+        }
+        storeCollab();save();openHub();
         notify("已纳入 "+ids.length+" 项需求");
       }
       // Track all work in a requirement, including parallel jobs and separate test
@@ -7042,6 +7218,8 @@
         showRoomSide(false);
         const entry=$("roomLog").querySelector('[data-index="'+index+'"]');
         if(!entry)return;
+        const archive=entry.closest(".receiptArchive");
+        if(archive)archive.open=true;
         entry.tabIndex=-1;
         entry.scrollIntoView({block:"center"});
         entry.focus({preventScroll:true});
@@ -7250,14 +7428,15 @@
         badge.textContent=count?"求助 "+count:"";
       }
       window.addEventListener("storage",e=>{
-        if(e.key===storageKey && !roomSource() && (roomView || hubPage())){
+        if(e.key===storageKey && !roomSource() && (roomView || hubPage() || page===1)){
           // A receipt processed in another tab also updates this requirement's progress.
           const shared=JSON.parse(e.newValue||"null")?.spaces?.[idx];
-          if(!shared || $("modal").open)return;
+          if(!shared || $("modal").open && !activeInboxModal && !document.querySelector(".assistantEvidence"))return;
           const next={...shared,teamId:db.teamId,role:db.role};
           if(JSON.stringify(next)===JSON.stringify(db))return;
           root.spaces[idx]=next;
           bind(idx);
+          if(page===1)return refreshDesignInbox();
           render();
           return;
         }
@@ -7419,7 +7598,12 @@
         }
         const r=group.current;
         const actors=[...new Set([r.owner,...group.members])];
-        return roomIntro(r,actors).map(m=>({...m,intro:true,task:r.key}));
+        const log=roomIntro(r,actors).map(m=>({...m,intro:true,task:r.key}));
+        if(idx===deliveryIndex && team.id===1 && group.ref===deliveryIR && !roomSource()){
+          log.unshift({author:1,task:"design0",time:"09:18",text:"用户管理接口规格已确认，单实例最大并发为 100。",decision:true,
+            tool:{service:"设计平台",name:"发布接口规格",id:"SPEC-117",input:"客户端用户管理 · 接口规格",output:"单实例最大并发 100，P95 响应时间不超过 300 ms。"}});
+        }
+        return log;
       }
       function clearRooms(){
         roomDrafts.clear();
@@ -7565,8 +7749,7 @@
         list.scrollTop=0;
       }
 
-      // A personal thread is scoped to one workspace and the current collaboration
-      // identity. Nothing in the shared log points to its private conversation.
+      // Only the owner can open a fork. Read access via the assistant is opt-in.
       const forkPrefix=()=>storageKey+".fork/"+idx+"/"+collabActor()+"/";
       const outputKey=id=>storageKey+".output/"+id;
       const uniqueId=()=>crypto.randomUUID?.() || Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
@@ -7590,7 +7773,7 @@
       function writeFork(f,changes){
         try{
           const current=readFork(f.id);
-          if(current && loadRoomLog(f.room).some(m=>m.merge?.id===f.id)){
+          if(current && !Object.hasOwn(changes,"shared") && loadRoomLog(f.room).some(m=>m.merge?.id===f.id)){
             notify("这条个人会话已合并，请返回主会话查看");
             return false;
           }
@@ -7644,11 +7827,13 @@
         main.className="teamRoom privateRoom";
         main.innerHTML=`<section class="roomThread" aria-label="个人会话">
           <div class="roomHeading">
-            <div class="roomTop"><button class="roomBack blue" onclick="mainConversation()">${icon("next")}返回主会话</button><span>${esc(v.group.title)}</span></div>
-            <div class="roomTitle"><h1>${esc(f.title)}</h1><span class="privateMark">${icon("lock")}仅自己可见</span>
+            <div class="roomTop"><button class="roomBack blue" onclick="mainConversation()">${icon("next")}返回主会话</button><span>${esc(v.group.title)}</span>${assistantButton()}</div>
+            <div class="roomTitle"><h1>${esc(f.title)}</h1><span class="privateMark">${icon("lock")}${f.shared?"已授权团队助手":"仅自己可见"}</span>
             ${merged<0?btn(icon("merge")+"合并到主会话","previewMerge()","primary"):btn(icon("check")+"已合并 · 查看结论","mainConversation("+merged+")","outline")}</div>
           </div>
           <div id="forkLog">
+            <label class="forkSharing"><input type="checkbox" id="shareFork" ${f.shared?"checked":""} onchange="shareForkWithTeam(this)">
+              允许团队通过 AI 助手查阅此分支的对话与工具记录</label>
             <div class="forkSource"><div>${icon("fork")}<b>来自主会话</b> ${esc(roomAuthor(o.author))}　${esc(o.time)}
               ${btn("定位原消息"+icon("diagonal"),"mainConversation("+o.index+")","blue")}</div>
               <p>${esc(o.text)}</p>${outputLinks(v.log[o.index]?.merge?.files)}
@@ -7657,16 +7842,18 @@
             <div id="forkMessages" role="log" aria-label="个人讨论"></div>
           </div>
           <div class="roomFoot"><div id="forkFiles"></div>
-            ${merged>=0?'<div class="forkDone">已合并到主会话，个人记录仅自己可见</div>':`<div class="roomComposer">
+            ${merged>=0?'<div class="forkDone">已合并到主会话，历史记录沿用上方查阅设置</div>':`<div class="roomComposer">
               <textarea id="forkText" rows="1" aria-label="个人消息" placeholder="在个人会话中继续处理…" maxlength="2500"
                 oninput="forkInput(this)" onkeydown="if(event.key==='Enter' && !event.shiftKey && !event.isComposing){event.preventDefault();sendFork()}">${esc(draft.text)}</textarea>
               <div class="roomActions">
                 ${outputPicker("forkUpload")}
+                ${btn(icon("route")+"查询任务进展","forkLookup()","forkLookup")}
                 <small>Enter 发送 · Shift + Enter 换行</small>
                 <button id="forkSend" aria-label="发送个人消息" onclick="sendFork()">${icon("up")}</button>
               </div></div>`}</div>
         </section>`;
         $("roomNavHost").innerHTML=roomNavigation(v);
+        mountAssistant(v);
         drawFork(f,merged>=0);
         if(merged<0){
           forkInput($("forkText"));
@@ -7674,13 +7861,32 @@
         }
       }
       function drawFork(f,done=false){
-        $("forkMessages").innerHTML=f.messages.map(({author,time,text},i)=>`<article class="taskMsg">
+        $("forkMessages").innerHTML=f.messages.map(({author,time,text,tool},i)=>`<article class="taskMsg" data-fork-index="${i}">
           ${author==="ai"?'<span class="roomRobot">'+icon("cloud")+'</span>':portrait(author)}
           <div><div class="roomBy"><b>${esc(roomAuthor(author))}</b>${author==="ai"?"<span>AI</span>":""}<time>${esc(time)}</time>
             ${done?"":btn(icon("file")+"存为产物","createOutput("+i+")","saveOutput")}</div>
-            <p>${esc(text)}</p></div></article>`).join("");
+            <p>${esc(text)}</p>${tool?`<small>${esc(tool.service)} · ${esc(tool.name)} · ${esc(tool.id)}</small>`:""}</div></article>`).join("");
         $("forkFiles").innerHTML=outputLinks(f.files);
         if(f.messages.length)$("forkLog").scrollTop=$("forkLog").scrollHeight;
+        refreshAssistant();
+      }
+      function shareForkWithTeam(el){
+        const f=roomView.fork;
+        if(!writeFork(f,{shared:el.checked})){el.checked=!!f.shared;return}
+        document.querySelector(".privateMark").innerHTML=icon("lock")+(f.shared?"已授权团队助手":"仅自己可见");
+        notify(f.shared?"团队助手可查阅本分支的历史与后续对话、工具记录，附件仍由你选择交接":"已取消团队助手的查阅权限");
+        refreshAssistant();
+      }
+      function forkLookup(){
+        const v=roomView, f=v.fork;
+        const group=deliveryGroups(teamRows(v.team),v.team.id).find(g=>g.ref===v.group.ref);
+        if(!group)return notify("需求已移出当前团队");
+        const r=group.current;
+        const tool={service:"行云 Next",name:"查询任务进展",id:"XY-"+uniqueId().slice(0,8),
+          input:group.ref,output:[workBand(r)+"任务",workLabel(r),people[r.owner],r.progress,deliveryCount(r)].join(" · ")};
+        const message={author:"ai",time:stamp(),text:tool.output,tool};
+        if(!writeFork(f,{messages:[...f.messages,message]}))return;
+        drawFork(f);chrome();refreshAssistant();
       }
       function forkInput(el){
         roomDrafts.get(forkId).text=el.value;
@@ -7851,48 +8057,79 @@
           <div class="roomBy messageActions"><button aria-label="引用${esc(name)}的消息" onclick="quoteRoom(${index})">回复</button>${forkActions(index)}</div>
           ${m.aid?helpCard(m):""}${jump}</div></article>`;
       }
-      function roomStatus(v,index=-1) {
-        const {row:r,wf}=v, stage=wf.steps[wf.cursor];
-        const stored=v.log[index]?.card;
-        const card=!stored || stored.kind==="native" && !stored.tool?cardSnapshot(r,wf):stored;
-        const stepDetails=snapshotFlow(card);
-        const controls=roomControls(v);
-        const main=executionButton(card,r.key,controls?"outline":"primary");
-        return `<article class="taskMsg liveStatus" data-index="${index}" data-signal="${signal(r)}" data-current="${esc(r.key)}"><span class="roomRobot">${icon("cloud")}</span>
-          <div><div class="roomBy"><b>行云助手</b><span>AI</span><em>${workBand(r)}</em><time>${esc(v.log.findLast(m=>m.pulse && m.task===r.key)?.time||"")}</time><b class="activityTag">${activityLabel(r)}</b>${forkActions(index)}</div>
-            <p>${esc(guideMessage(v))}</p>
-            <div class="roomCard" data-kind="${card.kind}">${cardTitle(card)}<div class="spread"><b>${esc(workLabel(r))} · ${esc(stage.label)}</b><small>${deliveryCount(r)}</small></div>
-            ${stepDetails}
-            <div class="flex activityActs">${controls}${main}${btn("完整流程","inspectTeamFlow(roomKey)","outline")}</div>
-            ${r.key==="cause" && r.state==="done" && !has("dts")?btn("继续处理 · 登记问题单","focusWork('dts')","blue"):""}</div>
+      function valueCard(v,r,index,receipts,focused){
+        const band=workBand(r), label=band==="交付计划"?band:band+"任务";
+        const mine=collabActor()===r.owner || r.dev?.handler===collabActor();
+        const wf=focused?v.wf:workflowFor(r);
+        const card=cardSnapshot(r,wf);
+        const controls=focused?roomControls(v):"";
+        const extra=focused?`<details class="executionMore" data-task="${esc(r.key)}">
+          <summary>执行详情</summary><p>${esc(guideMessage(v))}</p>${snapshotFlow(card)}
+          <div class="flex activityActs">${card.kind==="native"?controls:""}${executionButton(card,r.key,"outline")}
+          ${btn("完整流程","inspectTeamFlow(roomKey)","outline")}</div></details>`:"";
+        const others=v.rows.filter(row=>workBand(row)===band);
+        const summary=others.length>1?`<button class="bandTasks" onclick="showBandTasks(this)" data-band-name="${band}">${others.filter(x=>x.state==="done").length}/${others.length} 项完成 ${icon("next")}</button>`:"";
+        const history=receipts.length?`<details class="receiptArchive" data-archive="${band}"><summary>历史记录 · ${receipts.length}</summary>
+          ${receipts.map(i=>{
+            const m=v.log[i], row=v.rows.find(x=>x.key===m.task);
+            return m.card?historicalCard(m,i,row,false):roomLine(m,i,row,"");
+          }).join("")}</details>`:"";
+        return `<article class="taskMsg valueEntry ${focused?"liveStatus":""}" data-index="${index}" data-signal="${signal(r)}" data-current="${esc(r.key)}">
+          <span class="roomRobot">${icon("route")}</span><div>
+          <div class="roomBy"><b>${esc(label)}</b><b class="activityTag">${activityLabel(r)}</b>${summary}${forkActions(index)}</div>
+          <div class="roomCard valueCard"><div class="spread"><b>${esc(workLabel(r))}</b><span class="cardOwner">${portrait(r.owner)}${esc(people[r.owner])}</span></div>
+          ${meter(r)}
+          <div class="valueActions">${focused && card.kind!=="native"?controls:""}
+          ${mine && !v.source?btn("个人任务"+icon("diagonal"),"openLinkedTask("+JSON.stringify(r.key)+")","blue"):""}
+          ${focused?"":btn("查看进展"+icon("next"),"focusActivity("+JSON.stringify(r.key)+")","blue")}
+          ${r.key==="cause" && r.state==="done" && !has("dts")?btn("继续处理 · 登记问题单","focusWork('dts')","blue"):""}</div>
+          <div class="valueLinks">${extra}${history}</div></div>
           </div></article>`;
       }
+      function showBandTasks(button){
+        showRoomSide(true);roomPanel(true);
+        const band=[...document.querySelectorAll(".deliveryBand")].find(el=>el.dataset.band===button.dataset.bandName);
+        if(band){band.open=true;band.scrollIntoView({block:"nearest"})}
+      }
+      // Receipts retain their immutable indices for links, quotes and trace navigation.
+      // A value stream occupies one slot even as its individual executions accumulate.
       function drawRoomLog(v,force=false) {
-        if(roomView!==v)return;
+        if(roomView!==v || v.fork)return;
         const feed=$("roomLog");
         const atEnd=feed.scrollHeight-feed.scrollTop-feed.clientHeight<55;
-        const open=[...feed.querySelectorAll(".roomRun[open]")].map(el=>el.closest(".taskMsg").dataset.index);
-        const latest=new Map();
-        v.log.forEach((m,i)=>{if(m.pulse && m.task)latest.set(m.task,i)});
-        const pulse=v.row.waitForStage?undefined:latest.get(v.row.key);
-        const preview=pulse===undefined?roomStatus(v):"";
-        if(preview && v.previewAt==null)v.previewAt=v.log.length;
-        const messages=v.log.map((m,i)=>{
-          if(i===pulse)return roomStatus(v,i);
-          const row=m.task && v.rows.find(r=>r.key===m.task);
-          if(m.card && !m.aid)return historicalCard(m,i,row,latest.get(m.task)===i);
-          const jump=row && m.pulse && latest.get(m.task)===i ?
-            `<button class="jumpActivity" data-target="${esc(row.key)}" onclick="focusActivity(this.dataset.target)">查看${workBand(row)}进展 ${icon("next")}</button>`:"";
-          return (i===v.previewAt?preview:"")+roomLine(m,i,row,jump);
-        }).join("");
-        feed.innerHTML=messages+(v.previewAt>=v.log.length?preview:"");
-        for(const i of open){
-          const details=feed.querySelector('[data-index="'+i+'"] .roomRun');
-          if(details)details.open=true;
+        const open=[...feed.querySelectorAll("details[open]")].map(el=>[el.className,el.closest(".taskMsg").dataset.index,el.dataset.task,el.dataset.archive]);
+        const byKey=new Map(v.rows.map(r=>[r.key,r]));
+        const streams=new Map(), slots=new Map(), hidden=new Set();
+        v.log.forEach((m,i)=>{
+          const r=byKey.get(m.task);
+          if(!r || m.aid || m.merge || !(m.card || m.pulse || m.action))return;
+          const name=workBand(r);
+          if(!streams.has(name))streams.set(name,[]);
+          streams.get(name).push(i);
+          hidden.add(i);
+        });
+        const focus=workBand(v.row);
+        if(!streams.has(focus))streams.set(focus,[]);
+        for(const [band,indices] of streams){
+          const active=band===focus;
+          const rows=indices.map(i=>byKey.get(v.log[i].task));
+          const row=active?v.row:rows.find(r=>r===v.group.current) || rows.find(r=>r.state==="failed") ||
+            rows.findLast(r=>r.state!=="done") || rows.at(-1);
+          const pulse=indices.findLast(i=>v.log[i].task===row.key && v.log[i].pulse);
+          const slot=indices.at(-1)??(v.previewAt??=v.log.length);
+          const html=valueCard(v,row,pulse??-1,indices.filter(i=>i!==pulse),active);
+          slots.set(slot,(slots.get(slot)||"")+html);
+        }
+        feed.innerHTML=v.log.map((m,i)=>(slots.get(i)||"")+(hidden.has(i)?"":roomLine(m,i,byKey.get(m.task),""))).join("")+(slots.get(v.log.length)||"");
+        for(const [name,index,task,archive] of open){
+          const el=[...feed.querySelectorAll("details")].find(d=>d.className===name && (task?d.dataset.task===task:
+            archive?d.dataset.archive===archive:d.closest(".taskMsg").dataset.index===index));
+          if(el)el.open=true;
         }
         if(force || atEnd)feed.scrollTop=feed.scrollHeight;
         drawTimeline(v);
         updateRoomNav(v);
+        refreshAssistant();
       }
 
       function saveRoomLog(v,log,requireStorage=false){
@@ -7922,6 +8159,239 @@
         return true;
       }
 
+      // Only index persisted messages and tool outputs for the current requirement.
+      // Questions and unsubmitted drafts never become part of the shared log.
+      const assistantStates=new Map();
+      function assistantScope(v){
+        const id=JSON.stringify([v.id,collabActor(),forkId]);
+        if(!assistantStates.has(id))assistantStates.set(id,{questions:[],draft:"",open:false});
+        return assistantStates.get(id);
+      }
+      function assistantForks(v){
+        if(v.source)return v.remoteForks || [];
+        if(!canVisit(v.team.id))return [];
+        const prefix=storageKey+".fork/"+idx+"/", actor=collabActor(), forks=[];
+        try{
+          for(const key of Object.keys(localStorage)){
+            if(!key.startsWith(prefix))continue;
+            let f;
+            try{f=JSON.parse(localStorage.getItem(key))}catch{continue}
+            if(!f || f.room!==v.id || f.team!==v.team.id || key!==prefix+f.owner+"/"+f.id ||
+              !Array.isArray(f.messages) || (f.owner!==actor && f.shared!==true))continue;
+            forks.push(f);
+          }
+        }catch{}
+        return forks.sort((a,b)=>b.at-a.at);
+      }
+      function assistantRecords(v){
+        const forks=assistantForks(v), records=[];
+        function add(messages,fork){
+          messages.forEach((m,index)=>{
+            if(typeof m?.text!=="string")return;
+            const c=m.card, run=c?.run;
+            const tool=m.tool || (c && c.state!=="waiting" && (run || c.tool) &&
+              !(c.service==="磐石" && !c.environment) ? {
+                service:c.service,name:c.tool||run.name,id:run?.runId||m.traceId,
+                input:[c.title,c.stage,c.environment].filter(Boolean).join(" · "),
+                output:[c.label,c.note].filter(Boolean).join(" · ")
+              }:null);
+            const author=roomAuthor(m.author)||"团队成员", channel=fork?"Fork · "+fork.title:"主会话";
+            const text=[channel,author,m.text,m.merge?.files?.map(x=>x.name).join(" "),tool?.service,tool?.name,tool?.id,tool?.input,tool?.output]
+              .filter(Boolean).join(" ").toLowerCase();
+            records.push({m,index,author,channel,tool,text,fork,number:records.length});
+          });
+        }
+        add(v.source?v.log:roomRecord(v.id)?.messages||v.log,null);
+        for(const f of forks)add(f.messages,f);
+        return {records,forks};
+      }
+      function assistantAnswer(v,data,question){
+        const {records,forks}=data;
+        const q=question.toLowerCase();
+        const tools=records.filter(r=>r.tool);
+        const result=(text,refs)=>({text,refs:[...new Set(refs.filter(Boolean))]});
+        const main=records.filter(r=>!r.fork);
+        const r=v.group.current;
+        const updates=main.filter(x=>!x.m.pulse && !x.m.action && (x.m.author!=="ai" || x.m.merge));
+        const decision=main.findLast(x=>x.m.decision && /并发/.test(x.m.text));
+        const thread=forks.find(f=>f.origin?.index===decision?.index && f.origin?.text===decision?.m.text);
+        if(decision && /并发|性能上限|规格决策|(?:100|200).*(?:100|200)/.test(q) && !/工具|调用|回执|仅主会话|仅分支/.test(q)){
+          const context=records.filter(x=>thread && x.fork===thread);
+          const test=context.findLast(x=>x.tool && /压测/.test(x.tool.name));
+          const note=context.findLast(x=>x.m.author===thread.owner && /确认/.test(x.m.text));
+          if(test && note)return result([note.m.text,context[0].m.text,test.m.text].join("\n\n"),[decision,context[0],test,note]);
+          return result(decision.m.text+" 当前可查记录中未找到对应的评审讨论和压测结果。",[decision]);
+        }
+        const onlyFork=/fork|分支|子会话|个人会话/.test(q) && !/主会话|全部/.test(q);
+        const onlyMain=/主会话/.test(q) && !/fork|分支|子会话|全部/.test(q);
+        const scope=x=>onlyFork?!!x.fork:onlyMain?!x.fork:true;
+        const summary=/^(梳理全部会话|梳理 fork|梳理主会话)$|^(请|帮我|请帮我)?(快速)?(总结|梳理|概括|回顾|汇总|整理)(一下)?(当前|所有|全部|本次)?(的)?(主会话|会话|对话|分支|子会话|讨论|fork|session|和|与|的|内容|重点|进展|信息|记录|情况|历史|\s|[，。？?])*$/i.test(q);
+        if(summary || /^(进展|进度|谁负责|现在到哪了|主会话|fork|子会话|分支)[？?]?$/.test(q)){
+          const refs=[], lines=[];
+          if(!onlyFork){
+            lines.push(workBand(r)+"任务由"+people[r.owner]+"负责。"+workLabel(r)+"，"+r.progress+"，"+deliveryCount(r)+"。");
+            const latest=updates.at(-1);
+            if(latest)lines.push("主会话 · "+latest.author+"　"+latest.m.text.slice(0,150));
+            refs.push(main.findLast(x=>x.m.task===r.key && x.m.pulse),latest);
+          }
+          for(const f of onlyMain?[]:forks){
+            const items=records.filter(x=>x.fork===f);
+            const latest=items.findLast(x=>isFinding(x.m)) || items.at(-1);
+            lines.push("Fork · "+f.title+"　"+(latest?.m.text.slice(0,150)||"暂未新增讨论"));
+            refs.push(latest,items.findLast(x=>x.tool));
+          }
+          if(!lines.length)lines.push("此需求暂无可查阅的 Fork 记录。");
+          return result(lines.join("\n\n"),refs);
+        }
+        let hits=records.filter(scope);
+        const toolQuery=/工具|调用|执行记录|回执/.test(q);
+        if(toolQuery)hits=hits.filter(x=>x.tool);
+        const terms=q.replace(/请问|为什么|怎么|如何|查询|梳理|总结|查看|帮我|找出|查找|使用|哪些|调用|记录|工具|执行记录|回执|最近|所有|主会话|分支|子会话|个人会话|fork|会话|内容|有何|情况|结果|全部|证据|[的和了有哪些吗与]/g," ")
+          .match(/[a-z0-9_-]+|[\u4e00-\u9fff]{2,}/g)||[];
+        if(terms.length){
+          const keys=terms.flatMap(t=>/^[\u4e00-\u9fff]{3,}$/.test(t)?[t,...Array.from({length:t.length-1},(_,i)=>t.slice(i,i+2))]:[t]);
+          const score=x=>keys.reduce((n,t)=>n+(x.text.includes(t)?t.length:0),0);
+          hits=hits.map(x=>[x,score(x)]).filter(a=>a[1]>0).sort((a,b)=>b[1]-a[1]||b[0].number-a[0].number).map(a=>a[0]);
+        }else if(!toolQuery && !onlyFork && !onlyMain)hits=[];
+        if(!hits.length)return result("在当前需求可查阅的对话与工具记录中没有找到匹配内容。可尝试任务名称、成员姓名或调用编号。",[]);
+        if(toolQuery){
+          const counts=new Map();
+          for(const x of hits)counts.set(x.tool.service,(counts.get(x.tool.service)||0)+1);
+          return result("共找到 "+hits.length+" 条工具记录，来自 "+[...counts].map(([s,n])=>s+" "+n+" 条").join("、")+"。选择记录可查看输入和结果。",
+            terms.length?hits:[...hits.filter(x=>x.fork),...hits.filter(x=>!x.fork).reverse()]);
+        }
+        const top=hits.slice(0,3);
+        return result(top.map(x=>x.author+" · "+x.m.text.slice(0,160)).join("\n\n"),hits.slice(0,12));
+      }
+      function assistantButton(){
+        return `<button class="assistantBubble" aria-label="AI 助手" aria-expanded="false" aria-controls="roomAssistant" onclick="toggleAssistant()">${icon("chat")}AI 助手</button>`;
+      }
+      function mountAssistant(v){
+        const state=assistantScope(v);
+        v.assistant=state;
+        const panel=document.createElement("section");
+        panel.id="roomAssistant";
+        panel.hidden=true;
+        panel.setAttribute("aria-label","AI 助手");
+        $("main").append(panel);
+        if(state.open)toggleAssistant(true,false);
+      }
+      function toggleAssistant(open=!roomView.assistant.open,focus=true){
+        const v=roomView, state=v.assistant;
+        state.open=open;
+        const panel=$("roomAssistant"), button=document.querySelector(".assistantBubble");
+        button.setAttribute("aria-expanded",String(open));
+        $("main").classList.toggle("withAssistant",open);
+        panel.hidden=!open;
+        if(!open){
+          panel.replaceChildren();
+          if(focus)button.focus({preventScroll:true});
+          return;
+        }
+        panel.innerHTML=`<div class="assistantHead"><b>${icon("chat")}AI 助手</b>
+          ${btn("清空","clearAssistant()","clearAssistant")}<button aria-label="关闭助手" onclick="toggleAssistant(false)">×</button></div>
+          <div class="assistantScope"></div>
+          <div id="assistantLog" role="log"></div>
+          <div class="assistantFooter"><div class="assistantQuestions"></div>
+          <form onsubmit="event.preventDefault();askAssistant()">
+            <textarea id="assistantText" rows="2" aria-label="向 AI 助手提问" maxlength="500" placeholder="询问决策原因、成员讨论或工具结果…"
+              oninput="roomView.assistant.draft=this.value" onkeydown="if(event.key==='Enter' && !event.shiftKey && !event.isComposing){event.preventDefault();askAssistant()}">${esc(state.draft)}</textarea>
+            <button aria-label="发送助手提问">${icon("up")}</button></form>
+          <small>提问仅自己可见，不会发到会话中</small></div>`;
+        refreshAssistant();
+        if(focus)$("assistantText").focus({preventScroll:true});
+        if(typeof v.source?.listForks==="function"){
+          // The connected source must authorize and scope its response on the server.
+          Promise.resolve().then(()=>v.source.listForks(v.scope)).then(rows=>{
+            if(roomView!==v)return;
+            v.remoteForks=rows.filter(f=>f.room===v.id && Array.isArray(f.messages) && (f.shared===true || f.owner===collabActor()));
+            refreshAssistant();
+          }).catch(()=>{if(roomView===v)notify("未能读取授权分支")});
+        }
+      }
+      function clearAssistant(){
+        roomView.assistant.questions=[];refreshAssistant();
+      }
+      function askAssistant(text){
+        const v=roomView,state=v.assistant;
+        const question=(text||$("assistantText").value).trim();
+        if(!question)return;
+        state.questions.push(question);
+        if(!text)state.draft=$("assistantText").value="";
+        refreshAssistant();
+      }
+      function refreshAssistant(){
+        const v=roomView, log=$("assistantLog");
+        if(!v?.assistant?.open || !log)return;
+        const data=assistantRecords(v);
+        v.assistantData=data;
+        const n=data.records.filter(x=>x.tool).length;
+        document.querySelector(".assistantScope").textContent="主会话  ·  "+data.forks.length+" 个可查 Fork  ·  "+n+" 条工具记录";
+        const prompts=["梳理全部会话","梳理 Fork","查看工具调用"];
+        if(data.records.some(x=>x.m.decision))prompts.unshift("最大并发为什么从 200 调到 100？");
+        document.querySelector(".assistantQuestions").innerHTML=prompts.map(t=>btn(t,"askAssistant("+JSON.stringify(t)+")")).join("");
+        log.innerHTML=v.assistant.questions.map(q=>{
+          const answer=assistantAnswer(v,data,q);
+          const refs=answer.refs.map((x,i)=>btn(`<span>${i+1}</span><div><b>${esc(x.channel)}</b><small>${esc(x.tool?x.tool.service+" · "+x.tool.name:x.author+" · "+x.m.time)}</small></div>${icon("next")}`,
+            "assistantSource("+x.number+")","assistantRef"));
+          return `<div class="assistantQuery">${esc(q)}</div><section class="assistantAnswer"><p>${esc(answer.text)}</p>
+            ${refs.length?`<strong>来源 · ${refs.length}</strong>${refs.slice(0,5).join("")}${refs.length>5?`<details><summary>查看其余 ${refs.length-5} 条来源</summary>${refs.slice(5).join("")}</details>`:""}`:""}</section>`;
+        }).join("")||`<div class="assistantIntro">${icon("chat")}<b>查找讨论里做过的决定</b><p>我可以梳理这条需求的主会话、你的个人分支和成员授权的分支，也能查找各会话的工具调用记录。</p></div>`;
+        log.lastElementChild?.previousElementSibling?.scrollIntoView({block:"start"});
+      }
+      function assistantSource(number){
+        const v=roomView, ref=v.assistantData.records[number];
+        const fresh=assistantRecords(v).records.find(x=>x.fork?.id===ref.fork?.id && x.index===ref.index && x.text===ref.text);
+        if(!fresh){refreshAssistant();return notify("来源已变更，请重新查阅")}
+        const {m,author,channel,tool,fork,index}=fresh;
+        const action=!fork?btn("定位主会话原文","assistantJump("+index+")","blue"):
+          fork.owner===collabActor() && !v.source?btn("定位个人会话原文","assistantJump("+index+","+JSON.stringify(fork.id)+")","blue"):"";
+        modal("查阅来源",`<div class="assistantEvidence"><b>${esc(channel)}</b><p>${esc(author)}　${esc(m.time)}</p>
+          <blockquote>${esc(m.text)}</blockquote>
+          ${tool?`<h3>${esc(tool.service)} · ${esc(tool.name)}</h3><small>${esc(tool.id||"")}</small>
+            <p>输入　${esc(tool.input||"未记录")}</p><p>结果　${esc(tool.output||"未记录")}</p>`:""}
+          ${action}</div>`);
+      }
+      function assistantJump(index,id){
+        closeModal();
+        toggleAssistant(false);
+        if(!id)return forkId?mainConversation(index):locateTrace(index);
+        if(forkId!==id)openFork(id);
+        const el=document.querySelector('[data-fork-index="'+index+'"]');
+        if(el){el.scrollIntoView({block:"center"});el.classList.add("traceTarget");setTimeout(()=>el.classList.remove("traceTarget"),1800)}
+      }
+      window.addEventListener("storage",e=>{
+        const v=roomView;
+        if(!v || v.source)return;
+        if(e.key?.startsWith(storageKey+".fork/"+idx+"/") || e.key===roomPrefix()+v.id){
+          if(document.querySelector("#modal[open] .assistantEvidence"))closeModal();
+          refreshAssistant();
+        }
+      });
+
+      function bootstrapDecision(v){
+        if(v.source || v.team.id!==1 || idx!==deliveryIndex || v.group.ref!==deliveryIR)return;
+        let index=v.log.findIndex(m=>m.decision && m.tool?.id==="SPEC-117");
+        if(index<0 && v.log.some(m=>m.intro)){
+          // Existing conversations can already have Fork anchors. Only append, never renumber.
+          const entry=initialLog(v.team,v.group).find(m=>m.decision);
+          if(entry && saveRoomLog(v,[...v.log,entry]))index=v.log.length-1;
+        }
+        if(index<0)return;
+        const id="capacity-117", key=storageKey+".fork/"+idx+"/1/"+id;
+        try{
+          if(localStorage.getItem(key))return;
+          const origin=v.log[index];
+          const messages=[
+            {author:1,time:"09:05",text:"上个版本的最大并发是 200。这次增加了逐请求权限校验，请按单实例 P95 不超过 300 ms 的验收条件复测。"},
+            {author:"ai",time:"09:09",text:"并发 200 时 P95 为 480 ms，超过 300 ms。并发 100 时 P95 为 220 ms，满足验收条件。",
+              tool:{service:"AgentSpace",name:"对比并发压测结果",id:"AS-PERF-117",input:"同一实例与数据集，开启权限校验，分别测试并发 100 与 200",output:"200 → P95 480 ms，100 → P95 220 ms。验收上限 300 ms。"}},
+            {author:1,time:"09:15",text:"在已验证的两档中，只有 100 满足时延要求。确认本版最大并发取 100，保留权限校验。"}
+          ];
+          localStorage.setItem(key,JSON.stringify({id,room:v.id,owner:1,team:1,shared:true,title:"接口并发上限评审",
+            time:"09:15",date:day,at:1,rev:1,origin:{index,author:origin.author,text:origin.text,time:origin.time,task:origin.task},messages,files:[]}));
+        }catch{notify("无法保存规格评审记录，请检查浏览器存储空间")}
+      }
       function connectRoom(v) {
         // The hosted adapter supplies the whole ordered log, including human
         // and AI replies. Never inject fixture messages into a connected room.
@@ -7944,6 +8414,7 @@
           v.log=record?.messages||initialLog(v.team,v.group);
           v.states=record?.states;
           receiveActivity(v);
+          bootstrapDecision(v);
           const sync=e=>{
             if(roomView!==v || !e.key?.startsWith(roomPrefix()))return;
             const id=e.key.slice(roomPrefix().length);
@@ -8166,7 +8637,9 @@
         const visible=new Set(hubPage()?collab().included:teamRows(team).map(hubRef));
         const groups=allGroups.filter(g=>g===group || visible.has(g.ref));
         if(hubPage())groups.sort((a,b)=>collab().included.indexOf(a.ref)-collab().included.indexOf(b.ref));
-        const row=group.rows.find(r=>r.key===roomKey)||group.current;
+        let row=group.rows.find(r=>r.key===roomKey)||group.current;
+        if(advancedTask===row.key && row.state==="done" && group.pending.length)row=group.current;
+        advancedTask="";
         roomKey=row.key;
         const id=roomId(delivery,group.ref), wf=workflowFor(row), members=group.members;
         const draftId=id+"@"+collabActor();
@@ -8189,7 +8662,7 @@
             <div class="roomTop"><button class="roomBack" aria-label="返回团队" onclick="backToBoard()">${icon("next")}返回团队</button>
               <span title="${esc(group.ref)}">${esc(group.ref)}</span>
               <button aria-label="复制会话链接" onclick="copyRoomLink()">${icon("chain")}</button>
-              <button id="progressToggle" aria-expanded="false" aria-controls="roomProgress" onclick="showRoomSide(true)">${icon("route")}交付进度</button></div>
+              <button id="progressToggle" aria-expanded="false" aria-controls="roomProgress" onclick="showRoomSide(true)">${icon("route")}交付进度</button>${assistantButton()}</div>
             <div class="roomTitle"><h1>${esc(group.title)}</h1>${tag(hubStateName[group.state],{blocked:"failed",decision:"review",done:"ok",active:"running"}[group.state])}
               <button class="roomFaces" aria-label="查看全部参与人" onclick="showRoomSide(true);roomPanel(true);document.querySelector('.roomPeople').scrollIntoView({block:'start'})">${faceStack(members)}<span>${members.length} 人</span></button></div>
             <button class="roomPin" onclick="focusCurrent()">
@@ -8201,6 +8674,10 @@
         $("roomNavHost").innerHTML=roomNavigation(v);
         roomInput($("roomText"));
         connectRoom(v);
+        if(expandedExecution===row.key && document.querySelector(".executionMore")){
+          document.querySelector(".executionMore").open=true;
+        }
+        mountAssistant(v);
       }
       async function copyRoomLink() {
         const url=location.href;
@@ -8854,7 +9331,10 @@
           $("head").innerHTML = workspaceHeader(menu,account,count);
         }
       }
+      let advancedTask="", expandedExecution;
       function render() {
+        expandedExecution=document.querySelector(".liveStatus .executionMore[open]")?.dataset.task;
+        advancedTask=roomView?.row.state!=="done" && roomView?.row.key===roomKey ? roomKey : "";
         leaveRoom();
         hideWorkflow();
         hideStepWorkflow();
@@ -10121,7 +10601,7 @@
               <span class="itemCount">${d.a.step}/11 阶段</span></span>
             <span class="itemStatus">${esc(statusText)}</span>
             <span class="rowChevron" aria-hidden="true">›</span>
-          </button>
+          </button>${taskChatLink(r)}
         </article>`;
       }
       function arHandoffs(n) {
@@ -10170,7 +10650,7 @@
           <b><b class="objectCode">${objectCode(r)}</b> ${e.key.startsWith("signD")?"开发活动签收":esc(e.name)}</b>
           <span>${furNo(i)} · ${units[i].id}</span>
           <span>${e.key.startsWith("signD")?"交付证据齐套":"开发齐套 "+completeD(units[i])+"/"+units[i].dev.length}</span>
-          ${btn(e.key.startsWith("signD")?"核对并签收　›":"汇总转测包　›",r.action,"blue")}</article>`;
+          <div class="flex">${taskChatLink(r)}${btn(e.key.startsWith("signD")?"核对并签收　›":"汇总转测包　›",r.action,"blue")}</div></article>`;
       }
       function arHeader() {
         const data=units.flatMap(u=>u.dev).map(arStatus);
@@ -12697,6 +13177,9 @@
           return;
         }
         if (e.key === "Escape") {
+          if(roomView?.assistant?.open && !$("modal").open && !pinnedVsKey){
+            e.preventDefault();return toggleAssistant(false);
+          }
           if (roomView && !forkId && !$("modal").open && !pinnedVsKey) {
             if (!$("roomMentions").hidden) $("roomMentions").hidden=true;
             if ($("main").classList.contains("withProgress")) showRoomSide(false);
