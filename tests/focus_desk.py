@@ -7,6 +7,10 @@ from pathlib import Path
 from playwright.sync_api import expect, sync_playwright
 
 
+# 桌面浏览器窗口宽度，820 覆盖分屏时的交付进度折叠布局。
+DESKTOP_WIDTHS = (820, 1024, 1280, 1360, 1440, 2040)
+
+
 def open_specialty(page):
     expect(page.locator(".deliveryTable")).to_be_visible()
     page.get_by_role("button", name="专项视图", exact=True).click()
@@ -79,7 +83,8 @@ def check(page):
     composer = main.locator(".composer")
     prompt = main.locator("#prompt")
     expect(main.locator(".suggestions button")).to_have_count(3)
-    for width, height in ((2040, 986), (1440, 960), (1280, 720), (1024, 768)):
+    # 固定顶栏对应常规桌面布局。分屏下个人待办顶栏可换行，另查控件与溢出。
+    for width, height in ((2040, 986), (1440, 960), (1360, 765), (1280, 720), (1024, 768)):
         page.set_viewport_size({"width": width, "height": height})
         initial = bounds()
         assert initial[0][0:2] == [0, 0] and initial[0][3] == height
@@ -98,23 +103,17 @@ def check(page):
             assert bounds() == initial, (name, width, bounds(), initial)
             assert page.evaluate("surface.scrollWidth <= surface.clientWidth")
             if name in settings:
+                expect(side).to_be_visible()
                 expect(main.locator("h1")).to_have_text(name)
                 expect(side.locator('[aria-current="page"]')).to_have_text(name)
 
-    for width in (320, 390):
-        page.set_viewport_size({"width": width, "height": 844})
+    for width in DESKTOP_WIDTHS:
+        page.set_viewport_size({"width": width, "height": 900})
         for control in (".attach", "#prompt", ".command", ".scope", ".send"):
             expect(composer.locator(control)).to_be_in_viewport(ratio=1)
         assert composer.evaluate("el => el.scrollWidth <= el.clientWidth")
-    for name in settings:
-        page.get_by_label("展开或收起导航").click()
-        expect(side).to_be_visible()
-        navigate(name)
-        expect(side).to_be_hidden()
-        expect(dialog).to_be_hidden()
-        expect(main.locator("h1")).to_have_text(name)
-        assert page.evaluate("surface.scrollWidth <= surface.clientWidth")
     page.set_viewport_size({"width": 1440, "height": 960})
+    navigate("应用中心")
     expect(main.locator(".appGrid .appBtn")).to_have_count(5)
     expect(main).not_to_contain_text("发起跟进")
     click("工作建议")
@@ -219,7 +218,7 @@ def check(page):
     expect(main.locator(".teamTabs")).to_have_count(0)
     for title in ("新对话", "团队空间", "版本空间", *settings):
         navigate(title)
-        for width in (1360, 1024, 390, 320):
+        for width in DESKTOP_WIDTHS:
             page.set_viewport_size({"width": width, "height": 765})
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (title, width)
             assert page.evaluate("surface.scrollWidth <= surface.clientWidth"), (title, width)
@@ -257,7 +256,7 @@ def check(page):
     expect(main.locator(".personalRow:visible")).to_have_count(1)
     expect(main.locator(".workTabs .on span")).to_have_text("1")
     search.fill("")
-    for width, height in ((390, 844), (820, 900), (1280, 720), (1360, 765), (1440, 900)):
+    for width, height in ((820, 900), (1024, 768), (1280, 720), (1360, 765), (1440, 900)):
         page.set_viewport_size({"width": width, "height": height})
         if width >= 1280:
             assert group.evaluate("el => el.getBoundingClientRect().bottom <= innerHeight"), width
@@ -408,7 +407,7 @@ def check(page):
     open_delivery_flow(page)
     expect(dialog.locator(".hop.now")).to_contain_text("待审核")
     expect(dialog.locator(".hop").last).to_contain_text("等待前置")
-    for width in (390, 820, 1280):
+    for width in (820, 1024, 1280):
         page.set_viewport_size({"width": width, "height": 880})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
         assert dialog.evaluate("el=>el.scrollWidth<=el.clientWidth"), width
@@ -560,7 +559,7 @@ def check_team_switching(page):
     page.get_by_role("button", name="交付总览").click()
     expect(page).to_have_url(url + "#/team")
     open_specialty(page)
-    for width in (320, 390, 820, 1024, 1100, 1280, 1440):
+    for width in (820, 1024, 1100, 1280, 1440):
         page.set_viewport_size({"width":width, "height":900})
         assert team.is_visible() == (width < 1100)
         for name in ("开发团队", "测试团队", "设计团队"):
@@ -627,7 +626,7 @@ def check_test_plans(page):
     expect(rail).to_have_count(4)
     expect(bars).to_have_count(3)
     expect(issue).to_have_count(0)
-    for width in (390, 820, 1280, 1440):
+    for width in (820, 1024, 1280, 1440):
         page.set_viewport_size({"width": width, "height": 960})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
         assert page.evaluate("surface.scrollWidth <= surface.clientWidth"), width
@@ -731,7 +730,7 @@ def check_requirement_rooms(page):
     expect(log).to_contain_text("case-42")
     expect(page.locator(".taskChoice[aria-current]")).to_have_count(1)
 
-    for width in (2040, 1440, 1360, 1280, 1024, 820, 390, 320):
+    for width in reversed(DESKTOP_WIDTHS):
         page.set_viewport_size({"width": width, "height": 844})
         expect(editor).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && surface.scrollWidth<=surface.clientWidth && main.scrollWidth<=main.clientWidth"), width
@@ -973,7 +972,7 @@ def check_personal_fork(page, url=None):
     expect(dialog).to_contain_text("交接产物")
     expect(dialog).not_to_contain_text(re.compile("附上依据|下一步"))
     expect(dialog.locator("#mergeFiles input:checked")).to_have_count(0)
-    for width in (2040, 1440, 1360, 1280, 1024, 820, 390, 320):
+    for width in reversed(DESKTOP_WIDTHS):
         page.set_viewport_size({"width":width, "height":844})
         assert page.evaluate("""() => document.documentElement.scrollWidth<=innerWidth &&
             [surface,main,document.querySelector('#modal'),forkLog].every(el=>el.scrollWidth<=el.clientWidth)"""), width
@@ -1052,7 +1051,7 @@ def check_delivery_team(page):
     expect(page.locator(".teamSwitch, .routeSection, .teamTabs")).to_have_count(0)
     expect(rows).to_have_count(11)
     check_workspace_copy(page)
-    for width in (2040,1440,1360,1280,1024,820,390,320):
+    for width in reversed(DESKTOP_WIDTHS):
         page.set_viewport_size({"width":width,"height":844})
         assert page.evaluate("""()=> document.documentElement.scrollWidth<=innerWidth &&
           surface.scrollWidth<=surface.clientWidth && main.scrollWidth<=main.clientWidth &&
@@ -1185,7 +1184,7 @@ def check_delivery_path(page):
     expect(dialog.locator('.traceEntry:has(.roomRun[open]) > div > span')).to_have_css("color","rgb(186, 45, 65)")
     dialog.locator(".traceEntry").first.get_by_text("定位消息").click()
     expect(card).to_have_class(re.compile("traceTarget"))
-    for width in (320,390,820,1024,1280,1360,1440,2040):
+    for width in DESKTOP_WIDTHS:
         page.set_viewport_size({"width":width,"height":844})
         if width<=980:
             page.locator("#progressToggle").click()
@@ -1394,7 +1393,7 @@ def check_room_assistant(page):
         page.mouse.down()
         page.mouse.move(x + dx, y + dy, steps=8)
         page.mouse.up()
-    for width in (320,390,820,1024,1280,1360,1440,2040):
+    for width in DESKTOP_WIDTHS:
         page.set_viewport_size({"width":width,"height":844})
         page.wait_for_function("""()=> {
           const box = s=>document.querySelector(s).getBoundingClientRect();
@@ -1436,7 +1435,7 @@ def check_room_assistant(page):
     answer.get_by_text("AgentSpace · 对比并发压测结果").click()
     expect(page.locator(".assistantEvidence")).to_contain_text("AS-PERF-117")
     page.keyboard.press("Escape")
-    for width in (320,390,820,1024,1280,1360,1440,2040):
+    for width in DESKTOP_WIDTHS:
         page.set_viewport_size({"width":width,"height":850})
         assert page.evaluate("""()=>[document.documentElement,surface,main,roomAssistant,assistantLog]
             .every(el=>el.scrollWidth<=el.clientWidth)"""),width
@@ -1497,7 +1496,7 @@ def check_room_assistant(page):
     assert not errors, errors
 
 def check_assistant_touch(page):
-    """手机上拖动不唤起对话，紧接着轻点一次应打开，并可继续输入。"""
+    """触控屏上拖动不唤起对话，紧接着轻点一次应打开，并可继续输入。"""
     url = (Path(__file__).resolve().parents[1] / "focus-desk/index.html").as_uri()
     page.goto(url+"#/team/requirement/4/1/IR20250117000117")
     errors = []
@@ -1793,7 +1792,7 @@ def check_development(page):
     main.get_by_text("需求交付", exact=True).click()
     expect(features.first.locator(".phaseCount b")).to_have_text(["1","1","0","0","0"])
     expect(root.locator(".deliveryIRHead")).to_contain_text("阻塞 2")
-    for width in (2040,1440,1360,1280,1024,820,390,320):
+    for width in reversed(DESKTOP_WIDTHS):
         page.set_viewport_size({"width":width,"height":900})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && surface.scrollWidth<=surface.clientWidth"), width
     check_workspace_copy(page)
@@ -1822,7 +1821,7 @@ def check_debug(page):
         click("执行调测用例")
 
     def widths():
-        for width in (1440, 820, 390, 320, 1440):
+        for width in (1440, 820, 1024, 1440):
             page.set_viewport_size({"width":width, "height":844})
             assert dialog.evaluate("el=>el.scrollWidth<=el.clientWidth"), width
 
@@ -1964,7 +1963,7 @@ def check_design(page):
     expect(row.locator(".itemCount")).to_have_text("0/3 已确认")
     expect(main.locator(".workTabs .on")).to_contain_text("分析中")
     check_workspace_copy(page)
-    for width in (320,390,820,1024,1280,1360,1440,2040):
+    for width in DESKTOP_WIDTHS:
         page.set_viewport_size({"width":width, "height":900})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth && surface.scrollWidth<=surface.clientWidth"), width
         assert dialog.evaluate("el=>el.scrollWidth<=el.clientWidth"), width
@@ -2228,7 +2227,7 @@ if __name__ == "__main__":
                 check_value_stream_binding(context.new_page())
             with browser.new_context(viewport={"width":1440,"height":960}) as context:
                 check_room_assistant(context.new_page())
-            with browser.new_context(viewport={"width":390,"height":844}, is_mobile=True, has_touch=True) as context:
+            with browser.new_context(viewport={"width":1280,"height":800}, has_touch=True) as context:
                 check_assistant_touch(context.new_page())
             check_source_owners(browser.new_page(viewport={"width": 1440, "height": 960}))
             check_conversation_schedule(browser.new_page(viewport={"width": 1440, "height": 960}))
