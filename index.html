@@ -4237,6 +4237,223 @@
         .teamRoom .roomTop { flex-wrap:wrap; }
         .privateRoom .roomTop>span { flex:1; }
       }
+
+      /* Personal twins and per-requirement files share the same desktop shell. */
+      .twFace { display:inline-flex; flex:none; position:relative; width:30px; height:30px; border-radius:50%; padding:1px; border:1.6px solid #0d9488; background:white; }
+      .twFace .portrait {width:100%;height:100%}
+      .twFace i {position:absolute;bottom:-3px;right:-3px;border-radius:50%;background:var(--teal,#0d9488);color:white;border:1px solid white;display:grid;place-items:center;width:48%;height:48%}
+      .twFace i svg {width:80%;height:80%}
+      .hasTwins .twHub button,.twFolder button span {display:flex;align-items:center;gap:9px;text-align:left;line-height:1.6}
+      .twHub button {font-weight:550;font-size:13px}
+      .twHub small,.twFolder small {display:block;color:#0f766e;font-weight:400;font-size:12px}
+      .twFolder button {display:grid;color:#2f66f6;font-size:13px;text-align:left;gap:4px}
+      .twFolder small {color:#ad6509}
+      .twFolder button span {gap:5px}
+      .twFolder button:hover,.twHub button:hover {color:#245bdf;text-decoration:underline}
+      @media(min-width:951px){
+        .deliveryTable.hasTwins th:first-child {width:18%}
+        .deliveryTable.hasTwins th:nth-child(2) {width:13%}
+        .deliveryTable.hasTwins th:nth-child(3) {width:14%}
+        .deliveryTable.hasTwins th:nth-child(4) {width:13%}
+        .deliveryTable.hasTwins th:last-child {width:9%}
+        .hasTwins .hubFaces>span {width:26px;height:26px;margin-left:-8px}
+      }
+      @media(min-width:951px) and (max-width:1330px){
+        .deliveryTable.hasTwins :is(td,th) {padding-inline:5px}
+        .deliveryTable.hasTwins :is(td,th):first-child {padding-left:12px}
+        .hasTwins .hubFaces>span {margin-left:-12px;width:25px;height:25px}
+        .hasTwins .twHub button {gap:4px}
+        .hasTwins .twFace {width:25px;height:25px}
+        .hasTwins .journeyHead span {font-size:11px}
+      }
+      @media(max-width:1110px) and (min-width:951px){
+        .hasTwins .twHub .twFace {display:none}
+        .deliveryTable.hasTwins th:nth-child(4) {width:10%}
+        .hasTwins .hubTitle small {font-size:10px}
+      }
+      @media(max-width:950px){
+        .hasTwins .twFolder {grid-column:2;grid-row:3}
+        .hasTwins .twHub {grid-column:1/-1;border-top:1px solid #e6edf5;padding-top:8px!important}
+        .twHub small {display:inline;margin-left:8px}
+      }
+      .twLine,.twTabs,.twHero,.twLine>strong,.artRow>span,.twCheck,.twHistory,.pickRow {display:flex;align-items:center;gap:10px;min-width:0}
+      .twLine,.twLine>strong,.twTabs {flex-wrap:wrap}
+      .twLine>strong {font-weight:600;gap:8px}
+      .twPush {flex:1}
+      .twBadge {display:inline-flex;align-items:center;gap:5px;border-radius:6px;padding:3px 8px;line-height:1.4;font-size:12px;font-weight:550;white-space:nowrap;background:#f0f3f8;color:#526781}
+      .twBadge.jade,.twLink {color:#087868;background:#e7f8f3}
+      .twBadge.sky {background:#edf3ff;color:#245bdb}
+      .twBadge.rose {background:#ffeff1;color:#bb2544}
+      .twBadge.amber {color:#a95c03;background:#fff4dc}
+      .twTabs {border-bottom:1px solid #e3e9f2;gap:clamp(12px,2vw,33px);margin:4px 0 11px}
+      .twTabs button {padding:10px 0;gap:7px;color:#56677e;font-size:14px;position:relative}
+      .twTabs button:is(.chosen,:hover) {color:#2f66f6;font-weight:600}
+      .twTabs .chosen:after {content:"";height:3px;border-radius:2px;position:absolute;inset:auto 0 -1px;background:#2f66f6}
+      .twTabs small {padding:2px 6px;border-radius:8px;background:#f1f4fa;color:inherit}
+      .twLink {border-radius:7px;padding:6px 10px}
+      .twDanger {color:#d33750}
+      .twJade {color:#0f766e}
+      :is(.artPage,.twForm,#artPicker,.twHome,.twInbox,.twAssist,.twRun,.twMem) {font-size:14px;line-height:1.6;color:#293a54;overflow-wrap:anywhere}
+      :is(.artPage,.twForm,#artPicker,.twHome,.twInbox,.twAssist,.twRun,.twMem) small {font-size:12px;color:#667893}
+      :is(.artPage,.twForm,#artPicker,.twHome,.twInbox,.twAssist,.twRun,.twMem) :is(select,textarea,input:not([type="checkbox"],[type=file])) {
+        padding:8px 11px;min-width:0;max-width:100%;font:inherit;font-size:14px;background:#fff;border:1px solid #d9e1ed;color:#374a63;border-radius:8px;line-height:1.5;outline-offset:1px;
+      }
+      :is(.artPage,.twHome,.twForm,#artPicker) select {appearance:auto;cursor:pointer;padding-right:8px;flex-shrink:1}
+      :is(.artPage,.twForm,#artPicker,.twHome) :is(textarea,select,input):focus {outline:2px solid #a5c4ff}
+      :is(.artPage,.twForm,#artPicker) textarea {width:100%;display:block;resize:vertical;margin-top:6px}
+      :is(.twAssist,.twRun) {margin:22px 0 4px}
+      .twAssist>.twLine {font-size:13px}
+      .twPaper {padding:17px 19px;margin-top:11px;background:linear-gradient(112deg,#f1fbf9,#f5f9ff);border:1px solid #d5ebe9;border-radius:13px}
+      .twPaper p {margin:10px 0;color:#34485f;line-height:1.8;white-space:pre-line}
+      .twPaper>.twLine:last-child:not(:first-child) {border-top:1px solid #deeaef;padding-top:13px;margin-top:14px}
+      .twPaper p svg,.twHero p svg,.twRule+small svg {vertical-align:middle;width:16px;color:#0d9488}
+      .artChip {display:inline-flex;align-items:center;vertical-align:middle;max-width:100%;border:1px solid #d8e2ed;border-radius:7px;background:white;margin:3px 0}
+      .artChip button {min-width:0;gap:7px;padding:6px 9px;font-size:13px;overflow-wrap:anywhere;white-space:normal}
+      .artChip button:hover,.artName:hover {color:#245bdf}
+      #roomFiles {display:flex;flex-wrap:wrap;gap:6px;max-height:75px;overflow-y:auto}
+      #roomFiles:empty {display:none}
+      .artType {display:inline-grid;place-items:center;flex:none;height:29px;width:25px;border-radius:4px;background:#437bf2;color:white;font-size:9px;line-height:1;font-weight:700;font-style:normal;clip-path:polygon(0 0,72% 0,100% 24%,100% 100%,0 100%)}
+      .artType[data-type=CSV],.artType[data-type=XLSX] {background:#0c9e79}
+      .artType[data-type=PDF] {background:#f05c60}
+      .artChip .artType {height:20px;width:18px;font-size:7px}
+      .desk #main.twHome {max-width:1580px;width:100%;margin:auto;padding:26px clamp(16px,2vw,34px)}
+      .twHero,.twBox,.twInbox {background:white;border:1px solid #e6ecf4;box-shadow:0 3px 16px #1a376008;border-radius:14px;padding:22px;min-width:0}
+      .twHero {padding:25px 30px;gap:16px;background:linear-gradient(110deg,#f2f6ff,#edfaf8 70%,#f8fcff);border-color:#d8e8ef;flex-wrap:wrap;margin-bottom:20px}
+      .twHero .twFace {width:68px;height:68px;box-shadow:0 0 0 7px #dfeff1;margin-right:8px}
+      .twHero h1 {font-size:23px;margin:0}
+      .twHero .twBadge {vertical-align:middle;margin-left:8px}
+      .twHero p,.twRule p {margin:6px 0 0;color:#61728b}
+      .twHero .outline {background:white!important}
+      .twGrid {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);align-items:start;gap:20px}
+      .twGrid .twSide {display:grid;gap:16px;min-width:0}
+      .twBox>.twLine>strong,#artPicker>.twLine>strong,.artDetail .twSide>.twLine>strong {font-size:18px}
+      .twBox>.twLine select {max-width:56%}
+      .twRule,.twItem {padding:20px 0;border-bottom:1px solid #ebeff4}
+      .twItem:last-child {border:0;padding-bottom:4px}
+      .twRule+small {display:block;margin-top:18px}
+      .twItem>.twLine+.twLine {margin-top:10px}
+      .twItem>.twLine>strong {font-size:15px;flex:1 1 60%}
+      .twMem {border:1px solid #e1eaf3;border-radius:11px;background:#f7faff;padding:5px 17px;margin:14px 0 0}
+      .twMem>div {padding:12px 0}
+      .twMem>div+div {border-top:1px solid #e5ecf5;display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:9px;align-items:center;font-size:13px}
+      .twMem small {max-width:110px;text-align:right}
+      .twMem svg,.twInbox svg,.twRun svg:not(.portrait) {color:#0d9488}
+      .twHistory {display:flex;gap:10px;text-align:left;padding:14px 0;width:100%;white-space:normal}
+      .twHistory svg {color:#0d9488;flex:none}
+      .twHistory:hover {color:#2f66f6}
+      .twHistory .twBadge {margin-left:auto}
+      #main .twInbox {padding:10px 15px;margin-bottom:13px;border-radius:11px}
+      .twInbox.expanded+.inboxList {display:none}
+      .twInbox.expanded {padding:20px!important}
+      .twInbox .twLine>strong {font-weight:600}
+      .twInbox .twTabs {margin-top:12px}
+      #modal[open]:has(:is(.twForm,.twMem)) {inset:0;margin:auto;width:min(660px,94vw);max-height:92dvh;height:fit-content;border-radius:17px}
+      #modal:has(.twForm) #detail {padding:20px 26px 24px}
+      .twForm {display:grid;gap:16px}
+      .twForm footer {border-top:1px solid #e7edf5;padding-top:17px;justify-content:flex-end}
+      .twForm label,.twPair>* {min-width:0}
+      .twForm select {display:block;width:100%;margin-top:6px}
+      .twPair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+      .twCheck input,.pickRow input {width:16px;height:16px;accent-color:#2f66f6;flex:none}
+      .artDrop {border:1px dashed #87adfb;background:#f6faff;display:grid;justify-items:center;gap:7px;border-radius:12px;cursor:pointer;padding:17px;color:#285ee1}
+      .artDrop svg {width:24px;height:24px}
+      .artDrop input {width:100%;text-align:center;max-width:240px}
+      #artError {color:#bd193c}
+      #artError:empty,#artStaged:empty {display:none}
+      #artStaged>div {padding:8px 12px;border:1px solid #e2e8ef;border-radius:8px}
+      #artStaged {max-height:130px;overflow:auto}
+
+
+      .glass[data-view=team] #main.teamRoom.artSpace {display:block;overflow:auto}
+      .artSpace>.roomThread,.artSpace>.roomSide,.artSpace .roomPin,.artSpace #progressToggle {display:none}
+      .artPage {padding:0 clamp(16px,2vw,36px) 20px;max-width:1740px;margin:auto}
+      .artPage .twTabs {margin-bottom:0}
+      .artBar {padding:18px 0;gap:13px}
+      .artBar h2 {margin:0;font-size:20px}
+      .artBar input {width:228px}
+      #artFilters {background:#f6f9fd;padding:10px 18px;display:grid;gap:8px;border:1px solid #ebeff5;border-radius:11px;margin-bottom:17px}
+      #artFilters b {color:#61728e;margin-right:10px;font-size:13px}
+      #artFilters button {padding:6px 11px;border-radius:7px;font-size:13.5px;gap:7px}
+      #artFilters button:is(.chosen,:hover) {color:#245dea;background:#e7f0ff}
+      #artFilters button.chosen small {color:inherit}
+      .artRow {display:grid;grid-template-columns:minmax(0,2.5fr) .53fr 1.15fr 1fr 1fr .85fr 1.16fr 76px;align-items:center;gap:10px;min-height:54px;border-bottom:1px solid #ecf0f5;padding:9px 14px;font-size:13.5px}
+      .artHead {color:#63738b;font-weight:550;min-height:41px;background:#f5f8fc;border-radius:7px}
+      .artRow:not(.artHead):hover {background:#f7faff}
+      .artRow>span {gap:7px;flex-wrap:wrap}
+      .artRow .portrait,.twPaper>div>strong>.portrait {width:25px;height:25px}
+      .artRow .twFace {height:26px;width:26px}
+      .artRow .twFace .portrait {width:100%;height:100%}
+      .artRow .artName {justify-content:start;font-size:14px;font-weight:550;gap:10px;text-align:left;white-space:normal;min-width:0}
+      .artRow .artName span {min-width:0;overflow-wrap:anywhere}
+      .artRow[data-state="2"] .artName span {color:#8290a5;text-decoration:line-through}
+      .artRow .artDownload {margin-left:auto;color:#6b7e99}
+      .artRow svg:not(.portrait),.artBar svg {width:16px;height:16px}
+      .artCount {font-size:13px;color:#667893;margin-top:15px}
+      .artDetail {display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);border-top:1px solid #e5ebf3}
+      .artDetail .twSide {padding:22px 0 20px 24px;min-width:0}
+      .artDetail .twSide>* {display:block;margin:0 0 18px}
+      .artDetail .twSide>.twLine,.artDetail .twSide>.twCheck,.artDetail .twSide>.twHistory {display:flex}
+      .artDetail .twSide>.twHistory {font-size:13px;margin:0 0 4px;border-bottom:1px solid #ecf0f5}
+      .artDetail .twSide>.twHistory+label {margin-top:15px}
+      .artCanvas {background:#f1f5fa;padding:clamp(13px,2vw,34px);min-width:0}
+      .artCanvas article {padding:clamp(15px,2.6vw,46px);background:white;border-radius:7px;min-height:520px;box-shadow:0 4px 15px #22375710}
+      .artCanvas pre {white-space:pre-wrap;font:inherit;line-height:2;overflow-wrap:anywhere}
+      .artCanvas h2 {margin:20px 0;font-size:24px}
+      .artCanvas h3 {margin:24px 0}
+      .artGraph {margin-top:25px}
+      .artGraph>div {display:grid;grid-template-columns:34px 1fr minmax(55px,auto);gap:8px;font-size:13px;align-items:center;margin-top:6px}
+      .artGraph span {display:block;position:relative;background:#f3f6fb}
+      .artGraph i {height:17px;display:block;border-radius:3px}
+      .artGraph b {position:absolute;top:-6px;bottom:-6px;border-left:2px dashed #e5a344}
+      #artPicker {position:absolute;inset:0 0 0 auto;width:min(456px,100%);background:white;border-left:1px solid #e4eaf3;z-index:16;overflow:auto;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:-7px 0 28px #1c395a0c}
+      #artPicker p {margin:0;color:#5c718d}
+      #artPicker .twClose {font-size:22px}
+      #artPicker input[type=search] {flex:1}
+      #artPicker footer {margin-top:auto;padding-top:17px;border-top:1px solid #e5ebf4}
+      #pickList {min-height:150px;overflow:auto;flex:1}
+      .pickRow {gap:12px;padding:14px 10px;border:1px solid #e4e9f0;border-radius:10px;cursor:pointer;margin-top:10px}
+      .pickRow:has(:checked) {background:#f3f8ff;border-color:#8cb0ff}
+      .pickRow:has(:disabled) {opacity:.68;cursor:default}
+      .pickRow small {display:block;margin-top:3px}
+      .pickRow>span:last-child {margin-left:auto}
+      @media(min-width:1330px){
+        .glass[data-view=team] #main.teamRoom:has(#artPicker) {grid-template-columns:minmax(0,1fr) 456px}
+        .teamRoom:has(#artPicker) .roomSide {display:none}
+      }
+      @media(max-width:1220px){
+        .artRow {grid-template-columns:minmax(0,2fr) .5fr 1fr 1fr 1fr .82fr 72px;font-size:12px;padding-inline:7px}
+        .artRow>:nth-child(7) {display:none}
+        .artRow .artName {font-size:13px}
+        .twGrid {grid-template-columns:minmax(0,1fr)}
+        .twGrid .twSide {grid-template-columns:repeat(2,minmax(0,1fr))}
+      }
+      @media(max-width:1030px){
+        .artRow {grid-template-columns:minmax(0,2fr) 1fr 1fr .88fr 72px}
+        .artRow>:is(:nth-child(2),:nth-child(4)) {display:none}
+        .artDetail {grid-template-columns:minmax(0,1fr)}
+        .artDetail .twSide {padding:20px 4px}
+        .artCanvas article {min-height:180px}
+        .artBar .twPush {display:none}
+        .artBar {gap:8px}
+        .artBar h2 {width:100%}
+        #artFilters {padding:10px}
+        #artFilters .twLine {gap:4px}
+        #artFilters button {padding:5px 7px}
+        .twHero {padding:20px}
+        .twGrid .twSide {grid-template-columns:1fr}
+        .twMem>div+div {grid-template-columns:70px 1fr}
+        .twMem small {display:none}
+      }
+
+
+      .twOrigin {display:block;margin-top:8px;border-left:2px solid #c8d8e2;padding-left:10px}
+      .twAdvice {margin-top:9px;background:#f4faf9;padding:10px 14px;color:#35645f;border-radius:9px;font-size:13px}
+      .twAdvice svg {color:#0d9488;vertical-align:middle;margin-right:8px}
+      .artRow>span:last-child {flex-wrap:nowrap;gap:2px}
+      .artRow>span:last-child button {padding:5px 4px;min-width:0}
+      #artPicker .twClose {padding:2px 6px}
+      .twHero {height:auto;min-height:120px}
+
     </style>
   </head>
   <body class="desk">
@@ -4287,6 +4504,9 @@
         link: "M14 6l4-4m-2 7 5-5M8 15l-5 5m6-2-3 3M8 7l9 9-4 4-9-9zM14 5l5 5-4 4-5-5z",
         lightbulb: "M9 18h6m-5 3h4M9 15c0-2-4-3-4-7a7 7 0 1 1 14 0c0 4-4 5-4 7",
         spark: "M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4Z",
+        twin: "M12 21H6a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v6M20 16v5m-3-2.5h6M12 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0M4 19q5-9 10 0",
+        folder: "M2 7V5q0-2 2-2h5l3 3h8q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7zM2 9h20",
+        upload: "M12 16V3M6 9l6-6 6 6M3 15v6h18v-6",
         me: "M5 3h14v18H5z M8 9l2 2 5-5M9 16h6",
         team: "M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 4q6 3 0 7M17 14q5 1 5 7",
         version: "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
@@ -4329,8 +4549,9 @@
           "定时任务",
           "连接器",
           "应用中心",
+          "我的数字分身",
         ],
-        symbols = ["spark", "clipboard", "team", "version", "quality", "plan", "clock", "link", "box"];
+        symbols = ["spark", "clipboard", "team", "version", "quality", "plan", "clock", "link", "box", "twin"];
       const SCHEDULES = 6, CONNECTORS = 7, APPS = 8;
       const settingsPages = new Map([[SCHEDULES, schedules], [CONNECTORS, connectors], [APPS, applications]]);
       const roles = [
@@ -4565,10 +4786,11 @@
         save();
         go(stay);
       }
-      const pagePaths = ["chat","inbox","team","release","quality","plan","schedules","connectors","apps"];
+      const pagePaths = ["chat","inbox","team","release","quality","plan","schedules","connectors","apps","twin"];
       let restoringRoute = false;
+      let artifactRoute="";
       function currentRoute() {
-        if (page===2 && roomKey) return "#/team/requirement/"+roomId(activeTeam(),roomRequirement)+(forkId?"/fork/"+forkId:"");
+        if (page===2 && roomKey) return "#/team/requirement/"+roomId(activeTeam(),roomRequirement)+(forkId?"/fork/"+forkId:artifactRoute?"/artifacts"+(artifactRoute==="list"?"":"/"+artifactRoute):"");
         const suffix = page === 0 && sid ? `/${idx}/${sid}`
           : page === 1 && tab ? "/" + tab
           : page === 2 && teamPanel>=0 ? (teamPanel===1?"/details":"/work") : "";
@@ -4592,7 +4814,7 @@
         restoringRoute = true;
         try {
           if(path==="development" || (!path && devEntry))return beginDevelopment();
-          if (n <= 0 || ([4,5].includes(n) && !db.apps.includes(n))) {
+          if (n <= 0 || n===9 && roomSource() || ([4,5].includes(n) && !db.apps.includes(n))) {
             const existing = n === 0 && sub === String(idx) && historyRows().some(h => h.sid === id);
             return enter(existing ? id : "");
           }
@@ -4608,7 +4830,8 @@
           restoringRoute = false;
         }
       }
-      function go(n, newTab = 0, q = "", taskKey = "", branch = "") {
+      function go(n, newTab = 0, q = "", taskKey = "", branch = "", artifact = "") {
+        artifactRoute=artifact;
         forkId=branch;
         roomKey=n===2 ? taskKey : "";
         roomRequirement=roomKey?hubRef(progressRows().find(r=>r.key===roomKey)):"";
@@ -6101,6 +6324,7 @@
             <div class="tabs workTabs" aria-label="状态筛选">${controls}</div>
             <div class="catFilterBar" aria-label="任务大类筛选">${catTabs}</div>
           </div>
+          ${Twin.inbox(query)}
           <div class="inboxList">${blocks || `<div class="noitems">${empty}</div>`}</div>`;
       }
       function searchInbox(value) {
@@ -6874,7 +7098,7 @@
           if(idx===deliveryIndex && !roomSource()) {
             data.included=[deliveryIR,...[3,9,2,10,5,8,1,4,7,6].map(i=>requirements[i-1][0])];
             data.help.push({id:"initial",team:1,key:"cause",from:9,to:7,state:"open",time:"09:28",
-              title:"复核基础模式用例失败原因",text:"实际提示与预期不一致，请帮忙确认是产品问题还是用例需要更新。"});
+              title:"复核基础模式用例失败原因",text:"实际提示与预期不一致，请帮忙确认是产品问题还是用例需要更新。同时请核对客户端提示时延的验收标准和复测范围。"});
           } else data.included=[...new Set(teamRows(hubTeam()).map(hubRef))];
         }
         hubCache.set(key,data);
@@ -7016,7 +7240,9 @@
           <td class="hubNow"><span class="hubState">${hubStateName[state]}</span>
             <span title="${esc(r.title)}">${esc(r.progress)}</span>
             <small>${esc(deliveryCount(r))}</small></td>
+          ${Twin.hub(g,n)}
           <td class="hubPath">${journeyRail(g)}</td>
+          ${Twin.folder(g,n)}
         </tr>`;
       }
       function helpInbox(help){
@@ -7050,7 +7276,7 @@
         $("hubTabs").innerHTML=filters.map(([key,title,match])=>`<button aria-pressed="${key===hubFilter}" onclick="hubFilter='${key}';drawHubRows()">${title}<span>${hubGroups.filter(match).length}</span></button>`).join("");
         const match=filters.find(f=>f[0]===hubFilter)[2];
         const html=hubGroups.map((g,n)=>match(g) && [g.ref,g.title,...g.members.map(i=>people[i]),...g.rows.map(r=>r.title)].join(" ").toLowerCase().includes(q)?hubEntry(g,n):"").join("");
-        $("hubTable").innerHTML=html||'<tr><td class="noitems" colspan="4">没有符合条件的需求</td></tr>';
+        $("hubTable").innerHTML=html||'<tr><td class="noitems" colspan="6">没有符合条件的需求</td></tr>';
       }
       function deliveryBoard(){
         hubGroups=admittedGroups();
@@ -7062,7 +7288,7 @@
           <section class="hubPanel">
           <div class="hubTools"><div id="hubTabs"></div><label>${icon("search")}<input type="search" placeholder="搜索需求、编号或参与人" aria-label="搜索需求、编号或参与人" value="${esc(hubQuery)}" oninput="hubQuery=this.value;drawHubRows()"></label></div>
           <div class="journeyLegend">${Object.entries(stageNames).map(([key,label])=>`<span>${stageDot(key)}${label}</span>`).join("")}</div>
-          <table class="deliveryTable"><thead><tr><th>需求编号 / 名称</th><th>参与人</th><th>当前进展</th><th><div class="journeyHead">${journeyNames.map(x=>`<span>${x}</span>`).join("")}</div></th></tr></thead><tbody id="hubTable"></tbody></table>
+          <table class="deliveryTable ${roomSource()?"":"hasTwins"}"><thead><tr><th>需求编号 / 名称</th><th>参与人</th><th>当前进展</th>${roomSource()?"":"<th>数字分身</th>"}<th><div class="journeyHead">${journeyNames.map(x=>`<span>${x}</span>`).join("")}</div></th>${roomSource()?"":"<th>产物空间</th>"}</tr></thead><tbody id="hubTable"></tbody></table>
           </section>`;
         drawHubRows();
       }
@@ -7200,7 +7426,8 @@
           const actor=m.aid?m.from??h?.from??m.author:m.author;
           const type=m.action?"action":m.aid?"help":c||m.pulse?"card":"message";
           let label,detail=m.text;
-          if(m.merge){
+          if(m.artEvent){label=m.artEvent}
+          else if(m.merge){
             label="合并了结论";
           }else if(m.aid){
             label="请求协助";
@@ -7481,7 +7708,7 @@
         if(!allowed.includes(state))return;
         const reply=v.draft[id]?.trim();
         if(state==="answered" && !reply)return notify("请填写协助答复");
-        if(state==="answered"){h.reply=reply;delete v.draft[id]}
+        if(state==="answered"){h.reply=reply;h.via="本人处理";h.repliedAt=Date.now();delete v.draft[id]}
         const copy={accepted:actor===h.from?"申请继续协助":"已接手协助",answered:"协助答复 · "+reply,closed:"已确认求助解决",withdrawn:"已撤回求助"};
         h.state=state;storeCollab();
         const helpAction=({answered:"提交答复",closed:"完成协助"})[state]||copy[state];
@@ -7513,7 +7740,8 @@
         hubCache.delete(e.key);
         if(e.key!==hubStoreKey())return;
         syncHelpBadge();
-        if(hubPage() && !roomKey && !$("modal").open)deliveryBoard();
+        if((page===9 || page===1) && !$("modal").open)render();
+        else if(hubPage() && !roomKey && !$("modal").open)deliveryBoard();
         else if(roomView && !roomView.source && !$("modal").open)render();
       });
 
@@ -7538,9 +7766,9 @@
       }
       function keepRoomDraft(id){
         if(roomSource())return;
-        const {text,quote}=roomDrafts.get(id), key=storageKey+".draft/"+id;
+        const {text,quote,refs}=roomDrafts.get(id), key=storageKey+".draft/"+id;
         try{
-          if(text || quote)sessionStorage.setItem(key,JSON.stringify({text,quote}));
+          if(text || quote || refs?.length)sessionStorage.setItem(key,JSON.stringify({text,quote,refs}));
           else sessionStorage.removeItem(key);
         }catch{} // The in-memory draft remains available during navigation.
       }
@@ -7559,7 +7787,7 @@
       function chooseRequirement(ref){
         const g=roomView?.groups.find(g=>g.ref===ref);
         if(!g)return;
-        if(g.ref===roomRequirement && !forkId){
+        if(g.ref===roomRequirement && !forkId && !artifactRoute){
           $("side").classList.remove("visible");
           showRoomSide(false);
           return;
@@ -7599,7 +7827,9 @@
       function restoreRoom(parts,kind) {
         const [space,teamId,code,mode,branch]=parts;
         const isFork=kind==="requirement" && parts.length===5 && mode==="fork" && /^[a-z0-9-]+$/.test(branch);
-        if((parts.length!==3 && !isFork) || !code || !/^\d+$/.test(space) || !/^-?\d+$/.test(teamId))return false;
+        const artifacts=!roomSource() && kind==="requirement" && mode==="artifacts" &&
+          (parts.length===4 || parts.length===5 && /^[a-z0-9-]+$/i.test(branch));
+        if((parts.length!==3 && !isFork && !artifacts) || !code || !/^\d+$/.test(space) || !/^-?\d+$/.test(teamId))return false;
         let ref;
         try{ref=decodeURIComponent(code)}catch{return false}
         if(+space!==idx && !spacesFor(root.role).includes(+space))return false;
@@ -7624,7 +7854,7 @@
         teamPanel=returning?roomOrigin.panel:(kind!=="task" && +teamId===1?-1:0);
         if(teamPanel!==-1)db.teamId=returning?roomOrigin.team:+teamId;
         save();
-        go(2,0,"",key,isFork?branch:"");
+        go(2,0,"",key,isFork?branch:"",artifacts?branch||"list":"");
         return true;
       }
 
@@ -8126,7 +8356,7 @@
           </div>
           ${m.quote?'<blockquote>'+esc(m.quote)+'</blockquote>':""}<p>${copy}</p>
           <div class="roomBy messageActions"><button aria-label="引用${esc(name)}的消息" onclick="quoteRoom(${index})">回复</button>${forkActions(index)}</div>
-          ${m.aid?helpCard(m):""}${jump}</div></article>`;
+          ${m.aid?helpCard(m):""}${Twin.message(m)}${jump}</div></article>`;
       }
       function valueCard(v,r,index,receipts,focused){
         const band=workBand(r), label=band==="交付计划"?band:band+"任务";
@@ -8173,7 +8403,7 @@
         const streams=new Map(), slots=new Map(), hidden=new Set();
         v.log.forEach((m,i)=>{
           const r=byKey.get(m.task);
-          if(!r || m.aid || m.merge || !(m.card || m.pulse || m.action))return;
+          if(!r || m.artEvent || m.aid || m.merge || !(m.card || m.pulse || m.action))return;
           const name=workBand(r);
           if(!streams.has(name))streams.set(name,[]);
           streams.get(name).push(i);
@@ -8192,6 +8422,7 @@
           slots.set(slot,(slots.get(slot)||"")+html);
         }
         feed.innerHTML=v.log.map((m,i)=>(slots.get(i)||"")+(hidden.has(i)?"":roomLine(m,i,byKey.get(m.task),""))).join("")+(slots.get(v.log.length)||"");
+        if(!v.source)Twin.thread(v,feed);
         for(const [name,index,task,archive] of open){
           const el=[...feed.querySelectorAll("details")].find(d=>d.className===name && (task?d.dataset.task===task:
             archive?d.dataset.archive===archive:d.closest(".taskMsg").dataset.index===index));
@@ -8684,6 +8915,10 @@
         const text=prompt || d.text.trim();
         if (!text || d.busy) return;
         const message={text,quote:prompt?"":d.quote,mentions:mentionedPeers(v,text),task:v.row.key};
+        if(!prompt && !v.source && d.refs?.length){
+          if(!Twin.valid(v,d.refs))return notify("引用已失效，请移除或重新选择");
+          message.refs=d.refs.slice();
+        }
         const entry=d.text;
         $("roomMentions").hidden=true;
         $("roomNotice").textContent="";
@@ -8695,9 +8930,10 @@
           } else {
             const log=[...loadRoomLog(v.id)];
             const helped=addMentions(v,collabActor(),message,log);
-            if (/@行云助手|@AI\b/i.test(text)) log.push({author:"ai",text:roomAnswer(v,text),time:stamp(),at:Date.now(),task:v.row.key});
+            if(message.refs){d.refs=[];keepRoomDraft(v.draftId)}
+            if (/@行云助手|@AI\b/i.test(text)) log.push({author:"ai",text:roomAnswer(v,text)+Twin.summary(v,message.refs),time:stamp(),at:Date.now(),task:v.row.key});
             saveRoomLog(v,log);
-            if(helped)storeCollab();
+            if(helped){storeCollab();Twin.autoReply(v,message.mentions)}
             drawRoomLog(v,true);
           }
           if (!prompt && d.text===entry) {
@@ -8726,7 +8962,9 @@
           <div id="roomNotice" role="status"></div>
           <div class="assistantDock"><div class="roomAsks">${["总结讨论","分析阻塞","下一步"].map(t=>btn(
             (t==="总结讨论"?icon("cloud"):"")+t,`sendRoom('@行云助手 ${t}')`)).join("")}
-            ${btn("@ 求助","$('roomMentions').hidden=false;$('roomText').focus()","requestHelp")}</div></div>
+            ${btn("@ 求助","$('roomMentions').hidden=false;$('roomText').focus()","requestHelp")}
+            ${v.source?"":btn(icon("folder")+"引用产物","Twin.pick()")}</div></div>
+          <div id="roomFiles"></div>
           <div class="roomComposer">
             <div id="roomQuote" ${v.draft.quote?"":"hidden"}><span id="roomQuoteText">${esc(v.draft.quote)}</span>
               <button aria-label="取消引用" onclick="quoteRoom(-1)">×</button></div>
@@ -8879,6 +9117,7 @@
               <button id="progressToggle" aria-expanded="false" aria-controls="roomProgress" onclick="showRoomSide(true)">${icon("route")}交付进度</button></div>
             <div class="roomTitle"><h1>${esc(group.title)}</h1>${tag(hubStateName[group.state],{blocked:"failed",decision:"review",done:"ok",active:"running"}[group.state])}
               <button class="roomFaces" aria-label="查看全部参与人" onclick="showRoomSide(true);roomPanel(true);document.querySelector('.roomPeople').scrollIntoView({block:'start'})">${faceStack(members)}<span>${members.length} 人</span></button></div>
+            ${v.source?"":Twin.tabs(v)}
             <button class="roomPin" onclick="focusCurrent()">
               ${icon("route")}<b>${workBand(current)} · ${esc(current.progress)}</b>
               <span>${esc(workLabel(current))}　${people[current.owner]}</span>${icon("next")}</button>
@@ -8888,6 +9127,7 @@
         $("roomNavHost").innerHTML=roomNavigation(v);
         roomInput($("roomText"));
         connectRoom(v);
+        if(artifactRoute && !v.source)return Twin.space(v);
         if(expandedExecution===row.key && document.querySelector(".executionMore")){
           document.querySelector(".executionMore").open=true;
         }
@@ -9470,7 +9710,7 @@
           ${page===2 && !hubPage() && activeTeam() ? '<span>/</span>'+teamSelector() : ""}</nav>`;
         const findButton = `<button type="button" aria-label="搜索工作区" class="globalSearch" onclick="searchPanel()">
           ${icon("search")}<span>${page===0?"搜索工作区、事项或编号…":"搜索"}</span></button>`;
-        const tools=page!==2?"":hubPage()?(roomKey?actorPicker():btn("专项视图"+icon("next"),"openTeam(canVisit(db.teamId)?db.teamId:0)","specialty")):
+        const tools=page===9?actorPicker():page!==2?"":hubPage()?(roomKey?actorPicker():btn("专项视图"+icon("next"),"openTeam(canVisit(db.teamId)?db.teamId:0)","specialty")):
           btn("交付总览","openHub()","specialty");
         return menu + crumbs + '<div class="push"></div>' + tools + findButton + account +
           (page===3 ? `<button class="alerts" aria-label="查看个人待办，共 ${count} 项" onclick="openInbox()">${icon("bell")}${count?'<i></i>':""}</button>` : "");
@@ -9504,7 +9744,7 @@
         $("side").innerHTML =
           `<div class="brand row"><svg viewBox="0 0 36 36"><defs><linearGradient id="logo" x2=".9" y2="1"><stop stop-color="#55c7ff"/><stop offset="1" stop-color="#3851ed"/></linearGradient></defs><rect width="36" height="36" rx="10" fill="url(#logo)"/><path d="M10 26a6.7 6.7 0 0 1-.3-13.4 8.9 8.9 0 0 1 17 .7A6.6 6.6 0 0 1 25 26Z" fill="white"/><path fill="url(#logo)" opacity=".6" d="M9 24q6 1 10-6t11-2a6.3 6.3 0 0 1-5 10H10Z"/></svg>行云 <i>Next</i></div>
           ${btn(icon("plus") + "新对话", "enter()", "primary")}
-          <div class="sideNav"><label>工作台</label>${[1,2,3,...db.apps].map(nav).join("")}
+          <div class="sideNav"><label>工作台</label>${[1,2,3,...db.apps].map(nav).join("")}${roomSource()?"":nav(9)}
           ${roomKey?'<div id="roomNavHost"></div>':""}
           <div class="historyHead">
             <button id="historyToggle" aria-expanded="${expanded}" aria-controls="histRows" onclick="setHistoryView($('histRows').hidden)">最近对话${icon("next")}</button>
@@ -9562,6 +9802,7 @@
           $("main").className = "testApp";
           return page === 1 ? personalView(lists) : versionSummary();
         }
+        if (page === 9) return Twin.home();
         if (page === 2) return teamsView();
         if (settingsPages.has(page)) {
           $("main").className = "settingsPage";
@@ -9675,6 +9916,7 @@
       }
       function resetAll() {
         clearRooms();
+        Twin.clear();
         hubCache.clear();
         try{
           for(const k of Object.keys(localStorage))if(k.startsWith(storageKey+".delivery/"))localStorage.removeItem(k);
@@ -13382,7 +13624,8 @@
       document.addEventListener("keydown", (e) => {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
           e.preventDefault();
-          if (page === 1 && $("inboxSearch")) {
+          if ($("artQuery") || $("pickQuery")){ ($("pickQuery")||$("artQuery")).focus() }
+          else if (page === 1 && $("inboxSearch")) {
             $("inboxSearch").focus();
             $("inboxSearch").select();
           } else {
@@ -13391,6 +13634,7 @@
           return;
         }
         if (e.key === "Escape") {
+          if($("artPicker")&&!$("modal").open)return Twin.closePicker();
           if(roomView?.assistant?.open && !$("modal").open && !pinnedVsKey){
             e.preventDefault();return toggleAssistant(false);
           }
@@ -13425,6 +13669,847 @@
           openCommands();
         }
       });
+
+      // Keep work products at requirement scope. Only files explicitly merged from a
+      // private fork enter this projection. Bodies of new uploads live in IndexedDB.
+      const Twin=(()=>{
+        const states=["待审核","已批准","已删除","已退回"], sources=["成员上传","分身生成","Agent 生成","会话交接"];
+        const now=()=>Date.now(), actor=()=>collabActor(), title=v=>v.group.title;
+        const when=a=>a?new Date(a).toLocaleString("zh-CN",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}):"";
+        const view=(group,team=hubTeam())=>({id:roomId(team,group.ref),team,group,rows:group.rows,row:group.current});
+        const sample=v=>idx===deliveryIndex && v.team.id===1 && v.group.ref===deliveryIR;
+        const stage=r=>journeyPhase(taskPhase(r));
+        const profile=p=>((collab().profiles??={})[p]??={rules:{},notes:{}});
+        const book=v=>((collab().products??={})[v.id]??={files:[],jobs:[],changes:{}});
+        const openJobs=v=>book(v).jobs.filter(j=>!j.result);
+        const helps=v=>groupHelp(v).filter(h=>helpLive(h)&&h.state!=="answered");
+        const canUse=(v,p=actor())=>!roomSource() && !v.fork && v.team.members.includes(p) && v.id===roomId(v.team,v.group.ref);
+        const face=p=>`<span class="twFace">${portrait(p)}<i>${icon("twin")}</i></span>`;
+        const badge=(s,kind="")=>`<span class="twBadge ${kind}">${esc(s)}</span>`;
+        const status=f=>badge(states[f.state],["amber","jade","muted","rose"][f.state]);
+        const act=(s,call,cls="blue")=>btn(s,"Twin."+call,cls);
+        const heading=(s,items="")=>`<div class="twLine"><strong>${s}</strong><span class="twPush"></span>${items}</div>`;
+        const opts=(list,value)=>list.map(([i,s])=>`<option value="${esc(i)}" ${String(i)===String(value)?"selected":""}>${esc(s)}</option>`).join("");
+        const personOptions=(v,p)=>opts(v.team.members.map(i=>[i,people[i]]),p);
+        function commit(){
+          try{
+            const key=hubStoreKey(), value=collab();
+            const fresh=JSON.parse(localStorage.getItem(key));
+            if((fresh?.revision||0)!==(value.revision||0))throw Error("协作数据已更新，请重新核对");
+            value.revision=uniqueId();
+            localStorage.setItem(key,JSON.stringify(value));
+            return true;
+          }catch(e){
+            hubCache.delete(hubStoreKey());
+            closeModal();render();notify(e.name==="QuotaExceededError"?"浏览器空间不足，变更未保存":e.message);
+            return false;
+          }
+        }
+        function seed(v){
+          if(!sample(v))return [];
+          const spec="双实例合计 200 并发，每实例 100。登录和切换账号的客户端提示时延 P95 均不得超过 300 ms。";
+          return [
+            ["first","首轮压测结果.csv",1,8,0,1,"场景,P95(ms)\n登录,342\n切换账号,321"],
+            ["analysis","门禁失败分析.md",1,8,2,0,"客户端提示时延超标。请复测登录、切换账号两个场景，按同一并发量对比。"],
+            ["inspect","代码检视记录.md",1,8,2,0,"需补充提示性能自验证。空输入校验应先于格式校验。"],
+            ["plan","性能自验证步骤.md",1,8,2,1,"按两个场景分别采样，记录首轮和复测的 P95，确认两组数据的负载相同。"],
+            ["spec","性能验收标准.md",0,1,0,1,spec],
+            ["cases","性能复测用例.csv",0,6,0,1,"场景,并发数,指标\n登录,200,P95\n切换账号,200,P95"],
+            ["design","客户端提示设计.md",0,5,1,1,"空输入优先给出必填提示，格式错误时显示对应原因。"],
+            ["req","客户端用户管理需求.md",0,1,0,1,"支持登录与切换账号。校验失败后保留用户输入并给出明确提示。"],
+            ["discard","调试日志（旧）.txt",1,8,0,2,"上一轮调试记录，已由首轮压测结果替代。"]
+          ].map(([id,name,phase,owner,source,state,body],i)=>({id,name,phase,owner,source,state,body,
+            node:phase?"门禁检查与代码检视":"功能分析",version:id==="spec"?"2.1":"1.0",
+            reviewer:7,time:["09:27","09:26","09:21","09:18","09:15","09:14","09:12","09:10","昨天"][i]}));
+        }
+        function files(v){
+          const b=book(v), list=[...b.files,...seed(v)], log=v.log||loadRoomLog(v.id);
+          for(const [index,m] of log.entries()){
+            const row=v.rows.find(r=>r.key===m.task);
+            if(!row)continue;
+            const base={phase:stage(row),node:m.card?.stage||workLabel(row),at:m.at,time:m.time,index,version:"1.0",reviewer:row.owner};
+            for(const f of m.merge?.files||[]) list.push({...base,...f,output:true,owner:m.author,state:0,source:3});
+            if(m.card?.kind==="result" && m.traceId && m.at && !m.intro){
+              const c=m.card;
+              list.push({...base,id:"run-"+m.traceId,name:c.title+" · "+c.stage+".md",source:2,owner:c.owner,state:0,
+                body:[c.title,c.stage,c.note,c.run?.runId,c.run?.steps?.join(" → ")].filter(Boolean).join("\n")});
+            }
+          }
+          return list.map(f=>({...f,...b.changes[f.id]})).sort((a,b)=>(b.at||0)-(a.at||0));
+        }
+        const get=(v,id)=>files(v).find(f=>f.id===id);
+        const allowed=(v,id)=>get(v,id)?.state===1;
+        const valid=(v,ids)=>canUse(v)&&ids.every(id=>allowed(v,id));
+        function summary(v,ids){
+          if(!ids?.length || !valid(v,ids))return "";
+          return "\n\n本次引用\n"+ids.map(id=>{
+            const f=get(v,id);
+            return f.name+" v"+f.version+" · "+(f.body||f.note||f.name).slice(0,350);
+          }).join("\n");
+        }
+        function event(v,owner,label,text,refs=[],extra={}){
+          postActivity(v.team,v.row,owner,text,{artEvent:label,refs,...extra});
+        }
+        function mark(f){
+          const ext=f.name.split(".").pop().toUpperCase().slice(0,4);
+          return `<i class="artType" data-type="${esc(ext)}">${esc(ext)}</i>`;
+        }
+        function links(v,ids=[],remove=false){
+          return ids.map(id=>{
+            const f=get(v,id);
+            if(!f)return "";
+            return `<span class="artChip">${act(mark(f)+esc(f.name)+(f.state===2?"（已删除）":""),"open('"+id+"')","")}
+              ${remove?act("×","detach('"+id+"')",""):""}</span>`;
+          }).join("");
+        }
+        function message(m){
+          if(roomView.source||!m.refs?.length)return "";
+          return `<div class="twLine">${links(roomView,m.refs)}</div>`;
+        }
+        function hub(g,n){
+          if(roomSource())return "";
+          const v=view(g), h=helps(v).find(h=>h.to===actor()), j=openJobs(v)[0];
+          const latest=book(v).jobs[0], last=groupHelp(v).find(h=>h.via?.includes("分身"));
+          const p=j?.owner??h?.to??latest?.owner??last?.to??g.current.owner;
+          const state=j?(j.error?"待补充":j.wait?"待确认":j.input?"生成报告中":"生成小结中"):h&&!profile(p).paused?(h.state==="open"?"已拟好回复":"协助中"):
+            latest?(states[get(v,latest.result)?.state]||"已送审"):last?"已答复":profile(p).paused?"已暂停":g.current.state==="done"?"已完成":"查看进展";
+          return `<td class="twHub"><button onclick="event.stopPropagation();Twin.jump(${n})">${face(p)}<span>${esc(people[p])}<small>${state}</small></span></button></td>`;
+        }
+        function folder(g,n){
+          if(roomSource())return "";
+          const list=files(view(g)), count=list.filter(f=>f.state===0).length;
+          return `<td class="twFolder"><button aria-label="${esc(g.title)}产物空间" onclick="event.stopPropagation();Twin.jump(${n},true)"><span>${icon("folder")} ${list.length} 项</span>${count?`<small>${count} 待审核</small>`:""}</button></td>`;
+        }
+        function jump(n,space=false){
+          openHubRow(n);
+          if(space)open();
+          else document.querySelector(".twAssist,.twRun")?.scrollIntoView({block:"center"});
+        }
+        function tabs(v){
+          return `<div class="twTabs">${btn(icon("team")+"协作会话","Twin.open('')",artifactRoute?"":"chosen")}
+            ${act(icon("folder")+"产物空间 <small>"+files(v).length+"</small>","open()",artifactRoute?"chosen":"")}</div>`;
+        }
+        function open(id="list"){
+          if(!roomView || !canUse(roomView))return;
+          go(2,0,"",roomKey,"",id);
+        }
+        // No assistant draft or private work memory is inserted into the shared log.
+        function memories(v,p){
+          const note=profile(p).notes[v.id];
+          const previous=groupHelp(v).find(h=>h.to===p && h.reply && h.state==="closed");
+          const knowledge=files(v).find(f=>f.state===1 && f.body && f.phase===0);
+          return [["用户角色",people[p]+" · "+roles[p]+"，当前需求为「"+title(v)+"」","项目角色"],
+            ["作业过程",note||previous?.reply||(sample(v)?"分开核对登录、切换账号两个场景的 P95。":"按当前节点核对作业记录并标出缺少的依据。"),note?"我的记录":previous?"已解决的求助":"作业记录"],
+            ["背景知识",knowledge?.body?.slice(0,140)||v.group.current.progress+" · "+workLabel(v.group.current),knowledge?.name||"当前节点"]];
+        }
+        function memoryRows(v,p){
+          return `<div class="twMem">${heading(icon("lightbulb")+" 本次用到的工作记忆",act("管理记忆","editMemory("+JSON.stringify(v.id)+")"))}
+            ${memories(v,p).map(([k,s,src])=>`<div><b>${k}</b><span>${esc(s.slice(0,160))}</span><small>${esc(src)}</small></div>`).join("")}</div>`;
+        }
+        const conflict=v=>files(v).some(f=>f.state===1&&f.id!=="spec"&&/验收标准/.test(f.name));
+        function draft(v,h){
+          const question=h.text.replace(/@\S+\s*/g,"").trim();
+          const perf=sample(v)&&(h.id==="initial"||/提示时延|性能验收|P95/i.test(question));
+          const history=memories(v,h.to)[1][1];
+          const refs=perf?["spec","first"].filter(id=>allowed(v,id)):files(v).filter(f=>f.state===1&&f.phase===stage(v.row)).slice(0,2).map(f=>f.id);
+          let text;
+          const name=question.match(/^请查找《([^《》]+)》[。？?]?$/u)?.[1];
+          if(name){
+            const hits=files(v).filter(f=>f.state===1&&f.name===name);
+            return {text:hits.length===1?"已找到「"+name+"」v"+hits[0].version+"，已批准。":
+              hits.length?"找到多个已批准版本，请确认所需版本。":"当前需求尚无同名的已批准产物，请核对文件名。",
+              refs:hits.map(f=>f.id),perf:false};
+          }
+          if(perf&&refs.includes("spec")&&!conflict(v)){
+            text=get(v,"spec").body;
+            if(refs.includes("first"))text+=" 首轮最高 342 ms，超出 42 ms。请保持并发量不变，分别记录两个场景的复测结果。";
+            if(h.id==="initial")text="空输入应先提示必填，请核对校验顺序。"+text;
+          }else{
+            const r=v.rows.find(r=>r.key===h.key)||v.row;
+            text="关于「"+question.slice(0,68)+"」，目前「"+title(v)+"」处于"+r.progress+"。"+(r.hint||"请同步对应执行记录。");
+            if(perf)text+=" 请先核实已批准的验收标准和适用版本。";
+            else if(refs.length)text+=" 可参考"+get(v,refs[0]).name+"。";
+          }
+          if(profile(h.to).notes[v.id]||!perf)text+="\n核对建议："+history.slice(0,100);
+          return {text:text.slice(0,400),refs,perf};
+        }
+        function assist(v,h){
+          if(h.to!==actor()||h.state!=="open"||profile(actor()).paused)return "";
+          const d=draft(v,h), id="'"+h.id+"'";
+          return `<section class="twAssist" data-help="${h.id}">
+            ${heading(face(h.to)+" "+people[h.to]+badge("数字分身","jade")+" "+icon("lock")+"仅你可见",badge("待你确认","amber"))}
+            <div class="twPaper"><strong>回复 ${people[h.from]} 的求助</strong><small class="twOrigin">${esc(h.text)}</small><p>${esc(d.text)}</p><div class="twLine">${links(v,d.refs)}</div>
+            <div class="twLine">${act("参考了 3 条工作记忆 ›","memory("+id+")")}<span class="twPush"></span>
+            ${act("我来处理","take("+id+")","flat") }${act("编辑草稿","edit("+id+")","outline")}
+            ${act("确认并回复","reply("+id+")","primary")}</div></div></section>`;
+        }
+        function pending(id){
+          const v=roomView;
+          return v&&canUse(v)&&helps(v).find(h=>h.id===id&&h.to===actor()&&h.state==="open");
+        }
+        function take(id){if(pending(id))actOnHelp(id,"accepted")}
+        function memory(id){
+          if(pending(id))modal("工作记忆",memoryRows(roomView,actor()));
+        }
+        function edit(id){
+          const h=pending(id);
+          if(h)modal("编辑回复草稿",`<div class="twForm"><textarea aria-label="回复草稿" maxlength="400" rows="6" id="twReply">${esc(draft(roomView,h).text)}</textarea>
+            ${actions(act("确认并回复","reply('"+id+"',true)","primary"))}</div>`);
+        }
+        function sendHelp(v,h,text,refs,via){
+          h.reply=text;h.state="answered";h.via=via;h.repliedAt=now();
+          if(!commit())return;
+          const row=v.rows.find(r=>r.key===h.key);
+          event({...v,row},h.to,"分身答复",via+" · "+text,refs,{request:h.id,helpAction:"提交答复"});
+        }
+        function reply(id,edited=false){
+          const h=pending(id),v=roomView;
+          if(!h||profile(actor()).paused)return notify("求助状态已变化，请重新核对");
+          const d=draft(v,h), text=edited?$("twReply").value.trim():d.text;
+          if(!text)return notify("请填写答复");
+          const unchanged=d.text===text;
+          h.adopted=unchanged && d.perf && d.refs.includes("spec") && !conflict(v);
+          sendHelp(v,h,text,d.refs,unchanged?"分身协助":"分身协助 · 本人编辑");
+          closeModal();render();
+        }
+        function autoReply(v,mentions){
+          for(const h of helps(v).filter(h=>h.state==="open"&&h.from===actor()&&mentions.includes(h.to)).slice(0,mentions.length)){
+            const p=profile(h.to),d=draft(v,h);
+            // A narrow, per-requirement grant. Escalate compound requests, exceptions
+            // and decisions instead of trying to infer authorization from a keyword.
+            const q=h.text.replace(/^@\S+\s+/,"").trim();
+            if(p.paused||h.quote||mentions.length!==1)continue;
+            // Only exact, unambiguous file requests can be answered across requirements.
+            const name=q.match(/^请查找《([^《》]+)》[。？?]?$/u)?.[1];
+            if(name&&p.lookup){
+              const matches=files(v).filter(f=>f.state===1&&f.name===name);
+              if(matches.length===1){
+                const f=matches[0];
+                sendHelp(v,h,"已找到「"+f.name+"」v"+f.version+"，已批准。",[f.id],"分身自主回复");
+              }
+              continue;
+            }
+            if(p.rules[v.id]&&d.perf&&
+                /^(请|帮忙|麻烦|帮我|请帮我)?(核对|确认|查询|查一下)?(一下)?(客户端)?提示时延(的)?(验收标准|阈值)(是多少|是什么|和复测范围)?[？?。！!]*$/u.test(q)&&
+                d.refs.includes("spec")&&!conflict(v)){
+              sendHelp(v,h,get(v,"spec").body,["spec"],"分身自主回复");
+            }
+          }
+        }
+
+
+        function views(p){
+          const teams=[hubTeam(),...myTeams().filter(t=>t.id>=2&&t.members.includes(p))];
+          return teams.filter(t=>t.members.includes(p)).flatMap(t=>deliveryGroups(teamRows(t),t.id)
+            .filter(g=>t.id!==1||collab().included.includes(g.ref)||collab().products?.[roomId(t,g.ref)])
+            .map(g=>view(g,t)));
+        }
+        function locate(id,ref="",aid="",p=actor(),task=""){
+          const v=views(p).find(x=>x.id===id);
+          if(!v)return notify("当前成员无法访问该需求");
+          if(p!==actor())viewAs(p);
+          if(v.team.id===1)openHub();else openTeam(v.team.id);
+          focusWork(task||v.row.key);
+          if(task)return focusActivity(task);
+          if(ref)return open(ref);
+          const target=[...document.querySelectorAll(".twAssist,.helpCard")].find(el=>el.dataset.help===aid)
+            ||[...document.querySelectorAll(".helpCard")].find(el=>el.dataset.aid===aid);
+          target?.scrollIntoView({block:"center"});
+        }
+        function workItems(p,includeTasks=false){
+          const items=[];
+          for(const v of views(p)){
+            for(const h of groupHelp(v).filter(h=>h.to===p&&h.state!=="withdrawn")){
+              const done=!!h.reply&&h.state!=="accepted";
+              items.push({v,h,kind:"求助",title:h.text,meta:people[h.from]+"发起",at:h.repliedAt||h.at||1,
+                state:done?h.via||"已答复":h.state==="accepted"?"我已接手":profile(p).paused?"待我处理":"待我确认",
+                bucket:done?3:1,action:"locate("+JSON.stringify(v.id)+",'','"+h.id+"',"+p+")"});
+            }
+            if(includeTasks)for(const row of v.rows){
+              if((row.dev?.handler??row.owner)!==p||!["review","failed","running"].includes(row.state))continue;
+              const wf=workflowFor(row);
+              items.push({v,row,kind:"待办",title:workLabel(row),meta:row.progress,
+                tip:guideMessage({row,wf}),state:row.state==="running"?"执行中":row.state==="failed"?"待排查":"待我确认",
+                bucket:row.state==="running"?2:1,at:0,
+                action:"locate("+JSON.stringify(v.id)+",'','',"+p+","+JSON.stringify(row.key)+")"});
+            }
+            for(const f of files(v)){
+              if(f.state===3&&f.owner===p&&!files(v).some(x=>x.name===f.name&&parseInt(x.version)>parseInt(f.version))){
+                items.push({v,f,kind:"待办",title:"修改 "+f.name,meta:f.opinion,state:"已退回",bucket:1,at:f.at,
+                  action:"locate("+JSON.stringify(v.id)+",'"+f.id+"','',"+p+")"});
+                continue;
+              }
+              if(f.state===2 || f.reviewer!==p || (f.state!==0&&!f.reviewed))continue;
+              items.push({v,f,kind:"审核",title:"审核 "+f.name,meta:people[f.owner]+" · "+journeyNames[f.phase],
+                state:f.state===0?"待我审核":states[f.state],bucket:f.state===0?1:3,at:f.at||0,
+                action:"locate("+JSON.stringify(v.id)+",'"+f.id+"','',"+p+")"});
+            }
+            for(const j of book(v).jobs.filter(j=>j.owner===p)){
+              items.push({v,j,kind:"待办",title:"生成"+j.title,meta:j.why,at:j.at,
+                state:j.result?(j.manual?"本人完成":"自主完成"):j.error||j.wait?"待我确认":"处理中",
+                bucket:j.result?3:j.wait||j.error?1:2,action:"locate("+JSON.stringify(v.id)+",'"+(j.result||"")+"','',"+p+")"});
+            }
+          }
+          return items.sort((a,b)=>a.bucket-b.bucket||b.at-a.at);
+        }
+        function actions(buttons){
+          return `<footer class="twLine">${btn("取消","closeModal()","outline")}${buttons}</footer>`;
+        }
+        function editMemory(id){
+          const v=views(actor()).find(x=>x.id===id);
+          if(!v)return;
+          modal("管理工作记忆",`<div class="twForm"><b>${esc(title(v))}</b>
+            <label>个人作业经验<textarea rows="4" id="twNote" maxlength="200" placeholder="补充处理此类任务时要核对的事项">${esc(profile(actor()).notes[id])}</textarea></label>
+            <small>这条经验仅用于当前需求的个人草稿。清空后恢复已解决的求助记录。</small>
+            ${actions(act("保存记忆","rememberNote("+JSON.stringify(id)+")","primary"))}</div>`);
+        }
+        function rememberNote(id){
+          profile(actor()).notes[id]=$("twNote").value.trim();
+          if(commit()){closeModal();render()}
+        }
+        let filterBy=0, groupBy="", inboxMode=false, inboxTab=0;
+        function rulePanel(){
+          const p=profile(actor());
+          const v=views(actor()).find(sample);
+          return `<section class="twBox">${heading("处理规则",act("管理","settings()"))}
+          ${[["求助回复","仅对已授权的验收标准查询自主回复。",v&&p.rules[v.id]?"已授权":"协助处理"],
+             ["查找产物","按完整文件名查找当前需求的已批准产物。",p.lookup?"已授权":"协助处理"],
+             ["生成复测报告","复测数据获批后，比对指标并送审。",p.manual?"协助处理":"自主完成"],
+             ["门禁放行","汇总检查依据，由原责任人确认。","本人决定"]].map(([s,d,r])=>`<div class="twRule">${heading(s,badge(r,r==="本人决定"?"muted":"jade"))}<p>${d}</p></div>`).join("")}
+             <small>${icon("quality")} 未授权的操作由本人确认</small></section>`;
+        }
+        function settings(){
+          const p=profile(actor()),v=views(actor()).find(sample);
+          modal("分身设置",`<div class="twForm">
+            <label>收到复测数据审批回执后<select id="twMode">${opts([[0,"自主完成 · 生成报告并送审"],[1,"协助处理 · 由我确认后生成"]],Number(!!p.manual))}</select></label>
+            ${v?`<label class="twCheck"><input id="twAllow" type="checkbox" ${p.rules[v.id]?"checked":""}>自主回复「客户端用户管理」的提示时延标准查询</label><small>只引用获批标准。存在冲突、涉及放行或超出范围时交给本人。</small>`:""}
+            <label class="twCheck"><input id="twLookup" type="checkbox" ${p.lookup?"checked":""}>自主回复各需求中的「请查找《完整文件名》」</label>
+            <small>仅当本需求中有唯一同名的已批准产物时，自动回复其版本和链接。</small>
+            <label class="twCheck"><input type="checkbox" id="twPause" ${p.paused?"checked":""}>暂停数字分身</label>
+            ${actions(act("保存设置","saveSettings()","primary"))}</div>`);
+        }
+        function saveSettings(){
+          const p=profile(actor()),v=views(actor()).find(sample);
+          if(v)p.rules[v.id]=$("twAllow").checked;
+          p.lookup=$("twLookup").checked;
+          p.manual=!!+$("twMode").value;
+          toggle($("twPause").checked);
+        }
+        function toggle(paused){
+          const p=profile(actor());
+          p.paused=paused;
+          for(const v of views(actor()))for(const j of openJobs(v).filter(j=>j.owner===actor())){
+            j.wait=!j.input||paused||!!p.manual||!!j.error;j.due=now()+18000;
+          }
+          if(commit()){closeModal();render()}
+        }
+        function progress(items,n,action){
+          return `<div class="twTabs">${["全部","待我处理","处理中","已完成"].map((s,i)=>
+            act(s+" <small>"+items.filter(t=>!i||i===t.bucket).length+"</small>",action+"("+i+")",i===n?"chosen":"")).join("")}</div>`;
+        }
+        function itemCard(item,expand=false){
+          const {v,h,kind,meta,bucket,action,state}=item;
+          const tip=h?.adopted && !profile(h.to).rules[v.id];
+          return `<section class="twItem">${heading(badge(kind,h?"amber":"sky")+esc(item.title),badge(state,bucket===1?"amber":"jade"))}
+            <div class="twLine"><small>${esc(v.group.ref)}　${esc(title(v))}　·　${esc(meta)}　${esc(when(item.at>1?item.at:0)||h?.time)}</small>
+            <span class="twPush"></span>${tip?act("自主回复建议","suggestRule()","twLink"):""}
+            ${act(item.row?"查看作业":item.f||item.j?.result?"查看产物":item.h&&bucket===1?"查看求助":"回到会话",action)}</div>
+            ${item.tip&&!profile(actor()).paused?`<div class="twAdvice">${icon("twin")}${esc(item.tip)}</div>`:""}${expand?memoryRows(v,actor()):""}</section>`;
+        }
+        function home(n=filterBy,id=groupBy){
+          filterBy=n;groupBy=id;
+          const p=actor(), config=profile(p),list=views(p);
+          if(!list.some(v=>v.id===id))groupBy="";
+          const all=workItems(p,true).filter(t=>!groupBy||t.v.id===groupBy);
+          const selected=all.filter(t=>!n||t.bucket===n);
+          const v=selected[0]?.v||list.find(v=>v.id===groupBy)||list[0];
+          const main=$("main");
+          main.className="testApp twHome";
+          main.innerHTML=`<div class="twHero">${face(p)}<div><h1>${people[p]}的数字分身 ${badge(config.paused?"已暂停":"在线",config.paused?"muted":"jade")}</h1>
+            <p>${roles[p]}　·　${icon("lock")} 仅当前视角可见</p></div><span class="twPush"></span>
+            ${act(config.paused?"恢复分身":"暂停分身","toggle("+!config.paused+")","outline")}
+            ${act(icon("sliders")+" 分身设置","settings()","outline")}</div>
+            <div class="twGrid"><div class="twBox">
+              ${heading("分身动态",`<select aria-label="筛选需求" onchange="Twin.home(0,this.value)">${opts([["","全部需求"],...list.map(v=>[v.id,title(v)])],groupBy)}</select>`)}
+              ${progress(all,n,"home")}
+              ${selected.map((it,i)=>itemCard(it,i===0)).join("")||`<p class="noitems">暂无匹配事项</p>${v?memoryRows(v,p):""}`}
+            </div><div class="twSide">${rulePanel()}
+              <section class="twBox">${heading("最近完成")}
+              ${all.filter(it=>it.bucket===3).slice(0,3).map(it=>act(icon("check")+esc(it.title),it.action,"twHistory")).join("")||"<p>暂无已完成事项</p>"}</section>
+              ${v?`<section class="twBox">${heading("工作记忆",act("补充经验","editMemory("+JSON.stringify(v.id)+")"))}<p>${esc(title(v))}</p>${esc(memories(v,p)[1][1])}</section>`:""}
+            </div></div>`;
+        }
+        function inbox(query){
+          if(roomSource()||db.role!==accountId)return "";
+          const list=workItems(db.role).filter(t=>[t.title,t.meta,title(t.v),t.v.group.ref].join(" ").toLowerCase().includes(query));
+          const active=list.filter(t=>t.bucket===1).length;
+          return `<section class="twInbox ${inboxMode?"expanded":""}">
+            ${heading(icon("twin")+" 分身与协助 "+badge(active+" 待处理",active?"amber":"jade"),
+              act(inboxMode?"返回个人任务":"查看记录","inboxSwitch("+!inboxMode+")"))}
+            ${inboxMode?progress(list,inboxTab,"inboxFilter")+(list.filter(t=>!inboxTab||t.bucket===inboxTab).map(t=>itemCard(t)).join("")||"<p>暂无记录</p>"):""}
+          </section>`;
+        }
+        function inboxSwitch(on){inboxMode=on;inboxTab=0;personalView(personalWork())}
+        function inboxFilter(n){inboxTab=n;personalView(personalWork())}
+        function suggestRule(){
+          const p=page===1?db.role:actor(),v=views(p).find(sample);
+          if(!v)return;
+          const real=groupHelp(v).filter(h=>h.to===p&&h.adopted);
+          const history=p===accountId?["12月9日","12月12日","12月17日","12月23日"]:[];
+          const count=history.length+real.length;
+          modal("求助处理记录",`<div class="twForm">
+            ${heading(face(p)+people[p]+"的数字分身",badge("分身协助","jade"))}
+            <div class="twPaper"><h3>同类求助，下次可由分身自主回复</h3><p>已直接采纳 ${count} 次验收标准回复。</p>
+            <details><summary>查看 ${count} 次记录</summary>${[...real.map(h=>when(h.repliedAt)+" · "+h.reply),...history.map(day=>day+" · 客户端提示时延标准查询")].map(s=>`<p>${esc(s)}</p>`).join("")}</details>
+            <p>适用范围　仅限「客户端用户管理」的提示时延标准查询。</p>
+            <p>引用依据　已批准的性能验收标准。</p>
+            <p>仍需确认　标准缺失、存在冲突或涉及门禁放行。</p></div>
+            ${actions(act("启用自主回复","grant()","primary"))}</div>`);
+        }
+        function grant(){
+          const p=page===1?db.role:actor(),v=views(p).find(sample);
+          if(!v||!allowed(v,"spec")||conflict(v))return notify("请先核实已批准的验收标准");
+          profile(p).rules[v.id]=true;
+          if(commit()){closeModal();render();notify("已为"+people[p]+"启用自主回复")}
+        }
+
+
+        // Upload bytes separately so repeated references never duplicate the file.
+        function storage(mode,fn){
+          return new Promise((resolve,reject)=>{
+            const req=indexedDB.open(storageKey+".products",1);
+            req.onupgradeneeded=()=>req.result.createObjectStore("blobs");
+            req.onerror=()=>reject(req.error);
+            req.onsuccess=()=>{
+              const db=req.result,tx=db.transaction("blobs",mode);
+              const result=fn(tx.objectStore("blobs"));
+              tx.oncomplete=()=>{db.close();resolve(result?.result)};
+              tx.onabort=()=>{db.close();reject(tx.error)};
+            };
+          });
+        }
+        function clear(){
+          storage("readwrite",s=>s.clear()).catch(()=>{});
+          inboxMode=false;groupBy="";filterBy=0;filters={};picked=null;
+        }
+        let filters={},picked=null;
+        function space(v){
+          const main=$("main");
+          main.classList.add("artSpace");
+          $("roomNavHost").innerHTML=roomNavigation(v);
+          const section=document.createElement("section");
+          section.className="artPage";section.id="artPage";main.append(section);
+          section.append(main.querySelector(".roomHeading"));
+          const f=get(v,artifactRoute);
+          if(f)return detail(v,f);
+          if(filters.id!==v.id)filters={id:v.id,phase:-1,state:-1,source:-1,q:""};
+          section.insertAdjacentHTML("beforeend",`<div class="artBar twLine"><h2>产物空间</h2>
+            <span class="twPush"></span><input id="artQuery" type="search" placeholder="搜索产物名称或创建人" aria-label="搜索产物" value="${esc(filters.q)}" oninput="Twin.filter('q',this.value)">
+            <select aria-label="产物来源" onchange="Twin.filter('source',+this.value)">${opts([[-1,"全部来源"],...sources.entries()],filters.source)}</select>
+            ${act("生成小结","createJob()","outline")}${act(icon("upload")+" 上传产物","upload()","primary")}</div>
+            <div id="artFilters"></div><div id="artList"></div>`);
+          filter();
+        }
+        function filter(field,val){
+          if(field)filters[field]=val;
+          const v=roomView,list=files(v),q=filters.q.trim().toLowerCase();
+          const match=(f,k)=>filters[k]===-1||f[k]===filters[k];
+          const result=list.filter(f=>match(f,"source")&&[f.name,people[f.owner],f.node].join(" ").toLowerCase().includes(q));
+          const phases=result.filter(f=>match(f,"phase"));
+          const row=(label,k,names,items)=>`<div class="twLine"><b>${label}</b>${["全部",...names].map((s,i)=>
+            act(s+" <small>"+items.filter(f=>!i||f[k]===i-1).length+"</small>","filter('"+k+"',"+(i-1)+")",i-1===filters[k]?"chosen":"")).join("")}</div>`;
+          $("artFilters").innerHTML=row("流程阶段","phase",journeyNames,result)+row("产物状态","state",states,phases);
+          const hits=phases.filter(f=>match(f,"state"));
+          $("artList").innerHTML=`<div class="artRow artHead">${["产物名称","版本","流程阶段","来源","创建人","状态","更新时间","操作"].map(s=>`<span>${s}</span>`).join("")}</div>`+
+            (hits.map(f=>{
+              const id="'"+f.id+"'",call="open("+id+")";
+              const control=f.state===1?act("引用","cite("+id+")"):f.state===2&&manage(f)?act("恢复","change("+id+",'restore')"):
+                act(f.state===0&&f.reviewer===actor()?"审核":"详情",call);
+              return `<div class="artRow" data-file="${esc(f.id)}" data-state="${f.state}">
+                ${act(mark(f)+"<span>"+esc(f.name)+"</span>",call,"artName")}
+                <span>v${esc(f.version)}</span><span>${journeyNames[f.phase]}</span>
+                <span class="${f.source===1?"twJade":""}">${icon(["upload","twin","cloud","merge"][f.source])} ${sources[f.source]}</span>
+                <span>${f.source===1?face(f.owner):portrait(f.owner)}${esc(people[f.owner])}</span>
+                <span>${status(f)}</span><small>${esc(when(f.at)||f.time)}</small><span>${control}
+                ${f.state!==2?`<button class="artDownload" aria-label="下载 ${esc(f.name)}" onclick="Twin.download(${id})">${icon("download")}</button>`:""}</span></div>`;
+            }).join("")||`<div class="noitems">当前筛选下暂无产物 ${act("重置筛选","resetFilters()")}</div>`)+
+            `<p class="artCount">共 ${hits.length} 项　${act("重置筛选","resetFilters()")}</p>`;
+        }
+        function resetFilters(){filters={};render()}
+        function upload(replace=""){
+          const v=roomView,prev=replace&&get(v,replace);
+          if(!canUse(v)||prev&&!manage(prev))return;
+          picked={v,owner:actor(),items:[],replace};
+          const phase=prev?prev.phase:stage(v.row);
+          modal("上传产物",`<section class="twForm" id="artifactUpload">
+            <div class="twLine">${icon("folder")}${esc(title(v))}　›　产物空间</div>
+            <label class="artDrop" ondragover="event.preventDefault()" ondrop="event.preventDefault();Twin.selectFiles(event.dataTransfer.files)">
+              ${icon("upload")}将文件拖放到此处，或选择本地文件
+              <input id="artInput" type="file" multiple onchange="Twin.selectFiles(this.files)">
+              <small>每个文件不超过 20 MB</small></label>
+            ${sample(v)?act("使用本次复测数据","example()","twLink"):""}
+            <div id="artStaged" aria-live="polite"></div>
+            <div class="twPair"><label>流程阶段<select id="artPhase" onchange="Twin.nodes()">${opts([...journeyNames.entries()],phase)}</select></label>
+            <label>关联节点<select id="artNode"></select></label></div>
+            <label>产物说明<textarea maxlength="200" rows="2" id="artNote" placeholder="补充用途、范围或执行条件"></textarea></label>
+            <div class="twPair"><label>审核人<select id="artReviewer">${personOptions(v,prev?prev.reviewer:actor())}</select></label>
+            <label>获批后<select id="artPurpose">${opts([[0,"作为参考资料"],[1,"生成复测报告"]],0)}</select></label></div>
+            <label class="twCheck"><input id="artSync" type="checkbox" checked>同步到需求会话</label>
+            <div id="artError" role="alert"></div>${actions(act("上传并送审","submit(this)","primary"))}
+          </section>`);
+          nodes(prev?.node);
+        }
+        function nodes(selected){
+          const v=roomView,n=+$("artPhase").value;
+          const available=[...new Set([...(n===1?devPhases.map(x=>x[0]):[]),...v.rows.filter(r=>stage(r)===n).map(r=>r.progress),journeyNames[n]])];
+          $("artNode").innerHTML=opts(available.map(x=>[x,x]),selected||v.row.progress);
+        }
+        function example(){
+          selectFiles([new File(["场景,P95(ms)\n登录,268\n切换账号,284\n"],"复测原始数据.csv",{type:"text/csv"})]);
+          $("artPhase").value=1;nodes("门禁检查与代码检视");
+          $("artNote").value="双实例合计 200 并发，分别核对登录和切换账号的 P95。";
+        }
+        function selectFiles(input){
+          const items=picked.items=Array.from(input);
+          $("artStaged").innerHTML=items.map(f=>`<div class="twLine">${mark(f)}${esc(f.name)} <small>${f.size.toLocaleString()} B</small></div>`).join("");
+          $("artError").textContent="";
+          $("artPurpose").value=items.length===1&&/复测.*\.csv$/i.test(items[0].name)?1:0;
+        }
+        function metrics(text){
+          const rows=text.trim().split(/\r?\n/).map(line=>line.split(/[,，\t]/).map(x=>x.trim().replace(/^"|"$/g,"")));
+          const header=rows.shift()||[], col=header.findIndex(s=>/^p95(?:\s*[\(（]?ms[\)）]?)?$/i.test(s)),key=header.findIndex(s=>/^(场景|scenario)$/i.test(s));
+          if(col<0||key<0||!rows.length||rows.length>30 ||new Set(rows.map(r=>r[key])).size!==rows.length||
+            rows.some(r=>!r[key]||r[key].length>40||!/^\d{1,7}(\.\d{1,3})?$/.test(r[col])))return null;
+          return rows.map(r=>[r[key],+r[col]]);
+        }
+        function addFile(v,data){
+          const prior=files(v).filter(f=>f.name===data.name).sort((a,b)=>parseInt(b.version)-parseInt(a.version))[0];
+          const file={id:uniqueId(),state:0,at:now(),version:prior?(parseInt(prior.version)+1)+".0":"1.0",...data};
+          book(v).files.unshift(file);
+          return file;
+        }
+        async function submit(button){
+          const {v,owner,items,replace}=picked;
+          const form=$("artifactUpload"),fail=s=>{if(form===$("artifactUpload")){$("artError").textContent=s;button.disabled=false}};
+          const data={phase:+$("artPhase").value,node:$("artNode").value,reviewer:+$("artReviewer").value,
+            note:$("artNote").value.trim(),perf:$("artPurpose").value==="1",source:0,owner};
+          const sync=$("artSync").checked;
+          if(!items.length)return fail("请先选择文件");
+          if(items.some(f=>!f.size||f.size>20*1024*1024))return fail("请选择非空且不超过 20 MB 的文件");
+          if(new Set(items.map(f=>f.name)).size!==items.length)return fail("本次有重名文件，请分批上传");
+          if(replace&&(items.length!==1||items[0].name!==get(v,replace)?.name))return fail("更新版本时请选择同名的单个文件");
+          if(data.perf&&(items.length!==1||!items[0].name.toLowerCase().endsWith(".csv")))return fail("复测报告需要一份 CSV 数据");
+          button.disabled=true;
+          const batch=items.map(f=>({id:uniqueId(),name:f.name,size:f.size,blob:true,...data}));
+          const cleanup=()=>storage("readwrite",s=>batch.forEach(f=>s.delete(f.id))).catch(()=>{});
+          try{
+            for(const [i,f] of items.entries()){
+              if(/\.(txt|csv|md|json|log|py)$/i.test(f.name))batch[i].body=(await f.slice(0,20000).text()).slice(0,12000);
+            }
+            if(data.perf&&(items[0].size>12000||!metrics(batch[0].body)))return fail("请提供 UTF-8 CSV，列名为 场景,P95(ms)，每个场景一行，最多 30 行");
+            await storage("readwrite",s=>batch.forEach((f,i)=>s.put(items[i],f.id)));
+            if(v!==roomView||!canUse(v)||actor()!==owner||form!==$("artifactUpload")||picked.items!==items){
+              cleanup();return fail("文件或视角已变化，请重新提交");
+            }
+            for(const f of batch)addFile(v,f);
+            if(!commit()){cleanup();return}
+            if(sync)event(v,owner,"上传产物","已上传 "+batch.length+" 份产物，请 "+people[data.reviewer]+" 审核。",batch.map(f=>f.id));
+            closeModal();filters={};picked=null;
+            if(replace)open(batch[0].id);else render();
+            notify("上传成功，已进入待审核");
+          }catch{cleanup();fail("写入失败，请检查浏览器存储空间后重试")}
+        }
+        const manage=f=>actor()===f.owner||actor()===f.reviewer||actor()===roomView.team.owner;
+        function change(id,cmd){
+          const v=roomView,f=get(v,id);
+          if(!f||!canUse(v))return;
+          const review=["approve","return"].includes(cmd);
+          if(review?(f.state!==0||f.reviewer!==actor()):!manage(f))return notify("当前状态或角色无法执行此操作");
+          if(cmd==="delete"&&f.state!==2){
+            return modal("删除产物",`<div class="twForm">将「${esc(f.name)}」移至已删除？删除后不能再用于执行，可在已删除列表中恢复。${actions(act("确认删除","change('"+id+"','remove')","primary"))}</div>`);
+          }
+          const note=review?$("artOpinion").value.trim():"";
+          if(cmd==="return"&&!note)return notify("请填写退回原因");
+          const b=book(v),previous=b.changes[id]||{};
+          const state=({approve:1,return:3,remove:2,restore:f.before??0})[cmd];
+          if(state==null || (f.state===2)!==(cmd==="restore"))return;
+          const sync=!review||$("reviewSync").checked;
+          const label={approve:"已批准",return:"已退回",remove:"已删除",restore:"已恢复"}[cmd];
+          b.changes[id]={...previous,state,at:now(),before:f.state,
+            ...(review?{reviewed:true,opinion:note}:{}),
+            history:[...(previous.history||[]),{by:actor(),label,at:now(),note}]};
+          const start=cmd==="approve"&&f.perf&&!b.jobs.some(j=>j.input===id);
+          if(start)newJob(v,f);
+          if(!commit())return;
+          if(sync)event(v,actor(),label+"产物",label+" "+f.name+" v"+f.version+(note?" · "+note:""),[id]);
+          if(start)event(v,"ai","新增待办","复测数据已批准，已为"+people[f.owner]+"新增待办「生成"+b.jobs[0].title+"」。",[id]);
+          closeModal();
+          if(start)open("");else if(cmd==="remove")open();else render();
+          notify(start?"已创建复测报告待办":label);
+        }
+
+
+        // Jobs retain exact input version IDs. A deleted source blocks publication,
+        // including after a refresh or a change in the active collaboration view.
+        function newJob(v,f){
+          const owner=f?.owner??actor(),config=profile(owner);
+          const job={id:uniqueId(),owner,at:now(),due:now()+45000,task:v.row.key,
+            phase:f?.phase??stage(v.row),node:f?.node||v.row.progress,
+            input:f?.id,title:f?(sample(v)?"客户端提示":"")+"复测报告":title(v)+"交付小结",
+            why:f?"复测数据获批":"主动发起",refs:f?[f.id]:[...(v.draft.refs||[])],
+            wait:!f||!!config.manual||!!config.paused};
+          if(f&&sample(v)&&allowed(v,"spec"))job.refs.unshift("spec");
+          book(v).jobs.unshift(job);
+          return job;
+        }
+        function createJob(){
+          const v=roomView;
+          if(!canUse(v))return;
+          const old=openJobs(v).find(j=>j.owner===actor()&&!j.input);
+          if(!old){
+            newJob(v);
+            if(!commit())return;
+            event(v,actor(),"生成小结","发起交付小结 · "+v.row.progress);
+          }
+          open("");
+        }
+        function runCard(v,j){
+          const mine=j.owner===actor(),paused=profile(j.owner).paused,id="'"+j.id+"'";
+          return `<section class="twRun" data-job="${j.id}">
+            ${heading(face(j.owner)+people[j.owner]+"的数字分身",badge(paused?"已暂停":j.error?"待补充":j.wait?"待确认":"自主执行",j.wait||j.error?"amber":"jade"))}
+            <div class="twPaper">${heading("生成"+esc(j.title),mine?act("查看规则","settings()"):"")}
+              <p>${icon("check")} 已读取 ${j.refs.filter(id=>allowed(v,id)).length} 份已批准的产物</p>
+              <p>${icon("clock")} ${esc(j.error||(j.input?"核对各场景的 P95，生成报告后送审":"按当前节点和引用资料整理交付进展"))}</p>
+              <div class="twLine">${links(v,j.refs)}</div>
+              ${j.note?`<p>补充说明 · ${esc(j.note)}</p>`:""}
+              <div class="twLine">${act("补充引用","pick("+id+")","outline")}<span class="twPush"></span>
+              ${mine?act(paused?"我来生成":j.wait?"确认生成":"立即生成","finish("+id+")","primary"):""}</div>
+            </div></section>`;
+        }
+        function thread(v,feed){
+          const bottom=helps(v).map(h=>assist(v,h)).join("")+openJobs(v).map(j=>runCard(v,j)).join("");
+          feed.insertAdjacentHTML("beforeend",bottom);
+          if($("roomFiles"))$("roomFiles").innerHTML=links(v,v.draft.refs,true);
+          const count=document.querySelector(".twTabs small");
+          if(count)count.textContent=files(v).length;
+        }
+        function finish(id,v=roomView,auto=false){
+          const j=openJobs(v).find(x=>x.id===id);
+          if(!j||!canUse(v,j.owner)||(!auto&&actor()!==j.owner))return;
+          const blocked=!validAsOwner(v,j);
+          const error=blocked?(j.input&&sample(v)&&(!allowed(v,"spec")||conflict(v))?"验收标准缺失或冲突，请先核对版本。":"引用有变动，请恢复已删除的文件或重新选择。"):"";
+          if(error){
+            j.error=error;j.wait=true;
+            if(commit()){render();notify(error)}
+            return;
+          }
+          const input=j.input&&get(v,j.input),compare=j.refs.includes("first")&&sample(v);
+          const rows=input?metrics(input.body):null;
+          const before=compare?new Map(metrics(get(v,"first").body)):new Map();
+          const limit=j.refs.includes("spec")&&sample(v)?300:null;
+          const brief=`${title(v)} · ${v.group.ref}\n${j.node} · ${j.why}\n${j.note||""}`;
+          const body=brief+"\n"+(rows?rows.map(([s,n])=>s+"　"+(before.has(s)?before.get(s)+" → ":"")+n+" ms"+(limit?(n<=limit?"　达标":"　超标"):"")).join("\n"):
+            v.group.rows.slice(0,35).map(r=>workLabel(r)+" · "+r.progress+" · "+people[r.owner]).join("\n"))+
+            "\n\n引用产物\n"+j.refs.map(ref=>{const f=get(v,ref);return f.name+" v"+f.version+"\n"+(f.body||f.note||"").slice(0,320)}).join("\n");
+          j.manual=!!profile(j.owner).paused;
+          const result=addFile(v,{name:j.title+(rows?".pdf":".md"),body,source:j.manual?0:1,owner:j.owner,reviewer:j.owner,
+            phase:j.phase,node:j.node,refs:j.refs.slice(),job:j.id,comparison:rows?.map(([s,n])=>[s,n,before.get(s)??null]),limit});
+          j.result=result.id;
+          if(!commit())return;
+          event(v,j.owner,"产物送审",(j.manual?"本人":"数字分身")+"已生成「"+result.name+"」并送审。",[result.id]);
+          if(v.id===roomView?.id||page===9||page===1||hubPage()&&!roomKey)render();
+          notify(result.name+" 已送审");
+        }
+        function validAsOwner(v,j){
+          return j.refs.every(id=>allowed(v,id))&&(!j.input||!sample(v)||j.refs.includes("spec")&&!conflict(v));
+        }
+        function resume(){
+          if(roomSource()||$("modal").open||$("artPicker")||!collab().products)return;
+          const due=Object.entries(collab().products).find(([,b])=>b.jobs.some(j=>!j.result&&!j.wait&&j.due<=now()&&!profile(j.owner).paused));
+          if(!due)return;
+          const j=due[1].jobs.find(j=>!j.result&&!j.wait&&j.due<=now()&&!profile(j.owner).paused);
+          const v=views(j.owner).find(x=>x.id===due[0]);
+          if(v){v.row=v.rows.find(r=>r.key===j.task)||v.row;finish(j.id,v,true)}
+        }
+        setInterval(resume,1200);
+
+        let picker;
+        function pick(job=""){
+          const v=roomView;
+          if(!canUse(v))return;
+          const j=openJobs(v).find(x=>x.id===job);
+          picker={v,job:j,ids:new Set(j?.refs||v.draft.refs||[])};
+          closePicker();
+          const main=$("main");
+          main.classList.remove("withProgress");
+          main.insertAdjacentHTML("beforeend",`<div id="artPicker" role="region" aria-label="从产物空间引用">
+            ${heading(icon("folder")+" 从产物空间引用",act("×","closePicker()","twClose"))}
+            <p>${esc(title(v))}　›　${j?"生成"+esc(j.title):"协作会话"}</p>
+            <div class="twLine"><input id="pickQuery" placeholder="搜索产物名称或创建人" aria-label="查找引用" type="search" oninput="Twin.pickList()">
+              ${act(icon("upload")+" 上传","upload()","outline")}</div>
+            <div class="twPair"><select id="pickPhase" aria-label="引用阶段" onchange="Twin.pickList()">${opts([[-1,"全部阶段"],...journeyNames.entries()],j?.phase??-1)}</select>
+            <select id="pickStatus" aria-label="引用状态" onchange="Twin.pickList()">${opts([[-1,"全部状态"],...states.entries()],1)}</select></div>
+            <div id="pickList"></div>
+            <label>补充说明<textarea id="pickNote" rows="2" maxlength="240" placeholder="输入需要核对的内容">${esc(j?.note)}</textarea></label>
+            <small>仅已批准的产物可用于执行</small>
+            <footer class="twLine"><b id="pickCount"></b><span class="twPush"></span>${act("取消","closePicker()","outline")}
+            ${act(j?"添加到当前任务":"引用到会话","applyPick()","primary")}</footer></div>`);
+          pickList();$("pickQuery").focus();
+        }
+        function closePicker(){$("artPicker")?.remove()}
+        function pickList(){
+          const {v,ids,job}=picker,phase=+$("pickPhase").value,state=+$("pickStatus").value,q=$("pickQuery").value.trim().toLowerCase();
+          const list=files(v).filter(f=>(phase===-1||f.phase===phase)&&(state===-1||f.state===state)&&
+            (f.name+people[f.owner]).toLowerCase().includes(q));
+          $("pickCount").textContent="已选 "+ids.size+" 项";
+          $("pickList").innerHTML=`<small>匹配 ${list.length} 项</small>`+list.map(f=>`<label class="pickRow">
+            <input type="checkbox" value="${f.id}" ${ids.has(f.id)?"checked":""} ${f.state!==1&&!ids.has(f.id)||(job?.input===f.id||job?.input&&f.id==="spec"&&ids.has(f.id))?"disabled":""} onchange="Twin.choose(this)">
+            ${mark(f)}<span>${esc(f.name)}<small>v${esc(f.version)}　·　${people[f.owner]}　·　${journeyNames[f.phase]}</small></span>${status(f)}</label>`).join("");
+        }
+        function choose(el){
+          if(el.checked)picker.ids.add(el.value);else picker.ids.delete(el.value);
+          $("pickCount").textContent="已选 "+picker.ids.size+" 项";
+        }
+        function applyPick(){
+          const {v,job,ids}=picker,refs=[...ids],note=$("pickNote").value.trim();
+          if(v!==roomView||!valid(v,refs))return notify("请重新选择已批准的产物");
+          if(job){
+            if(!openJobs(v).includes(job))return notify("任务已完成");
+            Object.assign(job,{refs,note,error:"",due:now()+12000});
+            if(!commit())return;
+            event(v,actor(),"补充引用","已为「"+job.title+"」更新引用。"+note,refs);
+            render();
+          }else{closePicker();citeDraft(v,refs,note)}
+        }
+        function citeDraft(v,refs,note=""){
+          v.draft.refs=refs;
+          $("roomFiles").innerHTML=links(v,refs,true);
+          const el=$("roomText");
+          if(note)el.value+=(el.value?"\n":"")+note;
+          if(!el.value.trim()&&refs.length)el.value="@行云助手 请核对引用产物";
+          roomInput(el);el.focus();
+        }
+        function cite(id){
+          const v=roomView;
+          if(!valid(v,[id]))return;
+          const ids=new Set(v.draft.refs||[]);ids.add(id);
+          open("");citeDraft(roomView,[...ids]);
+        }
+        function detach(id){citeDraft(roomView,roomView.draft.refs?.filter(f=>f!==id)||[])}
+
+
+        function report(f){
+          const max=Math.max(f.limit||0,...f.comparison.flatMap(row=>row.slice(1)),1)*1.12;
+          const ok=f.comparison.filter(([,n])=>n<=f.limit).length;
+          return `<div class="twReport">
+            ${f.limit?`<p class="twPaper">验收上限 ${f.limit} ms　·　${ok} / ${f.comparison.length} 个场景达标</p>`:""}
+            <h3>场景对比 · P95（ms）</h3>
+            ${f.comparison.map(([name,n,b])=>`<div class="artGraph"><strong>${esc(name)}</strong>
+              ${[[b,"首轮"],[n,"复测"]].map(([value,label])=>value===null?"":`<div><small>${label}</small>
+                <span><i style="width:${100*value/max}%;background:${label==="首轮"?"#b3c4db":f.limit&&value>f.limit?"#e45764":"#10aa91"}"></i>${f.limit?`<b style="left:${100*f.limit/max}%"></b>`:""}</span>
+                <strong>${value} ms</strong></div>`).join("")}</div>`).join("")}
+          </div>`;
+        }
+        function detail(v,f){
+          const id="'"+f.id+"'",review=f.state===0&&actor()===f.reviewer, deleted=f.state===2;
+          const job=book(v).jobs.find(j=>j.id===f.job);
+          const html=`<div class="artBar twLine">${act("‹ 返回列表","open()")}${mark(f)}<strong>${esc(f.name)}</strong>v${esc(f.version)} ${status(f)}
+            <span class="twPush"></span>${deleted?"":act(icon("download")+" 下载","download("+id+")")}
+            ${f.state===1?act("引用","cite("+id+")","outline"):""}
+            ${act("定位会话","trace("+id+")")}</div>
+            <div class="artDetail"><div class="artCanvas"><article>
+              <small>${esc(v.group.ref)}　·　${esc(title(v))}</small><h2>${esc(f.name.replace(/\.[^.]+$/,""))}</h2>
+              <p>${esc(f.note||job?.note)}</p>
+              ${deleted?"<p>文件已删除，恢复后可查看。</p>":f.comparison?report(f):`<pre id="artBody">${esc(f.body||"此格式请下载查看")}</pre>`}
+            </article></div><div class="twSide">
+              ${heading(review?"产物审核":"产物详情","<small>审核人　"+people[f.reviewer]+"</small>")}
+              <div class="twPaper">${heading((f.source===1?face(f.owner):portrait(f.owner))+people[f.owner],badge(sources[f.source],"jade"))}
+              <p>${journeyNames[f.phase]}　›　${esc(f.node)}</p>
+              <small>${esc(when(f.at)||f.time)}　${esc(job?.why)}</small></div>
+              ${f.refs?.length?heading("引用产物",badge(f.refs.length,"sky"))+f.refs.map(ref=>{
+                const a=get(v,ref);
+                return a?act(mark(a)+esc(a.name)+"　v"+esc(a.version)+status(a),"open('"+a.id+"')","twHistory"):"";
+              }).join(""):""}
+              ${(f.history||[]).map(h=>`<p>${people[h.by]} · ${h.label}　${when(h.at)}<br>${esc(h.note)}</p>`).join("")}
+              ${review?`<label>审核意见<textarea rows="3" id="artOpinion" maxlength="400" placeholder="退回时请说明需要修改的内容"></textarea></label>
+                <label class="twCheck"><input type="checkbox" id="reviewSync" checked>将审核结果同步到需求会话</label>
+                <div class="twLine">${act("退回修改","change("+id+",'return')","outline")}${act(icon("check")+" 批准产物","change("+id+",'approve')","primary")}</div>`:
+                f.state===0?`<p>等待 ${people[f.reviewer]} 审核</p>`:""}
+              ${manage(f)?`<div class="twLine">${deleted?act("恢复产物","change("+id+",'restore')","outline"):
+                act("上传新版本","upload("+id+")")+act("删除产物","change("+id+",'delete')","twDanger")}</div>`:""}
+              ${files(v).filter(a=>a.id!==f.id&&a.name===f.name).map(a=>act("查看 v"+a.version+" · "+states[a.state],"open('"+a.id+"')")).join("")}
+            </div></div>`;
+          $("artPage").insertAdjacentHTML("beforeend",html);
+          if(!deleted&&f.output&&/\.(md|txt|csv)$/i.test(f.name)){
+            const host=$("artBody");
+            blob(f).then(b=>b.text()).then(text=>host.textContent=text).catch(()=>host.textContent="无法读取原文件");
+          }
+        }
+        function trace(id){
+          const i=roomView.log.findLastIndex(m=>m.refs?.includes(id)||m.merge?.files?.some(f=>f.id===id));
+          const f=get(roomView,id);
+          open("");
+          if(i>=0||f.index!=null)locateTrace(i>=0?i:f.index);
+          else notify("当前产物暂无关联消息");
+        }
+        // Embed the browser-rendered Chinese glyphs into a self-contained PDF.
+        function pdf(f){
+          const canvas=document.createElement("canvas");
+          canvas.width=1440;canvas.height=2040;
+          const c=canvas.getContext("2d");
+          c.fillStyle="white";c.fillRect(0,0,1440,2040);
+          function draw(s,x,y,size,color="#263750",w=1220){
+            c.fillStyle=color;c.font=size+"px sans-serif";c.fillText(s,x,y,w);
+          }
+          draw("行云 Next    /    复测报告     v"+f.version,100,110,28,"#3063cf");
+          draw(f.name,100,198,52);
+          draw(f.limit?"P95 验收上限 "+f.limit+" ms":"P95 时延（ms）",100,275,32);
+          draw("场景",100,356,28);draw("首轮",650,356,28);draw("复测",930,356,28);draw("结论",1190,356,28);
+          f.comparison.forEach(([s,n,b],i)=>{
+            const y=416+i*43;
+            draw(s,100,y,26,"#263750",525);draw(b===null?"—":b+" ms",650,y,26);draw(n+" ms",930,y,26);
+            draw(!f.limit?"—":n<=f.limit?"达标":"超标",1190,y,26,n>f.limit&&f.limit?"#cc203f":"#007666");
+          });
+          draw(f.body.split("\n")[0],100,1780,28);
+          draw("引用："+f.body.split("\n").filter(s=>/ v\d+\.\d+$/.test(s)).join("、"),100,1840,24);
+          const image=atob(canvas.toDataURL("image/jpeg",.95).split(",")[1]);
+          const stream="q 595 0 0 842 0 0 cm /Im Do Q";
+          let data="%PDF-1.4\n",xref="xref\n0 6\n0000000000 65535 f \n";
+          ["<< /Type /Catalog /Pages 2 0 R >>","<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+           "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im 4 0 R >> >> /Contents 5 0 R >>",
+           "<< /Type /XObject /Subtype /Image /Width 1440 /Height 2040 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+image.length+" >>\nstream\n"+image+"\nendstream",
+           "<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream"].forEach((obj,i)=>{
+            xref+=String(data.length).padStart(10,"0")+" 00000 n \n";data+=(i+1)+" 0 obj\n"+obj+"\nendobj\n";
+          });
+          data+=xref+"trailer\n<< /Root 1 0 R /Size 6 >>\nstartxref\n"+data.length+"\n%%EOF";
+          return new Blob([Uint8Array.from(data,s=>s.charCodeAt(0))],{type:"application/pdf"});
+        }
+        async function blob(f){
+          if(f.blob)return storage("readonly",s=>s.get(f.id));
+          if(f.output){
+            const data=localStorage.getItem(outputKey(f.id));
+            if(!data)throw Error();
+            return new Blob([Uint8Array.from(atob(data),s=>s.charCodeAt(0))]);
+          }
+          return f.comparison?pdf(f):new Blob([f.body],{type:"text/plain;charset=utf-8"});
+        }
+        async function download(id){
+          const v=roomView,f=get(v,id);
+          if(!f||f.state===2)return;
+          try{
+            const data=await blob(f);
+            if(roomView!==v||!data)return notify("未找到本机文件");
+            const a=document.createElement("a");
+            a.download=f.name;a.href=URL.createObjectURL(data);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+          }catch{notify("产物读取失败")}
+        }
+        return {home,inbox,inboxSwitch,inboxFilter,settings,saveSettings,toggle,editMemory,rememberNote,suggestRule,grant,
+          hub,folder,jump,tabs,open,locate,thread,assist,memory,take,edit,reply,autoReply,message,summary,valid,
+          space,filter,resetFilters,upload,nodes,selectFiles,example,submit,change,download,trace,clear,
+          createJob,finish,pick,closePicker,pickList,choose,applyPick,cite,detach};
+      })();
+
+
       tick();
       setInterval(tick, 1000);
       document.addEventListener("visibilitychange", () => {
